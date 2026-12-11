@@ -1,13 +1,13 @@
 const sessions=[
-{id:"mosheer",name:"مسجد المشير طنطاوي",area:"التجمع · القاهرة",folder:"1a76PqUxoN_kdTNzKVm9veI3SBaH88c5e",map:"https://www.google.com/maps/search/?api=1&query=مسجد+المشير+طنطاوي+القاهرة",category:"ARCHITECTURE & ELEGANCE"},
-{id:"rehana",name:"فيلا ريحانا",area:"العنوان قيد التحديد",folder:"14jIn9allvJx1JO0pbY4q32eig2yYOACb",map:"https://www.google.com/maps/search/?api=1&query=فيلا+ريحانا+مصر",category:"VILLA SESSION"},
+{id:"mosheer",name:"مسجد المشير طنطاوي",area:"محور المشير طنطاوي · التجمع الخامس، القاهرة",folder:"1a76PqUxoN_kdTNzKVm9veI3SBaH88c5e",map:"https://www.google.com/maps/search/?api=1&query=مسجد+المشير+طنطاوي+محور+المشير+التجمع+الخامس",category:"ARCHITECTURE & ELEGANCE"},
+{id:"rehana",name:"فيلا ريحانا",area:"العنوان قيد التحديد — يرجى التأكيد قبل الزيارة",folder:"14jIn9allvJx1JO0pbY4q32eig2yYOACb",map:"https://www.google.com/maps/search/?api=1&query=فيلا+ريحانا+مصر",category:"VILLA SESSION"},
 {id:"laura",name:"قاعة لورا",area:"العنوان قيد التحديد",folder:"1yaG6pLI1Ug9HRsofuhj0889D-uLq1eZg",map:"https://www.google.com/maps/search/?api=1&query=قاعة+لورا+مصر",category:"EVENT VENUE"},
-{id:"panorama",name:"قاعة بانوراما نادي المقاولين العرب",area:"مدينة نصر · القاهرة",folder:"1j8gM7MuL0ff9kOP5VcYCw0qvmDCWEjxt",map:"https://www.google.com/maps/search/?api=1&query=قاعة+بانوراما+نادي+المقاولين+العرب+مدينة+نصر",category:"PANORAMIC VENUE"},
+{id:"panorama",name:"قاعة بانوراما نادي المقاولين العرب",area:"مدينة نصر · القاهرة (اسم القاعة مؤكد، المدخل الدقيق يحتاج مراجعة)",folder:"1j8gM7MuL0ff9kOP5VcYCw0qvmDCWEjxt",map:"https://www.google.com/maps/search/?api=1&query=قاعة+بانوراما+داخل+نادي+المقاولين+العرب+مدينة+نصر",category:"PANORAMIC VENUE"},
 {id:"plaza",name:"بلازا لوكيشن",area:"العنوان قيد التحديد",folder:"1CjX9UZJjPF30rtOGxqyHG1Uh-2FIGwIi",map:"https://www.google.com/maps/search/?api=1&query=بلازا+لوكيشن+مصر",category:"URBAN LOCATION"},
-{id:"qasr",name:"لوكيشن القصر",area:"شبرا · القاهرة",folder:"15guZ1PabkLEnlSnwQPYJf_HswtPUGBKg",map:"https://www.google.com/maps/search/?api=1&query=لوكيشن+القصر+شبرا+القاهرة",category:"CLASSIC LOCATION"},
-{id:"villa",name:"فيلا لوكيشن",area:"الهرم · الجيزة",folder:"1id9VejiDFXLDUaS2wkB9TlQBGNDhqqaP",map:"https://www.google.com/maps/search/?api=1&query=فيلا+لوكيشن+الهرم+الجيزة",category:"PRIVATE VILLA"},
-{id:"madinaty",name:"مدينتي",area:"القاهرة الجديدة",folder:"1aRPzISSP8VOcjTmImMWbbUkiN1bqLTV1",map:"https://www.google.com/maps/search/?api=1&query=مدينتي+القاهرة",category:"OPEN AIR"},
-{id:"maadi",name:"جزيرة المعادي",area:"المعادي · القاهرة",folder:"1gbi6ySKN6C-zWf9-4PKZ0AdH1ShCC6bD",map:"https://www.google.com/maps/search/?api=1&query=جزيرة+المعادي+القاهرة",category:"RIVERSIDE LOCATION"},
+{id:"qasr",name:"لوكيشن القصر",area:"شبرا · القاهرة الكبرى (العنوان الدقيق غير مؤكد)",folder:"15guZ1PabkLEnlSnwQPYJf_HswtPUGBKg",map:"https://www.google.com/maps/search/?api=1&query=لوكيشن+القصر+شبرا+القاهرة",category:"CLASSIC LOCATION"},
+{id:"villa",name:"فيلا لوكيشن",area:"الهرم · الجيزة (العنوان الدقيق غير مؤكد)",folder:"1id9VejiDFXLDUaS2wkB9TlQBGNDhqqaP",map:"https://www.google.com/maps/search/?api=1&query=فيلا+لوكيشن+الهرم+الجيزة",category:"PRIVATE VILLA"},
+{id:"madinaty",name:"مدينتي",area:"مدينتي · القاهرة الجديدة (يلزم تحديد البوابة أو المنطقة)",folder:"1aRPzISSP8VOcjTmImMWbbUkiN1bqLTV1",map:"https://www.google.com/maps/search/?api=1&query=مدينتي+القاهرة",category:"OPEN AIR"},
+{id:"maadi",name:"جزيرة المعادي",area:"كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة · القاهرة",folder:"1gbi6ySKN6C-zWf9-4PKZ0AdH1ShCC6bD",map:"https://www.google.com/maps/search/?api=1&query=جزيرة+المعادي+كورنيش+المعادي+أمام+مستشفى+المعادي+للقوات+المسلحة",category:"RIVERSIDE LOCATION"},
 {id:"wazir",name:"فيلا الوزير",area:"العنوان قيد التحديد",folder:"1JPaNh1t7ENxOZmZ-7mbft6WeZPwRFhiQ",map:"https://www.google.com/maps/search/?api=1&query=فيلا+الوزير+مصر",category:"LUXURY VILLA"}
 ];
 const base="/photographers/ibrahim-matar";
