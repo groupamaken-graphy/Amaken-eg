@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="معرض جلسات التصوير الرسمية لـ Group Amaken في أرقى الأماكن والقاعات والفيلات." />
+    <title>معرض جلسات التصوير | Group Amaken</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <div class="container">
+        <!-- الصورة الافتتاحية أولاً حسب ترتيب شجرة DOM -->
+        <div class="hero-media">
+            <img src="https://drive.google.com/thumbnail?id=12VqvQxv4tCwXOItUKXYiFQIQwQlQwfN9&sz=w1600" alt="جلسات تصوير Group Amaken" width="1200" height="520" loading="eager" fetchpriority="high" />
+        </div>
+
+        <!-- الكتلة النصية المقدمة مباشرة بعد الصورة الافتتاحية -->
+        <header class="hero-intro">
+            <span class="badge">معرض أعمال Group Amaken</span>
+            <h1>أجمل لحظات وجلسات التصوير في أرقى الأماكن</h1>
+            <p>
+                استكشف مجموعة مختارة من جلسات التصوير الحقيقية داخل أفضل اللوكيشنات المفتوحة والقاعات والفيلات. اضغط على أي صورة لعرضها بالحجم الكامل، أو تواصل معنا مباشرة لحجز موعد جلستك القادمة.
+            </p>
+            <div class="hero-actions">
+                <a href="https://wa.me/201065234640" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                    💬 احجز جلستك عبر واتساب (01065234640)
+                </a>
+                <a href="https://groupamaken.wordpress.com/" target="_blank" rel="noopener" class="btn btn-secondary">
+                    🌐 تصفح مواقع التصوير
+                </a>
+            </div>
+        </header>
+
+        <!-- أزرار تصفية الجلسات -->
+        <nav class="filter-bar" aria-label="تصفية جلسات التصوير">
+            <button class="filter-btn active" data-filter="all">جميع الجلسات (44)</button>
+            <button class="filter-btn" data-filter="maadi">جزيرة المعادي</button>
+            <button class="filter-btn" data-filter="page-aug">جلسة بيدج (2025-8-29)</button>
+            <button class="filter-btn" data-filter="helwan">Happiness Helwan</button>
+            <button class="filter-btn" data-filter="moshir">بيدج مشير</button>
+        </nav>
+
+        <!-- حاوية المعارض -->
+        <main id="galleries-container"></main>
+
+        <!-- نافذة عرض الصور بالحجم الكامل (Lightbox) -->
+        <div id="lightbox" class="lightbox" aria-hidden="true">
+            <button id="lightbox-close" class="lightbox-close" aria-label="إغلاق">&times;</button>
+            <img id="lightbox-img" src="" alt="" />
+            <p id="lightbox-caption"></p>
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer class="site-footer">
+            <p class="footer-brand">Group Amaken — لتنسيق وحجز أماكن وجلسات التصوير</p>
+            <p>للحجز والاستفسار المباشر: <a href="tel:01065234640">01065234640</a></p>
+        </footer>
+    </div>
+
+    <script src="js/gallery.js"></script>
+</body>
+</html>
