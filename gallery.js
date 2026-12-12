@@ -82,6 +82,35 @@ const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCaption = document.getElementById("lightbox-caption");
 const lightboxClose = document.getElementById("lightbox-close");
+const driveNotice = document.getElementById("drive-notice");
+
+function getPrimaryImgUrl(id, size = 1000) {
+    return `https://lh3.googleusercontent.com/d/${id}=w${size}`;
+}
+
+function getFallbackImgUrl(id, size = 1000) {
+    return `https://drive.google.com/thumbnail?id=${id}&sz=w${size}`;
+}
+
+function handleImgError(imgEl, id, size = 1000) {
+    if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = "1";
+        imgEl.src = getFallbackImgUrl(id, size);
+    } else if (driveNotice) {
+        driveNotice.hidden = false;
+    }
+}
+
+document.querySelectorAll("img[data-fallback]").forEach(heroImg => {
+    heroImg.addEventListener("error", () => {
+        if (!heroImg.dataset.triedFallback) {
+            heroImg.dataset.triedFallback = "1";
+            heroImg.src = heroImg.dataset.fallback;
+        } else if (driveNotice) {
+            driveNotice.hidden = false;
+        }
+    });
+});
 
 function renderGalleries(filterId = "all") {
     container.innerHTML = "";
@@ -94,10 +123,10 @@ function renderGalleries(filterId = "all") {
         section.className = "session-card";
 
         const photosMarkup = session.images.map(img => {
-            const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w1000`;
-            const fullUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w1600`;
+            const thumbUrl = getPrimaryImgUrl(img.id, 1000);
+            const fullUrl = getPrimaryImgUrl(img.id, 1600);
             return `
-                <div class="photo-item" data-full="${fullUrl}" data-caption="${session.title} — ${img.name}">
+                <div class="photo-item" data-id="${img.id}" data-full="${fullUrl}" data-caption="${session.title} — ${img.name}">
                     <img src="${thumbUrl}" alt="${session.title} - ${img.name}" width="400" height="300" loading="lazy" />
                 </div>
             `;
@@ -118,9 +147,21 @@ function renderGalleries(filterId = "all") {
         container.appendChild(section);
     });
 
+    document.querySelectorAll(".photo-item img").forEach(imgEl => {
+        const parent = imgEl.closest(".photo-item");
+        imgEl.addEventListener("error", () => handleImgError(imgEl, parent.dataset.id, 1000));
+    });
+
     document.querySelectorAll(".photo-item").forEach(item => {
         item.addEventListener("click", () => {
+            lightboxImg.dataset.triedFallback = "";
             lightboxImg.src = item.dataset.full;
+            lightboxImg.onerror = () => {
+                if (!lightboxImg.dataset.triedFallback) {
+                    lightboxImg.dataset.triedFallback = "1";
+                    lightboxImg.src = getFallbackImgUrl(item.dataset.id, 1600);
+                }
+            };
             lightboxCaption.textContent = item.dataset.caption;
             lightbox.classList.add("open");
             lightbox.setAttribute("aria-hidden", "false");

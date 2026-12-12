@@ -15,7 +15,13 @@
     <div class="container">
         <!-- الصورة الافتتاحية أولاً حسب ترتيب شجرة DOM -->
         <div class="hero-media">
-            <img src="https://drive.google.com/thumbnail?id=12VqvQxv4tCwXOItUKXYiFQIQwQlQwfN9&sz=w1600" alt="جلسات تصوير Group Amaken" width="1200" height="520" loading="eager" fetchpriority="high" />
+            <img src="https://lh3.googleusercontent.com/d/12VqvQxv4tCwXOItUKXYiFQIQwQlQwfN9=w1600"
+                 data-fallback="https://drive.google.com/thumbnail?id=12VqvQxv4tCwXOItUKXYiFQIQwQlQwfN9&sz=w1600"
+                 alt="جلسات تصوير Group Amaken"
+                 width="1200"
+                 height="520"
+                 loading="eager"
+                 fetchpriority="high" />
         </div>
 
         <!-- الكتلة النصية المقدمة مباشرة بعد الصورة الافتتاحية -->
@@ -34,6 +40,11 @@
                 </a>
             </div>
         </header>
+
+        <!-- تنبيه صلاحيات المشاركة إذا لم تظهر صورة -->
+        <div id="drive-notice" class="drive-notice" hidden>
+            <strong>ملاحظة حول ظهور الصور:</strong> إذا لم تظهر بعض الصور، تأكد أن إعداد مشاركة الملفات أو المجلدات في Google Drive مضبوط على <strong>«أي شخص لديه الرابط» (Anyone with the link)</strong>، أو قم بتحميل نسخ الصور داخل مجلد <code>images/</code> في المستودع.
+        </div>
 
         <!-- أزرار تصفية الجلسات -->
         <nav class="filter-bar" aria-label="تصفية جلسات التصوير">
