@@ -65,3 +65,22 @@ footer{border-color:#e7e1d6;color:#777469;background:#fff}footer .brand{color:#2
 .detail-hero{position:relative;min-height:390px;display:flex;flex-direction:column;justify-content:flex-end;padding:70px 7vw 48px;background-image:linear-gradient(0deg,rgba(19,17,14,.78),rgba(19,17,14,.12) 75%),var(--session-hero);background-size:cover;background-position:center 42%;color:#fff}
 .detail-hero h1{color:#fff;text-shadow:0 2px 18px #0008}.detail-hero .eyebrow{color:#f0d7ae;text-shadow:0 1px 8px #0008}.detail-hero p{color:#f3eee6;text-shadow:0 1px 8px #0008;max-width:760px}
 @media(max-width:720px){.hero-art{background-position:57% center}.detail-hero{min-height:320px;padding:55px 6% 30px;background-position:55% center}}
+
+
+/* Homepage hero: reveal the location photograph while keeping Arabic copy readable */
+.hero{background:#eee9df}
+.hero-art{
+  inset:0;
+  background-image:
+    linear-gradient(90deg,rgba(247,245,240,.12) 0%,rgba(247,245,240,.22) 48%,rgba(247,245,240,.42) 100%),
+    linear-gradient(0deg,rgba(25,22,17,.10),transparent 58%),
+    url('/images/sessions/qasr/cover.webp');
+  background-size:cover;
+  background-position:center 48%;
+  opacity:1
+}
+.hero-shade{background:linear-gradient(90deg,rgba(247,245,240,.12),rgba(247,245,240,.18) 55%,rgba(247,245,240,.28))}
+@media(max-width:720px){
+  .hero-art{inset:0;background-position:54% center}
+  .hero-shade{background:linear-gradient(90deg,rgba(247,245,240,.18),rgba(247,245,240,.26) 58%,rgba(247,245,240,.38))}
+}
