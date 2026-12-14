@@ -58,3 +58,10 @@ footer{border-color:#e7e1d6;color:#777469;background:#fff}footer .brand{color:#2
 .map-link{color:#96713e;border-color:#b99a67}
 .booking-modal{background:#29282088}.booking-box{background:#fff;border-color:#dfd2bd;color:#292820;box-shadow:0 22px 70px #29282030}.booking-box p{color:#777469}.booking-box input{background:#faf9f6;border-color:#e2dbcf;color:#292820}.close-modal{color:#292820}.booking-box .primary-link{background:#fff;color:#292820}
 @media(max-width:720px){.site-header.menu-open nav{background:#fff;border-bottom:1px solid #e9e3d8}.hero-shade{background:linear-gradient(90deg,#f7f5f0f5,#f7f5f0c9)}.hero-content{margin-right:7%}.hero-index{color:#777469}}
+
+
+/* Photography-first hero imagery */
+.hero-art{background-image:linear-gradient(90deg,rgba(247,245,240,.98) 0%,rgba(247,245,240,.78) 34%,rgba(247,245,240,.06) 76%),linear-gradient(0deg,rgba(25,22,17,.14),transparent 55%),url('/images/sessions/qasr/cover.webp');background-size:cover;background-position:center 48%;opacity:1}
+.detail-hero{position:relative;min-height:390px;display:flex;flex-direction:column;justify-content:flex-end;padding:70px 7vw 48px;background-image:linear-gradient(0deg,rgba(19,17,14,.78),rgba(19,17,14,.12) 75%),var(--session-hero);background-size:cover;background-position:center 42%;color:#fff}
+.detail-hero h1{color:#fff;text-shadow:0 2px 18px #0008}.detail-hero .eyebrow{color:#f0d7ae;text-shadow:0 1px 8px #0008}.detail-hero p{color:#f3eee6;text-shadow:0 1px 8px #0008;max-width:760px}
+@media(max-width:720px){.hero-art{background-position:57% center}.detail-hero{min-height:320px;padding:55px 6% 30px;background-position:55% center}}
