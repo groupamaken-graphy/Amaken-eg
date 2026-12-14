@@ -24,3 +24,37 @@ footer{min-height:110px;padding:30px 6vw;display:flex;align-items:center;justify
 .detail-actions{padding:25px 6vw 80px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.map-link{color:var(--gold);font-size:12px;border-bottom:1px solid var(--gold);padding-bottom:4px}
 .booking-modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;place-items:center;padding:18px}.booking-modal.open{display:grid}.booking-box{width:min(460px,100%);background:#201e1a;border:1px solid #6d5b3e;padding:28px}.booking-box h2{margin:0 0 8px}.booking-box p{color:var(--muted);font-size:12px}.booking-box label{display:block;font-size:12px;margin:15px 0 6px}.booking-box input{width:100%;background:#12110f;border:1px solid var(--line);padding:13px;color:white;font:inherit}.booking-box .primary-link{width:100%;justify-content:center;margin-top:20px;cursor:pointer;background:transparent}.close-modal{float:left;background:none;border:0;color:var(--cream);font-size:22px;cursor:pointer}
 @media(max-width:720px){.site-header{height:70px;padding:0 5%}.site-header nav,.header-cta{display:none}.menu-toggle{display:block}.site-header.menu-open nav{display:flex;position:absolute;top:69px;right:0;left:0;padding:20px 6%;background:#191816;flex-direction:column;gap:18px}.hero{min-height:560px;height:78vh}.hero-content{margin:0 7%}.hero-shade{background:linear-gradient(90deg,#11100ff2,#11100f99)}.hero-index{bottom:25px}.intro{padding:75px 0}.intro-row{display:block}.intro-row>p{margin-top:22px}.photographer-section{padding:65px 0}.section-heading{align-items:start}.section-heading h2{font-size:29px}.session-card{flex-basis:245px}.card-photo{height:275px}.places-section{padding:70px 0}.vertical-list{grid-template-columns:1fr;padding-top:35px}.vertical-card{grid-template-columns:42% 1fr;min-height:190px}.vertical-card .card-photo{min-height:190px}.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px;padding:20px 5%}.gallery figure:first-child{grid-row:span 2}footer{gap:15px;flex-wrap:wrap}footer>p{display:none}}
+
+/* AMAKEN LIGHT EDITION — warm, calm and photography-first */
+:root{--ink:#f7f5f0;--panel:#fff;--panel2:#f0ede6;--cream:#292820;--muted:#777469;--gold:#a7834d;--line:#e7e1d6}
+body{background:#f7f5f0;color:#292820}
+.site-header{background:rgba(255,255,255,.94);border-bottom:1px solid #e9e3d8;backdrop-filter:blur(14px)}
+.brand{color:#292820}.brand small{color:#a7834d}.brand-mark{border-color:#b99a67;color:#a7834d}
+.site-header nav{color:#5e5a50}.site-header nav a:hover,.text-link:hover{color:#96713e}
+.header-cta,.primary-link{border-color:#b99a67;color:#39352c;background:#fff}
+.header-cta:hover,.primary-link:hover{background:#f2eadc}
+.hero{background:radial-gradient(ellipse at 75% 40%,#eee2cd 0,#e4d7c1 28%,#f7f5f0 72%)}
+.hero-art{inset:0 20% 0 0;background:linear-gradient(90deg,transparent,#fff8),linear-gradient(0deg,#fff8,transparent 55%);opacity:.9}
+.hero-shade{background:linear-gradient(90deg,#f7f5f0 0%,#f7f5f0e8 34%,#f7f5f000 100%)}
+.hero h1{color:#292820}.hero h1 em,.intro h2 em,.section-heading h2 em,.promo-inner h2 em{color:#a7834d}
+.hero-copy{color:#686459}.eyebrow{color:#9a7747}.hero-index{color:#777469}.hero-index b{color:#a7834d}
+.intro{color:#292820}.intro-row>p{color:#777469}
+.photographer-section{background:#eeeae2;border-color:#e4ddd1}
+.section-description,.horizontal-controls{color:#777469}
+.round-control{border-color:#cbb99b;color:#947143}.round-control:hover{background:#a7834d;color:#fff}
+.session-rail{scrollbar-color:#b99a67 #e8e2d8}
+.session-card,.vertical-card{background:#fff;border-color:#e7e1d6;box-shadow:0 8px 24px #51442b0b}
+.session-card:hover,.vertical-card:hover{border-color:#c6a878;box-shadow:0 14px 30px #51442b16}
+.card-photo{background:linear-gradient(145deg,#eee4d2,#e3d8c6 60%,#d7c9b3)}
+.card-photo:after{background:linear-gradient(0deg,#3b3020aa,transparent 58%)}
+.photo-placeholder{color:#a7834d66}
+.card-meta small,.card-open{color:#96713e}.card-meta h3{color:#302d26}.card-meta p{color:#777469}.card-open{border-color:#eee8de}
+.places-section{color:#292820}.muted-note{color:#777469}.place-tags span{border-color:#ded6c9;color:#615b50;background:#fff}
+.photographer-promo{background:linear-gradient(110deg,#eee5d7,#f8f6f1 72%)}.promo-inner h2{color:#292820}.promo-inner>p:not(.eyebrow){color:#777469}
+footer{border-color:#e7e1d6;color:#777469;background:#fff}footer .brand{color:#292820}
+.profile-hero{background:linear-gradient(120deg,#eee4d4,#f8f6f1 75%);color:#292820}.profile-hero p{color:#777469}
+.detail-hero{color:#292820;background:linear-gradient(120deg,#f1e9dc,#faf8f4)}.detail-hero p{color:#777469}
+.gallery figure{background:linear-gradient(145deg,#eee4d2,#d9cbb6)}
+.map-link{color:#96713e;border-color:#b99a67}
+.booking-modal{background:#29282088}.booking-box{background:#fff;border-color:#dfd2bd;color:#292820;box-shadow:0 22px 70px #29282030}.booking-box p{color:#777469}.booking-box input{background:#faf9f6;border-color:#e2dbcf;color:#292820}.close-modal{color:#292820}.booking-box .primary-link{background:#fff;color:#292820}
+@media(max-width:720px){.site-header.menu-open nav{background:#fff;border-bottom:1px solid #e9e3d8}.hero-shade{background:linear-gradient(90deg,#f7f5f0f5,#f7f5f0c9)}.hero-content{margin-right:7%}.hero-index{color:#777469}}
