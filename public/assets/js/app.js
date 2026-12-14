@@ -11,7 +11,8 @@ const sessions=[
 {id:"wazir",name:"فيلا الوزير",area:"العنوان قيد التحديد",folder:"1JPaNh1t7ENxOZmZ-7mbft6WeZPwRFhiQ",map:"https://www.google.com/maps/search/?api=1&query=فيلا+الوزير+مصر",category:"LUXURY VILLA"}
 ];
 const base="/photographers/ibrahim-matar";
-const img=(s)=>`/images/sessions/${s.id}/cover.webp`;
+const heroFiles={rehana:"11.webp"};
+const img=(s)=>`/images/sessions/${s.id}/${heroFiles[s.id]||"cover.webp"}`;
 const card=(s,vertical=false)=>`<a class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${img(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span></div><div class="card-meta"><small>${s.category}</small><h3>${s.name}</h3><p>${s.area}</p><div class="card-open"><span>استكشف الجلسة</span><span>←</span></div></div></a>`;
 const rail=document.querySelector("#homeSessions");if(rail)rail.innerHTML=sessions.map(s=>card(s)).join("");
 document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>rail?.scrollBy({left:(b.dataset.scroll==="next"?1:-1)*310,behavior:"smooth"})));
