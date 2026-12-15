@@ -102,7 +102,7 @@ document.querySelector("#bookingForm").addEventListener("submit",e=>{e.preventDe
 
 /* Place profiles — independent of photographer profiles */
 const placeDirectory=[
-{id:"el-makan",coordinates:[29.957548,31.1786054],name:"المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع تصوير في منطقة الحرانية بأبو النمرس، ضمن محيط هادئ على أطراف الجيزة."},
+{id:"el-makan",coordinates:[29.957548,31.1786054],name:"المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع تصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
 {id:"porto-session",coordinates:[29.980815,31.231438],name:"Porto Session",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"القاهرة · العنوان التفصيلي قيد التأكيد",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
 {id:"golf-session",coordinates:null,name:"Golf Session – جولف سيشن",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"حديقة الجولف، بجوار كلية البنات، مدينة نصر، القاهرة",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
 {id:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697",folder:"flamingo",session:"flamingo",description:"موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات."},
