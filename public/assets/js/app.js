@@ -96,7 +96,8 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowLeft")showPhoto(photoIndex+1);
  if(e.key==="ArrowRight")showPhoto(photoIndex-1);
 });
-document.querySelector("#bookingForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const msg=["طلب حجز جلسة تصوير — Amaken","المصور: إبراهيم مطر","الجلسة: "+s.name,"المكان: "+s.area,"اسم العميل: "+f.get("name"),"تاريخ المناسبة: "+f.get("date"),"الساعة: "+f.get("time")].join("\n");window.open("https://wa.me/201069216204?text="+encodeURIComponent(msg),"_blank","noopener");});}}
+const eventDateInput=document.querySelector("#eventDate");const today=new Date();const localToday=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");eventDateInput.min=localToday;
+document.querySelector("#bookingForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;if(eventDateInput.value<localToday){eventDateInput.setCustomValidity("يرجى اختيار تاريخ اليوم أو تاريخ لاحق.");eventDateInput.reportValidity();eventDateInput.setCustomValidity("");return;}const f=new FormData(e.currentTarget);const msg=["طلب حجز جلسة تصوير — Amaken","المصور: إبراهيم مطر","الجلسة: "+s.name,"المكان: "+s.area,"اسم العميل: "+f.get("name"),"تاريخ المناسبة: "+f.get("date"),"الساعة: "+f.get("time")].join("\n");window.open("https://wa.me/201069216204?text="+encodeURIComponent(msg),"_blank","noopener");});}}
 
 
 /* Place profiles — independent of photographer profiles */
