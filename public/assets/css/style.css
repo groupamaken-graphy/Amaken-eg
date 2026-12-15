@@ -197,3 +197,23 @@ body.lightbox-open{overflow:hidden}
 .leaflet-popup-content{font-family:"Cairo",sans-serif;text-align:right;line-height:1.8}
 .leaflet-popup-content a{color:#8b6736;font-weight:700;text-decoration:none}
 @media(max-width:560px){.places-map{height:340px;margin-bottom:22px}}
+
+
+/* Clear place address and media readiness on place cards and hero */
+.place-card-status{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center;margin:8px 0 10px}
+.place-address-status{display:inline-flex;align-items:center;gap:5px;color:#8f754f;font-size:11px;font-weight:600}
+.place-address-status:before{content:"⌖";font-size:14px}
+.place-address-status.pending{color:#9a7650}
+.place-photo-count{margin:0}
+.place-detail-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,#d7c3a0,#a78b63 38%,#514333 100%)}
+.place-detail-placeholder span{font:500 clamp(100px,22vw,230px) Georgia;color:#fff9;line-height:1}
+.place-hero-status{display:inline-flex;align-items:center;margin:2px 0 5px;padding:5px 11px;border:1px solid #ffffff99;background:#ffffff20;color:#fff;font-size:11px}
+.place-hero-status.pending{border-color:#e4c18b;background:#382b1dcc;color:#f5d9ae}
+.place-detail-copy>p.place-address-line{font-weight:600;color:#f7eee0}
+.place-address-line{border-right:2px solid var(--gold);padding-right:13px}
+.place-about .place-description{margin-top:8px}
+@media(max-width:560px){
+ .place-card-status{gap:5px 9px}
+ .place-detail-copy>p:not(.eyebrow){font-size:13px}
+ .place-hero-status{font-size:10px}
+}
