@@ -172,6 +172,8 @@ body.lightbox-open{overflow:hidden}
 .place-map-pending p{margin:0 0 10px}
 .place-description{max-width:780px;color:var(--muted);font-size:14px;line-height:2.1;margin-bottom:22px}
 
+.place-photo-count{display:inline-block;margin:2px 0 10px;color:var(--gold);font-size:12px;font-weight:600}
+.place-photo-count.pending{color:var(--muted);font-weight:400}
 /* Place profile: location-first layout, no session photo gallery */
 .place-about{padding:48px 0 34px}
 .place-about>p:not(.eyebrow){max-width:900px;line-height:2;margin:8px 0 20px}
