@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "amaken-eg",
+  "name": "ph",
   "compatibility_date": "2026-12-11",
   "assets": {
     "directory": "./public",
