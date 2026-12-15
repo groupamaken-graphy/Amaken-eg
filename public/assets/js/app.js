@@ -127,7 +127,7 @@ function placeCard(p){
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
  const photoStatus=photoCount?'<small class="place-photo-count">'+photoCount+' صورة متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
- return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+cleanAddress(p.area)+'</p><div class="place-card-status">'+addressStatus+photoStatus+'</div><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+cleanAddress(p.area)+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 function renderPlaceDirectory(){
  if(!placeGrid)return;
