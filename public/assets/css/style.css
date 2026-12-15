@@ -183,3 +183,10 @@ body.lightbox-open{overflow:hidden}
  .place-session-card .card-meta{padding:15px}
  .place-session-card .card-meta h3{font-size:17px}
 }
+
+
+/* Interactive overview map of verified photography locations */
+.places-map{width:100%;height:clamp(320px,48vw,510px);margin:8px 0 28px;border:1px solid var(--line);background:#e9e5dc;z-index:0}
+.leaflet-popup-content{font-family:"Cairo",sans-serif;text-align:right;line-height:1.8}
+.leaflet-popup-content a{color:#8b6736;font-weight:700;text-decoration:none}
+@media(max-width:560px){.places-map{height:340px;margin-bottom:22px}}
