@@ -134,3 +134,34 @@ footer{border-color:#e7e1d6;color:#777469;background:#fff}footer .brand{color:#2
 .lightbox-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#d4c9b8;font-size:10px;margin:0}
 body.lightbox-open{overflow:hidden}
 @media(max-width:600px){.lightbox{padding:55px 8px 75px}.lightbox-nav{width:34px;height:48px;font-size:27px;background:#17161466}.lightbox-prev{right:5px}.lightbox-next{left:5px}.lightbox-close{top:10px;left:10px}.lightbox-image{max-width:100%;max-height:calc(100dvh - 135px)}}
+
+
+/* Independent place profile pages */
+.place-profile-card{min-height:100%;transition:transform .25s,border-color .25s}
+.place-profile-card:hover{transform:translateY(-4px)}
+.place-profile-card .card-photo{position:relative}
+.place-initial{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(54px,8vw,100px);font-weight:700;color:#a7834d;background:linear-gradient(145deg,#f0e8da,#e4d7c3)}
+.place-detail-hero{position:relative;min-height:410px;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(120deg,#eee4d4,#f8f6f1)}
+.place-detail-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.place-detail-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,22,18,.78),rgba(24,22,18,.08) 80%)}
+.place-detail-copy{position:relative;z-index:1;width:min(1180px,88%);margin:0 auto;padding:65px 0 42px;color:#fff}
+.place-detail-copy h1{font-size:clamp(36px,6vw,64px);font-weight:600;margin:0 0 8px}
+.place-detail-copy>p:not(.eyebrow){font-size:14px;line-height:2;color:#fff;max-width:780px}
+.place-status{display:inline-block;margin-top:8px;padding:7px 12px;border:1px solid #ffffff88;background:#ffffff20;font-size:11px}
+.place-about{padding:55px 0 25px}
+.place-about h2{font-size:clamp(27px,4vw,40px);font-weight:500;margin:0 0 12px}
+.place-about h2 em{font-style:normal;color:var(--gold)}
+.place-about>p:not(.eyebrow){max-width:780px;color:var(--muted);font-size:14px;line-height:2.1;margin-bottom:22px}
+.place-gallery{width:min(1180px,88%);margin:20px auto 55px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px}
+.place-gallery figure{margin:0;overflow:hidden;background:#eee5d7}
+.place-gallery figure:first-child{grid-column:span 2;grid-row:span 2}
+.place-gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.place-gallery figure:hover img{transform:scale(1.035)}
+.place-gallery-empty{width:min(1180px,88%);margin:25px auto 55px;min-height:210px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;padding:25px}
+.place-gallery-empty .place-initial{position:static;width:85px;height:85px;border-radius:50%;font-size:40px}
+.place-linked-session{padding:20px 0 65px}
+.place-linked-session .section-heading{margin-bottom:20px}
+.place-linked-session>.vertical-card{max-width:680px;margin-top:20px}
+.place-back{padding:0 0 70px}
+@media(max-width:850px){.place-gallery{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:155px}}
+@media(max-width:560px){.place-detail-hero{min-height:330px}.place-detail-copy{padding:45px 0 28px}.place-detail-copy h1{font-size:36px}.place-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:145px;gap:8px}.place-gallery figure:first-child{grid-column:span 2}.place-about{padding-top:38px}}
