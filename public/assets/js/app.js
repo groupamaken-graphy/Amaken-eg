@@ -1,14 +1,14 @@
 const sessions=[
 {id:"mosheer",name:"مسجد المشير طنطاوي",area:"محور المشير طنطاوي · التجمع الخامس، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=مسجد+المشير+طنطاوي+محور+المشير+التجمع+الخامس",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE"},
-{id:"rehana",name:"فيلا ريحانا",area:"العنوان قيد التحديد — يرجى التأكيد قبل الزيارة",map:"https://www.google.com/maps/search/?api=1&query=فيلا+ريحانا+مصر",category:"فيلات وحدائق",kind:"VILLA SESSION"},
+{id:"rehana",name:"فيلا ريحانا",area:"حرّانية سقارة، قسم الجيزة · إحداثيات مؤكدة: 29.959838, 31.177481",map:"https://www.google.com/maps/search/?api=1&query=29.959838%2C31.177481",category:"فيلات وحدائق",kind:"VILLA SESSION"},
 {id:"laura",name:"قاعة لورا",area:"داخل حديقة روكيت (حديقة المدفعية سابقًا)، شارع الصاعقة، أمام كوبري الجيش المصري، مدخل مساكن شيراتون، الماظة/النزهة، القاهرة.",map:"https://www.google.com/maps/search/?api=1&query=قاعة+لورا+حديقة+روكيت+الماظة+القاهرة",category:"قاعات ومعمار",kind:"EVENT VENUE"},
-{id:"panorama",name:"قاعة بانوراما نادي المقاولين العرب",area:"مدينة نصر · القاهرة (اسم القاعة مؤكد، المدخل الدقيق يحتاج مراجعة)",map:"https://www.google.com/maps/search/?api=1&query=قاعة+بانوراما+داخل+نادي+المقاولين+العرب+مدينة+نصر",category:"قاعات ومعمار",kind:"PANORAMIC VENUE"},
-{id:"plaza",name:"بلازا لوكيشن",area:"العنوان قيد التحديد",map:"https://www.google.com/maps/search/?api=1&query=بلازا+لوكيشن+مصر",category:"أماكن مفتوحة",kind:"URBAN LOCATION"},
+{id:"panorama",name:"قاعة بانوراما نادي السكة الحديد",area:"نادي السكة الحديد، الحي الثاني، مدينة نصر، القاهرة · الرمز الجغرافي 3832+3CJ",map:"https://www.google.com/maps/search/?api=1&query=3832%2B3CJ+نادي+السكة+الحديد+مدينة+نصر",category:"قاعات ومعمار",kind:"PANORAMIC VENUE"},
+{id:"plaza",name:"بلازا لوكيشن",area:"الحي السابع، مدينة نصر، القاهرة · الدبوس ظاهر في لقطة Google Maps، والإحداثيات الرقمية لم تُستخرج بعد",map:"https://www.google.com/maps/search/?api=1&query=Plaza+Location+Nasr+City+Cairo",category:"أماكن مفتوحة",kind:"URBAN LOCATION"},
 {id:"qasr",name:"لوكيشن القصر",area:"شارع سعد سليم، المظلات، داخل نادي اسكو، القاهرة. ملاحظة: دبوس الخرائط المنشور يعرض عنوانًا مختلفًا في منية السراج/الساحل؛ يُرجى التأكد قبل الزيارة.",map:"https://www.google.com/maps/search/?api=1&query=لوكيشن+القصر+شبرا+القاهرة",category:"قاعات ومعمار",kind:"CLASSIC LOCATION"},
-{id:"villa",name:"فيلا لوكيشن",area:"الهرم · الجيزة (العنوان الدقيق غير مؤكد)",map:"https://www.google.com/maps/search/?api=1&query=فيلا+لوكيشن+الهرم+الجيزة",category:"فيلات وحدائق",kind:"PRIVATE VILLA"},
+{id:"villa",name:"فيلا لوكيشن",area:"أبو رواش، كرداسة، محافظة الجيزة · الرمز الجغرافي 335W+8P2",map:"https://www.google.com/maps/search/?api=1&query=335W%2B8P2+Abu+Rawash+Kerdasa+Giza",category:"فيلات وحدائق",kind:"PRIVATE VILLA"},
 {id:"madinaty",name:"مدينتي",area:"مدينتي، القاهرة الجديدة، محافظة القاهرة، مصر. نقطة التصوير داخل المدينة غير محددة بعد.",map:"https://maps.google.com/maps/search/madinaty/data=!4m2!3m1!1s0x14581e0197d20347:0x77e815673cfde03b",category:"أماكن مفتوحة",kind:"OPEN AIR"},
 {id:"maadi-island",name:"جزيرة المعادي",area:"كورنيش النيل، كورنيش المعادي، أمام المجمع الطبي للقوات المسلحة بالمعادي، القاهرة، مصر.",map:"https://www.google.com/maps/search/?api=1&query=29.965615%2C31.239607",category:"أماكن مفتوحة",kind:"RIVERSIDE LOCATION"},
-{id:"wazir",name:"فيلا الوزير",area:"العنوان قيد التحديد",map:"https://www.google.com/maps/search/?api=1&query=فيلا+الوزير+مصر",category:"فيلات وحدائق",kind:"LUXURY VILLA",imageFolder:"villa-wazir"}
+{id:"wazir",name:"فيلا الوزير",area:"كورنيش النيل، سقيل، مركز أوسيم، الجيزة · الرمز الجغرافي 45JG+HQW",map:"https://www.google.com/maps/search/?api=1&query=45JG%2BHQW+Saqil+Awsim+Giza",category:"فيلات وحدائق",kind:"LUXURY VILLA",imageFolder:"villa-wazir"}
 ];
 const base="/photographers/ibrahim-matar";
 const heroFiles={rehana:"11.webp",wazir:"01.webp"};
@@ -96,3 +96,49 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight")showPhoto(photoIndex-1);
 });
 document.querySelector("#bookingForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const msg=["طلب حجز جلسة تصوير — Amaken","المصور: إبراهيم مطر","الجلسة: "+s.name,"المكان: "+s.area,"اسم العميل: "+f.get("name"),"تاريخ المناسبة: "+f.get("date"),"الساعة: "+f.get("time")].join("\n");window.open("https://wa.me/201069216204?text="+encodeURIComponent(msg),"_blank","noopener");});}}
+
+
+/* Place profiles — independent of photographer profiles */
+const placeDirectory=[
+{id:"el-makan",name:"المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"العنوان والتفاصيل الجغرافية قيد التأكيد",folder:null,session:null,description:"مساحة تصوير ضمن قائمة Group amaken. ستُستكمل تفاصيل المكان وصوره بعد مراجعة بياناته."},
+{id:"porto-session",name:"Porto Session",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"يظهر في القائمة وصف لموقع تصوير على كورنيش النيل؛ العنوان التفصيلي قيد التأكيد",folder:null,session:null,description:"مكان مدرج في قائمة Group amaken. نحتاج تثبيت العنوان والصور الخاصة به قبل نشر تفاصيل إضافية."},
+{id:"flamingo-location",name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"العنوان قيد التأكيد",folder:null,session:null,description:"مكان تصوير مدرج في قائمة Group amaken، وسيُضاف معرضه عند توفر صور موثقة."},
+{id:"villa-wazir-place",name:"فيلا الوزير",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة · 45JG+HQW",folder:"villa-wazir",session:"wazir",description:"فيلا الوزير من أماكن التصوير المدرجة في دليل Amaken. تتوفر في المستودع صور جلسة مرتبطة بهذا المكان."},
+{id:"panorama-place",name:"قاعة بانوراما",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"نادي السكة الحديد، الحي الثاني، مدينة نصر، القاهرة · 3832+3CJ",folder:"panorama",session:"panorama",description:"قاعة بانوراما داخل نادي السكة الحديد بمدينة نصر. تتوفر صور جلسة في مجلد المكان بالموقع."},
+{id:"rehana-place",name:"فيلا ريحانا",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"حرّانية سقارة، قسم الجيزة · 29.959838, 31.177481",folder:"rehana",session:"rehana",description:"فيلا ريحانا في منطقة حرّانية سقارة بالجيزة. تتوفر صور جلسة للمكان في معرض Amaken."},
+{id:"madinaty-place",name:"مدينتي – مدخل 1",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدينتي، القاهرة الجديدة · نقطة التصوير التفصيلية قيد التأكيد",folder:"madinaty",session:"madinaty",description:"مكان تصوير مفتوح في مدينتي، وتظهر القائمة مدخل 1. نقطة التصوير داخل المدينة تحتاج تأكيدًا."},
+{id:"maadi-island-place",name:"جزيرة المعادي",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش النيل، كورنيش المعادي، القاهرة",folder:"maadi-island",session:"maadi-island",description:"جزيرة المعادي من المواقع المفتوحة المطلة على النيل، وتتوفر صور جلسة مرتبطة بالمكان."},
+{id:"qasr-place",name:"لوكيشن القصر",kind:"CLASSIC LOCATION",category:"قاعات ومعمار",area:"العنوان يحتاج حسمًا بين البيانات السابقة والدبوس الظاهر على الخرائط",folder:"qasr",session:"qasr",description:"لوكيشن القصر كما يظهر في قائمة Group amaken. سنعرض بيانات العنوان بحالة غير مؤكدة حتى حسم اختلاف الدبوس."},
+{id:"mosheer-place",name:"مسجد المشير طنطاوي",kind:"ARCHITECTURE",category:"قاعات ومعمار",area:"محور المشير طنطاوي، التجمع الخامس، القاهرة",folder:null,session:null,description:"موقع معماري مدرج ضمن قائمة أماكن التصوير. تفاصيل التصوير والمعرض الخاص بالمكان ستُضاف عند توفر مواد موثقة."},
+{id:"laura-place",name:"قاعة لورا",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"داخل حديقة روكيت (حديقة المدفعية سابقًا)، شارع الصاعقة، الماظة، القاهرة",folder:"laura",session:"laura",description:"قاعة لورا داخل حديقة روكيت بمنطقة الماظة. تتوفر صور جلسة مرتبطة بالمكان."},
+{id:"plaza-place",name:"بلازا لوكيشن",kind:"URBAN LOCATION",category:"أماكن مفتوحة",area:"الحي السابع، مدينة نصر، القاهرة · قرب شارع علي أمين وشارع السلام",folder:"plaza",session:"plaza",description:"بلازا لوكيشن في مدينة نصر، ويظهر دبوس المكان في لقطة Google Maps قرب شارع علي أمين وشارع السلام. الإحداثيات الرقمية ما زالت قيد الاستكمال."},
+{id:"hawa-palace",name:"قصر حواء – Hawa Palace",kind:"PALACE LOCATION",category:"قاعات ومعمار",area:"العنوان التفصيلي قيد التأكيد",folder:null,session:null,description:"قصر حواء كما يظهر في قائمة Group amaken. نحتاج مراجعة العنوان والصور التفصيلية قبل استكمال بطاقة المكان."},
+{id:"salahdin-citadel",name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين الأيوبي، القاهرة",folder:null,session:null,description:"معلم تاريخي مدرج في قائمة Group amaken. لم تُربط به جلسة تصوير محددة في بيانات المستودع الحالية."}
+];
+const placePhotoCount={laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,"villa-wazir":51};
+function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/cover.webp":"";}
+function placeCard(p){
+ const image=placeCover(p);
+ return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+p.area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+}
+function renderPlaceDirectory(){
+ if(!placeGrid)return;
+ const q=(searchInput?.value||"").trim().toLocaleLowerCase("ar");
+ const visible=placeDirectory.filter(p=>(activePlaceFilter==="all"||p.category===activePlaceFilter)&&(!q||[p.name,p.area,p.category].join(" ").toLocaleLowerCase("ar").includes(q)));
+ placeGrid.innerHTML=visible.length?visible.map(placeCard).join(""):'<p class="places-empty">لا توجد أماكن تطابق بحثك. جرّب كلمة أخرى.</p>';
+ placeGrid.setAttribute("aria-live","polite");
+}
+renderPlaceDirectory();
+const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
+if(placeMatch){
+ const p=placeDirectory.find(x=>x.id===placeMatch[1]);
+ if(p){
+  document.title=p.name+" | أماكن التصوير — Amaken";
+  const linked=p.session?sessions.find(s=>s.id===p.session):null;
+  const count=p.folder?(placePhotoCount[p.folder]||0):0;
+  const photos=count?Array.from({length:count},(_,i)=>String(i+1).padStart(2,"0")+".webp"):[];
+  const galleryMarkup=photos.length?'<section class="place-gallery" aria-label="صور المكان">'+photos.map((file,i)=>'<figure><img src="/images/sessions/'+p.folder+'/'+file+'" alt="'+p.name+' — صورة '+(i+1)+'" loading="lazy" decoding="async" onerror="this.closest(\\'figure\\').remove()"></figure>').join("")+'</section>':'<div class="place-gallery-empty"><span class="place-initial">'+p.name.slice(0,1)+'</span><p>سيُضاف معرض صور هذا المكان بعد توفير الصور المعتمدة.</p></div>';
+  const sessionMarkup=linked?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY AT THIS PLACE</p><h2>جلسة تصوير في <em>'+p.name+'</em></h2></div></div><a class="vertical-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+placeCover(p)+'" alt="'+p.name+'" loading="lazy"></div><div class="card-meta"><small>جلسة تصوير مرتبطة بالمكان</small><h3>'+linked.name+'</h3><p>استكشف صور الجلسة وتفاصيلها.</p><div class="card-open"><span>عرض الجلسة</span><span>←</span></div></div></a></section>':'<section class="section-wrap place-linked-session"><p class="places-empty">لا توجد جلسة تصوير موثقة مرتبطة بهذا المكان في ملفات المشروع الحالية. يمكن إضافة جلسات أي مصور لاحقًا عند توفر صورها وبياناتها.</p></section>';
+  document.querySelector("main").innerHTML='<section class="place-detail-hero">'+(placeCover(p)?'<img class="place-detail-cover" src="'+placeCover(p)+'" alt="'+p.name+'" onerror="this.remove()">':'')+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+p.name+'</h1><p>'+p.area+'</p><span class="place-status">بيانات المكان كما وردت في قائمة المشروع</span></div></section><section class="section-wrap place-about"><p class="eyebrow">ABOUT THIS PLACE</p><h2>اكتشف <em>'+p.name+'</em></h2><p>'+p.description+'</p><a class="map-link" href="'+(linked?linked.map:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+" مصر"))+'" target="_blank" rel="noopener">عرض المكان على خرائط Google ↗</a></section>'+galleryMarkup+sessionMarkup+'<section class="section-wrap place-back"><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
+ }
+}
