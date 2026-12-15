@@ -84,3 +84,20 @@ footer{border-color:#e7e1d6;color:#777469;background:#fff}footer .brand{color:#2
   .hero-art{inset:0;background-position:54% center}
   .hero-shade{background:linear-gradient(90deg,rgba(247,245,240,.18),rgba(247,245,240,.26) 58%,rgba(247,245,240,.38))}
 }
+
+/* Stage 1 — searchable photography-place directory */
+.places-toolbar{display:grid;gap:18px;margin:30px 0 25px}
+.place-search{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:0 16px;max-width:560px;min-height:50px;color:var(--gold)}
+.place-search span{font-size:24px}.place-search input{border:0;outline:0;background:transparent;width:100%;font:13px "Cairo",sans-serif;color:var(--cream);padding:12px 0}
+.place-filters{display:flex;flex-wrap:wrap;gap:9px}
+.place-filter{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:24px;padding:9px 16px;font:12px "Cairo",sans-serif;cursor:pointer}
+.place-filter:hover,.place-filter.active{border-color:var(--gold);background:#f2eadc;color:#765a31}
+.place-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:8px 0 30px}
+.place-grid .vertical-card{display:flex;flex-direction:column;min-width:0}
+.place-grid .vertical-card .card-photo{height:245px;min-height:245px}
+.place-grid .vertical-card .card-meta{width:100%}
+.places-empty{grid-column:1/-1;color:var(--muted);padding:30px 0}
+.gallery-note{padding:0 6vw 10px;color:var(--muted);font-size:12px}
+.gallery figure.image-missing{display:none}
+@media(max-width:900px){.place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.place-grid{grid-template-columns:1fr}.place-grid .vertical-card .card-photo{height:260px;min-height:260px}.place-filters{gap:7px}.place-filter{padding:8px 12px}}
