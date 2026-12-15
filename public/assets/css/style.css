@@ -165,3 +165,21 @@ body.lightbox-open{overflow:hidden}
 .place-back{padding:0 0 70px}
 @media(max-width:850px){.place-gallery{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:155px}}
 @media(max-width:560px){.place-detail-hero{min-height:330px}.place-detail-copy{padding:45px 0 28px}.place-detail-copy h1{font-size:36px}.place-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:145px;gap:8px}.place-gallery figure:first-child{grid-column:span 2}.place-about{padding-top:38px}}
+
+
+/* Place profile: location-first layout, no session photo gallery */
+.place-about{padding:48px 0 34px}
+.place-about>p:not(.eyebrow){max-width:900px;line-height:2;margin:8px 0 20px}
+.place-map-wrap{width:100%;height:clamp(280px,48vw,480px);overflow:hidden;border:1px solid var(--line);background:#eee9df;margin:22px 0 16px}
+.place-map{display:block;width:100%;height:100%;border:0}
+.place-linked-session{padding-top:22px;padding-bottom:58px}
+.place-session-card{display:grid;grid-template-columns:minmax(220px,38%) 1fr;max-width:760px;min-height:220px;overflow:hidden}
+.place-session-card .card-photo{height:100%;min-height:220px}
+.place-session-card .card-photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){
+ .place-map-wrap{height:320px}
+ .place-session-card{grid-template-columns:42% 1fr;min-height:180px}
+ .place-session-card .card-photo{min-height:180px}
+ .place-session-card .card-meta{padding:15px}
+ .place-session-card .card-meta h3{font-size:17px}
+}
