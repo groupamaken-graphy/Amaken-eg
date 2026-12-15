@@ -147,7 +147,7 @@ function renderPlacesMap(){
  }
  placesMarkers.clearLayers();
  const q=(searchInput?.value||"").trim().toLocaleLowerCase("ar");
- const visible=placeDirectory.filter(p=>p.coordinates&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&(!q||[p.name,p.area,p.category].join(" ").toLocaleLowerCase("ar").includes(q)));
+ const visible=placeDirectory.filter(p=>p.coordinates&&!p.area.includes("قيد التأكيد")&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&(!q||[p.name,p.area,p.category].join(" ").toLocaleLowerCase("ar").includes(q)));
  visible.forEach(p=>{
   const marker=L.marker(p.coordinates).addTo(placesMarkers);
   marker.bindPopup('<strong>'+p.name+'</strong><br><a href="/places/'+p.id+'/">تفاصيل المكان</a>');
@@ -161,10 +161,11 @@ if(placeMatch){
   document.title=p.name+" | أماكن التصوير — Amaken";
   const linked=p.session?sessions.find(s=>s.id===p.session):null;
   const hero=placeCover(p);
-  const mapQuery=p.coordinates?p.coordinates.join(","):encodeURIComponent((p.name+"، "+p.area+"، مصر").replace(/·/g,","));
+  const hasVerifiedCoordinates=Boolean(p.coordinates)&&!p.area.includes("قيد التأكيد");
+  const mapQuery=hasVerifiedCoordinates?p.coordinates.join(","):encodeURIComponent((p.name+"، "+p.area+"، مصر").replace(/·/g,","));
   const mapEmbed="https://maps.google.com/maps?q="+mapQuery+"&output=embed";
   const mapLink="https://www.google.com/maps/search/?api=1&query="+mapQuery;
-  const mapMarkup=p.coordinates?'<div class="place-map-wrap"><iframe class="place-map" title="خريطة تفاعلية لموقع '+p.name+'" src="'+mapEmbed+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a>':'<div class="place-map-pending"><p>لم يتم تثبيت دبوس دقيق لهذا المكان بعد. نعرض وصف المنطقة فقط إلى حين تأكيد الموقع.</p><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">البحث عن المكان في خرائط Google ↗</a></div>';
+  const mapMarkup=hasVerifiedCoordinates?'<div class="place-map-wrap"><iframe class="place-map" title="خريطة تفاعلية لموقع '+p.name+'" src="'+mapEmbed+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a>':'<div class="place-map-pending"><p>لم يتم تثبيت دبوس دقيق لهذا المكان بعد. نعرض وصف المنطقة فقط إلى حين تأكيد الموقع.</p><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">البحث عن المكان في خرائط Google ↗</a></div>';
   const sessionMarkup=linked?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSION</p><h2>جلسة تصوير في <em>'+p.name+'</em></h2></div></div><a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+img(linked)+'" alt="غلاف جلسة '+linked.name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>جلسة تصوير مرتبطة بهذا المكان</small><h3>'+linked.name+'</h3><p>اضغط لاستكشاف صفحة الجلسة ومعرض صورها الكامل.</p><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a></section>':'';
   const addressPending=p.area.includes("قيد التأكيد");
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+p.name+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'<div class="place-detail-placeholder" aria-hidden="true"><span>'+p.name.slice(0,1)+'</span></div>';
