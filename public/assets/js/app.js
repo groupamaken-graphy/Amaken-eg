@@ -119,11 +119,13 @@ const placeDirectory=[
  ,
 {id:"villa-location",coordinates:[30.0598013,31.0972785],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"إحداثيات المكان المعتمدة: 30.0598013, 31.0972785",folder:"villa",session:"villa",description:"لوكيشن الفيلا ضمن قائمة أماكن التصوير المعتمدة في Amaken."}
 ];
-const placePhotoCount={flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,"villa-wazir":51};
+const placePhotoCount={flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51};
 function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/01.webp":"";}
 function placeCard(p){
  const image=placeCover(p);
- return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+p.area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
+ const photoStatus=photoCount?'<small class="place-photo-count">'+photoCount+' صورة متاحة</small>':'<small class="place-photo-count pending">الصور قيد التجهيز</small>';
+ return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+p.area+'</p>'+photoStatus+'<div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 function renderPlaceDirectory(){
  if(!placeGrid)return;
