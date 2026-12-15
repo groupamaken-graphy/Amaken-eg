@@ -116,7 +116,7 @@ const placeDirectory=[
 {id:"salahdin-citadel",name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين الأيوبي، القاهرة",folder:null,session:null,description:"معلم تاريخي مدرج في قائمة Group amaken. لم تُربط به جلسة تصوير محددة في بيانات المستودع الحالية."}
 ];
 const placePhotoCount={laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,"villa-wazir":51};
-function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/cover.webp":"";}
+function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/"+(p.folder==="villa-wazir"?"01.webp":"cover.webp"):"";}
 function placeCard(p){
  const image=placeCover(p);
  return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+p.area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
