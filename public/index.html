@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f5f0">
-<meta name="description" content="Amaken — اكتشف أماكن تصوير استثنائية واحجز جلسة تصويرك.">
+<meta name="description" content="اكتشف أماكن تصوير استثنائية في مصر، شاهد صور الأماكن والجلسات الحقيقية، وابحث حسب نوع المكان والمنطقة.">
 <title>Amaken | أماكن تستحق أن تُحكى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=hero-20261215"><script defer src="/assets/js/app.js"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=places-20261215"><script defer src="/assets/js/app.js?v=places-20261215"></script>
 </head>
 <body>
 <header class="site-header">
 <a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>PLACES & STORIES</small></span></a>
 <nav><a href="#ibrahim">المصورون</a><a href="#places">أماكن التصوير</a><a href="#about">عن Amaken</a></nav>
-<a class="header-cta" href="#ibrahim">اكتشف الجلسات <span>↙</span></a><button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+<a class="header-cta" href="#places">اكتشف الأماكن <span>↙</span></a><button class="menu-toggle" aria-label="فتح القائمة">☰</button>
 </header>
 <main>
 <section class="hero"><div class="hero-art"></div><div class="hero-shade"></div><div class="hero-content">
 <p class="eyebrow"><span></span> AMAKEN — THE ART OF LOCATION</p>
 <h1>المكان ليس خلفية.<br><em>إنه بداية الحكاية.</em></h1>
 <p class="hero-copy">اكتشف أماكن استثنائية، شاهد جلسات حقيقية، واختر المشهد الذي يشبه حكايتك.</p>
-<a class="primary-link" href="#ibrahim">اكتشف جلسات التصوير <span>←</span></a></div>
+<a class="primary-link" href="#places">اكتشف أماكن التصوير <span>←</span></a></div>
 <div class="hero-index"><b>01</b><span></span> PLACES THAT MATTER</div></section>
 <section class="intro section-wrap" id="about"><p class="eyebrow">MORE THAN A LOCATION</p>
 <div class="intro-row"><h2>كل مكان له <em>روح.</em><br>وكل صورة لها حكاية.</h2><p>في Amaken نقرّبك من أماكن التصوير المميزة والمصورين الذين يعرفون كيف يحوّلون اللحظة إلى ذكرى.</p></div></section>
@@ -29,8 +29,10 @@
 <p class="section-description">اختر المكان الذي يليق بلحظتك، واستكشف تفاصيل كل جلسة.</p>
 <div class="horizontal-controls"><span>اسحب لاكتشاف الجلسات</span><div><button class="round-control" data-scroll="prev" aria-label="السابق">→</button><button class="round-control" data-scroll="next" aria-label="التالي">←</button></div></div>
 <div class="session-rail" id="homeSessions" aria-label="جلسات إبراهيم مطر"></div></div></section>
-<section class="places-section section-wrap" id="places"><div class="section-heading"><div><p class="eyebrow">FIND YOUR SCENE</p><h2>أماكن تصنع <em>الفرق</em></h2></div><span class="muted-note">القائمة تتوسع باستمرار</span></div>
-<div class="place-tags"><span>القاهرة</span><span>التجمع</span><span>مدينة نصر</span><span>المعادي</span><span>الجيزة</span></div></section>
+<section class="places-section section-wrap" id="places"><div class="section-heading"><div><p class="eyebrow">FIND YOUR SCENE</p><h2>اختر مكان <em>حكايتك</em></h2></div><span class="muted-note">أماكن التصوير المتاحة بالمعرض</span></div>
+<div class="places-toolbar"><label class="place-search"><span>⌕</span><input id="placeSearch" type="search" placeholder="ابحث باسم المكان أو المنطقة..." aria-label="ابحث عن مكان تصوير"></label>
+<div class="place-filters" aria-label="تصفية الأماكن"><button class="place-filter active" data-place-filter="all" aria-pressed="true">كل الأماكن</button><button class="place-filter" data-place-filter="فيلات وحدائق" aria-pressed="false">فيلات وحدائق</button><button class="place-filter" data-place-filter="قاعات ومعمار" aria-pressed="false">قاعات ومعمار</button><button class="place-filter" data-place-filter="أماكن مفتوحة" aria-pressed="false">أماكن مفتوحة</button></div></div>
+<div class="place-grid" id="placesGrid" aria-label="أماكن التصوير"></div></section>
 <section class="photographer-promo"><div class="section-wrap promo-inner"><p class="eyebrow">YOUR MOMENT, YOUR PLACE</p><h2>ابدأ باختيار <em>المكان.</em></h2><p>تصفّح الجلسات، تعرّف على التفاصيل، واحجز موعدك مباشرة مع المصور.</p><a class="primary-link" href="/photographers/ibrahim-matar/">استكشف إبراهيم مطر <span>←</span></a></div></section>
 </main>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>PLACES & STORIES</small></span></a><p>أماكن تستحق أن تُحكى.</p><span>© <span id="year"></span> AMAKEN</span></footer>
