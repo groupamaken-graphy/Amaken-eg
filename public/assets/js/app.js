@@ -41,7 +41,27 @@ const path=location.pathname;
 if(path===base+"/"||path===base){document.title="إبراهيم مطر | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 01</p><h1>إبراهيم مطر</h1><p>جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">${sessions.filter(hasLocalGallery).length} أماكن</span></div><div class="vertical-list">${sessions.filter(hasLocalGallery).map(s=>card(s,true)).join("")}</div></section>`;}
 const match=path.match(/^\/sessions\/([^/]+)\/?$/);
 if(match){const s=sessions.find(x=>x.id===match[1]);if(s){document.title=s.name+" | إبراهيم مطر — Amaken";const photoCount={rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id]||0;const folder=imageFolder(s);const availablePhotos=photoCount?Array.from({length:photoCount},(_,i)=>String(i+1).padStart(2,"0")+".webp"):["cover.webp"];document.querySelector("main").innerHTML=`<section class="detail-hero" style="--session-hero:url('${img(s)}')"><p class="eyebrow">IBRAHIM MATAR · PHOTOGRAPHY SESSION</p><h1>${s.name}</h1><p>${cleanAddress(s.area)}</p></section><section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><div class="lightbox-count" aria-live="polite"></div><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور — "+photoCount+" صورة.":"سيتم إضافة صور هذه الجلسة قريبًا."}</p><section class="detail-actions"><button class="primary-link" id="bookNow">حجز موعد 📅</button><a class="map-link" href="${s.map}" target="_blank" rel="noopener">عرض الموقع على الخريطة ↗</a>${s.placeId?`<a class="map-link" href="/places/${s.placeId}/">العودة إلى صفحة المكان</a>`:""}<a class="map-link" href="${base}/">العودة إلى صفحة المصور</a></section><div class="booking-modal" id="bookingModal"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور إبراهيم مطر عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><button class="primary-link" type="submit">تأكيد الحجز عبر واتساب ↗</button></form></div>`;
-const modal=document.querySelector("#bookingModal");document.querySelector("#bookNow").onclick=()=>modal.classList.add("open");document.querySelector(".close-modal").onclick=()=>modal.classList.remove("open");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+const modal=document.querySelector("#bookingModal");
+const bookNow=document.querySelector("#bookNow");
+const bookingForm=document.querySelector("#bookingForm");
+const eventDateInput=document.querySelector("#eventDate");
+const clientNameInput=document.querySelector("#clientName");
+const now=new Date();
+const localToday=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+eventDateInput.min=localToday;
+function closeBooking(){
+ modal.classList.remove("open");
+ bookNow.focus();
+}
+bookNow.addEventListener("click",()=>{
+ modal.classList.add("open");
+ clientNameInput.focus();
+});
+modal.querySelector(".close-modal").addEventListener("click",closeBooking);
+modal.addEventListener("click",e=>{if(e.target===modal)closeBooking()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&modal.classList.contains("open"))closeBooking();
+});
 const lightbox=document.querySelector("#photoLightbox");
 const lightboxImage=lightbox.querySelector(".lightbox-image");
 const lightboxCount=lightbox.querySelector(".lightbox-count");
@@ -97,7 +117,13 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowLeft")showPhoto(photoIndex+1);
  if(e.key==="ArrowRight")showPhoto(photoIndex-1);
 });
-document.querySelector("#bookingForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const msg=["طلب حجز جلسة تصوير — Amaken","المصور: إبراهيم مطر","الجلسة: "+s.name,"المكان: "+s.area,"اسم العميل: "+f.get("name"),"تاريخ المناسبة: "+f.get("date"),"الساعة: "+f.get("time")].join("\n");window.open("https://wa.me/201069216204?text="+encodeURIComponent(msg),"_blank","noopener");});}}
+bookingForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!bookingForm.reportValidity())return;
+ const f=new FormData(bookingForm);
+ const msg=["طلب حجز جلسة تصوير — Amaken","المصور: إبراهيم مطر","الجلسة: "+s.name,"المكان: "+s.area,"اسم العميل: "+f.get("name"),"تاريخ المناسبة: "+f.get("date"),"الساعة: "+f.get("time")].join("\n");
+ window.open("https://wa.me/201069216204?text="+encodeURIComponent(msg),"_blank","noopener");
+});}}
 
 
 /* Place profiles — independent of photographer profiles */
