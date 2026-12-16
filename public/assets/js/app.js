@@ -209,7 +209,7 @@ function renderPlacesMap(){
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  visible.forEach(p=>{
   const marker=L.marker(p.coordinates).addTo(placesMarkers);
-  marker.bindPopup('<strong>'+p.name+'</strong><br><a href="/places/'+p.id+'/">تفاصيل المكان</a>');
+  marker.bindPopup('<strong>'+escapePlaceHtml(p.name)+'</strong><br><a href="/places/'+encodeURIComponent(p.id)+'/">تفاصيل المكان</a>');
  });
 }
 async function initializePlaceViews() {
