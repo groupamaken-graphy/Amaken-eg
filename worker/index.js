@@ -243,9 +243,10 @@ async function handlePlaceApi(request, env) {
   }
 
   if (request.method === "GET") {
-    const { results } = await env.DB.prepare(
-      "SELECT id, name, kind, category, area, description, latitude, longitude, published FROM admin_places ORDER BY name COLLATE NOCASE"
-    ).all();
+    const query = isPublicList
+      ? "SELECT id, name, kind, category, area, description, latitude, longitude, published FROM admin_places WHERE published = 1 ORDER BY name COLLATE NOCASE"
+      : "SELECT id, name, kind, category, area, description, latitude, longitude, published FROM admin_places ORDER BY name COLLATE NOCASE";
+    const { results } = await env.DB.prepare(query).all();
     return json({ places: (results || []).map(placeRow) });
   }
 
