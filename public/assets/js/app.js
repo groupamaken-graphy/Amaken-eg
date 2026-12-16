@@ -193,7 +193,6 @@ function renderPlaceDirectory(){
  placeGrid.innerHTML=results.length?results.join(""):'<p class="places-empty">لا توجد أماكن أو جلسات تطابق بحثك. جرّب كلمة أخرى.</p>';
  placeGrid.setAttribute("aria-live","polite");
 }
-renderPlaceDirectory();
 let placesMap=null,placesMarkers=null;
 function renderPlacesMap(){
  const el=document.getElementById("placesMap");
@@ -211,8 +210,48 @@ function renderPlacesMap(){
   marker.bindPopup('<strong>'+p.name+'</strong><br><a href="/places/'+p.id+'/">تفاصيل المكان</a>');
  });
 }
-renderPlacesMap();
-const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
+async function initializePlaceViews() {
+  try {
+    const response = await fetch("/api/places", { cache: "no-store" });
+    if (response.ok) {
+      const data = await response.json();
+      for (const record of (Array.isArray(data.places) ? data.places : [])) {
+        const existing = placeDirectory.find(place => place.id === record.id);
+        const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
+          ? record.coordinates.map(Number)
+          : null;
+        if (existing) {
+          Object.assign(existing, {
+            name: record.name,
+            kind: record.kind,
+            category: record.category,
+            area: record.area,
+            description: record.description,
+            coordinates,
+            published: record.published === true
+          });
+        } else {
+          placeDirectory.push({
+            id: record.id,
+            name: record.name,
+            kind: record.kind,
+            category: record.category,
+            area: record.area,
+            description: record.description,
+            coordinates,
+            published: record.published === true,
+            folder: null,
+            session: null
+          });
+        }
+      }
+    }
+  } catch {
+    // Keep the existing static directory available if the public API is temporarily unavailable.
+  }
+  renderPlaceDirectory();
+  renderPlacesMap();
+  const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
 if(placeMatch){
  const p=placeDirectory.find(x=>x.id===placeMatch[1]&&isPublishedPlace(x));
  if(p){
@@ -233,3 +272,6 @@ if(placeMatch){
   document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
  }
 }
+}
+
+initializePlaceViews();
