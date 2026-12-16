@@ -135,7 +135,7 @@ bookingForm.addEventListener("submit",e=>{
 
 /* Place profiles — independent of photographer profiles */
 const placeDirectory=[
-{id:"el-makan",coordinates:[29.957548,31.1786054],name:"المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع تصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
+{id:"el-makan",coordinates:[29.957548,31.1786054],name:"فلامنجو المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع فلامنجو المكان للتصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
 {id:"porto-session",coordinates:[29.980815,31.231438],name:"Porto Session",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"القاهرة · العنوان التفصيلي قيد التأكيد",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
 {id:"golf-session",coordinates:null,name:"Golf Session – جولف سيشن",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"حديقة الجولف، بجوار كلية البنات، مدينة نصر، القاهرة",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
 {id:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697",folder:"flamingo",session:"flamingo",description:"موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات."},
@@ -154,20 +154,20 @@ const placeDirectory=[
 ];
 const placePhotoCount={flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51};
 const placeSearchAliases={
- "el-makan":["الحرانيه","ابو النمرس","ابوالنمرس","الجيزه"],
- "flamingo-location":["المظلات","شبرا","الساحل","القاهره"],
- "villa-wazir-place":["سقيل","اوسيم","مركز اوسيم","الجيزه"],
- "panorama-place":["نادي السكه الحديد","مدينه نصر","القاهره"],
- "rehana-place":["الحرانيه","حرانيه","سقاره","طريق سقاره","قسم الجيزه","الجيزه","harraneya","sakkara"],
- "madinaty-place":["مدخل 1","القاهره الجديده","التجمع","مدينتي"],
- "maadi-island-place":["كورنيش المعادي","المعادي","القاهره"],
- "qasr-place":["برك الخيام","بولاق الدكرور","الطريق الابيض","الجيزه"],
- "mosheer-place":["الحي العاشر","مدينه نصر","القاهره"],
- "laura-place":["شيراتون","الماظه","النزهه","القاهره"],
- "plaza-place":["الحي السابع","مدينه نصر","القاهره"],
- "hawa-palace":["صيده","اوسيم","مركز اوسيم","الجيزه"],
- "salahdin-citadel":["الاباجيه","الخليفه","القاهره"],
- "villa-location":["ابو رواش","كرداسه","الجيزه"]
+ "el-makan":["المكان","فلامنجو","فلامنجو المكان","فلامنجو لوكيشن المكان","الحرانيه","حرانيه","ابو النمرس","ابوالنمرس","الجيزه","الجيزة"],
+ "flamingo-location":["فلامنجو","فلامنجو لوكيشن","flamingo","flamingo location","المظلات","مظلات","شارع سعد سليم","سعد سليم","نادي اسكو","اسكو","شبرا","الساحل","القاهره","القاهرة"],
+ "villa-wazir-place":["فيلا الوزير","سقيل","كورنيش النيل","اوسيم","أوسيم","مركز اوسيم","الجيزه","الجيزة"],
+ "panorama-place":["بانوراما","قاعة بانوراما","نادي السكه الحديد","السكة الحديد","مدينه نصر","مدينة نصر","القاهره","القاهرة"],
+ "rehana-place":["فيلا ريحانة","ريحانة","ريحانه","الحرانيه","الحرانية","حرانيه","سقاره","سقارة","طريق سقاره","طريق سقارة","قسم الجيزه","قسم الجيزة","الجيزه","الجيزة","harraneya","haraneya","sakkara","saqqara"],
+ "madinaty-place":["مدينتي","مدينتى","مدخل 1","مدخل واحد","القاهره الجديده","القاهرة الجديدة","التجمع","التجمع الاول","التجمع الخامس","القاهره","القاهرة"],
+ "maadi-island-place":["جزيره المعادي","جزيرة المعادي","كورنيش المعادي","المعادي","القاهره","القاهرة"],
+ "qasr-place":["القصر","لوكيشن القصر","برك الخيام","بولاق الدكرور","الطريق الابيض","محور المهندس شريف اسماعيل","الجيزه","الجيزة"],
+ "mosheer-place":["مسجد المشير","المشير طنطاوي","محور المشير","الحي العاشر","مدينة نصر","مدينه نصر","القاهره","القاهرة"],
+ "laura-place":["قاعة لورا","لورا","شيراتون","شيراتون المطار","الماظه","الماظة","النزهه","النزهة","القاهره","القاهرة"],
+ "plaza-place":["بلازا","بلازا لوكيشن","الحي السابع","مدينة نصر","مدينه نصر","القاهره","القاهرة"],
+ "hawa-palace":["قصر حوا","حوا","صيده","صيدة","اوسيم","أوسيم","مركز اوسيم","الجيزه","الجيزة"],
+ "salahdin-citadel":["قلعة صلاح الدين","القلعه","القلعة","الاباجيه","الأباجية","الخليفه","الخليفة","القاهره","القاهرة"],
+ "villa-location":["لوكيشن الفيلا","فيلا","ابو رواش","أبو رواش","كرداسه","كرداسة","الجيزه","الجيزة"]
 };
 const approvedPlaceIds=new Set(["el-makan","hawa-palace","flamingo-location","salahdin-citadel","plaza-place","villa-wazir-place","maadi-island-place","panorama-place","laura-place","mosheer-place","villa-location","rehana-place","madinaty-place","qasr-place"]);
 function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/01.webp":"";}
