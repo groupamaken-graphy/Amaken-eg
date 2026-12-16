@@ -16,7 +16,7 @@ const heroFiles={rehana:"11.webp",wazir:"01.webp",flamingo:"01.webp"};
 const imageFolder=s=>s.imageFolder||s.id;
 const cleanAddress=value=>String(value||"").replace(/\s+\d{5,7}(?=[.،,]?$)/,"").replace(/[.،,]\s*$/,"").replace(/سعد سليم،\s*سعد سليم/,"سعد سليم");
 const normalizeSearchText=value=>String(value||"").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLocaleLowerCase("ar").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");
-const matchesSearch=(query,values)=>{const terms=normalizeSearchText(query).split(" ").filter(Boolean);if(!terms.length)return true;const haystack=normalizeSearchText(values.filter(Boolean).join(" "));return terms.every(term=>haystack.includes(term));};
+const matchesSearch=(query,values)=>{const terms=normalizeSearchText(query).split(" ").filter(Boolean);if(!terms.length)return true;const haystack=normalizeSearchText(values.filter(Boolean).join(" "));const words=haystack.split(" ");return terms.every(term=>haystack.includes(term)||words.some(word=>word.startsWith(term)));};
 const hasVerifiedCoordinates=record=>Array.isArray(record.coordinates)&&record.coordinates.length===2&&record.coordinates.every(Number.isFinite)&&!/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(String(record.area||""));
 const mapSearchUrl=record=>{const query=hasVerifiedCoordinates(record)?record.coordinates.join(","):[record.name,record.area,"مصر"].filter(Boolean).join("، ");return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);};
 const hasVerifiedSessionMap=s=>Boolean(s.map)&&!/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(String(s.area||""));
@@ -153,6 +153,22 @@ const placeDirectory=[
 {id:"villa-location",coordinates:[30.0598013,31.0972785],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"أبو رواش، كرداسة، محافظة الجيزة 3645013",folder:"villa",session:"villa",description:"فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة."}
 ];
 const placePhotoCount={flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51};
+const placeSearchAliases={
+ "el-makan":["الحرانيه","ابو النمرس","ابوالنمرس","الجيزه"],
+ "flamingo-location":["المظلات","شبرا","الساحل","القاهره"],
+ "villa-wazir-place":["سقيل","اوسيم","مركز اوسيم","الجيزه"],
+ "panorama-place":["نادي السكه الحديد","مدينه نصر","القاهره"],
+ "rehana-place":["الحرانيه","حرانيه","سقاره","طريق سقاره","قسم الجيزه","الجيزه","harraneya","sakkara"],
+ "madinaty-place":["مدخل 1","القاهره الجديده","التجمع","مدينتي"],
+ "maadi-island-place":["كورنيش المعادي","المعادي","القاهره"],
+ "qasr-place":["برك الخيام","بولاق الدكرور","الطريق الابيض","الجيزه"],
+ "mosheer-place":["الحي العاشر","مدينه نصر","القاهره"],
+ "laura-place":["شيراتون","الماظه","النزهه","القاهره"],
+ "plaza-place":["الحي السابع","مدينه نصر","القاهره"],
+ "hawa-palace":["صيده","اوسيم","مركز اوسيم","الجيزه"],
+ "salahdin-citadel":["الاباجيه","الخليفه","القاهره"],
+ "villa-location":["ابو رواش","كرداسه","الجيزه"]
+};
 const approvedPlaceIds=new Set(["el-makan","hawa-palace","flamingo-location","salahdin-citadel","plaza-place","villa-wazir-place","maadi-island-place","panorama-place","laura-place","mosheer-place","villa-location","rehana-place","madinaty-place","qasr-place"]);
 function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/01.webp":"";}
 function placeCard(p){
@@ -165,7 +181,7 @@ function placeCard(p){
 function renderPlaceDirectory(){
  if(!placeGrid)return;
  const q=searchInput?.value||"";
- const visible=placeDirectory.filter(p=>approvedPlaceIds.has(p.id)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name]));
+ const visible=placeDirectory.filter(p=>approvedPlaceIds.has(p.id)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  placeGrid.innerHTML=visible.length?visible.map(placeCard).join(""):'<p class="places-empty">لا توجد أماكن تطابق بحثك. جرّب كلمة أخرى.</p>';
  placeGrid.setAttribute("aria-live","polite");
 }
@@ -181,7 +197,7 @@ function renderPlacesMap(){
  }
  placesMarkers.clearLayers();
  const q=searchInput?.value||"";
- const visible=placeDirectory.filter(p=>approvedPlaceIds.has(p.id)&&hasVerifiedCoordinates(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name]));
+ const visible=placeDirectory.filter(p=>approvedPlaceIds.has(p.id)&&hasVerifiedCoordinates(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  visible.forEach(p=>{
   const marker=L.marker(p.coordinates).addTo(placesMarkers);
   marker.bindPopup('<strong>'+p.name+'</strong><br><a href="/places/'+p.id+'/">تفاصيل المكان</a>');
