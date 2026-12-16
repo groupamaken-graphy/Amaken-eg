@@ -183,8 +183,10 @@ function renderPlaceDirectory(){
  const q=searchInput?.value||"";
  const visiblePlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  const visibleSessions=q?sessions.filter(s=>{
-  const parent=placeDirectory.find(p=>p.id===s.placeId&&isPublishedPlace(p));
-  const isPublic=s.published===true||Boolean(parent);
+  if(!hasLocalGallery(s))return false;
+  const linkedPlace=placeDirectory.find(p=>p.id===s.placeId);
+  const isPublic=linkedPlace?isPublishedPlace(linkedPlace):s.published===true;
+  const parent=isPublic?linkedPlace:null;
   return isPublic&&(activePlaceFilter==="all"||s.category===activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...(placeSearchAliases[parent?.id]||[])]);
  }):[];
  const results=[...visiblePlaces.map(placeCard),...visibleSessions.map(s=>card(s,true))];
