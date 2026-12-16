@@ -203,5 +203,8 @@ if(placeMatch){
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+p.name+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'<div class="place-detail-placeholder" aria-hidden="true"><span>'+p.name.slice(0,1)+'</span></div>';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   document.querySelector("main").innerHTML='<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+p.name+'</h1>'+addressBadge+'<p>'+cleanAddress(p.area)+'</p></div></section><section class="section-wrap place-about"><p class="eyebrow">ABOUT THE PLACE</p><h2>عن المكان</h2><p class="place-description">'+p.description+'</p>'+mapMarkup+'</section>'+sessionMarkup+'<section class="section-wrap place-back"><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
+ }else{
+  document.title="المكان غير متاح | Amaken";
+  document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
  }
 }
