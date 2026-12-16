@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS admin_sessions (\n  session_id TEXT PRIMARY KEY,\n  expires_at TEXT NOT NULL\n);\nCREATE INDEX IF NOT EXISTS idx_admin_sessions_expires_at\n  ON admin_sessions (expires_at);\n
