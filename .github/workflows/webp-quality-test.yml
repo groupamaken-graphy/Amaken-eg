@@ -1,0 +1,122 @@
+name: WebP quality sample test
+
+on:
+  push:
+    branches:
+      - webp-quality-test
+    paths:
+      - ".github/workflows/webp-quality-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert-five-samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out isolated test branch
+        uses: actions/checkout@v4
+        with:
+          ref: webp-quality-test
+          fetch-depth: 1
+
+      - name: Install local image processing library
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Convert five originals to WebP quality samples
+        run: |
+          python <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          import csv, hashlib, io, os
+
+          samples = [
+              ("Flamingo gallery", "public/images/locations/flamingo/3.JPG"),
+              ("Moshir Tantawy session", "public/images/sessions/moshir-tantawy/EMP_3383 copy.jpg"),
+              ("Loaloa Hotel session", "public/images/sessions/loaloa-hotel/IMG_0294.JPG"),
+              ("Al-Azhar Park session", "public/images/sessions/al-azhar-park/IMG-20220511-WA0019.jpg"),
+              ("Wide Hero candidate", "public/images/locations/flamingo/2.JPG"),
+          ]
+          qualities = (85, 88, 90)
+          out = Path("review/webp-quality-test")
+          out.mkdir(parents=True, exist_ok=True)
+          rows = []
+          previews = []
+
+          for label, rel in samples:
+              src = Path(rel)
+              if not src.is_file():
+                  raise FileNotFoundError(f"Missing original: {rel}")
+              raw = src.read_bytes()
+              with Image.open(src) as opened:
+                  oriented = ImageOps.exif_transpose(opened)
+                  oriented.load()
+                  original_size = f"{oriented.width}x{oriented.height}"
+                  icc = opened.info.get("icc_profile")
+                  exif = opened.info.get("exif")
+                  frame = oriented.convert("RGB") if oriented.mode not in ("RGB", "RGBA") else oriented.copy()
+                  # Preserve alpha when present; no resizing, crop, or color edits.
+                  if oriented.mode == "RGBA":
+                      frame = oriented.copy()
+                  base = src.stem
+                  generated = []
+                  for q in qualities:
+                      dest = out / f"{base}-q{q}.webp"
+                      options = {"format": "WEBP", "quality": q, "method": 6}
+                      if icc:
+                          options["icc_profile"] = icc
+                      if exif:
+                          options["exif"] = exif
+                      frame.save(dest, **options)
+                      size = dest.stat().st_size
+                      saving = (1 - size / len(raw)) * 100
+                      rows.append({
+                          "label": label, "original_path": rel,
+                          "original_sha256": hashlib.sha256(raw).hexdigest(),
+                          "dimensions": original_size,
+                          "original_bytes": len(raw), "quality": q,
+                          "webp_path": str(dest), "webp_bytes": size,
+                          "saving_percent": round(saving, 2),
+                      })
+                      with Image.open(dest) as check:
+                          check.verify()
+                      generated.append((q, dest))
+                  previews.append((label, src, generated, original_size))
+
+          with (out / "comparison.csv").open("w", newline="", encoding="utf-8-sig") as f:
+              writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+              writer.writeheader()
+              writer.writerows(rows)
+
+          # Build one comparison sheet per source: original + q85/q88/q90.
+          for index, (label, src, generated, dimensions) in enumerate(previews, 1):
+              files = [("Original", src)] + [(f"WebP q{q}", p) for q, p in generated]
+              thumb_w, thumb_h = 520, 360
+              margin, header = 18, 38
+              sheet = Image.new("RGB", (margin*2 + thumb_w*2, margin*2 + (thumb_h+header)*2), "white")
+              draw = ImageDraw.Draw(sheet)
+              for i, (caption, path) in enumerate(files):
+                  with Image.open(path) as im:
+                      im = ImageOps.exif_transpose(im).convert("RGB")
+                      im.thumbnail((thumb_w-12, thumb_h-12))
+                      x = margin + (i % 2) * thumb_w
+                      y = margin + (i // 2) * (thumb_h+header)
+                      draw.text((x+4, y+2), caption, fill="black")
+                      px = x + (thumb_w-im.width)//2
+                      py = y + header + (thumb_h-im.height)//2
+                      sheet.paste(im, (px, py))
+              sheet.save(out / f"comparison-{index}.jpg", quality=92, optimize=True)
+
+          print(f"Generated {len(rows)} WebP files from {len(samples)} untouched source files.")
+          print(f"Output directory: {out}")
+          PY
+
+      - name: Commit test outputs to this branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review/webp-quality-test
+          git commit -m "Add isolated WebP quality comparison samples"
+          git push origin HEAD:webp-quality-test
