@@ -58,11 +58,12 @@ async function login(request, env) {
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
   if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET || !env.DB) return json({ error: "إعدادات الدخول لم تكتمل بعد." }, 503);
   const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"));
-  const row = await env.DB.prepare("SELECT COUNT(*) AS attempts FROM admin_login_attempts WHERE ip_hash = ? AND attempted_at > datetime('now', '-15 minutes')").bind(ipHash).first();
+  const row = await env.DB.prepare("SELECT COUNT(*) AS attempts FROM admin_login_attempts WHERE ip_hash = ? AND attempted_at > datetime('now', '-15 minutes') AND succeeded = 0").bind(ipHash).first();
   if ((row?.attempts || 0) >= 5) return json({ error: "محاولات كثيرة. حاول بعد 15 دقيقة." }, 429);
   let body;
   try { body = await request.json(); } catch { return json({ error: "بيانات الطلب غير صحيحة." }, 400); }
   const password = typeof body.password === "string" ? body.password : "";
+  if (password.length < 12 || password.length > 256) return json({ error: "كلمة المرور يجب أن تكون بين 12 و256 حرفًا." }, 400);
   const submitted = await crypto.subtle.digest("SHA-256", encoder.encode(password));
   const configured = await crypto.subtle.digest("SHA-256", encoder.encode(env.ADMIN_PASSWORD));
   const accepted = safeEqual(new Uint8Array(submitted), new Uint8Array(configured)) && password.length > 0;
