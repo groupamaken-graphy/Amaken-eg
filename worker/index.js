@@ -1,5 +1,5 @@
 const COOKIE = "__Host-amaken_admin";
-const SESSION_SECONDS = 8 *  60 * 60;
+const SESSION_SECONDS = 8 * 60 * 60;
 const encoder = new TextEncoder();
 
 function json(data, status = 200, headers = {}) {
@@ -16,7 +16,7 @@ function base64UrlToBytes(value) {
   return Uint8Array.from(binary, char => char.charCodeAt(0));
 }
 async function hmac(secret, value) {
-  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(value)));
 }
 function safeEqual(a, b) {
@@ -37,8 +37,11 @@ async function validSession(request, env) {
   if (parts.length !== 2) return false;
   let payload;
   try { payload = new TextDecoder().decode(base64UrlToBytes(parts[0])); } catch { return false; }
-  const timestamp = Number(payload);
-  if (!Number.isSafeInteger(timestamp) || Date.now() / 1000 - timestamp > SESSION_SECONDS || timestamp > Date.now() / 1000 + 60) return false;
+  let session;
+  try { session = JSON.parse(payload); } catch { return false; }
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isSafeInteger(session?.iat) || typeof session?.nonce !== "string" || session.nonce.length < 20) return false;
+  if (now - session.iat > SESSION_SECONDS || session.iat > now + 60) return false;
   const expected = await hmac(env.SESSION_SECRET, payload);
   let supplied;
   try { supplied = base64UrlToBytes(parts[1]); } catch { return false; }
@@ -70,8 +73,9 @@ async function login(request, env) {
   await env.DB.prepare("INSERT INTO admin_login_attempts (ip_hash, attempted_at, succeeded) VALUES (?, datetime('now'), ?)").bind(ipHash, accepted ? 1 : 0).run();
   if (!accepted) return json({ error: "كلمة المرور غير صحيحة." }, 401);
   await env.DB.prepare("DELETE FROM admin_login_attempts WHERE attempted_at < datetime('now', '-1 day')").run();
-  const payload = String(Math.floor(Date.now() / 1000));
-  const signature = bytesToBase64Url(await hmac(env.SESSION_SECRET, payload));
+  const session = JSON.stringify({ iat: Math.floor(Date.now() / 1000), nonce: bytesToBase64Url(crypto.getRandomValues(new Uint8Array(24))) });
+  const payload = bytesToBase64Url(encoder.encode(session));
+  const signature = bytesToBase64Url(await hmac(env.SESSION_SECRET, session));
   return json({ ok: true }, 200, { "set-cookie": cookieHeader(payload + "." + signature, SESSION_SECONDS) });
 }
 async function handleApi(request, env) {
