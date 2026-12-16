@@ -1,1 +1,58 @@
 :root{color-scheme:light;--ink:#292820;--muted:#777469;--gold:#a7834d;--line:#e7e1d6}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f7f5f0;color:var(--ink);font-family:Arial,"Cairo",sans-serif}.admin-shell{width:min(520px,calc(100% - 32px));margin:0 auto;padding:9vh 0 30px}.brand{display:block;text-align:center;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:3px;margin-bottom:32px}.brand span{color:var(--gold);font-size:11px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 12px 40px #2928200a}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}.panel h1{font-size:25px;margin:12px 0}.muted{color:var(--muted);font-size:14px;line-height:1.9}label{display:block;margin:24px 0 8px;font-size:13px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;font:inherit;direction:ltr;text-align:left}button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:9px;background:#a7834d;color:white;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6}.message{min-height:24px;color:#a33;font-size:13px}.hidden{display:none}.status{margin:24px 0;padding:14px;background:#f2f7ef;border-radius:9px;color:#356a36;font-size:13px}.status span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4b9b4d;margin-left:8px}.secondary{background:#292820}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}@media(max-width:480px){.admin-shell{padding-top:6vh}.panel{padding:23px}.panel h1{font-size:22px}}
+
+
+/* Admin place manager */
+.admin-shell{width:min(980px,calc(100% - 28px));padding:5vh 0 34px}
+.dashboard{display:grid;gap:20px}
+.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;padding:8px 2px}
+.dashboard-head h1{font-size:clamp(24px,4vw,34px);margin:6px 0}
+.head-actions{display:grid;gap:8px;min-width:170px}
+.status{margin:0;padding:10px 12px;white-space:nowrap}
+.logout{margin:0}
+.manager-panel,.editor-panel{padding:24px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.section-head h2{font-size:22px;margin:4px 0}
+.section-head .eyebrow{margin:0}
+.section-head button{width:auto;margin:0;white-space:nowrap;padding:11px 15px}
+.places-list{display:grid;gap:10px;margin-top:14px}
+.place-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.place-row-main{min-width:0}
+.place-row h3{margin:0 0 5px;font-size:16px}
+.place-address{margin:0 0 5px;color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.place-meta{color:#96713e;font-size:11px}
+.place-state{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;font-size:11px}
+.place-state.published{background:#edf6eb;color:#356a36}
+.place-state.draft{background:#f4efe6;color:#80643b}
+.place-row-actions{display:flex;gap:7px;flex-shrink:0}
+.small-button{width:auto;margin:0;padding:9px 12px;font-size:12px}
+.secondary{background:#5c584e}
+.editor-panel{scroll-margin-top:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{min-width:0}
+.field-wide{grid-column:1/-1}
+.field label{margin:0 0 7px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#292820;font:14px Arial,"Cairo",sans-serif;direction:rtl;text-align:right}
+.field textarea{resize:vertical;line-height:1.8}
+.publish-toggle{display:flex;align-items:center;gap:9px;margin:18px 0 8px;font-size:13px}
+.publish-toggle input{width:18px;height:18px;accent-color:#96713e}
+.form-note{font-size:11px;color:var(--muted);line-height:1.8}
+.editor-actions{display:flex;gap:10px}
+.editor-actions button{width:auto;min-width:130px;margin:8px 0 0}
+.message{overflow-wrap:anywhere}
+@media(max-width:650px){
+ .dashboard-head{display:grid}
+ .head-actions{grid-template-columns:1fr 1fr;align-items:center;width:100%}
+ .status{white-space:normal;text-align:center}
+ .manager-panel,.editor-panel{padding:18px}
+ .section-head{align-items:flex-start;flex-wrap:wrap}
+ .section-head button{width:100%}
+ .place-row{align-items:flex-start;flex-direction:column}
+ .place-row-actions{width:100%}
+ .place-row-actions button{flex:1}
+ .form-grid{grid-template-columns:1fr}
+ .field-wide{grid-column:auto}
+ .editor-actions button{flex:1;min-width:0}
+}
+
+/* Keep hidden panels hidden even when a component defines its own display mode. */
+.hidden{display:none!important}

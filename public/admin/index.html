@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=1">
-<script defer src="/admin/admin.js?v=1"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=3">
+<script defer src="/admin/admin.js?v=3"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -20,14 +20,51 @@
       <input id="password" name="password" type="password" autocomplete="current-password" required minlength="16">
       <button type="submit">دخول آمن</button>
     </form>
-    <p class="message" id="loginMessage" role="alert"></p>
+    <p class="message" id="loginMessage" role="alert" aria-live="polite"></p>
   </section>
-  <section class="panel hidden" id="dashboardPanel">
-    <p class="eyebrow">CONTROL CENTER</p>
-    <h1>لوحة تحكم Amaken</h1>
-    <p class="muted">تم تأمين جلسة الدخول. هذه نسخة تأسيسية؛ لم يتم تفعيل تعديل بيانات الأماكن أو الجلسات بعد.</p>
-    <div class="status"><span></span> الاتصال الآمن نشط</div>
-    <button class="secondary" id="logoutButton" type="button">تسجيل الخروج</button>
+
+  <section class="dashboard hidden" id="dashboardPanel">
+    <header class="dashboard-head">
+      <div>
+        <p class="eyebrow">CONTROL CENTER</p>
+        <h1>لوحة تحكم Amaken</h1>
+        <p class="muted">إدارة بيانات الأماكن المنشورة والمسودات. التعديلات تُحفظ في قاعدة بيانات الإدارة.</p>
+      </div>
+      <div class="head-actions">
+        <span class="status"><span></span> الاتصال الآمن نشط</span>
+        <button class="secondary logout" id="logoutButton" type="button">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <section class="panel manager-panel" aria-labelledby="placesTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">PLACE DIRECTORY</p><h2 id="placesTitle">إدارة الأماكن</h2></div>
+        <button id="addPlaceButton" type="button">إضافة مكان جديد +</button>
+      </div>
+      <p class="muted">تم تحميل الأماكن الحالية كما هي. يمكنك تعديل الاسم والعنوان والوصف والتصنيف وحالة النشر. لا يؤدي إخفاء المكان إلى حذف بياناته أو صوره.</p>
+      <p class="message" id="placesMessage" role="status" aria-live="polite"></p>
+      <div class="places-list" id="placesList"><p class="muted">جارٍ تحميل الأماكن…</p></div>
+    </section>
+
+    <section class="panel editor-panel hidden" id="editorPanel" aria-labelledby="editorTitle">
+      <div class="section-head"><div><p class="eyebrow">PLACE DETAILS</p><h2 id="editorTitle">بيانات المكان</h2></div></div>
+      <form id="placeForm">
+        <input id="placeId" type="hidden">
+        <div class="form-grid">
+          <div class="field"><label for="placeName">اسم المكان</label><input id="placeName" maxlength="120" required></div>
+          <div class="field"><label for="placeKind">نوع المكان</label><input id="placeKind" maxlength="80" required placeholder="مثال: VILLA LOCATION"></div>
+          <div class="field"><label for="placeCategory">التصنيف</label><select id="placeCategory" required><option value="فيلات وحدائق">فيلات وحدائق</option><option value="قاعات ومعمار">قاعات ومعمار</option><option value="أماكن مفتوحة">أماكن مفتوحة</option></select></div>
+          <div class="field field-wide"><label for="placeAddress">العنوان المقروء</label><textarea id="placeAddress" rows="2" maxlength="300" required></textarea></div>
+          <div class="field field-wide"><label for="placeDescription">وصف المكان</label><textarea id="placeDescription" rows="3" maxlength="600" required></textarea></div>
+          <div class="field"><label for="placeLatitude">خط العرض (اختياري)</label><input id="placeLatitude" type="number" step="any" min="-90" max="90" inputmode="decimal"></div>
+          <div class="field"><label for="placeLongitude">خط الطول (اختياري)</label><input id="placeLongitude" type="number" step="any" min="-180" max="180" inputmode="decimal"></div>
+        </div>
+        <label class="publish-toggle"><input id="placePublished" type="checkbox"> نشر هذا المكان على الموقع</label>
+        <p class="form-note">لا تضف إحداثيات إلا إذا كانت مؤكدة. يجب إدخال خط العرض والطول معًا أو تركهما فارغين.</p>
+        <div class="editor-actions"><button id="savePlaceButton" type="submit">حفظ التغييرات</button><button class="secondary" id="cancelEditButton" type="button">إلغاء</button></div>
+        <p class="message" id="editorMessage" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
   </section>
   <footer>PH – Amaken · لوحة خاصة غير مفهرسة</footer>
 </main>

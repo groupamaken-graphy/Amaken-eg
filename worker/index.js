@@ -186,9 +186,116 @@ async function handleApi(request, env) {
   return json({ error: "غير موجود." }, 404);
 }
 
+
+const PLACE_CATEGORIES = new Set(["فيلات وحدائق", "قاعات ومعمار", "أماكن مفتوحة"]);
+
+function placeRow(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    kind: row.kind,
+    category: row.category,
+    area: row.area,
+    description: row.description,
+    coordinates: row.latitude == null || row.longitude == null
+      ? null
+      : [Number(row.latitude), Number(row.longitude)],
+    published: row.published === 1
+  };
+}
+
+function validatePlace(body) {
+  const value = {
+    name: typeof body?.name === "string" ? body.name.trim() : "",
+    kind: typeof body?.kind === "string" ? body.kind.trim() : "",
+    category: typeof body?.category === "string" ? body.category : "",
+    area: typeof body?.area === "string" ? body.area.trim() : "",
+    description: typeof body?.description === "string" ? body.description.trim() : "",
+    latitude: body?.latitude === "" || body?.latitude == null ? null : Number(body.latitude),
+    longitude: body?.longitude === "" || body?.longitude == null ? null : Number(body.longitude),
+    published: body?.published === true
+  };
+  if (!value.name || value.name.length > 120) return { error: "اسم المكان مطلوب وبحد أقصى 120 حرفًا." };
+  if (!value.kind || value.kind.length > 80) return { error: "نوع المكان مطلوب وبحد أقصى 80 حرفًا." };
+  if (!PLACE_CATEGORIES.has(value.category)) return { error: "اختر تصنيفًا صحيحًا للمكان." };
+  if (!value.area || value.area.length > 300) return { error: "العنوان مطلوب وبحد أقصى 300 حرف." };
+  if (!value.description || value.description.length > 600) return { error: "الوصف مطلوب وبحد أقصى 600 حرف." };
+  const hasLat = value.latitude !== null;
+  const hasLng = value.longitude !== null;
+  if (hasLat !== hasLng) return { error: "أدخل خط العرض وخط الطول معًا، أو اتركهما فارغين." };
+  if (hasLat && (!Number.isFinite(value.latitude) || !Number.isFinite(value.longitude) ||
+      value.latitude < -90 || value.latitude > 90 ||
+      value.longitude < -180 || value.longitude > 180)) {
+    return { error: "الإحداثيات غير صالحة." };
+  }
+  return { value };
+}
+
+async function handlePlaceApi(request, env) {
+  const url = new URL(request.url);
+  const isPublicList = url.pathname === "/api/places" && request.method === "GET";
+  const isAdminRoute = url.pathname === "/api/admin/places" || url.pathname.startsWith("/api/admin/places/");
+  if (!isPublicList && !isAdminRoute) return json({ error: "غير موجود." }, 404);
+
+  if (isAdminRoute) {
+    const session = await validSession(request, env);
+    if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+  }
+
+  if (request.method === "GET") {
+    const query = isPublicList
+      ? "SELECT id, name, kind, category, area, description, latitude, longitude, published FROM admin_places WHERE published = 1 ORDER BY name COLLATE NOCASE"
+      : "SELECT id, name, kind, category, area, description, latitude, longitude, published FROM admin_places ORDER BY name COLLATE NOCASE";
+    const { results } = await env.DB.prepare(query).all();
+    return json({ places: (results || []).map(placeRow) });
+  }
+
+  if (!isAdminRoute || !["POST", "PUT"].includes(request.method)) {
+    return json({ error: "الطريقة غير مدعومة." }, 405);
+  }
+  if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+
+  let body;
+  try {
+    const length = Number(request.headers.get("content-length") || 0);
+    if (length > 12000) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    body = await request.json();
+  } catch {
+    return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+  }
+  const checked = validatePlace(body);
+  if (checked.error) return json({ error: checked.error }, 400);
+  const p = checked.value;
+
+  if (request.method === "POST" && url.pathname === "/api/admin/places") {
+    const random = crypto.getRandomValues(new Uint8Array(12));
+    const suffix = Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
+    const id = "place-" + suffix;
+    await env.DB.prepare(
+      "INSERT INTO admin_places (id, name, kind, category, area, description, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(id, p.name, p.kind, p.category, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0).run();
+    return json({ ok: true, place: { id, ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } }, 201);
+  }
+
+  const match = url.pathname.match(/^\/api\/admin\/places\/([a-zA-Z0-9_-]{1,64})$/);
+  if (request.method !== "PUT" || !match) return json({ error: "المكان غير موجود." }, 404);
+  const result = await env.DB.prepare(
+    "UPDATE admin_places SET name = ?, kind = ?, category = ?, area = ?, description = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
+  ).bind(p.name, p.kind, p.category, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0, match[1]).run();
+  if ((result.meta?.changes || 0) !== 1) return json({ error: "المكان غير موجود." }, 404);
+  return json({ ok: true, place: { id: match[1], ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/places" || url.pathname === "/api/admin/places" || url.pathname.startsWith("/api/admin/places/")) {
+      try {
+        return await handlePlaceApi(request, env);
+      } catch {
+        return json({ error: "تعذر معالجة بيانات الأماكن. حاول لاحقًا." }, 500);
+      }
+    }
     if (url.pathname === "/api/admin" || url.pathname.startsWith("/api/admin/")) {
       try {
         return await handleApi(request, env);

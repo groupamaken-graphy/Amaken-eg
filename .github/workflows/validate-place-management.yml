@@ -1,0 +1,52 @@
+name: Validate Amaken place management
+
+on:
+  pull_request:
+    paths:
+      - "worker/**"
+      - "public/admin/**"
+      - "public/assets/js/**"
+      - "public/index.html"
+      - "migrations/**"
+      - "wrangler.jsonc"
+      - ".github/workflows/validate-place-management.yml"
+  push:
+    branches:
+      - main
+      - feat-admin-place-management
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < worker/index.js
+          node --check public/admin/admin.js
+          node --check public/assets/js/app.js
+      - name: Validate place migration in SQLite
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          from pathlib import Path
+
+          db = sqlite3.connect(":memory:")
+          sql = Path("migrations/0003_admin_places.sql").read_text(encoding="utf-8")
+          db.executescript(sql)
+          total, published, drafts = db.execute(
+              "SELECT COUNT(*), SUM(published), SUM(CASE WHEN published = 0 THEN 1 ELSE 0 END) FROM admin_places"
+          ).fetchone()
+          assert total == 16, f"Expected 16 seeded places, got {total}"
+          assert published == 14, f"Expected 14 published places, got {published}"
+          assert drafts == 2, f"Expected 2 retained drafts, got {drafts}"
+          print(f"Migration OK: {total} places ({published} published, {drafts} drafts)")
+          PY

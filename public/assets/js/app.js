@@ -169,6 +169,7 @@ const placeSearchAliases={
  "salahdin-citadel":["قلعة صلاح الدين","القلعه","القلعة","الاباجيه","الأباجية","الخليفه","الخليفة","القاهره","القاهرة"],
  "villa-location":["لوكيشن الفيلا","فيلا","ابو رواش","أبو رواش","كرداسه","كرداسة","الجيزه","الجيزة"]
 };
+const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const isPublishedPlace=p=>p?.published===true;
 function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/01.webp":"";}
 function placeCard(p){
@@ -176,7 +177,8 @@ function placeCard(p){
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
  const photoStatus=photoCount?'<small class="place-photo-count">'+photoCount+' صورة متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
- return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+cleanAddress(p.area)+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ const id=escapePlaceHtml(p.id),name=escapePlaceHtml(p.name),kind=escapePlaceHtml(p.kind),area=escapePlaceHtml(cleanAddress(p.area));
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 function renderPlaceDirectory(){
  if(!placeGrid)return;
@@ -193,7 +195,6 @@ function renderPlaceDirectory(){
  placeGrid.innerHTML=results.length?results.join(""):'<p class="places-empty">لا توجد أماكن أو جلسات تطابق بحثك. جرّب كلمة أخرى.</p>';
  placeGrid.setAttribute("aria-live","polite");
 }
-renderPlaceDirectory();
 let placesMap=null,placesMarkers=null;
 function renderPlacesMap(){
  const el=document.getElementById("placesMap");
@@ -208,28 +209,75 @@ function renderPlacesMap(){
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  visible.forEach(p=>{
   const marker=L.marker(p.coordinates).addTo(placesMarkers);
-  marker.bindPopup('<strong>'+p.name+'</strong><br><a href="/places/'+p.id+'/">تفاصيل المكان</a>');
+  marker.bindPopup('<strong>'+escapePlaceHtml(p.name)+'</strong><br><a href="/places/'+encodeURIComponent(p.id)+'/">تفاصيل المكان</a>');
  });
 }
-renderPlacesMap();
-const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
+async function initializePlaceViews() {
+  try {
+    const response = await fetch("/api/places", { cache: "no-store" });
+    if (response.ok) {
+      const data = await response.json();
+      for (const place of placeDirectory) place.published = false;
+      for (const record of (Array.isArray(data.places) ? data.places : [])) {
+        const existing = placeDirectory.find(place => place.id === record.id);
+        const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
+          ? record.coordinates.map(Number)
+          : null;
+        if (existing) {
+          Object.assign(existing, {
+            name: record.name,
+            kind: record.kind,
+            category: record.category,
+            area: record.area,
+            description: record.description,
+            coordinates,
+            published: record.published === true
+          });
+        } else {
+          placeDirectory.push({
+            id: record.id,
+            name: record.name,
+            kind: record.kind,
+            category: record.category,
+            area: record.area,
+            description: record.description,
+            coordinates,
+            published: record.published === true,
+            folder: null,
+            session: null
+          });
+        }
+      }
+    }
+  } catch {
+    // Keep the existing static directory available if the public API is temporarily unavailable.
+  }
+  renderPlaceDirectory();
+  renderPlacesMap();
+  const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
 if(placeMatch){
  const p=placeDirectory.find(x=>x.id===placeMatch[1]&&isPublishedPlace(x));
  if(p){
+  const safePlaceName=escapePlaceHtml(p.name);
+  const safePlaceArea=escapePlaceHtml(cleanAddress(p.area));
+  const safePlaceDescription=escapePlaceHtml(p.description);
   document.title=p.name+" | أماكن التصوير — Amaken";
   const linkedSessions=sessions.filter(s=>s.placeId===p.id&&(placePhotoCount[imageFolder(s)]||0)>0);
   const hero=placeCover(p);
   const mapQuery=hasVerifiedCoordinates(p)?p.coordinates.join(","):encodeURIComponent((p.name+"، "+p.area+"، مصر").replace(/·/g,","));
   const mapEmbed="https://maps.google.com/maps?q="+mapQuery+"&output=embed";
   const mapLink="https://www.google.com/maps/search/?api=1&query="+mapQuery;
-  const mapMarkup=hasVerifiedCoordinates(p)?'<div class="place-map-wrap"><iframe class="place-map" title="خريطة تفاعلية لموقع '+p.name+'" src="'+mapEmbed+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a>':'<div class="place-map-pending"><p>لم يتم تثبيت دبوس دقيق لهذا المكان بعد. نعرض وصف المنطقة فقط إلى حين تأكيد الموقع.</p><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">البحث عن المكان في خرائط Google ↗</a></div>';
-  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+p.name+'</em></h2></div><span class="muted-note">'+linkedSessions.length+' جلسات</span></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+img(linked)+'" alt="غلاف جلسة '+linked.name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>جلسة تصوير مرتبطة بهذا المكان</small><h3>'+linked.name+'</h3><p>اضغط لاستكشاف صفحة الجلسة ومعرض صورها الكامل.</p><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
+  const mapMarkup=hasVerifiedCoordinates(p)?'<div class="place-map-wrap"><iframe class="place-map" title="خريطة تفاعلية لموقع '+safePlaceName+'" src="'+mapEmbed+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a>':'<div class="place-map-pending"><p>لم يتم تثبيت دبوس دقيق لهذا المكان بعد. نعرض وصف المنطقة فقط إلى حين تأكيد الموقع.</p><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">البحث عن المكان في خرائط Google ↗</a></div>';
+  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div><span class="muted-note">'+linkedSessions.length+' جلسات</span></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+img(linked)+'" alt="غلاف جلسة '+linked.name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>جلسة تصوير مرتبطة بهذا المكان</small><h3>'+linked.name+'</h3><p>اضغط لاستكشاف صفحة الجلسة ومعرض صورها الكامل.</p><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
-  const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+p.name+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'<div class="place-detail-placeholder" aria-hidden="true"><span>'+p.name.slice(0,1)+'</span></div>';
+  const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'<div class="place-detail-placeholder" aria-hidden="true"><span>'+safePlaceName.slice(0,1)+'</span></div>';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
-  document.querySelector("main").innerHTML='<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+p.name+'</h1>'+addressBadge+'<p>'+cleanAddress(p.area)+'</p></div></section><section class="section-wrap place-about"><p class="eyebrow">ABOUT THE PLACE</p><h2>عن المكان</h2><p class="place-description">'+p.description+'</p>'+mapMarkup+'</section>'+sessionMarkup+'<section class="section-wrap place-back"><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
+  document.querySelector("main").innerHTML='<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section><section class="section-wrap place-about"><p class="eyebrow">ABOUT THE PLACE</p><h2>عن المكان</h2><p class="place-description">'+safePlaceDescription+'</p>'+mapMarkup+'</section>'+sessionMarkup+'<section class="section-wrap place-back"><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
  }else{
   document.title="المكان غير متاح | Amaken";
   document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
  }
 }
+}
+
+initializePlaceViews();
