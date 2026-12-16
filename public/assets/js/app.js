@@ -169,6 +169,7 @@ const placeSearchAliases={
  "salahdin-citadel":["قلعة صلاح الدين","القلعه","القلعة","الاباجيه","الأباجية","الخليفه","الخليفة","القاهره","القاهرة"],
  "villa-location":["لوكيشن الفيلا","فيلا","ابو رواش","أبو رواش","كرداسه","كرداسة","الجيزه","الجيزة"]
 };
+const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const isPublishedPlace=p=>p?.published===true;
 function placeCover(p){return p.folder?"/images/sessions/"+p.folder+"/01.webp":"";}
 function placeCard(p){
@@ -176,7 +177,8 @@ function placeCard(p){
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
  const photoStatus=photoCount?'<small class="place-photo-count">'+photoCount+' صورة متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
- return '<a class="vertical-card place-profile-card" href="/places/'+p.id+'/"><div class="card-photo">'+(image?'<img src="'+image+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+p.name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+p.kind+'</small><h3>'+p.name+'</h3><p>'+cleanAddress(p.area)+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ const id=escapePlaceHtml(p.id),name=escapePlaceHtml(p.name),kind=escapePlaceHtml(p.kind),area=escapePlaceHtml(cleanAddress(p.area));
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 function renderPlaceDirectory(){
  if(!placeGrid)return;
@@ -215,6 +217,7 @@ async function initializePlaceViews() {
     const response = await fetch("/api/places", { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
+      for (const place of placeDirectory) place.published = false;
       for (const record of (Array.isArray(data.places) ? data.places : [])) {
         const existing = placeDirectory.find(place => place.id === record.id);
         const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
