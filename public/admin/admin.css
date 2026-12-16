@@ -53,3 +53,6 @@
  .field-wide{grid-column:auto}
  .editor-actions button{flex:1;min-width:0}
 }
+
+/* Keep hidden panels hidden even when a component defines its own display mode. */
+.hidden{display:none!important}
