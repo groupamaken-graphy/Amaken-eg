@@ -15,7 +15,8 @@
     {
       "binding": "DB",
       "database_name": "amaken-admin",
-      "database_id": "117ace4d-5ac7-45a0-b985-4b20e1812f5c"
+      "database_id": "117ace4d-5ac7-45a0-b985-4b20e1812f5c",
+      "preview_database_id": "ed7d2b46-22de-4302-b805-38fe13e85f97"
     }
   ],
   "previews": {}
