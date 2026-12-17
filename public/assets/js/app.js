@@ -1,5 +1,5 @@
 const sessions=[
-{id:"mosheer",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE"},
+{id:"mosheer",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",imageFolder:"moshir-tantawy",photoFiles:["EMP_3383 copy.jpg","EMP_3387 copy.jpg","EMP_3388 copy.jpg","EMP_3389 copy.jpg","EMP_3393 copy.jpg","EMP_3395 copy.jpg","EMP_3418 copy.jpg","EMP_3424 copy.jpg","EMP_3425 copy.jpg","EMP_3426 copy.jpg","EMP_3428 copy.jpg","EMP_3430 copy.jpg","EMP_3444 copy.jpg","EMP_3445-Enhanced-NR copy.jpg","EMP_3451-Enhanced-NR copy.jpg","EMP_3452-Enhanced-NR copy.jpg","EMP_3453 copy.jpg","EMP_3456 copy.jpg","EMP_3457 copy.jpg","EMP_3458 copy.jpg","EMP_3459 copy.jpg","EMP_3470-Enhanced-NR copy 2.jpg","EMP_3473-Enhanced-NR copy 2.jpg","EMP_3477 copy 2.jpg","EMP_3478 copy 2.jpg","EMP_3479 copy 2.jpg","EMP_3481 copy 2.jpg","EMP_3485 copy 2.jpg","EMP_3495 copy 2.jpg","EMP_3496 copy 2.jpg","EMP_3497-Enhanced-NR copy 2.jpg","EMP_3500-Enhanced-NR copy 2.jpg"]},
 {id:"flamingo",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697.",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY LOCATION"},
 {id:"rehana",placeId:"rehana-place",coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة.",map:"https://www.google.com/maps/search/?api=1&query=29.9598171%2C31.1775049",category:"فيلات وحدائق",kind:"VILLA SESSION"},
 {id:"laura",placeId:"laura-place",coordinates:[30.0817658,31.3806253],name:"قاعة لورا",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة.",map:"https://www.google.com/maps/search/?api=1&query=30.0817658%2C31.3806253",category:"قاعات ومعمار",kind:"EVENT VENUE"},
@@ -25,7 +25,7 @@ const mapSearchUrl=record=>{const query=hasVerifiedCoordinates(record)?record.co
 const hasVerifiedSessionMap=s=>Boolean(s.map)&&!/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(String(s.area||""));
 const sessionMapUrl=s=>hasVerifiedSessionMap(s)?s.map:mapSearchUrl({...s,coordinates:null});
 
-const hasLocalGallery=s=>s.id!=="mosheer";
+const hasLocalGallery=s=>s.id==="mosheer"||s.id!=="mosheer";
 const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 const card=(s,vertical=false)=>`<a class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${img(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${s.kind}</small><h3>${s.name}</h3><p>${cleanAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const rail=document.querySelector("#homeSessions");
@@ -169,14 +169,14 @@ const placeDirectory=[
 {id:"madinaty-place",published:true,coordinates:[30.1018607,31.6113755],name:"مدينتي – مدخل 1",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",folder:"madinaty",session:"madinaty",description:"موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة."},
 {id:"maadi-island-place",published:true,coordinates:[29.9657957,31.2393105],name:"جزيرة المعادي",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي",folder:"maadi-island",session:"maadi-island",description:"وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة."},
 {id:"qasr-place",published:true,coordinates:[30.0583698,31.1656417],name:"لوكيشن القصر",kind:"CLASSIC LOCATION",category:"قاعات ومعمار",area:"محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة 3732402",folder:"qasr",session:"qasr",description:"موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة."},
-{id:"mosheer-place",published:true,coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",kind:"ARCHITECTURE",category:"قاعات ومعمار",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510",folder:null,session:null,description:"معلم معماري على محور المشير طنطاوي بمدينة نصر."},
+{id:"mosheer-place",published:true,coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",kind:"ARCHITECTURE",category:"قاعات ومعمار",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510",folder:"moshir-tantawy",session:"mosheer",description:"معلم معماري على محور المشير طنطاوي بمدينة نصر."},
 {id:"laura-place",published:true,coordinates:[30.0817658,31.3806253],name:"قاعة لورا",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",folder:"laura",session:"laura",description:"قاعة تقع بمنطقة شيراتون المطار بالقاهرة."},
 {id:"plaza-place",published:true,coordinates:[30.0520596,31.3270784],name:"بلازا لوكيشن",kind:"URBAN LOCATION",category:"أماكن مفتوحة",area:"داخل حديقة، الحي السابع، ثان مدينة نصر، محافظة القاهرة 11125",folder:"plaza",session:"plaza",description:"موقع تصوير داخل حديقة بالحي السابع في مدينة نصر."},
 {id:"hawa-palace",published:true,coordinates:[30.1447401,31.1594511],name:"قصر حوا – Hawa Palace",kind:"PALACE LOCATION",category:"قاعات ومعمار",area:"قصر حوا، صيدة، مركز أوسيم، محافظة الجيزة 11311",folder:null,session:null,description:"قصر يقع بمنطقة صيدة في مركز أوسيم بمحافظة الجيزة."},
 {id:"salahdin-citadel",published:true,coordinates:[30.0287457,31.2597144],name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين، الأباجية، الخليفة، محافظة القاهرة 4252360",folder:null,session:null,description:"معلم تاريخي بمنطقة الأباجية في حي الخليفة بالقاهرة."},
 {id:"villa-location",published:true,coordinates:[30.0598013,31.0972785],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"أبو رواش، كرداسة، محافظة الجيزة 3645013",folder:"villa",session:"villa",description:"فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة."}
 ];
-const placePhotoCount={flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11};
+const placePhotoCount={"moshir-tantawy":32,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11};
 const placeSearchAliases={
  "el-makan":["المكان","فلامنجو","فلامنجو المكان","فلامنجو لوكيشن المكان","الحرانيه","حرانيه","ابو النمرس","ابوالنمرس","الجيزه","الجيزة"],
  "flamingo-location":["فلامنجو","فلامنجو لوكيشن","flamingo","flamingo location","المظلات","مظلات","شارع سعد سليم","سعد سليم","نادي اسكو","اسكو","شبرا","الساحل","القاهره","القاهرة"],
@@ -195,7 +195,7 @@ const placeSearchAliases={
 };
 const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const isPublishedPlace=p=>p?.published===true;
-function placeCover(p){if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";return p.folder?"/images/sessions/"+p.folder+"/01.webp":"";}
+function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";return p.folder?"/images/sessions/"+p.folder+"/01.webp":"";}
 function placeCard(p){
  const image=placeCover(p);
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
