@@ -34,20 +34,50 @@ document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click"
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 document.querySelector(".menu-toggle")?.addEventListener("click",()=>document.querySelector(".site-header").classList.toggle("menu-open"));
 const placeGrid=document.querySelector("#placesGrid");
+const placeRails=document.querySelector("#placeRails");
 const placePills=document.querySelector("#placePills");
 const searchInput=document.querySelector("#placeSearch");
 const filterButtons=[...document.querySelectorAll("[data-place-filter]")];
+const allPlacesToggle=document.querySelector("#allPlacesToggle");
+const placeCategories=["فيلات وحدائق","قاعات ومعمار","أماكن مفتوحة"];
 let activePlaceFilter="all";
-function renderPlaces(){
- if(!placeGrid)return;
- const q=(searchInput?.value||"").trim().toLocaleLowerCase("ar");
- const visible=sessions.filter(hasLocalGallery).filter(s=>(activePlaceFilter==="all"||s.category===activePlaceFilter)&&(!q||[s.name,s.area,s.category].join(" ").toLocaleLowerCase("ar").includes(q)));
- placeGrid.innerHTML=visible.length?visible.map(s=>card(s,true)).join(""):`<p class="places-empty">لا توجد أماكن تطابق بحثك. جرّب كلمة أخرى.</p>`;
- placeGrid.setAttribute("aria-live","polite");
+let showAllPlaces=false;
+function setActivePlaceFilter(value){
+ activePlaceFilter=value;
+ filterButtons.forEach(b=>{const on=b.dataset.placeFilter===value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
 }
-filterButtons.forEach(b=>b.addEventListener("click",()=>{activePlaceFilter=b.dataset.placeFilter;filterButtons.forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});renderPlaceDirectory();renderPlacePills();renderPlacesMap()}));
-searchInput?.addEventListener("input",()=>{renderPlaceDirectory();renderPlacePills();renderPlacesMap()});
-renderPlaces();
+// Home places section: category rails by default, full results grid while searching or browsing all places.
+function renderPlacesSection(){
+ const searching=Boolean((searchInput?.value||"").trim());
+ const resultsMode=searching||showAllPlaces;
+ if(placeRails)placeRails.hidden=resultsMode;
+ if(placeGrid)placeGrid.hidden=!resultsMode;
+ if(allPlacesToggle){
+  const label=showAllPlaces?"العودة إلى الأقسام ":"عرض كل الأماكن ";
+  if(allPlacesToggle.firstChild&&allPlacesToggle.firstChild.nodeType===3)allPlacesToggle.firstChild.textContent=label;
+  const arrow=allPlacesToggle.querySelector("span");
+  if(arrow)arrow.textContent=showAllPlaces?"→":"←";
+  allPlacesToggle.setAttribute("aria-expanded",String(showAllPlaces));
+ }
+ if(resultsMode)renderPlaceDirectory();else renderPlaceRails();
+}
+filterButtons.forEach(b=>b.addEventListener("click",()=>{setActivePlaceFilter(b.dataset.placeFilter);renderPlacesSection();renderPlacePills();renderPlacesMap()}));
+searchInput?.addEventListener("input",()=>{showAllPlaces=false;renderPlacesSection();renderPlacePills();renderPlacesMap()});
+allPlacesToggle?.addEventListener("click",e=>{
+ e.preventDefault();
+ showAllPlaces=!showAllPlaces;
+ if(showAllPlaces){if(searchInput)searchInput.value="";setActivePlaceFilter("all");}
+ renderPlacesSection();renderPlacePills();renderPlacesMap();
+ if(!showAllPlaces)document.querySelector("#places")?.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.querySelectorAll("[data-footer-category]").forEach(link=>link.addEventListener("click",e=>{
+ e.preventDefault();
+ if(searchInput)searchInput.value="";
+ showAllPlaces=false;
+ setActivePlaceFilter(link.dataset.footerCategory);
+ renderPlacesSection();renderPlacePills();renderPlacesMap();
+ document.querySelector("#places")?.scrollIntoView({behavior:"smooth",block:"start"});
+}));
 let pillDrag=false,pillStartX=0,pillStartLeft=0,pillMoved=false;
 placePills?.addEventListener("pointerdown",e=>{
  if(e.pointerType!=="mouse")return;
@@ -65,9 +95,9 @@ placePills?.addEventListener("click",e=>{
  if(!all)return;
  e.preventDefault();
  if(searchInput)searchInput.value="";
- activePlaceFilter="all";
- filterButtons.forEach(x=>{const on=x.dataset.placeFilter==="all";x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});
- renderPlaceDirectory();renderPlacePills();renderPlacesMap();
+ showAllPlaces=false;
+ setActivePlaceFilter("all");
+ renderPlacesSection();renderPlacePills();renderPlacesMap();
  document.querySelector("#places")?.scrollIntoView({behavior:"smooth",block:"start"});
 },true);
 const path=location.pathname;
@@ -227,6 +257,23 @@ function placeCard(p){
  const id=escapePlaceHtml(p.id),name=escapePlaceHtml(p.name),kind=escapePlaceHtml(p.kind),area=escapePlaceHtml(cleanAddress(p.area));
  return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
+// Home rails: one swipeable rail per category, only places that have a cover photo.
+function railPlaceCard(p){
+ const image=placeCover(p);
+ const id=escapePlaceHtml(p.id),name=escapePlaceHtml(p.name),kind=escapePlaceHtml(p.kind),area=escapePlaceHtml(cleanAddress(p.area));
+ return '<a class="rail-card" href="/places/'+id+'/"><div class="card-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>شاهد المكان</span><span>←</span></div></div></a>';
+}
+function renderPlaceRails(){
+ if(!placeRails)return;
+ const rails=placeCategories.map(category=>{
+  if(activePlaceFilter!=="all"&&activePlaceFilter!==category)return "";
+  const places=placeDirectory.filter(p=>isPublishedPlace(p)&&p.category===category&&Boolean(placeCover(p)));
+  if(!places.length)return "";
+  return '<div class="place-rail-block"><div class="rail-head"><h3>'+escapePlaceHtml(category)+'</h3><span class="rail-count">'+places.length+' أماكن</span></div><div class="place-rail" aria-label="'+escapePlaceHtml(category)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
+ }).join("");
+ placeRails.innerHTML=rails||'<p class="places-empty">لا توجد أماكن متاحة في هذا القسم الآن.</p>';
+ placeRails.setAttribute("aria-live","polite");
+}
 function renderPlaceDirectory(){
  if(!placeGrid)return;
  const q=searchInput?.value||"";
@@ -309,7 +356,7 @@ async function initializePlaceViews() {
   } catch {
     // Keep the existing static directory available if the public API is temporarily unavailable.
   }
-  renderPlaceDirectory();
+  renderPlacesSection();
   renderPlacePills();
   renderPlacesMap();
   const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
@@ -338,4 +385,5 @@ if(placeMatch){
 }
 }
 
+renderPlacesSection();
 initializePlaceViews();
