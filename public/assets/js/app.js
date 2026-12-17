@@ -34,6 +34,7 @@ document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click"
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 document.querySelector(".menu-toggle")?.addEventListener("click",()=>document.querySelector(".site-header").classList.toggle("menu-open"));
 const placeGrid=document.querySelector("#placesGrid");
+const placePills=document.querySelector("#placePills");
 const searchInput=document.querySelector("#placeSearch");
 const filterButtons=[...document.querySelectorAll("[data-place-filter]")];
 let activePlaceFilter="all";
@@ -44,9 +45,31 @@ function renderPlaces(){
  placeGrid.innerHTML=visible.length?visible.map(s=>card(s,true)).join(""):`<p class="places-empty">لا توجد أماكن تطابق بحثك. جرّب كلمة أخرى.</p>`;
  placeGrid.setAttribute("aria-live","polite");
 }
-filterButtons.forEach(b=>b.addEventListener("click",()=>{activePlaceFilter=b.dataset.placeFilter;filterButtons.forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});renderPlaceDirectory();renderPlacesMap()}));
-searchInput?.addEventListener("input",()=>{renderPlaceDirectory();renderPlacesMap()});
+filterButtons.forEach(b=>b.addEventListener("click",()=>{activePlaceFilter=b.dataset.placeFilter;filterButtons.forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});renderPlaceDirectory();renderPlacePills();renderPlacesMap()}));
+searchInput?.addEventListener("input",()=>{renderPlaceDirectory();renderPlacePills();renderPlacesMap()});
 renderPlaces();
+let pillDrag=false,pillStartX=0,pillStartLeft=0,pillMoved=false;
+placePills?.addEventListener("pointerdown",e=>{
+ if(e.pointerType!=="mouse")return;
+ pillDrag=true;pillMoved=false;pillStartX=e.clientX;pillStartLeft=placePills.scrollLeft;placePills.classList.add("dragging");
+});
+window.addEventListener("pointermove",e=>{
+ if(!pillDrag)return;
+ if(Math.abs(e.clientX-pillStartX)>6)pillMoved=true;
+ placePills.scrollLeft=pillStartLeft-(e.clientX-pillStartX);
+});
+window.addEventListener("pointerup",()=>{if(!pillDrag)return;pillDrag=false;placePills.classList.remove("dragging")});
+placePills?.addEventListener("click",e=>{
+ if(pillMoved){e.preventDefault();pillMoved=false;return;}
+ const all=e.target.closest("[data-place-pill='all']");
+ if(!all)return;
+ e.preventDefault();
+ if(searchInput)searchInput.value="";
+ activePlaceFilter="all";
+ filterButtons.forEach(x=>{const on=x.dataset.placeFilter==="all";x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});
+ renderPlaceDirectory();renderPlacePills();renderPlacesMap();
+ document.querySelector("#places")?.scrollIntoView({behavior:"smooth",block:"start"});
+},true);
 const path=location.pathname;
 if(path==="/photographers/mahmoud-adel/"||path==="/photographers/mahmoud-adel"){const items=sessions.filter(s=>s.photographer==="محمود عادل");document.title="محمود عادل | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 02</p><h1>محمود عادل</h1><p>مصور جلسات تصوير في أماكن متنوعة. استكشف الأعمال واحجز موعدك مباشرة.</p><a class="photographer-phone" href="tel:01060177884">للتواصل: 01060177884</a></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">عدد الجلسات: ${items.length}</span></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div></section>`;}
 if(path===base+"/"||path===base){document.title="إبراهيم مطر | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 01</p><h1>إبراهيم مطر</h1><p>جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">${sessions.filter(s=>hasLocalGallery(s)&&s.photographer!=="محمود عادل").length} أماكن</span></div><div class="vertical-list">${sessions.filter(s=>hasLocalGallery(s)&&s.photographer!=="محمود عادل").map(s=>card(s,true)).join("")}</div></section>`;}
@@ -220,6 +243,16 @@ function renderPlaceDirectory(){
  placeGrid.setAttribute("aria-live","polite");
 }
 let placesMap=null,placesMarkers=null;
+function visiblePlacesForChooser(){
+ const q=searchInput?.value||"";
+ return placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+}
+function renderPlacePills(){
+ if(!placePills)return;
+ const visible=visiblePlacesForChooser();
+ placePills.innerHTML='<button class="place-filter active" type="button" data-place-pill="all" aria-pressed="true">كل الأماكن</button>'
+  +visible.map(p=>'<a class="place-filter" href="/places/'+encodeURIComponent(p.id)+'/">'+escapePlaceHtml(p.name)+'</a>').join("");
+}
 function renderPlacesMap(){
  const el=document.getElementById("placesMap");
  if(!el||!window.L)return;
@@ -277,6 +310,7 @@ async function initializePlaceViews() {
     // Keep the existing static directory available if the public API is temporarily unavailable.
   }
   renderPlaceDirectory();
+  renderPlacePills();
   renderPlacesMap();
   const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
 if(placeMatch){
