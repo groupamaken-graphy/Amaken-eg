@@ -218,3 +218,5 @@ body.lightbox-open{overflow:hidden}
  .place-detail-copy>p:not(.eyebrow){font-size:13px}
  .place-hero-status{font-size:10px}
 }
+
+.photographer-phone{display:inline-flex;margin-top:18px;color:inherit;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}#mahmoud .vertical-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}#mahmoud .vertical-card .card-photo{aspect-ratio:16/10}@media(max-width:680px){#mahmoud .vertical-list{grid-template-columns:1fr}}
