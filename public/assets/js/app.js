@@ -60,11 +60,12 @@ const clientNameInput=document.querySelector("#clientName");
 const now=new Date();
 const localToday=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
 eventDateInput.min=localToday;
-function closeBooking(){
+function closeBooking(event){
+ if(event){event.preventDefault();event.stopPropagation();}
  modal.classList.remove("open");
  modal.hidden=true;
  modal.setAttribute("aria-hidden","true");
- bookNow.focus();
+ bookNow.focus({preventScroll:true});
 }
 bookNow.addEventListener("click",()=>{
  modal.hidden=false;
@@ -72,10 +73,10 @@ bookNow.addEventListener("click",()=>{
  modal.classList.add("open");
  clientNameInput.focus();
 });
-modal.querySelector(".close-modal").addEventListener("click",closeBooking);
-modal.addEventListener("click",e=>{if(e.target===modal)closeBooking()});
+modal.querySelector(".close-modal").addEventListener("click",e=>closeBooking(e));
+modal.addEventListener("click",e=>{if(e.target===modal)closeBooking(e)});
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&modal.classList.contains("open"))closeBooking();
+ if(e.key==="Escape"&&modal.classList.contains("open"))closeBooking(e);
 });
 const lightbox=document.querySelector("#photoLightbox");
 const lightboxImage=lightbox.querySelector(".lightbox-image");
