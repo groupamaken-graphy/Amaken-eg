@@ -74,7 +74,20 @@ bookNow.addEventListener("click",()=>{
  clientNameInput.focus();
 });
 modal.querySelector(".close-modal").addEventListener("click",e=>closeBooking(e));
-modal.addEventListener("click",e=>{if(e.target===modal)closeBooking(e)});
+// Only dismiss the modal when the gesture starts on the backdrop itself.
+// Native Android date/time pickers can retarget their closing click to the backdrop.
+let backdropPointerStarted=false;
+modal.addEventListener("pointerdown",e=>{backdropPointerStarted=e.target===modal;},true);
+modal.addEventListener("click",e=>{
+ const dismiss=e.target===modal&&backdropPointerStarted;
+ backdropPointerStarted=false;
+ if(dismiss)closeBooking(e);
+});
+bookingForm.addEventListener("click",e=>e.stopPropagation());
+[eventDateInput,bookingForm.querySelector("#eventTime")].forEach(input=>{
+ input.addEventListener("pointerdown",()=>{backdropPointerStarted=false;},true);
+ input.addEventListener("click",e=>e.stopPropagation());
+});
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&modal.classList.contains("open"))closeBooking(e);
 });
