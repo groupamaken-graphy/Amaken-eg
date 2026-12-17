@@ -1,0 +1,16 @@
+﻿label,original_path,original_sha256,dimensions,original_bytes,quality,webp_path,webp_bytes,saving_percent
+Flamingo gallery,public/images/locations/flamingo/3.JPG,790d8a46bdff32e85d2bdc7ec85e9606162727b48ef6e6981c9ddb213b8b573c,1365x2048,590119,85,review/webp-quality-test/3-q85.webp,384638,34.82
+Flamingo gallery,public/images/locations/flamingo/3.JPG,790d8a46bdff32e85d2bdc7ec85e9606162727b48ef6e6981c9ddb213b8b573c,1365x2048,590119,88,review/webp-quality-test/3-q88.webp,436478,26.04
+Flamingo gallery,public/images/locations/flamingo/3.JPG,790d8a46bdff32e85d2bdc7ec85e9606162727b48ef6e6981c9ddb213b8b573c,1365x2048,590119,90,review/webp-quality-test/3-q90.webp,500316,15.22
+Moshir Tantawy session,public/images/sessions/moshir-tantawy/EMP_3383 copy.jpg,147ca344a080f6aad86524014b45e0b23b48f38c5638cc05ba4e95007f0da514,1367x2048,2075864,85,review/webp-quality-test/EMP_3383 copy-q85.webp,313280,84.91
+Moshir Tantawy session,public/images/sessions/moshir-tantawy/EMP_3383 copy.jpg,147ca344a080f6aad86524014b45e0b23b48f38c5638cc05ba4e95007f0da514,1367x2048,2075864,88,review/webp-quality-test/EMP_3383 copy-q88.webp,384566,81.47
+Moshir Tantawy session,public/images/sessions/moshir-tantawy/EMP_3383 copy.jpg,147ca344a080f6aad86524014b45e0b23b48f38c5638cc05ba4e95007f0da514,1367x2048,2075864,90,review/webp-quality-test/EMP_3383 copy-q90.webp,453464,78.16
+Loaloa Hotel session,public/images/sessions/loaloa-hotel/IMG_0294.JPG,5adc6adaa373fc3060b6765fcb2e8ae5dd28ff2c5789b61002db64dd38f9ac8f,2048x1365,240186,85,review/webp-quality-test/IMG_0294-q85.webp,122650,48.94
+Loaloa Hotel session,public/images/sessions/loaloa-hotel/IMG_0294.JPG,5adc6adaa373fc3060b6765fcb2e8ae5dd28ff2c5789b61002db64dd38f9ac8f,2048x1365,240186,88,review/webp-quality-test/IMG_0294-q88.webp,145916,39.25
+Loaloa Hotel session,public/images/sessions/loaloa-hotel/IMG_0294.JPG,5adc6adaa373fc3060b6765fcb2e8ae5dd28ff2c5789b61002db64dd38f9ac8f,2048x1365,240186,90,review/webp-quality-test/IMG_0294-q90.webp,166828,30.54
+Al-Azhar Park session,public/images/sessions/al-azhar-park/IMG-20220511-WA0019.jpg,5fee1f530b78a95bb424d7818e201b5edc0eeaea5fd9bdee1b7f35629cd66237,1600x1066,177692,85,review/webp-quality-test/IMG-20220511-WA0019-q85.webp,156914,11.69
+Al-Azhar Park session,public/images/sessions/al-azhar-park/IMG-20220511-WA0019.jpg,5fee1f530b78a95bb424d7818e201b5edc0eeaea5fd9bdee1b7f35629cd66237,1600x1066,177692,88,review/webp-quality-test/IMG-20220511-WA0019-q88.webp,184540,-3.85
+Al-Azhar Park session,public/images/sessions/al-azhar-park/IMG-20220511-WA0019.jpg,5fee1f530b78a95bb424d7818e201b5edc0eeaea5fd9bdee1b7f35629cd66237,1600x1066,177692,90,review/webp-quality-test/IMG-20220511-WA0019-q90.webp,202730,-14.09
+Wide Hero candidate,public/images/locations/flamingo/2.JPG,bdaa4b64f2983184693a4e8f625091c33deab3e5eb4c51ea375e7af48087223a,2048x1365,685855,85,review/webp-quality-test/2-q85.webp,457506,33.29
+Wide Hero candidate,public/images/locations/flamingo/2.JPG,bdaa4b64f2983184693a4e8f625091c33deab3e5eb4c51ea375e7af48087223a,2048x1365,685855,88,review/webp-quality-test/2-q88.webp,529530,22.79
+Wide Hero candidate,public/images/locations/flamingo/2.JPG,bdaa4b64f2983184693a4e8f625091c33deab3e5eb4c51ea375e7af48087223a,2048x1365,685855,90,review/webp-quality-test/2-q90.webp,581486,15.22

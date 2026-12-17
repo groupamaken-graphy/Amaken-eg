@@ -1,0 +1,71 @@
+name: Mahmoud Adel pages validation
+
+on:
+  push:
+    branches:
+      - mahmoud-adel-pages
+    paths:
+      - "public/assets/js/app.js"
+      - "public/index.html"
+      - "public/images/sessions/loaloa-hotel/**"
+      - "public/images/sessions/al-azhar-park/**"
+      - ".github/workflows/mahmoud-pages-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check public/assets/js/app.js
+      - name: Validate Mahmoud Adel pages, booking data, and gallery files
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          app = Path("public/assets/js/app.js").read_text(encoding="utf-8")
+          html = Path("public/index.html").read_text(encoding="utf-8")
+
+          checks = {
+              "Mahmoud photographer route": '"/photographers/mahmoud-adel/"' in app or 'path==="/photographers/mahmoud-adel/"' in app,
+              "Loaloa session record": 'id:"loaloa-hotel"' in app,
+              "Al-Azhar session record": 'id:"al-azhar-park"' in app,
+              "Photographer identity": 'photographer:"محمود عادل"' in app,
+              "WhatsApp number": 'phone:"201060177884"' in app,
+              "Booking button exact label": "حجز موعد 📅" in app,
+              "Booking name/date/time fields": all(x in app for x in ['name="name"', 'name="date"', 'name="time"']),
+              "Dynamic photographer title": 's.photographer||"إبراهيم مطر"' in app,
+              "Mahmoud homepage section": 'id="mahmoud"' in html,
+              "Mahmoud homepage session links": all(x in html for x in ["/sessions/loaloa-hotel/", "/sessions/al-azhar-park/"]),
+              "Loaloa place address and map": "12 كورنيش النيل، معادي الخبيري الشرقية" in app and "29.9506863%2C31.2619926" in app,
+              "Al-Azhar place address and map": "10 صلاح سالم، الدرب الأحمر" in app and "30.0414258%2C31.2655811" in app,
+          }
+          for label, ok in checks.items():
+              print(("PASS" if ok else "FAIL") + " - " + label)
+          if not all(checks.values()):
+              raise SystemExit("One or more content checks failed.")
+
+          def manifest(folder, expected):
+              pattern = re.compile(r'id:"' + re.escape(folder) + r'".*?photoFiles:\[(.*?)\]', re.S)
+              match = pattern.search(app)
+              if not match:
+                  raise SystemExit(f"FAIL - {folder} manifest missing")
+              names = re.findall(r'"([^"]+)"', match.group(1))
+              if len(names) != expected:
+                  raise SystemExit(f"FAIL - {folder}: expected {expected} images, found {len(names)}")
+              missing = [name for name in names if not (Path("public/images/sessions") / folder / name).is_file()]
+              if missing:
+                  raise SystemExit(f"FAIL - {folder}: missing files: {missing}")
+              print(f"PASS - {folder} manifest: {len(names)} files exist")
+
+          manifest("loaloa-hotel", 7)
+          manifest("al-azhar-park", 11)
+          print("All static checks passed.")
+          PY
