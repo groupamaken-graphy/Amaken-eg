@@ -25,7 +25,7 @@ const mapSearchUrl=record=>{const query=hasVerifiedCoordinates(record)?record.co
 const hasVerifiedSessionMap=s=>Boolean(s.map)&&!/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(String(s.area||""));
 const sessionMapUrl=s=>hasVerifiedSessionMap(s)?s.map:mapSearchUrl({...s,coordinates:null});
 
-const hasLocalGallery=s=>s.id==="mosheer"||s.id!=="mosheer";
+const hasLocalGallery=s=>true;
 const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 const card=(s,vertical=false)=>`<a class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${img(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${s.kind}</small><h3>${s.name}</h3><p>${cleanAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const rail=document.querySelector("#homeSessions");
