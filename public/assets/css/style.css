@@ -314,18 +314,6 @@ body{line-height:1.9}
 .rail-card .card-meta p{font-size:11px;line-height:1.75;color:var(--muted);margin:0}
 .rail-card .card-open{margin-top:11px;padding-top:10px;border-top:1px solid #eee8de;font-size:10.5px;color:#96713e}
 
-/* Footer: link columns, copyright line kept */
-footer{display:block;min-height:0;padding:0;background:#fff;border-top:1px solid var(--line)}
-.footer-inner{width:min(1180px,88%);margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:44px;padding:46px 0 30px}
-.footer-brand{display:flex;flex-direction:column;gap:14px;max-width:300px}
-.footer-brand p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
-.footer-cols{display:flex;flex:1 1 460px;flex-wrap:wrap;justify-content:space-between;gap:30px}
-.footer-col{display:flex;flex-direction:column;min-width:150px}
-.footer-col h2{font-size:12px;font-weight:700;color:#292820;margin:0 0 2px;letter-spacing:normal;line-height:1.9}
-.footer-col a{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:12.5px;white-space:nowrap}
-.footer-num{color:#a7834d;font:11px "DM Sans",sans-serif;letter-spacing:.5px;margin-right:9px}
-.footer-col a:hover{color:#96713e}
-.footer-copy{display:block;width:min(1180px,88%);margin:0 auto;padding:16px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.9}
 
 /* 44px tap targets */
 .place-filter{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 17px}
@@ -354,11 +342,26 @@ footer a{min-height:44px}
  .place-rail{gap:13px}
  .rail-card{flex:1 0 200px}
  .rail-card .card-photo{height:165px;min-height:165px}
- .footer-inner{flex-direction:column;gap:24px;padding:34px 0 18px}
- .footer-cols{flex-direction:column;gap:0;width:100%}
- .footer-col a{white-space:normal}
- .footer-col{width:100%;border-top:1px solid #f1ece3;padding-top:6px}
- .footer-col h2{margin:10px 0 0}
- .footer-copy{padding:14px 0 26px}
  .menu-toggle{display:grid;place-items:center;min-width:44px;min-height:44px}
+}
+
+/* ------------------------------------------------------------------
+   Home 2026-12-18 (v3): places-only home
+   Sessions and photographer blocks removed, the place section now
+   follows the map, its category buttons sit in one swipeable rail,
+   and the footer is back to its pre-v2 single-row form.
+   ------------------------------------------------------------------ */
+
+/* Place section follows the map directly */
+.place-chooser + .places-section{padding-top:54px}
+
+/* Category buttons: one swipeable rail instead of wrapped rows */
+.places-toolbar{flex-direction:column;align-items:stretch;gap:12px;margin:26px 0 26px}
+.places-toolbar .place-filters{display:flex;flex-wrap:nowrap;gap:9px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 6px}
+.places-toolbar .place-filters::-webkit-scrollbar{display:none}
+.places-toolbar .place-filters .place-filter{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+.places-toolbar .all-places-toggle{align-self:flex-start}
+@media(max-width:720px){
+ .place-chooser + .places-section{padding-top:40px}
+ .places-toolbar{gap:10px;margin:20px 0 22px}
 }
