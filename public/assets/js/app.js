@@ -224,7 +224,7 @@ async function initializePlaceViews() {
     const response = await fetch("/api/places", { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
-      for (const place of placeDirectory) place.published = false;
+      for (const place of placeDirectory) if (!["loaloa-hotel-place","al-azhar-park-place"].includes(place.id)) place.published = false;
       for (const record of (Array.isArray(data.places) ? data.places : [])) {
         const existing = placeDirectory.find(place => place.id === record.id);
         const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
