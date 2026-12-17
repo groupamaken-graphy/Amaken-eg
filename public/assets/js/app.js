@@ -29,7 +29,7 @@ const hasLocalGallery=s=>s.id!=="mosheer"||Boolean(s.photoFiles?.length);
 const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 const card=(s,vertical=false)=>`<a class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${img(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${s.kind}</small><h3>${s.name}</h3><p>${cleanAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const rail=document.querySelector("#homeSessions");
-if(rail)rail.innerHTML=sessions.filter(s=>hasLocalGallery(s)&&s.photographer!=="محمود عادل").map(s=>card(s)).join("");
+if(rail)rail.innerHTML=sessions.filter(hasLocalGallery).map(s=>card(s)).join("");
 document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>rail?.scrollBy({left:(b.dataset.scroll==="next"?1:-1)*310,behavior:"smooth"})));
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 document.querySelector(".menu-toggle")?.addEventListener("click",()=>document.querySelector(".site-header").classList.toggle("menu-open"));
