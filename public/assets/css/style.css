@@ -539,3 +539,4 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 @media(max-width:720px){
  .sticky-book{background:#f7f5f0;color:#131110;border:1px solid #b08a4a;box-shadow:0 6px 18px rgba(19,17,14,.14);letter-spacing:.02em;font-weight:600}
 }
+.session-photographer-label{cursor:default}
