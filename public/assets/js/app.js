@@ -13,8 +13,8 @@ const sessions=[
 {id:"loaloa-hotel",placeId:"loaloa-hotel-place",coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",map:"https://www.google.com/maps/search/?api=1&query=29.9506863%2C31.2619926",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",imageFolder:"loaloa-hotel",photoFiles:["IMG_0294.webp","IMG_0295.webp","IMG_0296.webp","IMG_0297.webp","IMG_0298.webp","IMG_0300.webp","IMG_0301.webp"]},
 {id:"al-azhar-park",placeId:"al-azhar-park-place",coordinates:[30.0414258,31.2655811],name:"حديقة الأزهر",area:"10 صلاح سالم، الدرب الأحمر، محافظة القاهرة 4294010",map:"https://www.google.com/maps/search/?api=1&query=30.0414258%2C31.2655811",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",imageFolder:"al-azhar-park",photoFiles:["7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp","IMG-20220511-WA0019.webp","IMG-20220511-WA0020.webp","IMG-20220511-WA0021.jpg","IMG-20220511-WA0022.webp","IMG-20220511-WA0023.jpg","IMG-20220511-WA0024.jpg","IMG-20220511-WA0025.jpg","IMG-20220511-WA0026.jpg","IMG-20220511-WA0027.webp","IMG-20220511-WA0028.jpg"]}
 ,
-// DRAFT — هابينيس: place name spelling, area, coordinates, category and kind still need the owner's confirmation.
-{id:"happiness",placeId:"happiness-place",coordinates:null,name:"هابينيس",area:"قيد التأكيد",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",imageFolder:"happiness",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp"]}
+// هابينيس حلوان — coordinates are third-party and approximate (club grounds), so the map link is a location hint, not a precise pin.
+{id:"happiness",placeId:"happiness-place",coordinates:[29.84944,31.29417],name:"هابينيس حلوان",area:"نادي الإنتاج الحربي، كورنيش النيل، حلوان، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.84944%2C31.29417",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",imageFolder:"happiness",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp"]}
 ];
 const base="/photographers/ibrahim-matar";
 const heroFiles={rehana:"11.webp",wazir:"01.webp",flamingo:"01.webp"};
@@ -237,8 +237,8 @@ bookingForm.addEventListener("submit",e=>{
 const placeDirectory=[
 {id:"loaloa-hotel-place",published:true,coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",kind:"HOTEL LOCATION",category:"أماكن مفتوحة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",folder:"loaloa-hotel",session:"loaloa-hotel",description:"مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل."},
 {id:"al-azhar-park-place",published:true,coordinates:[30.0414258,31.2655811],name:"حديقة الأزهر",kind:"PARK LOCATION",category:"أماكن مفتوحة",area:"10 صلاح سالم، الدرب الأحمر، محافظة القاهرة 4294010",folder:"al-azhar-park",session:"al-azhar-park",description:"حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل."},
-// DRAFT — هابينيس place record: unpublished until the address, coordinates and category are confirmed.
-{id:"happiness-place",published:false,coordinates:null,name:"هابينيس",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"قيد التأكيد",folder:"happiness",session:"happiness",description:"سجل مكان محفوظ ضمن بيانات المنصة."},
+// هابينيس حلوان place record. Published through the same static exemption the two live places use, since there is no D1 row for it.
+{id:"happiness-place",published:true,coordinates:[29.84944,31.29417],name:"هابينيس حلوان",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"نادي الإنتاج الحربي، كورنيش النيل، حلوان، القاهرة",folder:"happiness",session:"happiness",description:"موقع تصوير داخل نادي الإنتاج الحربي على كورنيش النيل بحلوان، بجوار متحف ركن فاروق. الصور المعروضة من جلسة المصور محمود عادل."},
 {id:"el-makan",published:true,coordinates:[29.957548,31.1786054],name:"فلامنجو المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع فلامنجو المكان للتصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
 {id:"porto-session",published:false,coordinates:[29.980815,31.231438],name:"Porto Session",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"القاهرة · العنوان التفصيلي قيد التأكيد",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
 {id:"golf-session",published:false,coordinates:null,name:"Golf Session – جولف سيشن",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"حديقة الجولف، بجوار كلية البنات، مدينة نصر، القاهرة",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
@@ -256,7 +256,7 @@ const placeDirectory=[
 {id:"salahdin-citadel",published:true,coordinates:[30.0287457,31.2597144],name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين، الأباجية، الخليفة، محافظة القاهرة 4252360",folder:null,session:null,description:"معلم تاريخي بمنطقة الأباجية في حي الخليفة بالقاهرة."},
 {id:"villa-location",published:true,coordinates:[30.0598013,31.0972785],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"أبو رواش، كرداسة، محافظة الجيزة 3645013",folder:"villa",session:"villa",description:"فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة."}
 ];
-const placePhotoCount={"moshir-tantawy":32,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11};
+const placePhotoCount={"moshir-tantawy":32,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11,happiness:6};
 const placeSearchAliases={
  "el-makan":["المكان","فلامنجو","فلامنجو المكان","فلامنجو لوكيشن المكان","الحرانيه","حرانيه","ابو النمرس","ابوالنمرس","الجيزه","الجيزة"],
  "flamingo-location":["فلامنجو","فلامنجو لوكيشن","flamingo","flamingo location","المظلات","مظلات","شارع سعد سليم","سعد سليم","نادي اسكو","اسكو","شبرا","الساحل","القاهره","القاهرة"],
@@ -348,7 +348,7 @@ async function initializePlaceViews() {
     const response = await fetch("/api/places", { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
-      for (const place of placeDirectory) if (!["loaloa-hotel-place","al-azhar-park-place"].includes(place.id)) place.published = false;
+      for (const place of placeDirectory) if (!["loaloa-hotel-place","al-azhar-park-place","happiness-place"].includes(place.id)) place.published = false;
       for (const record of (Array.isArray(data.places) ? data.places : [])) {
         const existing = placeDirectory.find(place => place.id === record.id);
         const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
