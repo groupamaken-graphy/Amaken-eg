@@ -534,3 +534,5 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
  .sticky-book{display:block;position:fixed;bottom:14px;left:14px;right:14px;z-index:30;background:#131110;color:#f7f5f0;border:0;padding:15px 18px;font-size:16px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.28);cursor:pointer}
  body:has(#bookingModal.open) .sticky-book{display:none}
 }
+.place-plain-head .place-hero-status{background:rgba(19,17,14,.06);color:#3b352d;border-color:rgba(19,17,14,.22)}
+.place-plain-head .place-hero-status.pending{background:rgba(176,138,74,.12);color:#7a5a22;border-color:rgba(176,138,74,.35)}
