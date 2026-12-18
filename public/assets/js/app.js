@@ -36,7 +36,9 @@ const sessionMapUrl=s=>hasVerifiedSessionMap(s)?s.map:mapSearchUrl({...s,coordin
 
 const hasLocalGallery=s=>s.id!=="mosheer"||Boolean(s.photoFiles?.length);
 const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
-const card=(s,vertical=false)=>`<a class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${img(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${s.kind}</small><h3>${s.name}</h3><p>${cleanAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
+const sessionCardFiles={"porto":"04.webp"};
+const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFolder(s)]||s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
+const card=(s,vertical=false)=>`<a class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${s.kind}</small><h3>${s.name}</h3><p>${cleanAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const rail=document.querySelector("#homeSessions");
 // Home sessions rail: Ibrahim Matar's sessions only. Mahmoud Adel has his own block below.
 const sessionPhotographer=s=>s.photographer||"إبراهيم مطر";
@@ -137,48 +139,9 @@ if(path==="/photographers/"||path==="/photographers"){
  document.querySelectorAll("[data-rail-scroll]").forEach(b=>{const target=document.getElementById(b.dataset.railScroll);b.addEventListener("click",()=>{if(!target)return;const step=Math.round(target.clientWidth*0.8);target.scrollBy({left:(b.dataset.railDir==="next"?-1:1)*step,behavior:"smooth"});});});
 }
 const portoTeamPath="/photographers/porto-session/";
-if(path===portoTeamPath||path===portoTeamPath.slice(0,-1)){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="فريق بورتو سيشن");document.title="فريق بورتو سيشن | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 03</p><h1>فريق بورتو سيشن</h1><p>فريق التصوير الخاص بمكان بورتو سيشن على كورنيش النيل في المعادي. الجلسات تُنفَّذ داخل المكان بمصور من الفريق، والحجز مباشرة على واتساب المكان.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">عدد الجلسات: ${items.length}</span></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div><p class="section-description">حجز الجلسات على واتساب المكان: <a class="text-link" href="https://wa.me/201060294444" target="_blank" rel="noopener">01060294444</a></p></section>`;}
+if(path===portoTeamPath||path===portoTeamPath.slice(0,-1)){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="فريق بورتو سيشن");document.title="فريق بورتو سيشن | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 03</p><h1>فريق بورتو سيشن</h1><p>فريق التصوير الخاص بمكان بورتو سيشن على كورنيش النيل في المعادي. الجلسات تُنفَّذ داخل المكان بمصور من الفريق، والحجز مباشرة على واتساب المكان.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">عدد الجلسات: ${items.length}</span></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div><div class="package-cta"><button type="button" class="primary-link" data-book-place="porto-session">حجز موعد <span>←</span></button></div></section>`;}
 const match=path.match(/^\/sessions\/([^/]+)\/?$/);
-if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){document.title="الجلسة غير متاحة | Amaken";document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذه الجلسة غير متاحة حاليًا</h1><p class="place-description">هذه الجلسة غير منشورة حاليًا. يمكنك تصفح بقية الجلسات من صفحة المصور أو من قسم الأماكن.</p><p><a class="text-link" href="#places">تصفح أماكن التصوير <span>←</span></a></p></section>';}else if(s){document.title=s.name+" | "+(s.photographer||"إبراهيم مطر")+" — Amaken";const availablePhotos=s.photoFiles||({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id]?Array.from({length:({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id])},(_,i)=>String(i+1).padStart(2,"0")+".webp"):["cover.webp"]);const photoCount=availablePhotos.length;const folder=imageFolder(s);document.querySelector("main").innerHTML=`<section class="detail-hero" style="--session-hero:url('${img(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · PHOTOGRAPHY SESSION</p><h1>${s.name}</h1><p>${cleanAddress(s.area)}</p></section><section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><div class="lightbox-count" aria-live="polite"></div><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور — "+photoCount+" صورة.":"سيتم إضافة صور هذه الجلسة قريبًا."}</p><section class="detail-actions"><button class="primary-link" id="bookNow">حجز موعد 📅</button><a class="map-link" href="${sessionMapUrl(s)}" target="_blank" rel="noopener">${hasVerifiedSessionMap(s)?"عرض الموقع على الخريطة ↗":"البحث عن المكان في خرائط Google ↗"}</a>${s.placeId?`<a class="map-link" href="/places/${s.placeId}/">العودة إلى صفحة المكان</a>`:""}<a class="map-link" href="${photographerPageFor(s.photographer)}">العودة إلى صفحة المصور</a>${s.phone?`<a class="map-link" href="https://wa.me/${s.phone}" target="_blank" rel="noopener">الحجز على واتساب: ${s.phoneDisplay||s.phone}</a>`:""}</section><div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><button class="primary-link" type="submit">تأكيد الحجز عبر واتساب ↗</button></form></div>`;
-const modal=document.querySelector("#bookingModal");
-const bookNow=document.querySelector("#bookNow");
-const bookingForm=document.querySelector("#bookingForm");
-const eventDateInput=document.querySelector("#eventDate");
-const clientNameInput=document.querySelector("#clientName");
-const now=new Date();
-const localToday=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-eventDateInput.min=localToday;
-function closeBooking(event){
- if(event){event.preventDefault();event.stopPropagation();}
- modal.classList.remove("open");
- modal.hidden=true;
- modal.setAttribute("aria-hidden","true");
- bookNow.focus({preventScroll:true});
-}
-bookNow.addEventListener("click",()=>{
- modal.hidden=false;
- modal.setAttribute("aria-hidden","false");
- modal.classList.add("open");
- clientNameInput.focus();
-});
-modal.querySelector(".close-modal").addEventListener("click",e=>closeBooking(e));
-// Only dismiss the modal when the gesture starts on the backdrop itself.
-// Native Android date/time pickers can retarget their closing click to the backdrop.
-let backdropPointerStarted=false;
-modal.addEventListener("pointerdown",e=>{backdropPointerStarted=e.target===modal;},true);
-modal.addEventListener("click",e=>{
- const dismiss=e.target===modal&&backdropPointerStarted;
- backdropPointerStarted=false;
- if(dismiss)closeBooking(e);
-});
-bookingForm.addEventListener("click",e=>e.stopPropagation());
-[eventDateInput,bookingForm.querySelector("#eventTime")].forEach(input=>{
- input.addEventListener("pointerdown",()=>{backdropPointerStarted=false;},true);
- input.addEventListener("click",e=>e.stopPropagation());
-});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&modal.classList.contains("open"))closeBooking(e);
-});
+if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){document.title="الجلسة غير متاحة | Amaken";document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذه الجلسة غير متاحة حاليًا</h1><p class="place-description">هذه الجلسة غير منشورة حاليًا. يمكنك تصفح بقية الجلسات من صفحة المصور أو من قسم الأماكن.</p><p><a class="text-link" href="#places">تصفح أماكن التصوير <span>←</span></a></p></section>';}else if(s){document.title=s.name+" | "+(s.photographer||"إبراهيم مطر")+" — Amaken";const availablePhotos=s.photoFiles||({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id]?Array.from({length:({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id])},(_,i)=>String(i+1).padStart(2,"0")+".webp"):["cover.webp"]);const photoCount=availablePhotos.length;const folder=imageFolder(s);document.querySelector("main").innerHTML=`<section class="detail-hero" style="--session-hero:url('${img(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · PHOTOGRAPHY SESSION</p><h1>${s.name}</h1><p>${cleanAddress(s.area)}</p></section><section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><div class="lightbox-count" aria-live="polite"></div><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور — "+photoCount+" صورة.":"سيتم إضافة صور هذه الجلسة قريبًا."}</p><section class="detail-actions"><button class="primary-link" id="bookNow" data-book-session="${s.id}">حجز موعد</button><a class="map-link" href="${sessionMapUrl(s)}" target="_blank" rel="noopener">${hasVerifiedSessionMap(s)?"عرض الموقع على الخريطة ↗":"البحث عن المكان في خرائط Google ↗"}</a>${s.placeId?`<a class="map-link" href="/places/${s.placeId}/">العودة إلى صفحة المكان</a>`:""}<a class="map-link" href="${photographerPageFor(s.photographer)}">العودة إلى صفحة المصور</a>${s.phone&&s.placeId!=="porto-session"?`<a class="map-link" href="https://wa.me/${s.phone}" target="_blank" rel="noopener">الحجز على واتساب: ${s.phoneDisplay||s.phone}</a>`:""}</section>`;
 const lightbox=document.querySelector("#photoLightbox");
 const lightboxImage=lightbox.querySelector(".lightbox-image");
 const lightboxCount=lightbox.querySelector(".lightbox-count");
@@ -234,13 +197,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowLeft")showPhoto(photoIndex+1);
  if(e.key==="ArrowRight")showPhoto(photoIndex-1);
 });
-bookingForm.addEventListener("submit",e=>{
- e.preventDefault();
- if(!bookingForm.reportValidity())return;
- const f=new FormData(bookingForm);
- const photographer=s.photographer||"إبراهيم مطر";const phone=s.phone||"201069216204";const msg=["طلب حجز جلسة تصوير — Amaken","المصور: "+photographer,"الجلسة: "+s.name,"المكان: "+s.area,"اسم العميل: "+f.get("name"),"تاريخ المناسبة: "+f.get("date"),"الساعة: "+f.get("time")].join("\n");
- window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener");
-});}}
+}}
 
 
 /* Place profiles — independent of photographer profiles */
@@ -250,7 +207,7 @@ const placeDirectory=[
 // هابينيس حلوان place record. Published through the same static exemption the two live places use, since there is no D1 row for it.
 {id:"happiness-place",published:false,coordinates:[29.8504869,31.2945054],name:"هابينيس حلوان",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",folder:"happiness",session:"happiness",description:"موقع تصوير داخل نادي الإنتاج الحربي على كورنيش النيل بحلوان، بجوار متحف ركن فاروق. الصور المعروضة من جلسة المصور محمود عادل."},
 {id:"el-makan",published:true,coordinates:[29.957548,31.1786054],name:"فلامنجو المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع فلامنجو المكان للتصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
-{id:"porto-session",published:true,coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",folder:"porto",session:"porto",description:"بورتو سيشن (Session Porto) لوكيشن تصوير على كورنيش النيل في المعادي، أمام أكاديمية طيبة. فيوهات النيل وديكورات خاصة — برج على شكل إيفل، حروف LOVE، برج ساعة، بوابات خشبية — لجلسات الزفاف والخطوبة. التصوير داخل المكان بمصور من فريق بورتو سيشن نفسه.",packages:[{name:"حجز المكان فقط",price:"800",note:"مدة الجلسة: وقت مفتوح",features:["تشمل العروسين + المصور الخاص بك + المساعد","الفرد الإضافي: 50 جنيه فقط","التصوير في كل أنحاء المكان"],highlight:false},{name:"الباقة الشاملة — Digital",price:"2200",note:"حوالي 60 دقيقة · عدد صور مفتوح",features:["حجز اللوكيشن والتصوير في كل مكان","مصور محترف من فريق بورتو سيشن","تابلوه خشب هدية","وقت مفتوح لحين انتهاء المصور","استلام كل الصور ديجيتال بجودة فائقة (High Resolution)","المكان مفتوح 24 ساعة"],highlight:true},{name:"الباقة المتكاملة",price:"2800",note:"كل مميزات Digital + المطبوعات",features:["كل مميزات باقة Digital","ألبوم صور فاخر مطبوع بجودة احترافية","تابلوه هدية بلمسة فنية"],highlight:false}],booking:{label:"احجز عبر واتساب المكان",phone:"201060294444",display:"01060294444"}},
+{id:"porto-session",published:true,coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",folder:"porto",session:"porto",description:"بورتو سيشن (Session Porto) لوكيشن تصوير على كورنيش النيل في المعادي، أمام أكاديمية طيبة. فيوهات النيل وديكورات خاصة — برج على شكل إيفل، حروف LOVE، برج ساعة، بوابات خشبية — لجلسات الزفاف والخطوبة. التصوير داخل المكان بمصور من فريق بورتو سيشن نفسه.",packages:[{name:"حجز المكان فقط",price:"800",note:"مدة الجلسة: وقت مفتوح",features:["تشمل العروسين + المصور الخاص بك + المساعد","الفرد الإضافي: 50 جنيه فقط","التصوير في كل أنحاء المكان"],highlight:false},{name:"الباقة الشاملة — Digital",price:"2200",note:"حوالي 60 دقيقة · عدد صور مفتوح",features:["حجز اللوكيشن والتصوير في كل مكان","مصور محترف من فريق بورتو سيشن","تابلوه خشب هدية","وقت مفتوح لحين انتهاء المصور","استلام كل الصور ديجيتال بجودة فائقة (High Resolution)","المكان مفتوح 24 ساعة"],highlight:true},{name:"الباقة المتكاملة",price:"2800",note:"كل مميزات Digital + المطبوعات",features:["كل مميزات باقة Digital","ألبوم صور فاخر مطبوع بجودة احترافية","تابلوه هدية بلمسة فنية"],highlight:false}],booking:{phone:"201060294444"}},
 {id:"golf-session",published:false,coordinates:null,name:"Golf Session – جولف سيشن",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"حديقة الجولف، بجوار كلية البنات، مدينة نصر، القاهرة",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
 {id:"flamingo-location",published:true,coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697",folder:"flamingo",session:"flamingo",description:"موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات."},
 {id:"villa-wazir-place",published:true,coordinates:[30.1314817,31.1769569],name:"فيلا الوزير",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة 3677603",folder:"villa-wazir",session:"wazir",description:"فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم."},
@@ -287,9 +244,9 @@ const placeSearchAliases={
 };
 const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const isPublishedPlace=p=>p?.published===true;
-function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp";return "/images/sessions/"+p.folder+"/"+firstFile;}
+const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
 function placeCard(p){
- const image=placeCover(p);
+ const image=placeCardCover(p);
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
  const photoStatus=photoCount?'<small class="place-photo-count">'+photoCount+' صورة متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
@@ -298,7 +255,7 @@ function placeCard(p){
 }
 // Home rails: one swipeable rail per category, only places that have a cover photo.
 function railPlaceCard(p){
- const image=placeCover(p);
+ const image=placeCardCover(p);
  const id=escapePlaceHtml(p.id),name=escapePlaceHtml(p.name),kind=escapePlaceHtml(p.kind),area=escapePlaceHtml(cleanAddress(p.area));
  return '<a class="rail-card" href="/places/'+id+'/"><div class="card-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>شاهد المكان</span><span>←</span></div></div></a>';
 }
@@ -412,9 +369,11 @@ if(placeMatch){
   const mapQuery=hasVerifiedCoordinates(p)?p.coordinates.join(","):encodeURIComponent((p.name+"، "+p.area+"، مصر").replace(/·/g,","));
   const mapEmbed="https://maps.google.com/maps?q="+mapQuery+"&output=embed";
   const mapLink="https://www.google.com/maps/search/?api=1&query="+mapQuery;
-  const mapMarkup=hasVerifiedCoordinates(p)?'<div class="place-map-wrap"><iframe class="place-map" title="خريطة تفاعلية لموقع '+safePlaceName+'" src="'+mapEmbed+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a>':'<div class="place-map-pending"><p>لم يتم تثبيت دبوس دقيق لهذا المكان بعد. نعرض وصف المنطقة فقط إلى حين تأكيد الموقع.</p><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">البحث عن المكان في خرائط Google ↗</a></div>';
-  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div><span class="muted-note">'+linkedSessions.length+' جلسات</span></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+img(linked)+'" alt="غلاف جلسة '+linked.name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>جلسة تصوير مرتبطة بهذا المكان</small><h3>'+linked.name+'</h3><p>اضغط لاستكشاف صفحة الجلسة ومعرض صورها الكامل.</p><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
-  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><p class="eyebrow">PACKAGES &amp; PRICES</p><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+(p.booking?'<div class="package-cta"><a class="primary-link" href="https://wa.me/'+escapePlaceHtml(p.booking.phone)+'" target="_blank" rel="noopener">'+escapePlaceHtml(p.booking.label)+' <span>←</span></a>'+(p.booking.display?'<span class="package-phone">'+escapePlaceHtml(p.booking.display)+'</span>':'')+'</div>':'')+'</section>':'';
+  const mapStill=placeMapStills[p.id]||"";
+  const mapVisual=mapStill?'<button type="button" class="place-map-toggle" data-map-embed="'+mapEmbed+'" aria-label="عرض الخريطة التفاعلية لموقع '+safePlaceName+'"><img class="place-map-still" src="'+mapStill+'" alt="خريطة موقع '+safePlaceName+'" loading="eager"><span class="place-map-cta">عرض الخريطة التفاعلية</span></button>':'<div class="place-map-wrap"><iframe class="place-map" title="خريطة تفاعلية لموقع '+safePlaceName+'" src="'+mapEmbed+'" loading="eager" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>';
+  const mapMarkup=hasVerifiedCoordinates(p)?'<figure class="place-map-figure">'+mapVisual+'<figcaption><span>موقع '+safePlaceName+' على الخريطة · © OpenStreetMap</span><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a></figcaption></figure>':'<div class="place-map-pending"><p>لم يتم تثبيت دبوس دقيق لهذا المكان بعد. نعرض وصف المنطقة فقط إلى حين تأكيد الموقع.</p><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">البحث عن المكان في خرائط Google ↗</a></div>';
+  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div><span class="muted-note">'+linkedSessions.length+' جلسات</span></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+linked.name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>جلسة تصوير مرتبطة بهذا المكان</small><h3>'+linked.name+'</h3><p>اضغط لاستكشاف صفحة الجلسة ومعرض صورها الكامل.</p><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
+  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><p class="eyebrow">PACKAGES &amp; PRICES</p><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><button type="button" class="primary-link" data-book-place="'+escapePlaceHtml(p.id)+'">حجز موعد <span>←</span></button></div>':'')+'</section>':'';
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'<div class="place-detail-placeholder" aria-hidden="true"><span>'+safePlaceName.slice(0,1)+'</span></div>';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
@@ -428,3 +387,207 @@ if(placeMatch){
 
 renderPlacesSection();
 initializePlaceViews();
+
+/* ─────────── حجز موعد: one booking form for the whole site ─────────── */
+const bookingState={place:null,session:null,packages:[],phone:null,preselected:null};
+const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
+const bookingWeekdays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const bookingMonths=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function bookingToday(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function bookingTimeLabel(value){
+  const parts=String(value||"").split(":");
+  if(parts.length<2)return String(value||"");
+  const hours=Number(parts[0]),minutes=Number(parts[1]);
+  const suffix=hours<12?"صباحًا":(hours<17?"ظهرًا":"مساءً");
+  return (hours%12||12)+":"+String(minutes).padStart(2,"0")+" "+suffix;
+}
+function bookingFillDateSelects(modal){
+  const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
+  if(!day||day.dataset.ready)return;
+  day.innerHTML='<option value="">يوم</option>'+Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("");
+  month.innerHTML='<option value="">شهر</option>'+bookingMonths.map((name,index)=>'<option value="'+(index+1)+'">'+name+'</option>').join("");
+  const thisYear=new Date().getFullYear();
+  year.innerHTML='<option value="">سنة</option>'+[0,1,2,3].map(offset=>'<option value="'+(thisYear+offset)+'">'+(thisYear+offset)+'</option>').join("");
+  day.dataset.ready="1";
+}
+function bookingModalEl(){
+  let modal=document.querySelector("#bookingModal");
+  if(modal)return modal;
+  modal=document.createElement("div");
+  modal.className="booking-modal";
+  modal.id="bookingModal";
+  modal.hidden=true;
+  modal.setAttribute("aria-hidden","true");
+  modal.innerHTML=`<form class="booking-box booking-box-wide" id="bookingForm" novalidate>
+<button type="button" class="close-modal" aria-label="إغلاق">×</button>
+<p class="eyebrow">BOOK YOUR SESSION</p>
+<h2>حجز موعد</h2>
+<p class="booking-intro">اختار الباقة واكتب بياناتك، وهنفتح واتساب المكان برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.</p>
+<div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="الباقة"></div>
+<div class="booking-grid">
+<label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
+<label>رقم الموبايل<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx"></label>
+<label>تاريخ المناسبة<span class="booking-date"><select id="bkDay" name="day" required aria-label="اليوم"></select><select id="bkMonth" name="month" required aria-label="الشهر"></select><select id="bkYear" name="year" required aria-label="السنة"></select></span></label>
+<label>الوقت<input id="bkTime" name="time" type="time" required></label>
+<label>عدد الأفراد الإضافيين<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
+</div>
+<p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
+<button class="primary-link booking-submit" type="submit">إتمام طلب الحجز ↗</button>
+<p class="booking-note">مفيش دفع على الموقع. الطلب بيوصل المكان على واتساب، والتأكيد من المكان نفسه.</p>
+</form>`;
+  document.body.appendChild(modal);
+
+  const close=event=>{
+    if(event){event.preventDefault();event.stopPropagation();}
+    modal.classList.remove("open");
+    modal.hidden=true;
+    modal.setAttribute("aria-hidden","true");
+    document.body.classList.remove("booking-open");
+  };
+  modal.querySelector(".close-modal").addEventListener("click",close);
+  let backdropPointerStarted=false;
+  modal.addEventListener("pointerdown",e=>{backdropPointerStarted=e.target===modal;},true);
+  modal.addEventListener("click",e=>{
+    const dismiss=e.target===modal&&backdropPointerStarted;
+    backdropPointerStarted=false;
+    if(dismiss)close(e);
+  });
+  modal.querySelector("form").addEventListener("click",e=>e.stopPropagation());
+  modal.querySelectorAll("input").forEach(input=>{
+    input.addEventListener("pointerdown",()=>{backdropPointerStarted=false;},true);
+    input.addEventListener("click",e=>e.stopPropagation());
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&modal.classList.contains("open"))close(e);
+  });
+  modal.querySelector("#bookingForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const form=e.currentTarget;
+    const f=new FormData(form);
+    const name=String(f.get("name")||"").trim();
+    const phone=bookingDigits(f.get("phone"));
+    const day=String(f.get("day")||""),month=String(f.get("month")||""),year=String(f.get("year")||"");
+    const chosenDate=(day&&month&&year)?new Date(Number(year),Number(month)-1,Number(day)):null;
+    const dateOk=Boolean(chosenDate)&&chosenDate.getDate()===Number(day)&&chosenDate.getMonth()===Number(month)-1&&chosenDate>=bookingToday();
+    const dateLabel=dateOk?String(day).padStart(2,"0")+"/"+String(month).padStart(2,"0")+"/"+year+" ("+bookingWeekdays[chosenDate.getDay()]+")":"";
+    const time=String(f.get("time")||"");
+    const packagePrice=String(f.get("package")||"");
+    const chosen=bookingState.packages.find(pk=>String(pk.price)===packagePrice);
+    const error=form.querySelector("#bookingError");
+    const valid=name.length>=3&&/^01[0-9]{9}$/.test(phone)&&dateOk&&time&&(bookingState.packages.length?Boolean(chosen):true);
+    if(!valid){
+      if(error)error.hidden=false;
+      const firstBad=!name||name.length<3?form.querySelector("#bkName"):(!/^01[0-9]{9}$/.test(phone)?form.querySelector("#bkPhone"):(!dateOk?form.querySelector("#bkDay"):(!time?form.querySelector("#bkTime"):null)));
+      if(firstBad)firstBad.focus({preventScroll:true});
+      return;
+    }
+    if(error)error.hidden=true;
+    const lines=["طلب حجز موعد — Amaken"];
+    if(bookingState.place)lines.push("المكان: "+bookingState.place);
+    if(bookingState.session)lines.push("الجلسة: "+bookingState.session);
+    if(chosen)lines.push("الباقة: "+chosen.name+" — "+chosen.price+" جنيه");
+    lines.push("الاسم: "+name,"الموبايل: "+phone,"تاريخ المناسبة: "+dateLabel,"الوقت: "+bookingTimeLabel(time));
+    const extra=String(f.get("extra")||"").trim();
+    if(extra&&extra!=="0")lines.push("عدد الأفراد الإضافيين: "+extra);
+    const notes=String(f.get("notes")||"").trim();
+    if(notes)lines.push("ملاحظات: "+notes);
+    const target=bookingState.phone||"201060294444";
+    window.open("https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+    const note=form.querySelector(".booking-note");
+    if(note)note.textContent="اتفتح واتساب برسالة فيها طلبك — ابعت الرسالة عشان الطلب يوصل. لو مفتحش، دوس إتمام طلب الحجز تاني.";
+  });
+  return modal;
+}
+function renderBookingPackages(){
+  const box=document.querySelector("#bookingPackages");
+  if(!box)return;
+  const packages=bookingState.packages||[];
+  if(!packages.length){box.hidden=true;box.innerHTML="";return;}
+  box.hidden=false;
+  box.innerHTML=packages.map(pk=>{
+    const selected=String(bookingState.preselected)===String(pk.price);
+    return '<label class="booking-package'+(selected?" selected":"")+'"><input type="radio" name="package" value="'+escapePlaceHtml(pk.price)+'"'+(selected?" checked":"")+'><span class="booking-package-name">'+escapePlaceHtml(pk.name)+'</span><span class="booking-package-price">'+escapePlaceHtml(pk.price)+' <small>جنيه</small></span>'+(pk.note?'<span class="booking-package-note">'+escapePlaceHtml(pk.note)+'</span>':'')+'</label>';
+  }).join("");
+  box.querySelectorAll('input[name="package"]').forEach(radio=>{
+    radio.addEventListener("change",()=>{
+      box.querySelectorAll(".booking-package").forEach(label=>label.classList.toggle("selected",label.querySelector("input").checked));
+    });
+  });
+}
+function openBooking(config){
+  const modal=bookingModalEl();
+  const packages=(config&&config.packages)||[];
+  bookingState.place=(config&&config.place)||null;
+  bookingState.session=(config&&config.session)||null;
+  bookingState.packages=packages;
+  bookingState.phone=bookingDigits(config&&config.phone);
+  const highlight=packages.find(pk=>pk.highlight);
+  bookingState.preselected=(config&&config.packagePrice)||(highlight?highlight.price:(packages[0]?packages[0].price:null));
+  renderBookingPackages();
+  bookingFillDateSelects(modal);
+  const error=modal.querySelector("#bookingError");
+  if(error)error.hidden=true;
+  const note=modal.querySelector(".booking-note");
+  if(note)note.textContent="مفيش دفع على الموقع. الطلب بيوصل المكان على واتساب، والتأكيد من المكان نفسه.";
+  modal.hidden=false;
+  modal.setAttribute("aria-hidden","false");
+  modal.classList.add("open");
+  document.body.classList.add("booking-open");
+  const nameInput=modal.querySelector("#bkName");
+  if(nameInput&&!nameInput.value)nameInput.focus({preventScroll:true});
+}
+function bookingConfigForPlace(id){
+  const place=placeDirectory.find(p=>p.id===id);
+  if(!place)return null;
+  return {place:place.name,phone:place.phone||(place.booking&&place.booking.phone),packages:place.packages||[]};
+}
+function bookingConfigForSession(id){
+  const session=sessions.find(x=>x.id===id);
+  if(!session)return null;
+  const place=placeDirectory.find(p=>p.id===session.placeId);
+  return {place:place?place.name:session.area,session:session.name,phone:session.phone||(place&&place.phone),packages:(place&&place.packages)||[]};
+}
+document.addEventListener("click",e=>{
+  const placeButton=e.target.closest("[data-book-place]");
+  if(placeButton){
+    e.preventDefault();
+    const config=bookingConfigForPlace(placeButton.dataset.bookPlace);
+    if(config)openBooking(config);
+    return;
+  }
+  const sessionButton=e.target.closest("[data-book-session]");
+  if(sessionButton){
+    e.preventDefault();
+    const config=bookingConfigForSession(sessionButton.dataset.bookSession);
+    if(config)openBooking(config);
+  }
+});
+if(/^#book/.test(location.hash)){
+  const priceMatch=location.hash.match(/^#book=([0-9]+)/);
+  const routePlace=location.pathname.match(/^\/places\/([^/]+)\/?$/);
+  const routeSession=location.pathname.match(/^\/sessions\/([^/]+)\/?$/);
+  const config=routePlace?bookingConfigForPlace(routePlace[1]):(routeSession?bookingConfigForSession(routeSession[1]):bookingConfigForPlace("porto-session"));
+  if(config){
+    if(priceMatch)config.packagePrice=priceMatch[1];
+    openBooking(config);
+  }
+}
+document.addEventListener("click",e=>{
+  const toggle=e.target.closest("[data-map-embed]");
+  if(!toggle)return;
+  e.preventDefault();
+  const src=toggle.dataset.mapEmbed;
+  if(!src)return;
+  const frame=document.createElement("iframe");
+  frame.className="place-map";
+  frame.title="خريطة تفاعلية للموقع";
+  frame.src=src;
+  frame.loading="eager";
+  frame.referrerPolicy="no-referrer-when-downgrade";
+  frame.allowFullscreen=true;
+  const wrap=document.createElement("div");
+  wrap.className="place-map-wrap";
+  wrap.appendChild(frame);
+  toggle.replaceWith(wrap);
+});
