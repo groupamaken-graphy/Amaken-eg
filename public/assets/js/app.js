@@ -15,7 +15,7 @@ const sessions=[
 ,
 // هابينيس حلوان — coordinates are third-party and approximate (club grounds), so the map link is a location hint, not a precise pin.
 {id:"happiness",placeId:"happiness-place",coordinates:[29.8504869,31.2945054],name:"هابينيس حلوان",area:"داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.8504869%2C31.2945054",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",imageFolder:"happiness",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp"]},
-{id:"porto",placeId:"porto-session",coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.9808125%2C31.2314375",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"فريق بورتو سيشن",phone:"201060294444",phoneDisplay:"01060294444",imageFolder:"porto",photoFiles:["02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp"]}
+{id:"porto",placeId:"porto-session",coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.9808125%2C31.2314375",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"فريق بورتو سيشن",phone:"201060294444",phoneDisplay:"01060294444",imageFolder:"porto",photoFiles:["02.webp","03.webp","04.webp","05.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp"]}
 ];
 const base="/photographers/ibrahim-matar";
 // Places the owner asked to keep off the live site until their map pins are confirmed exactly.
@@ -139,7 +139,7 @@ const placeDirectory=[
 {id:"salahdin-citadel",published:true,coordinates:[30.0287457,31.2597144],name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين، الأباجية، الخليفة، محافظة القاهرة 4252360",folder:null,session:null,description:"معلم تاريخي بمنطقة الأباجية في حي الخليفة بالقاهرة."},
 {id:"villa-location",published:true,coordinates:[30.0598013,31.0972785],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"أبو رواش، كرداسة، محافظة الجيزة 3645013",folder:"villa",session:"villa",description:"فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة."}
 ];
-const placePhotoCount={"moshir-tantawy":32,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11,happiness:6,porto:14};
+const placePhotoCount={"moshir-tantawy":32,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11,happiness:6,porto:13};
 const placeSearchAliases={
  "happiness-place":["هابينيس","هابينيس حلوان","happiness","happiness location","حلوان","كورنيش النيل","نادي الإنتاج الحربي"],
  "porto-session":["بورتو","بورتو سيشن","porto","porto session","المعادي","كورنيش النيل","اكاديمية طيبة","أكاديمية طيبة","دار السلام","القاهرة"],
