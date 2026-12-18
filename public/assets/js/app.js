@@ -245,7 +245,7 @@ function sessionIntro(session){
  const photographer=sessionPhotographer(session);
  const mapRecord=hasVerifiedCoordinates(place||{})?place:session;
  const booking=session.id==="porto"?`<button type="button" class="primary-link session-booking" id="bookNow" data-book-session="${session.id}">حجز موعد</button>`:legacyBookingPhone(session)?`<button type="button" class="primary-link session-booking" id="bookNow">حجز موعد</button>`:"";
- return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل"><nav class="session-nav" aria-label="روابط الجلسة">${session.placeId?`<a class="primary-link" href="/places/${encodeURIComponent(session.placeId)}/">${placeName}</a>`:""}<a class="primary-link" href="${photographerPageFor(photographer)}">${escapePlaceHtml(publicCopy(photographer))}</a>${booking}</nav><div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id)}</div></section>`;
+ return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل"><nav class="session-nav" aria-label="روابط الجلسة">${session.placeId?`<a class="primary-link" href="/places/${encodeURIComponent(session.placeId)}/">${placeName}</a>`:""}<a class="primary-link" href="${photographerPageFor(photographer)}">${escapePlaceHtml(publicCopy(photographer))}</a>${booking}</nav><div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id,true)}</div></section>`;
 }
 
 async function initializePlaceViews() {
