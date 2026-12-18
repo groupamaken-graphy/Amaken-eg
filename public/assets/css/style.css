@@ -515,3 +515,22 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
  .photographers-block{padding-top:30px}
  .photographers-block .card-photo{height:215px}
 }
+
+/* --- audit fixes 2026-12-19 --- */
+.place-plain-head{padding:clamp(46px,7vw,92px) clamp(18px,4vw,48px) clamp(26px,3vw,40px);background:#f7f5f0;border-bottom:1px solid rgba(19,17,14,.08)}
+.place-plain-head h1{font-size:clamp(30px,4vw,54px);margin:.3em 0 .25em;line-height:1.15}
+.place-plain-head p{color:#5c564d;max-width:62ch;margin:0}
+.card-photo{position:relative}
+.new-badge{position:absolute;top:10px;left:10px;background:#b08a4a;color:#fff;font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;letter-spacing:.08em}
+.place-strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.place-strip-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
+.place-book{padding:clamp(6px,2vw,20px) clamp(18px,4vw,48px) clamp(38px,6vw,70px)}
+.place-book-label{margin:0 0 10px;color:#5c564d;font-size:14px}
+.place-book-row{display:flex;flex-wrap:wrap;gap:10px}
+.session-delivery-note{margin:14px 0 0;color:#5c564d;font-size:14px}
+.sticky-book{display:none}
+@media(max-width:720px){
+ .place-strip-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+ .sticky-book{display:block;position:fixed;bottom:14px;left:14px;right:14px;z-index:30;background:#131110;color:#f7f5f0;border:0;padding:15px 18px;font-size:16px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.28);cursor:pointer}
+ body:has(#bookingModal.open) .sticky-book{display:none}
+}
