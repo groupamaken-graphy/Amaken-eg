@@ -391,6 +391,25 @@ initializePlaceViews();
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */
 const bookingState={place:null,session:null,packages:[],phone:null,preselected:null};
 const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
+const bookingWeekdays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const bookingMonths=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function bookingToday(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function bookingTimeLabel(value){
+  const parts=String(value||"").split(":");
+  if(parts.length<2)return String(value||"");
+  const hours=Number(parts[0]),minutes=Number(parts[1]);
+  const suffix=hours<12?"صباحًا":(hours<17?"ظهرًا":"مساءً");
+  return (hours%12||12)+":"+String(minutes).padStart(2,"0")+" "+suffix;
+}
+function bookingFillDateSelects(modal){
+  const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
+  if(!day||day.dataset.ready)return;
+  day.innerHTML='<option value="">يوم</option>'+Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("");
+  month.innerHTML='<option value="">شهر</option>'+bookingMonths.map((name,index)=>'<option value="'+(index+1)+'">'+name+'</option>').join("");
+  const thisYear=new Date().getFullYear();
+  year.innerHTML='<option value="">سنة</option>'+[0,1,2,3].map(offset=>'<option value="'+(thisYear+offset)+'">'+(thisYear+offset)+'</option>').join("");
+  day.dataset.ready="1";
+}
 function bookingModalEl(){
   let modal=document.querySelector("#bookingModal");
   if(modal)return modal;
@@ -408,7 +427,7 @@ function bookingModalEl(){
 <div class="booking-grid">
 <label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
 <label>رقم الموبايل<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx"></label>
-<label>تاريخ المناسبة<input id="bkDate" name="date" type="date" required></label>
+<label>تاريخ المناسبة<span class="booking-date"><select id="bkDay" name="day" required aria-label="اليوم"></select><select id="bkMonth" name="month" required aria-label="الشهر"></select><select id="bkYear" name="year" required aria-label="السنة"></select></span></label>
 <label>الوقت<input id="bkTime" name="time" type="time" required></label>
 <label>عدد الأفراد الإضافيين<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
 <label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
@@ -448,15 +467,18 @@ function bookingModalEl(){
     const f=new FormData(form);
     const name=String(f.get("name")||"").trim();
     const phone=bookingDigits(f.get("phone"));
-    const date=String(f.get("date")||"");
+    const day=String(f.get("day")||""),month=String(f.get("month")||""),year=String(f.get("year")||"");
+    const chosenDate=(day&&month&&year)?new Date(Number(year),Number(month)-1,Number(day)):null;
+    const dateOk=Boolean(chosenDate)&&chosenDate.getDate()===Number(day)&&chosenDate.getMonth()===Number(month)-1&&chosenDate>=bookingToday();
+    const dateLabel=dateOk?String(day).padStart(2,"0")+"/"+String(month).padStart(2,"0")+"/"+year+" ("+bookingWeekdays[chosenDate.getDay()]+")":"";
     const time=String(f.get("time")||"");
     const packagePrice=String(f.get("package")||"");
     const chosen=bookingState.packages.find(pk=>String(pk.price)===packagePrice);
     const error=form.querySelector("#bookingError");
-    const valid=name.length>=3&&/^01[0-9]{9}$/.test(phone)&&date&&time&&(bookingState.packages.length?Boolean(chosen):true);
+    const valid=name.length>=3&&/^01[0-9]{9}$/.test(phone)&&dateOk&&time&&(bookingState.packages.length?Boolean(chosen):true);
     if(!valid){
       if(error)error.hidden=false;
-      const firstBad=!name||name.length<3?form.querySelector("#bkName"):(!/^01[0-9]{9}$/.test(phone)?form.querySelector("#bkPhone"):(!date?form.querySelector("#bkDate"):(!time?form.querySelector("#bkTime"):null)));
+      const firstBad=!name||name.length<3?form.querySelector("#bkName"):(!/^01[0-9]{9}$/.test(phone)?form.querySelector("#bkPhone"):(!dateOk?form.querySelector("#bkDay"):(!time?form.querySelector("#bkTime"):null)));
       if(firstBad)firstBad.focus({preventScroll:true});
       return;
     }
@@ -465,7 +487,7 @@ function bookingModalEl(){
     if(bookingState.place)lines.push("المكان: "+bookingState.place);
     if(bookingState.session)lines.push("الجلسة: "+bookingState.session);
     if(chosen)lines.push("الباقة: "+chosen.name+" — "+chosen.price+" جنيه");
-    lines.push("الاسم: "+name,"الموبايل: "+phone,"تاريخ المناسبة: "+date,"الوقت: "+time);
+    lines.push("الاسم: "+name,"الموبايل: "+phone,"تاريخ المناسبة: "+dateLabel,"الوقت: "+bookingTimeLabel(time));
     const extra=String(f.get("extra")||"").trim();
     if(extra&&extra!=="0")lines.push("عدد الأفراد الإضافيين: "+extra);
     const notes=String(f.get("notes")||"").trim();
@@ -503,9 +525,7 @@ function openBooking(config){
   const highlight=packages.find(pk=>pk.highlight);
   bookingState.preselected=(config&&config.packagePrice)||(highlight?highlight.price:(packages[0]?packages[0].price:null));
   renderBookingPackages();
-  const dateInput=modal.querySelector("#bkDate");
-  const now=new Date();
-  dateInput.min=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  bookingFillDateSelects(modal);
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
