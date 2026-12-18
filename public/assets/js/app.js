@@ -15,7 +15,7 @@ const sessions=[
 ,
 // هابينيس حلوان — coordinates are third-party and approximate (club grounds), so the map link is a location hint, not a precise pin.
 {id:"happiness",placeId:"happiness-place",coordinates:[29.8504869,31.2945054],name:"هابينيس حلوان",area:"داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.8504869%2C31.2945054",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",imageFolder:"happiness",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp"]},
-{id:"porto",placeId:"porto-session",coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.9808125%2C31.2314375",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"فريق بورتو سيشن",phone:"201060294444",phoneDisplay:"01060294444",imageFolder:"porto",photoFiles:["02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp"]}
+{id:"porto",placeId:"porto-session",coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.9808125%2C31.2314375",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"فريق بورتو سيشن",phone:"201060294444",phoneDisplay:"01060294444",imageFolder:"porto",photoFiles:["02.webp","03.webp","04.webp","05.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp"]}
 ];
 const base="/photographers/ibrahim-matar";
 // Places the owner asked to keep off the live site until their map pins are confirmed exactly.
@@ -27,25 +27,27 @@ const photographerPageFor=name=>name==="محمود عادل"?"/photographers/mah
 const heroFiles={rehana:"11.webp",wazir:"01.webp",flamingo:"01.webp"};
 const imageFolder=s=>s.imageFolder||s.id;
 const cleanAddress=value=>String(value||"").replace(/\s+\d{5,7}(?=[.،,]?$)/,"").replace(/[.،,]\s*$/,"").replace(/سعد سليم،\s*سعد سليم/,"سعد سليم");
+// Strip display-only digits without changing venue records, coordinates, search, or booking destinations.
+const publicCopy=value=>String(value??"").replace(/مدخل\s+[1١۱](?!\p{Nd})/gu,"المدخل الأول").replace(/\p{Nd}+(?:[.,]\p{Nd}+)*/gu,"").replace(/\s{2,}/g," ").replace(/^\s*[,،.:؛–-]+\s*|\s*[,،.:؛–-]+\s*$/g,"").trim();
+const publicAddress=value=>publicCopy(cleanAddress(value));
 const normalizeSearchText=value=>String(value||"").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLocaleLowerCase("ar").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");
 const matchesSearch=(query,values)=>{const terms=normalizeSearchText(query).split(" ").filter(Boolean);if(!terms.length)return true;const haystack=normalizeSearchText(values.filter(Boolean).join(" "));const words=haystack.split(" ");return terms.every(term=>haystack.includes(term)||words.some(word=>word.startsWith(term)));};
 const hasVerifiedCoordinates=record=>Array.isArray(record.coordinates)&&record.coordinates.length===2&&record.coordinates.every(Number.isFinite)&&!/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(String(record.area||""));
-const mapSearchUrl=record=>{const query=hasVerifiedCoordinates(record)?record.coordinates.join(","):[record.name,record.area,"مصر"].filter(Boolean).join("، ");return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);};
-const hasVerifiedSessionMap=s=>Boolean(s.map)&&!/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(String(s.area||""));
-const sessionMapUrl=s=>hasVerifiedSessionMap(s)?s.map:mapSearchUrl({...s,coordinates:null});
-
 const hasLocalGallery=s=>s.id!=="mosheer"||Boolean(s.photoFiles?.length);
 const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 const sessionCardFiles={"porto":"card.webp"};
 const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFolder(s)]||s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
-const card=(s,vertical=false)=>`<a class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${s.kind}</small><h3>${s.name}</h3><p>${cleanAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
+const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${s.kind}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const rail=document.querySelector("#homeSessions");
 // Home sessions rail: Ibrahim Matar's sessions only. Mahmoud Adel has his own block below.
 const sessionPhotographer=s=>s.photographer||"إبراهيم مطر";
 if(rail)rail.innerHTML=sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)==="إبراهيم مطر").map(s=>card(s)).join("");
 document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>rail?.scrollBy({left:(b.dataset.scroll==="next"?1:-1)*310,behavior:"smooth"})));
-document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
-document.querySelector(".menu-toggle")?.addEventListener("click",()=>document.querySelector(".site-header").classList.toggle("menu-open"));
+const siteHeader=document.querySelector(".site-header"), menuToggle=siteHeader?.querySelector(".menu-toggle"), siteNav=siteHeader?.querySelector("nav");
+function setMenu(open){siteHeader?.classList.toggle("menu-open",open);menuToggle?.setAttribute("aria-expanded",String(open));}
+menuToggle?.addEventListener("click",()=>setMenu(!siteHeader.classList.contains("menu-open")));
+siteNav?.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&siteHeader?.classList.contains("menu-open")){setMenu(false);menuToggle.focus();}});
 const placeGrid=document.querySelector("#placesGrid");
 const placeRails=document.querySelector("#placeRails");
 const placePills=document.querySelector("#placePills");
@@ -114,36 +116,234 @@ placePills?.addEventListener("click",e=>{
  document.querySelector("#places")?.scrollIntoView({behavior:"smooth",block:"start"});
 },true);
 const path=location.pathname;
-if(path==="/photographers/mahmoud-adel/"||path==="/photographers/mahmoud-adel"){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="محمود عادل");document.title="محمود عادل | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 02</p><h1>محمود عادل</h1><p>مصور جلسات تصوير في أماكن متنوعة. استكشف الأعمال واحجز موعدك مباشرة.</p><a class="photographer-phone" href="tel:01060177884">للتواصل: 01060177884</a></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">عدد الجلسات: ${items.length}</span></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div></section>`;}
-if(path===base+"/"||path===base){document.title="إبراهيم مطر | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 01</p><h1>إبراهيم مطر</h1><p>جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">${sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&s.photographer!=="محمود عادل").length} أماكن</span></div><div class="vertical-list">${sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&s.photographer!=="محمود عادل").map(s=>card(s,true)).join("")}</div></section>`;}
+/* Place profiles — independent of photographer profiles */
+const placeDirectory=[
+{id:"loaloa-hotel-place",published:true,coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",kind:"HOTEL LOCATION",category:"أماكن مفتوحة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",folder:"loaloa-hotel",session:"loaloa-hotel",description:"مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل."},
+{id:"al-azhar-park-place",published:true,coordinates:[30.0414258,31.2655811],name:"حديقة الأزهر",kind:"PARK LOCATION",category:"أماكن مفتوحة",area:"10 صلاح سالم، الدرب الأحمر، محافظة القاهرة 4294010",folder:"al-azhar-park",session:"al-azhar-park",description:"حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل."},
+// هابينيس حلوان place record. Published through the same static exemption the two live places use, since there is no D1 row for it.
+{id:"happiness-place",published:false,coordinates:[29.8504869,31.2945054],name:"هابينيس حلوان",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",folder:"happiness",session:"happiness",description:"موقع تصوير داخل نادي الإنتاج الحربي على كورنيش النيل بحلوان، بجوار متحف ركن فاروق. الصور المعروضة من جلسة المصور محمود عادل."},
+{id:"el-makan",published:true,coordinates:[29.957548,31.1786054],name:"فلامنجو المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع فلامنجو المكان للتصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
+{id:"porto-session",published:true,coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",folder:"porto",session:"porto",description:"بورتو سيشن (Session Porto) لوكيشن تصوير على كورنيش النيل في المعادي، أمام أكاديمية طيبة. فيوهات النيل وديكورات خاصة — برج على شكل إيفل، حروف LOVE، برج ساعة، بوابات خشبية — لجلسات الزفاف والخطوبة. التصوير داخل المكان بمصور من فريق بورتو سيشن نفسه.",packages:[{name:"حجز المكان فقط",price:"800",note:"مدة الجلسة: وقت مفتوح",features:["تشمل العروسين + المصور الخاص بك + المساعد","الفرد الإضافي: خمسون جنيهًا فقط","التصوير في كل أنحاء المكان"],highlight:false},{name:"الباقة الشاملة — Digital",price:"2200",note:"حوالي ساعة · عدد صور مفتوح",features:["حجز اللوكيشن والتصوير في كل مكان","مصور محترف من فريق بورتو سيشن","تابلوه خشب هدية","وقت مفتوح لحين انتهاء المصور","استلام كل الصور ديجيتال بجودة فائقة (High Resolution)","المكان مفتوح طوال اليوم"],highlight:true},{name:"الباقة المتكاملة",price:"2800",note:"كل مميزات Digital + المطبوعات",features:["كل مميزات باقة Digital","ألبوم صور فاخر مطبوع بجودة احترافية","تابلوه هدية بلمسة فنية"],highlight:false}],booking:{phone:"201060294444"}},
+{id:"golf-session",published:false,coordinates:null,name:"Golf Session – جولف سيشن",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"حديقة الجولف، بجوار كلية البنات، مدينة نصر، القاهرة",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
+{id:"flamingo-location",published:true,coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697",folder:"flamingo",session:"flamingo",description:"موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات."},
+{id:"villa-wazir-place",published:true,coordinates:[30.1314817,31.1769569],name:"فيلا الوزير",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة 3677603",folder:"villa-wazir",session:"wazir",description:"فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم."},
+{id:"panorama-place",published:false,coordinates:[30.0527055,31.3010154],name:"قاعة بانوراما",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة 4433013",folder:"panorama",session:"panorama",description:"قاعة داخل نادي السكة الحديد بمدينة نصر."},
+{id:"rehana-place",published:true,coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",folder:"rehana",session:"rehana",description:"فيلا تقع بمنطقة الحرانية على طريق سقارة بمحافظة الجيزة."},
+{id:"madinaty-place",published:true,coordinates:[30.1018607,31.6113755],name:"مدينتي – مدخل 1",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",folder:"madinaty",session:"madinaty",description:"موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة."},
+{id:"maadi-island-place",published:true,coordinates:[29.9657957,31.2393105],name:"جزيرة المعادي",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي",folder:"maadi-island",session:"maadi-island",description:"وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة."},
+{id:"qasr-place",published:true,coordinates:[30.0583698,31.1656417],name:"لوكيشن القصر",kind:"CLASSIC LOCATION",category:"قاعات ومعمار",area:"محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة 3732402",folder:"qasr",session:"qasr",description:"موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة."},
+{id:"mosheer-place",published:true,coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",kind:"ARCHITECTURE",category:"قاعات ومعمار",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510",folder:"moshir-tantawy",session:"mosheer",description:"معلم معماري على محور المشير طنطاوي بمدينة نصر."},
+{id:"laura-place",published:true,coordinates:[30.0817658,31.3806253],name:"قاعة لورا",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",folder:"laura",session:"laura",description:"قاعة تقع بمنطقة شيراتون المطار بالقاهرة."},
+{id:"plaza-place",published:true,coordinates:[30.0520596,31.3270784],name:"بلازا لوكيشن",kind:"URBAN LOCATION",category:"أماكن مفتوحة",area:"داخل حديقة، الحي السابع، ثان مدينة نصر، محافظة القاهرة 11125",folder:"plaza",session:"plaza",description:"موقع تصوير داخل حديقة بالحي السابع في مدينة نصر."},
+{id:"hawa-palace",published:true,coordinates:[30.1447401,31.1594511],name:"قصر حوا – Hawa Palace",kind:"PALACE LOCATION",category:"قاعات ومعمار",area:"قصر حوا، صيدة، مركز أوسيم، محافظة الجيزة 11311",folder:null,session:null,description:"قصر يقع بمنطقة صيدة في مركز أوسيم بمحافظة الجيزة."},
+{id:"salahdin-citadel",published:true,coordinates:[30.0287457,31.2597144],name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين، الأباجية، الخليفة، محافظة القاهرة 4252360",folder:null,session:null,description:"معلم تاريخي بمنطقة الأباجية في حي الخليفة بالقاهرة."},
+{id:"villa-location",published:true,coordinates:[30.0598013,31.0972785],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"أبو رواش، كرداسة، محافظة الجيزة 3645013",folder:"villa",session:"villa",description:"فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة."}
+];
+const placePhotoCount={"moshir-tantawy":32,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11,happiness:6,porto:13};
+const placeSearchAliases={
+ "happiness-place":["هابينيس","هابينيس حلوان","happiness","happiness location","حلوان","كورنيش النيل","نادي الإنتاج الحربي"],
+ "porto-session":["بورتو","بورتو سيشن","porto","porto session","المعادي","كورنيش النيل","اكاديمية طيبة","أكاديمية طيبة","دار السلام","القاهرة"],
+ "el-makan":["المكان","فلامنجو","فلامنجو المكان","فلامنجو لوكيشن المكان","الحرانيه","حرانيه","ابو النمرس","ابوالنمرس","الجيزه","الجيزة"],
+ "flamingo-location":["فلامنجو","فلامنجو لوكيشن","flamingo","flamingo location","المظلات","مظلات","شارع سعد سليم","سعد سليم","نادي اسكو","اسكو","شبرا","الساحل","القاهره","القاهرة"],
+ "villa-wazir-place":["فيلا الوزير","سقيل","كورنيش النيل","اوسيم","أوسيم","مركز اوسيم","الجيزه","الجيزة"],
+ "panorama-place":["بانوراما","قاعة بانوراما","نادي السكه الحديد","السكة الحديد","مدينه نصر","مدينة نصر","القاهره","القاهرة"],
+ "rehana-place":["فيلا ريحانة","ريحانة","ريحانه","الحرانيه","الحرانية","حرانيه","سقاره","سقارة","طريق سقاره","طريق سقارة","قسم الجيزه","قسم الجيزة","الجيزه","الجيزة","harraneya","haraneya","sakkara","saqqara"],
+ "madinaty-place":["مدينتي","مدينتى","مدخل 1","مدخل واحد","القاهره الجديده","القاهرة الجديدة","التجمع","التجمع الاول","التجمع الخامس","القاهره","القاهرة"],
+ "maadi-island-place":["جزيره المعادي","جزيرة المعادي","كورنيش المعادي","المعادي","القاهره","القاهرة"],
+ "qasr-place":["القصر","لوكيشن القصر","برك الخيام","بولاق الدكرور","الطريق الابيض","محور المهندس شريف اسماعيل","الجيزه","الجيزة"],
+ "mosheer-place":["مسجد المشير","المشير طنطاوي","محور المشير","الحي العاشر","مدينة نصر","مدينه نصر","القاهره","القاهرة"],
+ "laura-place":["قاعة لورا","لورا","شيراتون","شيراتون المطار","الماظه","الماظة","النزهه","النزهة","القاهره","القاهرة"],
+ "plaza-place":["بلازا","بلازا لوكيشن","الحي السابع","مدينة نصر","مدينه نصر","القاهره","القاهرة"],
+ "hawa-palace":["قصر حوا","حوا","صيده","صيدة","اوسيم","أوسيم","مركز اوسيم","الجيزه","الجيزة"],
+ "salahdin-citadel":["قلعة صلاح الدين","القلعه","القلعة","الاباجيه","الأباجية","الخليفه","الخليفة","القاهره","القاهرة"],
+ "villa-location":["لوكيشن الفيلا","فيلا","ابو رواش","أبو رواش","كرداسه","كرداسة","الجيزه","الجيزة"]
+};
+const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const isPublishedPlace=p=>p?.published===true;
+const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
+function placeCard(p){
+ const image=placeCardCover(p);
+ const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
+ const photoStatus=photoCount?'<small class="place-photo-count">صور متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
+ const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
+ const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(p.name)),kind=escapePlaceHtml(publicCopy(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+}
+// Home rails: one swipeable rail per category, only places that have a cover photo.
+function railPlaceCard(p){
+ const image=placeCardCover(p);
+ const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(p.name)),kind=escapePlaceHtml(publicCopy(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
+ return '<a class="rail-card" href="/places/'+id+'/"><div class="card-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>شاهد المكان</span><span>←</span></div></div></a>';
+}
+function renderPlaceRails(){
+ if(!placeRails)return;
+ const rails=placeCategories.map(category=>{
+  if(activePlaceFilter!=="all"&&activePlaceFilter!==category)return "";
+  const places=placeDirectory.filter(p=>isPublishedPlace(p)&&p.category===category&&Boolean(placeCover(p)));
+  if(!places.length)return "";
+  return '<div class="place-rail-block"><div class="rail-head"><h3>'+escapePlaceHtml(category)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(category)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
+ }).join("");
+ placeRails.innerHTML=rails||'<p class="places-empty">لا توجد أماكن متاحة في هذا القسم الآن.</p>';
+ placeRails.setAttribute("aria-live","polite");
+}
+function renderPlaceDirectory(){
+ if(!placeGrid)return;
+ const q=searchInput?.value||"";
+ const visiblePlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ const visibleSessions=q?sessions.filter(s=>{
+  if(!hasLocalGallery(s))return false;
+  const linkedPlace=placeDirectory.find(p=>p.id===s.placeId);
+  const isPublic=linkedPlace?isPublishedPlace(linkedPlace):s.published===true;
+  const parent=isPublic?linkedPlace:null;
+  return isPublic&&(activePlaceFilter==="all"||s.category===activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...(placeSearchAliases[parent?.id]||[])]);
+ }):[];
+ const results=[...visiblePlaces.map(placeCard),...visibleSessions.map(s=>card(s,true))];
+ placeGrid.innerHTML=results.length?results.join(""):'<p class="places-empty">لا توجد أماكن أو جلسات تطابق بحثك. جرّب كلمة أخرى.</p>';
+ placeGrid.setAttribute("aria-live","polite");
+}
+let placesMap=null,placesMarkers=null;
+function visiblePlacesForChooser(){
+ const q=searchInput?.value||"";
+ return placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+}
+function renderPlacePills(){
+ if(!placePills)return;
+ const visible=visiblePlacesForChooser();
+ placePills.innerHTML='<button class="place-filter active" type="button" data-place-pill="all" aria-pressed="true">كل الأماكن</button>'
+  +visible.map(p=>'<a class="place-filter" href="/places/'+encodeURIComponent(p.id)+'/">'+escapePlaceHtml(publicCopy(p.name))+'</a>').join("");
+}
+function renderPlacesMap(){
+ const el=document.getElementById("placesMap");
+ if(!el||!window.L)return;
+ if(!placesMap){
+  placesMap=L.map(el,{scrollWheelZoom:false}).setView([30.04,31.27],10);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(placesMap);
+  placesMarkers=L.layerGroup().addTo(placesMap);
+ }
+ placesMarkers.clearLayers();
+ const q=searchInput?.value||"";
+ const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ visible.forEach(p=>{
+  const marker=L.marker(p.coordinates).addTo(placesMarkers);
+  marker.bindPopup('<strong>'+escapePlaceHtml(publicCopy(p.name))+'</strong><br><a href="/places/'+encodeURIComponent(p.id)+'/">تفاصيل المكان</a>');
+ });
+}
+const getSessionPlace=session=>placeDirectory.find(place=>place.id===session.placeId);
+function venueMap(record,stillId,openByDefault=false){
+ const name=escapePlaceHtml(publicCopy(record.name));
+ const precise=hasVerifiedCoordinates(record);
+ const query=encodeURIComponent(precise?record.coordinates.join(","):[record.name,record.area,"مصر"].filter(Boolean).join("، "));
+ const embed="https://maps.google.com/maps?q="+query+"&output=embed";
+ const link="https://www.google.com/maps/search/?api=1&query="+query;
+ const still=precise?placeMapStills[stillId]:null;
+ const toggle=still?`<button type="button" class="place-map-toggle" data-map-embed="${embed}" aria-label="عرض الخريطة التفاعلية لموقع ${name}"><img class="place-map-still" src="${still}" alt="خريطة موقع ${name}" loading="lazy"><span class="place-map-cta">عرض الخريطة التفاعلية</span></button>`:openByDefault&&precise?`<div class="place-map-wrap"><iframe class="place-map" src="${embed}" title="خريطة تفاعلية لموقع ${name}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>`:`<button type="button" class="primary-link venue-map-button" data-map-embed="${embed}">عرض الخريطة التفاعلية</button>`;
+ return `<figure class="place-map-figure">${!precise?`<p class="place-description">الخريطة تفتح نتيجة بحث عن المكان. الدبوس الدقيق غير مؤكد.</p>`:""}${toggle}<figcaption>${still?`<span>© OpenStreetMap</span>`:""}<a class="map-link" href="${link}" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a></figcaption></figure>`;
+}
+function sessionIntro(session){
+ const place=getSessionPlace(session);
+ const placeName=escapePlaceHtml(publicCopy(place?.name||session.name));
+ const photographer=sessionPhotographer(session);
+ const mapRecord=hasVerifiedCoordinates(place||{})?place:session;
+ const booking=session.id==="porto"?`<button type="button" class="primary-link session-booking" id="bookNow" data-book-session="${session.id}">حجز موعد</button>`:legacyBookingPhone(session)?`<button type="button" class="primary-link session-booking" id="bookNow">حجز موعد</button>`:"";
+ return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل"><nav class="session-nav" aria-label="روابط الجلسة">${session.placeId?`<a class="primary-link" href="/places/${encodeURIComponent(session.placeId)}/">${placeName}</a>`:""}<a class="primary-link" href="${photographerPageFor(photographer)}">${escapePlaceHtml(publicCopy(photographer))}</a>${booking}</nav><div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id)}</div></section>`;
+}
+
+async function initializePlaceViews() {
+  try {
+    const response = await fetch("/api/places", { cache: "no-store" });
+    if (response.ok) {
+      const data = await response.json();
+      for (const place of placeDirectory) if (!["loaloa-hotel-place","al-azhar-park-place","porto-session"].includes(place.id)) place.published = false;
+      for (const record of (Array.isArray(data.places) ? data.places : [])) {
+        const existing = placeDirectory.find(place => place.id === record.id);
+        const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
+          ? record.coordinates.map(Number)
+          : null;
+        if (existing) {
+          Object.assign(existing, {
+            name: record.name,
+            kind: record.kind,
+            category: record.category,
+            area: record.area,
+            description: record.description,
+            coordinates,
+            published: record.published === true
+          });
+        } else {
+          placeDirectory.push({
+            id: record.id,
+            name: record.name,
+            kind: record.kind,
+            category: record.category,
+            area: record.area,
+            description: record.description,
+            coordinates,
+            published: record.published === true,
+            folder: null,
+            session: null
+          });
+        }
+      }
+    }
+  } catch {
+    // Keep the existing static directory available if the public API is temporarily unavailable.
+  }
+  for (const place of placeDirectory) if (isHiddenPlace(place.id)) place.published = false;
+  renderPlacesSection();
+  renderPlacePills();
+  renderPlacesMap();
+  const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
+if(placeMatch){
+ const p=placeDirectory.find(x=>x.id===placeMatch[1]&&isPublishedPlace(x));
+ if(p){
+  const safePlaceName=escapePlaceHtml(publicCopy(p.name));
+  const safePlaceArea=escapePlaceHtml(publicAddress(p.area));
+  const safePlaceDescription=escapePlaceHtml(publicCopy(p.description));
+  document.title=p.name+" | أماكن التصوير — Amaken";
+  const linkedSessions=sessions.filter(s=>s.placeId===p.id&&(placePhotoCount[imageFolder(s)]||0)>0);
+  const hero=placeCover(p);
+  const mapMarkup=venueMap(p,p.id,true);
+  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>جلسة تصوير مرتبطة بهذا المكان</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><p>اضغط لاستكشاف صفحة الجلسة ومعرض صورها الكامل.</p><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
+  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><p class="eyebrow">PACKAGES &amp; PRICES</p><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><button type="button" class="primary-link" data-book-place="'+escapePlaceHtml(p.id)+'">حجز موعد <span>←</span></button></div>':'')+'</section>':'';
+  const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
+  const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'<div class="place-detail-placeholder" aria-hidden="true"><span>'+safePlaceName.slice(0,1)+'</span></div>';
+  const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
+  document.querySelector("main").innerHTML='<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section><section class="section-wrap place-about"><p class="eyebrow">ABOUT THE PLACE</p><h2>عن المكان</h2><p class="place-description">'+safePlaceDescription+'</p>'+mapMarkup+'</section>'+packagesMarkup+sessionMarkup+'<section class="section-wrap place-back"><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
+ }else{
+  document.title="المكان غير متاح | Amaken";
+  document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
+ }
+}
+}
+
+if(path==="/photographers/mahmoud-adel/"||path==="/photographers/mahmoud-adel"){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="محمود عادل");document.title="محمود عادل | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>محمود عادل</h1><p>مصور جلسات تصوير في أماكن متنوعة. استكشف الأعمال واحجز موعدك مباشرة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div></section>`;}
+if(path===base+"/"||path===base){document.title="إبراهيم مطر | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>إبراهيم مطر</h1><p>جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="vertical-list">${sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)==="إبراهيم مطر").map(s=>card(s,true)).join("")}</div></section>`;}
 if(path==="/photographers/"||path==="/photographers"){
- // Hero photograph: one of the session photographs (wide crop, warm light).
- const photographersHeroImage="/images/sessions/qasr/cover.webp";
- // One entry per photographer: adding another object here adds its hero button, its rail and its page link.
  const photographerProfiles=[
-  {name:"إبراهيم مطر",label:"01",slug:"ibrahim",page:"/photographers/ibrahim-matar/",primary:true,blurb:"جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية."},
-  {name:"محمود عادل",label:"02",slug:"mahmoud",page:"/photographers/mahmoud-adel/",primary:false,blurb:"جلسات تصوير في فندق اللؤلؤة وحديقة الأزهر."},
-  {name:"فريق بورتو سيشن",label:"03",slug:"porto",page:"/photographers/porto-session/",primary:false,blurb:"فريق التصوير الخاص بمكان بورتو سيشن على كورنيش النيل في المعادي."}
+  {name:"محمود عادل",title:"المصور محمود عادل",slug:"mahmoud",page:"/photographers/mahmoud-adel/"},
+  {name:"إبراهيم مطر",title:"المصور إبراهيم مطر",slug:"ibrahim",page:"/photographers/ibrahim-matar/"},
+  {name:"فريق بورتو سيشن",title:"فريق تصوير بورتو",slug:"porto",page:"/photographers/porto-session/"}
  ];
- const photographerSessions=profile=>sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)===profile.name);
- const photographerRail=profile=>{
-  const items=photographerSessions(profile);
+ const groups=photographerProfiles.map(profile=>({...profile,items:sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)===profile.name)}));
+ const venues=[...new Map(groups.flatMap(group=>group.items).map(s=>[s.placeId||s.id,s])).values()];
+ const links=(label,items)=>`<nav class="browse-strip" aria-label="${label}"><strong>${label}</strong><div>${items.join("")}</div></nav>`;
+ const photographerRail=({items,slug,title,page})=>{
   if(!items.length)return "";
-  const railId=profile.slug+"-sessions-rail";
-  return `<section class="section-wrap photographers-block" id="${profile.slug}-sessions"><div class="section-heading"><div><p class="eyebrow">AMAKEN PHOTOGRAPHER · ${profile.label}</p><h2>جلسات <em>${profile.name}</em></h2></div><a class="text-link" href="${profile.page}">صفحة المصور <span>←</span></a></div><p class="section-description">${profile.blurb} <span class="muted-note">${items.length} جلسات</span></p><div class="horizontal-controls"><span>اسحب الشريط لاستكشاف بقية الجلسات</span><div><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="prev" aria-label="الجلسات السابقة">‹</button><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="next" aria-label="الجلسات التالية">›</button></div></div><div class="session-rail" id="${railId}" aria-label="جلسات ${profile.name}">${items.map(s=>card(s)).join("")}</div></section>`;
+  const railId=slug+"-sessions-rail";
+  return `<section class="section-wrap photographers-block" id="${slug}-sessions"><div class="section-heading"><h2>${title}</h2><a class="text-link" href="${page}">صفحة المصور <span>←</span></a></div>${items.length>1?`<div class="horizontal-controls"><span>اسحب الشريط لاستكشاف بقية الجلسات</span><div><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="prev" aria-label="الجلسات السابقة">‹</button><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="next" aria-label="الجلسات التالية">›</button></div></div>`:""}<div class="session-rail" id="${railId}" aria-label="${title}">${items.map(s=>card(s)).join("")}</div></section>`;
  };
  document.title="المصورون | Amaken";
- document.querySelector("main").innerHTML=`<section class="detail-hero photographers-hero" style="--session-hero:url('${photographersHeroImage}')"><p class="eyebrow">AMAKEN · THE PHOTOGRAPHERS</p><h1>مصورو <em>أماكن</em></h1><p>كل مصور له عينه وحكايته. اختر المصور، شاهد جلساته كاملة، واحجز موعدك مباشرة.</p><div class="hero-actions">${photographerProfiles.map(p=>`<a class="hero-btn ${p.primary?"hero-btn-gold":"hero-btn-ghost"}" href="#${p.slug}-sessions">جلسات ${p.name} <span>←</span></a>`).join("")}</div></section>`
-  +photographerProfiles.map(photographerRail).join("")
+ document.querySelector("main").innerHTML=`<section class="detail-hero photographers-hero" style="--session-hero:url('/images/sessions/qasr/cover.webp')"><p class="eyebrow">AMAKEN · THE PHOTOGRAPHERS</p><h1>مصورو <em>أماكن</em></h1><p>تصفّح جلسات المصورين واختر المكان المناسب لتصويرك.</p></section><div class="section-wrap photographer-browse">${links("المصورون",groups.filter(g=>g.items.length).map(g=>`<a class="place-filter" href="#${g.slug}-sessions">${g.title}</a>`))}${links("أماكن التصوير",venues.map(s=>`<a class="place-filter" href="#session-card-${s.id}">${escapePlaceHtml(getSessionPlace(s)?.name?publicCopy(getSessionPlace(s).name):publicCopy(s.name))}</a>`))}</div>`
+  +groups.map(photographerRail).join("")
   +`<section class="section-wrap photographers-back"><a class="primary-link" href="/#places">تصفح أماكن التصوير <span>←</span></a></section>`;
  document.querySelectorAll("[data-rail-scroll]").forEach(b=>{const target=document.getElementById(b.dataset.railScroll);b.addEventListener("click",()=>{if(!target)return;const step=Math.round(target.clientWidth*0.8);target.scrollBy({left:(b.dataset.railDir==="next"?-1:1)*step,behavior:"smooth"});});});
 }
 const portoTeamPath="/photographers/porto-session/";
-if(path===portoTeamPath||path===portoTeamPath.slice(0,-1)){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="فريق بورتو سيشن");document.title="فريق بورتو سيشن | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER · 03</p><h1>فريق بورتو سيشن</h1><p>فريق التصوير الخاص بمكان بورتو سيشن على كورنيش النيل في المعادي. الجلسات تُنفَّذ داخل المكان بمصور من الفريق، والحجز مباشرة على واتساب المكان.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div><span class="muted-note">عدد الجلسات: ${items.length}</span></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div><div class="package-cta"><button type="button" class="primary-link" data-book-place="porto-session">حجز موعد <span>←</span></button></div></section>`;}
+if(path===portoTeamPath||path===portoTeamPath.slice(0,-1)){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="فريق بورتو سيشن");document.title="فريق بورتو سيشن | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>فريق بورتو سيشن</h1><p>فريق التصوير الخاص بمكان بورتو سيشن على كورنيش النيل في المعادي. الجلسات تُنفَّذ داخل المكان بمصور من الفريق.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div></section>`;}
 const legacyIbrahimSessions=new Set(["mosheer","rehana","laura","panorama","plaza","qasr","villa","madinaty","maadi-island","wazir"]);
 function legacyBookingPhone(s){const phone=s.phone||(legacyIbrahimSessions.has(s.id)?"201069216204":"");return /^20[0-9]{10}$/.test(phone)?phone:"";}
 const match=path.match(/^\/sessions\/([^/]+)\/?$/);
-if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){document.title="الجلسة غير متاحة | Amaken";document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذه الجلسة غير متاحة حاليًا</h1><p class="place-description">هذه الجلسة غير منشورة حاليًا. يمكنك تصفح بقية الجلسات من صفحة المصور أو من قسم الأماكن.</p><p><a class="text-link" href="#places">تصفح أماكن التصوير <span>←</span></a></p></section>';}else if(s){document.title=s.name+" | "+(s.photographer||"إبراهيم مطر")+" — Amaken";const availablePhotos=s.photoFiles||({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id]?Array.from({length:({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id])},(_,i)=>String(i+1).padStart(2,"0")+".webp"):["cover.webp"]);const photoCount=availablePhotos.length;const folder=imageFolder(s);document.querySelector("main").innerHTML=`<section class="detail-hero" style="--session-hero:url('${img(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · PHOTOGRAPHY SESSION</p><h1>${s.name}</h1><p>${cleanAddress(s.area)}</p></section><section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><div class="lightbox-count" aria-live="polite"></div><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور — "+photoCount+" صورة.":"سيتم إضافة صور هذه الجلسة قريبًا."}</p><section class="detail-actions">${s.id==="porto"?`<button class="primary-link" id="bookNow" data-book-session="${s.id}">حجز موعد</button>`:legacyBookingPhone(s)?`<button class="primary-link" id="bookNow">حجز موعد 📅</button>`:""}<a class="map-link" href="${sessionMapUrl(s)}" target="_blank" rel="noopener">${hasVerifiedSessionMap(s)?"عرض الموقع على الخريطة ↗":"البحث عن المكان في خرائط Google ↗"}</a>${s.placeId?`<a class="map-link" href="/places/${s.placeId}/">العودة إلى صفحة المكان</a>`:""}<a class="map-link" href="${photographerPageFor(s.photographer)}">العودة إلى صفحة المصور</a>${s.phone&&s.placeId!=="porto-session"?`<a class="map-link" href="https://wa.me/${s.phone}" target="_blank" rel="noopener">الحجز على واتساب: ${s.phoneDisplay||s.phone}</a>`:""}</section>${s.id!=="porto"&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><button class="primary-link" type="submit">تأكيد الحجز عبر واتساب ↗</button></form></div>`:""}`;
+if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){document.title="الجلسة غير متاحة | Amaken";document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذه الجلسة غير متاحة حاليًا</h1><p class="place-description">هذه الجلسة غير منشورة حاليًا. يمكنك تصفح بقية الجلسات من صفحة المصور أو من قسم الأماكن.</p><p><a class="text-link" href="/#places">تصفح أماكن التصوير <span>←</span></a></p></section>';}else if(s){document.title=s.name+" | "+(s.photographer||"إبراهيم مطر")+" — Amaken";const availablePhotos=s.photoFiles||({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id]?Array.from({length:({rehana:36,flamingo:45,laura:28,"maadi-island":17,madinaty:23,qasr:24,panorama:28,plaza:28,villa:48,wazir:51}[s.id])},(_,i)=>String(i+1).padStart(2,"0")+".webp"):["cover.webp"]);const photoCount=availablePhotos.length;const folder=imageFolder(s);document.querySelector("main").innerHTML=`<section class="detail-hero" style="--session-hero:url('${img(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · PHOTOGRAPHY SESSION</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>${sessionIntro(s)}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${s.id!=="porto"&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><button class="primary-link" type="submit">إتمام طلب الحجز ↗</button></form></div>`:""}`;
 
 if(s.id!=="porto"&&legacyBookingPhone(s)){
 const modal=document.querySelector("#bookingModal");
@@ -196,7 +396,6 @@ bookingForm.addEventListener("submit",e=>{
 }
 const lightbox=document.querySelector("#photoLightbox");
 const lightboxImage=lightbox.querySelector(".lightbox-image");
-const lightboxCount=lightbox.querySelector(".lightbox-count");
 const gallery=document.querySelector(".gallery");
 const galleryFigures=[...gallery.querySelectorAll("figure")].filter(fig=>!fig.classList.contains("image-missing"));
 let photoIndex=0,touchStartX=0,touchStartY=0;
@@ -206,7 +405,7 @@ function showPhoto(i){
  const source=galleryFigures[photoIndex].querySelector("img");
  lightboxImage.src=source.currentSrc||source.src;
  lightboxImage.alt=source.alt||"صورة من ألبوم "+s.name;
- lightboxCount.textContent=(photoIndex+1)+" / "+galleryFigures.length;
+
 }
 function openLightbox(i){
  showPhoto(i);
@@ -251,192 +450,6 @@ document.addEventListener("keydown",e=>{
 });
 }}
 
-
-/* Place profiles — independent of photographer profiles */
-const placeDirectory=[
-{id:"loaloa-hotel-place",published:true,coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",kind:"HOTEL LOCATION",category:"أماكن مفتوحة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",folder:"loaloa-hotel",session:"loaloa-hotel",description:"مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل."},
-{id:"al-azhar-park-place",published:true,coordinates:[30.0414258,31.2655811],name:"حديقة الأزهر",kind:"PARK LOCATION",category:"أماكن مفتوحة",area:"10 صلاح سالم، الدرب الأحمر، محافظة القاهرة 4294010",folder:"al-azhar-park",session:"al-azhar-park",description:"حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل."},
-// هابينيس حلوان place record. Published through the same static exemption the two live places use, since there is no D1 row for it.
-{id:"happiness-place",published:false,coordinates:[29.8504869,31.2945054],name:"هابينيس حلوان",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",folder:"happiness",session:"happiness",description:"موقع تصوير داخل نادي الإنتاج الحربي على كورنيش النيل بحلوان، بجوار متحف ركن فاروق. الصور المعروضة من جلسة المصور محمود عادل."},
-{id:"el-makan",published:true,coordinates:[29.957548,31.1786054],name:"فلامنجو المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع فلامنجو المكان للتصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
-{id:"porto-session",published:true,coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",folder:"porto",session:"porto",description:"بورتو سيشن (Session Porto) لوكيشن تصوير على كورنيش النيل في المعادي، أمام أكاديمية طيبة. فيوهات النيل وديكورات خاصة — برج على شكل إيفل، حروف LOVE، برج ساعة، بوابات خشبية — لجلسات الزفاف والخطوبة. التصوير داخل المكان بمصور من فريق بورتو سيشن نفسه.",packages:[{name:"حجز المكان فقط",price:"800",note:"مدة الجلسة: وقت مفتوح",features:["تشمل العروسين + المصور الخاص بك + المساعد","الفرد الإضافي: 50 جنيه فقط","التصوير في كل أنحاء المكان"],highlight:false},{name:"الباقة الشاملة — Digital",price:"2200",note:"حوالي 60 دقيقة · عدد صور مفتوح",features:["حجز اللوكيشن والتصوير في كل مكان","مصور محترف من فريق بورتو سيشن","تابلوه خشب هدية","وقت مفتوح لحين انتهاء المصور","استلام كل الصور ديجيتال بجودة فائقة (High Resolution)","المكان مفتوح 24 ساعة"],highlight:true},{name:"الباقة المتكاملة",price:"2800",note:"كل مميزات Digital + المطبوعات",features:["كل مميزات باقة Digital","ألبوم صور فاخر مطبوع بجودة احترافية","تابلوه هدية بلمسة فنية"],highlight:false}],booking:{phone:"201060294444"}},
-{id:"golf-session",published:false,coordinates:null,name:"Golf Session – جولف سيشن",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"حديقة الجولف، بجوار كلية البنات، مدينة نصر، القاهرة",folder:null,session:null,description:"سجل مكان محفوظ ضمن بيانات المنصة."},
-{id:"flamingo-location",published:true,coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697",folder:"flamingo",session:"flamingo",description:"موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات."},
-{id:"villa-wazir-place",published:true,coordinates:[30.1314817,31.1769569],name:"فيلا الوزير",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة 3677603",folder:"villa-wazir",session:"wazir",description:"فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم."},
-{id:"panorama-place",published:false,coordinates:[30.0527055,31.3010154],name:"قاعة بانوراما",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة 4433013",folder:"panorama",session:"panorama",description:"قاعة داخل نادي السكة الحديد بمدينة نصر."},
-{id:"rehana-place",published:true,coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",folder:"rehana",session:"rehana",description:"فيلا تقع بمنطقة الحرانية على طريق سقارة بمحافظة الجيزة."},
-{id:"madinaty-place",published:true,coordinates:[30.1018607,31.6113755],name:"مدينتي – مدخل 1",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",folder:"madinaty",session:"madinaty",description:"موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة."},
-{id:"maadi-island-place",published:true,coordinates:[29.9657957,31.2393105],name:"جزيرة المعادي",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي",folder:"maadi-island",session:"maadi-island",description:"وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة."},
-{id:"qasr-place",published:true,coordinates:[30.0583698,31.1656417],name:"لوكيشن القصر",kind:"CLASSIC LOCATION",category:"قاعات ومعمار",area:"محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة 3732402",folder:"qasr",session:"qasr",description:"موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة."},
-{id:"mosheer-place",published:true,coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",kind:"ARCHITECTURE",category:"قاعات ومعمار",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510",folder:"moshir-tantawy",session:"mosheer",description:"معلم معماري على محور المشير طنطاوي بمدينة نصر."},
-{id:"laura-place",published:true,coordinates:[30.0817658,31.3806253],name:"قاعة لورا",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",folder:"laura",session:"laura",description:"قاعة تقع بمنطقة شيراتون المطار بالقاهرة."},
-{id:"plaza-place",published:true,coordinates:[30.0520596,31.3270784],name:"بلازا لوكيشن",kind:"URBAN LOCATION",category:"أماكن مفتوحة",area:"داخل حديقة، الحي السابع، ثان مدينة نصر، محافظة القاهرة 11125",folder:"plaza",session:"plaza",description:"موقع تصوير داخل حديقة بالحي السابع في مدينة نصر."},
-{id:"hawa-palace",published:true,coordinates:[30.1447401,31.1594511],name:"قصر حوا – Hawa Palace",kind:"PALACE LOCATION",category:"قاعات ومعمار",area:"قصر حوا، صيدة، مركز أوسيم، محافظة الجيزة 11311",folder:null,session:null,description:"قصر يقع بمنطقة صيدة في مركز أوسيم بمحافظة الجيزة."},
-{id:"salahdin-citadel",published:true,coordinates:[30.0287457,31.2597144],name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين، الأباجية، الخليفة، محافظة القاهرة 4252360",folder:null,session:null,description:"معلم تاريخي بمنطقة الأباجية في حي الخليفة بالقاهرة."},
-{id:"villa-location",published:true,coordinates:[30.0598013,31.0972785],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"أبو رواش، كرداسة، محافظة الجيزة 3645013",folder:"villa",session:"villa",description:"فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة."}
-];
-const placePhotoCount={"moshir-tantawy":32,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11,happiness:6,porto:14};
-const placeSearchAliases={
- "happiness-place":["هابينيس","هابينيس حلوان","happiness","happiness location","حلوان","كورنيش النيل","نادي الإنتاج الحربي"],
- "porto-session":["بورتو","بورتو سيشن","porto","porto session","المعادي","كورنيش النيل","اكاديمية طيبة","أكاديمية طيبة","دار السلام","القاهرة"],
- "el-makan":["المكان","فلامنجو","فلامنجو المكان","فلامنجو لوكيشن المكان","الحرانيه","حرانيه","ابو النمرس","ابوالنمرس","الجيزه","الجيزة"],
- "flamingo-location":["فلامنجو","فلامنجو لوكيشن","flamingo","flamingo location","المظلات","مظلات","شارع سعد سليم","سعد سليم","نادي اسكو","اسكو","شبرا","الساحل","القاهره","القاهرة"],
- "villa-wazir-place":["فيلا الوزير","سقيل","كورنيش النيل","اوسيم","أوسيم","مركز اوسيم","الجيزه","الجيزة"],
- "panorama-place":["بانوراما","قاعة بانوراما","نادي السكه الحديد","السكة الحديد","مدينه نصر","مدينة نصر","القاهره","القاهرة"],
- "rehana-place":["فيلا ريحانة","ريحانة","ريحانه","الحرانيه","الحرانية","حرانيه","سقاره","سقارة","طريق سقاره","طريق سقارة","قسم الجيزه","قسم الجيزة","الجيزه","الجيزة","harraneya","haraneya","sakkara","saqqara"],
- "madinaty-place":["مدينتي","مدينتى","مدخل 1","مدخل واحد","القاهره الجديده","القاهرة الجديدة","التجمع","التجمع الاول","التجمع الخامس","القاهره","القاهرة"],
- "maadi-island-place":["جزيره المعادي","جزيرة المعادي","كورنيش المعادي","المعادي","القاهره","القاهرة"],
- "qasr-place":["القصر","لوكيشن القصر","برك الخيام","بولاق الدكرور","الطريق الابيض","محور المهندس شريف اسماعيل","الجيزه","الجيزة"],
- "mosheer-place":["مسجد المشير","المشير طنطاوي","محور المشير","الحي العاشر","مدينة نصر","مدينه نصر","القاهره","القاهرة"],
- "laura-place":["قاعة لورا","لورا","شيراتون","شيراتون المطار","الماظه","الماظة","النزهه","النزهة","القاهره","القاهرة"],
- "plaza-place":["بلازا","بلازا لوكيشن","الحي السابع","مدينة نصر","مدينه نصر","القاهره","القاهرة"],
- "hawa-palace":["قصر حوا","حوا","صيده","صيدة","اوسيم","أوسيم","مركز اوسيم","الجيزه","الجيزة"],
- "salahdin-citadel":["قلعة صلاح الدين","القلعه","القلعة","الاباجيه","الأباجية","الخليفه","الخليفة","القاهره","القاهرة"],
- "villa-location":["لوكيشن الفيلا","فيلا","ابو رواش","أبو رواش","كرداسه","كرداسة","الجيزه","الجيزة"]
-};
-const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-const isPublishedPlace=p=>p?.published===true;
-const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
-function placeCard(p){
- const image=placeCardCover(p);
- const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
- const photoStatus=photoCount?'<small class="place-photo-count">'+photoCount+' صورة متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
- const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
- const id=escapePlaceHtml(p.id),name=escapePlaceHtml(p.name),kind=escapePlaceHtml(p.kind),area=escapePlaceHtml(cleanAddress(p.area));
- return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
-}
-// Home rails: one swipeable rail per category, only places that have a cover photo.
-function railPlaceCard(p){
- const image=placeCardCover(p);
- const id=escapePlaceHtml(p.id),name=escapePlaceHtml(p.name),kind=escapePlaceHtml(p.kind),area=escapePlaceHtml(cleanAddress(p.area));
- return '<a class="rail-card" href="/places/'+id+'/"><div class="card-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · PLACE</span></div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>شاهد المكان</span><span>←</span></div></div></a>';
-}
-function renderPlaceRails(){
- if(!placeRails)return;
- const rails=placeCategories.map(category=>{
-  if(activePlaceFilter!=="all"&&activePlaceFilter!==category)return "";
-  const places=placeDirectory.filter(p=>isPublishedPlace(p)&&p.category===category&&Boolean(placeCover(p)));
-  if(!places.length)return "";
-  return '<div class="place-rail-block"><div class="rail-head"><h3>'+escapePlaceHtml(category)+'</h3><span class="rail-count">'+places.length+' أماكن</span></div><div class="place-rail" aria-label="'+escapePlaceHtml(category)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
- }).join("");
- placeRails.innerHTML=rails||'<p class="places-empty">لا توجد أماكن متاحة في هذا القسم الآن.</p>';
- placeRails.setAttribute("aria-live","polite");
-}
-function renderPlaceDirectory(){
- if(!placeGrid)return;
- const q=searchInput?.value||"";
- const visiblePlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
- const visibleSessions=q?sessions.filter(s=>{
-  if(!hasLocalGallery(s))return false;
-  const linkedPlace=placeDirectory.find(p=>p.id===s.placeId);
-  const isPublic=linkedPlace?isPublishedPlace(linkedPlace):s.published===true;
-  const parent=isPublic?linkedPlace:null;
-  return isPublic&&(activePlaceFilter==="all"||s.category===activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...(placeSearchAliases[parent?.id]||[])]);
- }):[];
- const results=[...visiblePlaces.map(placeCard),...visibleSessions.map(s=>card(s,true))];
- placeGrid.innerHTML=results.length?results.join(""):'<p class="places-empty">لا توجد أماكن أو جلسات تطابق بحثك. جرّب كلمة أخرى.</p>';
- placeGrid.setAttribute("aria-live","polite");
-}
-let placesMap=null,placesMarkers=null;
-function visiblePlacesForChooser(){
- const q=searchInput?.value||"";
- return placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
-}
-function renderPlacePills(){
- if(!placePills)return;
- const visible=visiblePlacesForChooser();
- placePills.innerHTML='<button class="place-filter active" type="button" data-place-pill="all" aria-pressed="true">كل الأماكن</button>'
-  +visible.map(p=>'<a class="place-filter" href="/places/'+encodeURIComponent(p.id)+'/">'+escapePlaceHtml(p.name)+'</a>').join("");
-}
-function renderPlacesMap(){
- const el=document.getElementById("placesMap");
- if(!el||!window.L)return;
- if(!placesMap){
-  placesMap=L.map(el,{scrollWheelZoom:false}).setView([30.04,31.27],10);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(placesMap);
-  placesMarkers=L.layerGroup().addTo(placesMap);
- }
- placesMarkers.clearLayers();
- const q=searchInput?.value||"";
- const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
- visible.forEach(p=>{
-  const marker=L.marker(p.coordinates).addTo(placesMarkers);
-  marker.bindPopup('<strong>'+escapePlaceHtml(p.name)+'</strong><br><a href="/places/'+encodeURIComponent(p.id)+'/">تفاصيل المكان</a>');
- });
-}
-async function initializePlaceViews() {
-  try {
-    const response = await fetch("/api/places", { cache: "no-store" });
-    if (response.ok) {
-      const data = await response.json();
-      for (const place of placeDirectory) if (!["loaloa-hotel-place","al-azhar-park-place","porto-session"].includes(place.id)) place.published = false;
-      for (const record of (Array.isArray(data.places) ? data.places : [])) {
-        const existing = placeDirectory.find(place => place.id === record.id);
-        const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
-          ? record.coordinates.map(Number)
-          : null;
-        if (existing) {
-          Object.assign(existing, {
-            name: record.name,
-            kind: record.kind,
-            category: record.category,
-            area: record.area,
-            description: record.description,
-            coordinates,
-            published: record.published === true
-          });
-        } else {
-          placeDirectory.push({
-            id: record.id,
-            name: record.name,
-            kind: record.kind,
-            category: record.category,
-            area: record.area,
-            description: record.description,
-            coordinates,
-            published: record.published === true,
-            folder: null,
-            session: null
-          });
-        }
-      }
-    }
-  } catch {
-    // Keep the existing static directory available if the public API is temporarily unavailable.
-  }
-  for (const place of placeDirectory) if (isHiddenPlace(place.id)) place.published = false;
-  renderPlacesSection();
-  renderPlacePills();
-  renderPlacesMap();
-  const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
-if(placeMatch){
- const p=placeDirectory.find(x=>x.id===placeMatch[1]&&isPublishedPlace(x));
- if(p){
-  const safePlaceName=escapePlaceHtml(p.name);
-  const safePlaceArea=escapePlaceHtml(cleanAddress(p.area));
-  const safePlaceDescription=escapePlaceHtml(p.description);
-  document.title=p.name+" | أماكن التصوير — Amaken";
-  const linkedSessions=sessions.filter(s=>s.placeId===p.id&&(placePhotoCount[imageFolder(s)]||0)>0);
-  const hero=placeCover(p);
-  const mapQuery=hasVerifiedCoordinates(p)?p.coordinates.join(","):encodeURIComponent((p.name+"، "+p.area+"، مصر").replace(/·/g,","));
-  const mapEmbed="https://maps.google.com/maps?q="+mapQuery+"&output=embed";
-  const mapLink="https://www.google.com/maps/search/?api=1&query="+mapQuery;
-  const mapStill=placeMapStills[p.id]||"";
-  const mapVisual=mapStill?'<button type="button" class="place-map-toggle" data-map-embed="'+mapEmbed+'" aria-label="عرض الخريطة التفاعلية لموقع '+safePlaceName+'"><img class="place-map-still" src="'+mapStill+'" alt="خريطة موقع '+safePlaceName+'" loading="eager"><span class="place-map-cta">عرض الخريطة التفاعلية</span></button>':'<div class="place-map-wrap"><iframe class="place-map" title="خريطة تفاعلية لموقع '+safePlaceName+'" src="'+mapEmbed+'" loading="eager" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>';
-  const mapMarkup=hasVerifiedCoordinates(p)?'<figure class="place-map-figure">'+mapVisual+'<figcaption><span>موقع '+safePlaceName+' على الخريطة · © OpenStreetMap</span><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a></figcaption></figure>':'<div class="place-map-pending"><p>لم يتم تثبيت دبوس دقيق لهذا المكان بعد. نعرض وصف المنطقة فقط إلى حين تأكيد الموقع.</p><a class="map-link" href="'+mapLink+'" target="_blank" rel="noopener">البحث عن المكان في خرائط Google ↗</a></div>';
-  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div><span class="muted-note">'+linkedSessions.length+' جلسات</span></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+linked.name+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>جلسة تصوير مرتبطة بهذا المكان</small><h3>'+linked.name+'</h3><p>اضغط لاستكشاف صفحة الجلسة ومعرض صورها الكامل.</p><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
-  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><p class="eyebrow">PACKAGES &amp; PRICES</p><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><button type="button" class="primary-link" data-book-place="'+escapePlaceHtml(p.id)+'">حجز موعد <span>←</span></button></div>':'')+'</section>':'';
-  const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
-  const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'<div class="place-detail-placeholder" aria-hidden="true"><span>'+safePlaceName.slice(0,1)+'</span></div>';
-  const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
-  document.querySelector("main").innerHTML='<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section><section class="section-wrap place-about"><p class="eyebrow">ABOUT THE PLACE</p><h2>عن المكان</h2><p class="place-description">'+safePlaceDescription+'</p>'+mapMarkup+'</section>'+packagesMarkup+sessionMarkup+'<section class="section-wrap place-back"><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
- }else{
-  document.title="المكان غير متاح | Amaken";
-  document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><a class="primary-link" href="/#places">العودة إلى جميع الأماكن ←</a></section>';
- }
-}
-}
-
 renderPlacesSection();
 initializePlaceViews();
 
@@ -478,7 +491,7 @@ function bookingModalEl(){
 <div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="الباقة"></div>
 <div class="booking-grid">
 <label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
-<label>رقم الموبايل<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx"></label>
+<label>رقم الموبايل<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="رقم للتواصل"></label>
 <label>تاريخ المناسبة<span class="booking-date"><select id="bkDay" name="day" required aria-label="اليوم"></select><select id="bkMonth" name="month" required aria-label="الشهر"></select><select id="bkYear" name="year" required aria-label="السنة"></select></span></label>
 <label>الوقت<input id="bkTime" name="time" type="time" required></label>
 <label>عدد الأفراد الإضافيين<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
@@ -616,16 +629,6 @@ document.addEventListener("click",e=>{
     if(config)openBooking(config);
   }
 });
-if(/^#book/.test(location.hash)){
-  const priceMatch=location.hash.match(/^#book=([0-9]+)/);
-  const routePlace=location.pathname.match(/^\/places\/([^/]+)\/?$/);
-  const routeSession=location.pathname.match(/^\/sessions\/([^/]+)\/?$/);
-  const config=routePlace?bookingConfigForPlace(routePlace[1]):(routeSession?bookingConfigForSession(routeSession[1]):bookingConfigForPlace("porto-session"));
-  if(config){
-    if(priceMatch)config.packagePrice=priceMatch[1];
-    openBooking(config);
-  }
-}
 document.addEventListener("click",e=>{
   const toggle=e.target.closest("[data-map-embed]");
   if(!toggle)return;
@@ -643,4 +646,5 @@ document.addEventListener("click",e=>{
   wrap.className="place-map-wrap";
   wrap.appendChild(frame);
   toggle.replaceWith(wrap);
+  frame.focus({preventScroll:true});
 });

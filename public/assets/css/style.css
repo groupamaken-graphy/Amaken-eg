@@ -471,3 +471,47 @@ body.booking-open{overflow:hidden}
   .place-session-card{grid-template-columns:42% 1fr;max-width:none;min-height:0}
   .place-session-card .card-photo{height:180px;min-height:180px}
 }
+
+/* Public navigation refresh */
+:root{--site-header-height:82px}
+html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
+.site-header{position:sticky;top:0;z-index:12;background:#fff}
+.menu-toggle:focus-visible,.session-nav :focus-visible,.browse-strip a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.session-location{width:88%;padding:26px 0 10px}
+.session-nav{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;padding:12px;background:#fff;border:1px solid var(--line)}
+.session-nav .primary-link{font:600 13px Cairo,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center}
+.session-nav .session-booking{margin-inline-start:auto;min-width:136px;color:#fff;background:#76592d;cursor:pointer}
+.session-nav .session-booking:hover{background:#5a4320}
+.session-map{margin:26px 0 12px}
+.session-map h2{font-size:22px;margin:0 0 12px}
+.session-map .place-map-still{max-height:250px;object-fit:cover}
+.session-map .venue-map-button,.place-about .venue-map-button{font:600 13px Cairo,sans-serif;cursor:pointer;min-height:44px}
+.session-map .place-map-figure figcaption{gap:6px;padding-block:8px}
+.photographer-browse{display:grid;gap:10px;padding:20px 0 0}
+.browse-strip{display:flex;align-items:center;gap:18px;min-width:0;padding:10px 14px;background:#fff;border:1px solid var(--line)}
+.browse-strip strong{flex-shrink:0;font-size:13px}
+.browse-strip div{display:flex;gap:7px;min-width:0;overflow-x:auto;padding:3px;scrollbar-width:thin;scrollbar-color:#b99a67 transparent}
+.browse-strip a{flex:none;white-space:nowrap}
+.photographers-block .section-heading h2{margin:0}
+@media(max-width:720px){
+ :root{--site-header-height:70px}
+ .site-header.menu-open nav{top:100%;box-shadow:0 10px 24px #2928201a}
+ .session-location{width:90%;padding-top:16px}
+ .session-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+ .session-nav .primary-link{padding:8px 9px;font-size:12px}
+ .session-nav .session-booking{grid-column:1/-1;margin:0}
+ .session-map .place-map-still{max-height:180px}
+ .browse-strip{display:grid;gap:4px;padding:8px 10px}
+ .browse-strip strong{font-size:11px}
+}
+.session-nav .session-booking{margin-inline-start:0}
+.card-photo:has(img) .photo-placeholder{display:none}
+.photographers-block{padding-top:42px}
+.photographers-block .card-photo{height:265px}
+@media(max-width:720px){
+ .session-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .session-nav .session-booking{grid-column:auto;min-width:0}
+ .browse-strip:first-child div{flex-wrap:wrap}
+ .photographers-block{padding-top:30px}
+ .photographers-block .card-photo{height:215px}
+}
