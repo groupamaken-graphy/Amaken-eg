@@ -693,3 +693,98 @@ document.addEventListener("click",e=>{
   toggle.replaceWith(wrap);
   frame.focus({preventScroll:true});
 });
+
+/* ─────────── «شارك بجلساتك»: submission form ─────────── */
+const shareRoute=path.replace(/\/+$/,"");
+if(shareRoute==="/share"){
+  // Participation requests go to the owner's WhatsApp; the number is never printed on the page.
+  const shareWhatsapp="201065234640";
+  document.title="شارك بجلساتك | Amaken";
+  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">AMAKEN · SHARE YOUR SESSION</p><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور أو مسؤول مكان وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
+<section class="section-wrap share-section">
+<form class="share-form" id="shareForm" novalidate>
+<div class="share-grid">
+<div class="share-field"><label for="shPlace">اسم المكان <span>*</span></label><input id="shPlace" name="placeName" maxlength="120" required placeholder="مثال: فلامنجو لوكيشن" autocomplete="organization"></div>
+<div class="share-field"><label for="shPerson">اسم المصور أو مسؤول المكان <span>*</span></label><input id="shPerson" name="personName" maxlength="120" required placeholder="اسمك بالكامل" autocomplete="name"></div>
+<div class="share-field share-field-wide"><label for="shAddress">العنوان <span>*</span></label><input id="shAddress" name="address" maxlength="300" required placeholder="الشارع والمنطقة والمحافظة"></div>
+<div class="share-field share-field-wide"><label for="shLocation">اللوكيشن الدقيق <span>*</span></label><input id="shLocation" name="location" maxlength="500" dir="ltr" required placeholder="https://maps.app.goo.gl/..."><small>الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول.</small></div>
+<div class="share-field"><label for="shWhatsapp">رقم الواتساب <span>*</span></label><input id="shWhatsapp" name="whatsapp" inputmode="tel" dir="ltr" maxlength="20" required placeholder="01xxxxxxxxx"><small>الرقم بيوصل لصاحب الموقع بس، ومش بيتنشر على الموقع.</small></div>
+<div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية.</small></div>
+</div>
+<div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="share-actions"><button class="primary-link share-submit" type="submit">ابعت الطلب <span>↗</span></button><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
+<p class="share-message" id="shareMessage" role="alert" aria-live="polite" hidden></p>
+</form>
+</section>`;
+
+  const shareForm=document.querySelector("#shareForm");
+  const shareMessage=document.querySelector("#shareMessage");
+  const shareFields={
+    placeName:"#shPlace",personName:"#shPerson",address:"#shAddress",
+    location:"#shLocation",whatsapp:"#shWhatsapp",driveLink:"#shDrive"
+  };
+  const shareValue=id=>String(document.querySelector(shareFields[id])?.value||"").trim();
+  const shareDigits=value=>String(value||"").replace(/[^0-9]/g,"");
+  function shareSay(text,tone){
+    shareMessage.hidden=false;
+    shareMessage.textContent=text;
+    shareMessage.className="share-message"+(tone?" "+tone:"");
+  }
+  function shareCheck(){
+    if(shareValue("placeName").length<2)return "اكتب اسم المكان.";
+    if(shareValue("personName").length<2)return "اكتب اسم المصور أو مسؤول المكان.";
+    if(shareValue("address").length<3)return "اكتب عنوان المكان.";
+    if(shareValue("location").length<3)return "اكتب اللوكيشن أو الصق لينك جوجل مابس.";
+    const phone=shareDigits(shareValue("whatsapp"));
+    if(!/^(20)?0?1[0-9]{9}$/.test(phone))return "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx.";
+    const drive=shareValue("driveLink");
+    if(!/^https?:\/\/(drive|docs)\.google\.com\//i.test(drive))return "لينك الصور لازم يكون لينك جوجل درايف.";
+    return "";
+  }
+  shareForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const problem=shareCheck();
+    if(problem){shareSay(problem,"error");return;}
+    const button=shareForm.querySelector(".share-submit");
+    button.disabled=true;
+    shareSay("بنبعت طلبك…","pending");
+    const payload={
+      placeName:shareValue("placeName"),
+      personName:shareValue("personName"),
+      address:shareValue("address"),
+      location:shareValue("location"),
+      whatsapp:shareValue("whatsapp"),
+      driveLink:shareValue("driveLink"),
+      website:String(document.querySelector("#shWebsite")?.value||"")
+    };
+    let data={};
+    let ok=false;
+    try{
+      const response=await fetch("/api/submissions",{
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"content-type":"application/json"},
+        body:JSON.stringify(payload)
+      });
+      try{data=await response.json();}catch{}
+      ok=response.ok;
+      if(!response.ok)shareSay(data.error||"مقدرناش نسجل الطلب. جرّب تاني.","error");
+    }catch{
+      shareSay("النت قطع والطلب مجابش. جرّب تاني.","error");
+    }finally{
+      button.disabled=false;
+    }
+    if(!ok)return;
+    const lines=[
+      "طلب إضافة جلسة على أماكن",
+      "المكان: "+payload.placeName,
+      "العنوان: "+payload.address,
+      "اللوكيشن: "+payload.location,
+      "المصور/المسؤول: "+payload.personName,
+      "واتساب: "+payload.whatsapp,
+      "درايف: "+payload.driveLink
+    ];
+    window.open("https://wa.me/"+shareWhatsapp+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+    shareSay("وصلنا طلبك واتسجل. اتفتح واتساب برسالة فيها البيانات — ابعت الرسالة عشان الطلب يوصل. لو واتساب مفتحش، دوس ابعت الطلب تاني.","success");
+  });
+}
