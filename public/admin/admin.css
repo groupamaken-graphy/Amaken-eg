@@ -88,3 +88,35 @@
 }
 
 .message.ok{color:#356a36}
+
+/* Sections + site menu editors */
+.sections-panel,.nav-panel{padding:24px}
+.section-list,.nav-list{display:grid;gap:10px;margin-top:14px}
+.section-row,.nav-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.nav-row-hidden{background:#faf9f6;border-style:dashed}
+.section-row-main,.nav-row-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row-name-input{flex:0 1 400px;min-width:0;width:auto;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:14px Arial,"Cairo",sans-serif;direction:rtl;text-align:right;background:#fff;color:var(--ink)}
+.row-name-input:focus{outline:2px solid #d9c39c;outline-offset:1px}
+.row-count{color:var(--muted);font-size:11px}
+.order-buttons{display:grid;gap:5px;flex-shrink:0}
+.icon-button{width:34px;height:30px;margin:0;padding:0;border:1px solid var(--line);background:#fff;color:#6b6558;border-radius:7px;font-size:14px;line-height:1;font-weight:700}
+.icon-button:hover:not(:disabled){border-color:var(--gold);color:#765a31}
+.icon-button:disabled{opacity:.35;cursor:default}
+.section-row .small-button,.nav-row .small-button{width:auto;margin:0;padding:9px 12px;font-size:12px;white-space:nowrap}
+.row-actions{display:flex;gap:7px;flex-shrink:0}
+.inline-add{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.inline-add label{margin:0 0 7px}
+.inline-add-row{display:flex;gap:8px;align-items:stretch}
+.inline-add-row input,.inline-add-row select{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:13px Arial,"Cairo",sans-serif;direction:rtl;text-align:right;background:#fff;color:var(--ink)}
+.inline-add-row button{width:auto;margin:0;padding:11px 16px;font-size:13px;white-space:nowrap}
+.inline-add-row + .inline-add-row{margin-top:8px}
+@media(max-width:650px){
+ .sections-panel,.nav-panel{padding:18px}
+ .section-row,.nav-row{flex-wrap:wrap}
+ .section-row-main,.nav-row-main{flex:1 1 100%;order:1}
+ .order-buttons{order:2;display:flex;gap:7px}
+ .section-row .small-button,.nav-row .small-button,.row-actions{order:3;margin-right:auto}
+ .row-actions{width:auto}
+ .inline-add-row{flex-wrap:wrap}
+ .inline-add-row button{width:100%}
+}

@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=4">
-<script defer src="/admin/admin.js?v=4"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=5">
+<script defer src="/admin/admin.js?v=5"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -46,6 +46,42 @@
       <div class="requests-list" id="requestsList"><p class="muted">جارٍ تحميل الطلبات…</p></div>
     </section>
 
+    <section class="panel sections-panel" aria-labelledby="sectionsTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">SECTIONS</p><h2 id="sectionsTitle">الأقسام</h2></div>
+      </div>
+      <p class="muted">ترتيب الأقسام وأسماؤها هو اللي بيظهر على الموقع: عناوين صفوف الأماكن وأزرار التصفية. الاسم بيتحفظ أول ما تخرج من الخانة، والترتيب بالسهمين.</p>
+      <p class="message" id="sectionsMessage" role="status" aria-live="polite"></p>
+      <div class="section-list" id="sectionsList"><p class="muted">جارٍ تحميل الأقسام…</p></div>
+      <form class="inline-add" id="addSectionForm">
+        <label for="newSectionName">قسم جديد</label>
+        <div class="inline-add-row">
+          <input id="newSectionName" maxlength="40" placeholder="مثال: أماكن على النيل" required>
+          <button type="submit">إضافة قسم +</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel nav-panel" aria-labelledby="navTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">SITE MENU</p><h2 id="navTitle">القائمة العلوية</h2></div>
+      </div>
+      <p class="muted">عناصر القائمة اللي فوق في كل صفحات الموقع. غيّر الاسم أو الترتيب، أو أخفي عنصر من غير ما يتمسح. الشعار وزرار «اكتشف الأماكن» مش جزء من القائمة دي.</p>
+      <p class="message" id="navMessage" role="status" aria-live="polite"></p>
+      <div class="nav-list" id="navList"><p class="muted">جارٍ تحميل القائمة…</p></div>
+      <form class="inline-add" id="addNavForm">
+        <label for="newNavType">عنصر جديد</label>
+        <div class="inline-add-row">
+          <select id="newNavType"><option value="section">قسم</option><option value="place">مكان</option></select>
+          <select id="newNavTarget"></select>
+        </div>
+        <div class="inline-add-row">
+          <input id="newNavLabel" maxlength="40" placeholder="اسم العنصر في القائمة" required>
+          <button type="submit">إضافة عنصر +</button>
+        </div>
+      </form>
+    </section>
+
     <section class="panel manager-panel" aria-labelledby="placesTitle">
       <div class="section-head">
         <div><p class="eyebrow">PLACE DIRECTORY</p><h2 id="placesTitle">إدارة الأماكن</h2></div>
@@ -63,7 +99,7 @@
         <div class="form-grid">
           <div class="field"><label for="placeName">اسم المكان</label><input id="placeName" maxlength="120" required></div>
           <div class="field"><label for="placeKind">نوع المكان</label><input id="placeKind" maxlength="80" required placeholder="مثال: VILLA LOCATION"></div>
-          <div class="field"><label for="placeCategory">التصنيف</label><select id="placeCategory" required><option value="فيلات وحدائق">فيلات وحدائق</option><option value="قاعات ومعمار">قاعات ومعمار</option><option value="أماكن مفتوحة">أماكن مفتوحة</option></select></div>
+          <div class="field"><label for="placeSection">القسم</label><select id="placeSection" required></select></div>
           <div class="field field-wide"><label for="placeAddress">العنوان المقروء</label><textarea id="placeAddress" rows="2" maxlength="300" required></textarea></div>
           <div class="field field-wide"><label for="placeDescription">وصف المكان</label><textarea id="placeDescription" rows="3" maxlength="600" required></textarea></div>
           <div class="field"><label for="placeLatitude">خط العرض (اختياري)</label><input id="placeLatitude" type="number" step="any" min="-90" max="90" inputmode="decimal"></div>
