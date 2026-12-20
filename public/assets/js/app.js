@@ -55,15 +55,42 @@ const placeGrid=document.querySelector("#placesGrid");
 const placeRails=document.querySelector("#placeRails");
 const placePills=document.querySelector("#placePills");
 const searchInput=document.querySelector("#placeSearch");
-const filterButtons=[...document.querySelectorAll("[data-place-filter]")];
+const placeFiltersBox=document.querySelector("#placeFilters");
 const allPlacesToggle=document.querySelector("#allPlacesToggle");
-const placeCategories=["فيلات وحدائق","قاعات ومعمار","أماكن مفتوحة"];
+// الأقسام بقت بيانات: بتتجاب من /api/sections وبترتيبها وأسمائها. الافتراضي هنا هو أقسام الموقع
+// الحالية بنفس الترتيب، فمفيش أي حركة على الصفحة قبل ما الـ API يرد أو لو وقع.
+const LEGACY_SECTIONS=[{id:"villas-gardens",name:"فيلات وحدائق"},{id:"halls-architecture",name:"قاعات ومعمار"},{id:"open-air",name:"أماكن مفتوحة"}];
+let placeSections=LEGACY_SECTIONS.map((section,index)=>({id:section.id,name:section.name,position:index}));
+const sectionNameById=id=>placeSections.find(section=>section.id===id)?.name||"";
+const sectionIdByName=name=>placeSections.find(section=>section.name===name)?.id||"";
+// الأماكن الجاية من قاعدة البيانات بتحمل sectionId. الأماكن الثابتة في الكود (مش في القاعدة) بتتعرف
+// بقسمها القديم، فأي إعادة تسمية بتوصلها هي كمان.
+const sectionNameFor=place=>{
+ if(place?.sectionId){const name=sectionNameById(place.sectionId);if(name)return name;}
+ const legacy=LEGACY_SECTIONS.find(section=>section.name===place?.category);
+ if(legacy){const name=sectionNameById(legacy.id);if(name)return name;}
+ return place?.category||"";
+};
+const placeInFilter=(place,filter)=>filter==="all"||sectionNameFor(place)===sectionNameById(filter);
+const sessionInFilter=(session,filter)=>filter==="all"||sectionNameFor(getSessionPlace(session)||{category:session?.category})===sectionNameById(filter);
 let activePlaceFilter="all";
 let showAllPlaces=false;
+function renderPlaceFilters(){
+ if(!placeFiltersBox)return;
+ if(activePlaceFilter!=="all"&&!sectionNameById(activePlaceFilter))activePlaceFilter="all";
+ const button=(value,label)=>'<button class="place-filter'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'">'+escapePlaceHtml(label)+'</button>';
+ placeFiltersBox.innerHTML=button("all","كل الأماكن")+placeSections.map(section=>button(section.id,section.name)).join("");
+}
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
- filterButtons.forEach(b=>{const on=b.dataset.placeFilter===value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
+ placeFiltersBox?.querySelectorAll("[data-place-filter]").forEach(b=>{const on=b.dataset.placeFilter===value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
 }
+placeFiltersBox?.addEventListener("click",event=>{
+ const button=event.target.closest("[data-place-filter]");
+ if(!button)return;
+ setActivePlaceFilter(button.dataset.placeFilter);
+ renderPlacesSection();renderPlacePills();renderPlacesMap();
+});
 // Home places section: category rails by default, full results grid while searching or browsing all places.
 function renderPlacesSection(){
  const searching=Boolean((searchInput?.value||"").trim());
@@ -79,7 +106,6 @@ function renderPlacesSection(){
  }
  if(resultsMode)renderPlaceDirectory();else renderPlaceRails();
 }
-filterButtons.forEach(b=>b.addEventListener("click",()=>{setActivePlaceFilter(b.dataset.placeFilter);renderPlacesSection();renderPlacePills();renderPlacesMap()}));
 searchInput?.addEventListener("input",()=>{showAllPlaces=false;renderPlacesSection();renderPlacePills();renderPlacesMap()});
 allPlacesToggle?.addEventListener("click",e=>{
  e.preventDefault();
@@ -92,7 +118,7 @@ document.querySelectorAll("[data-footer-category]").forEach(link=>link.addEventL
  e.preventDefault();
  if(searchInput)searchInput.value="";
  showAllPlaces=false;
- setActivePlaceFilter(link.dataset.footerCategory);
+ setActivePlaceFilter(sectionIdByName(link.dataset.footerCategory)||"all");
  renderPlacesSection();renderPlacePills();renderPlacesMap();
  document.querySelector("#places")?.scrollIntoView({behavior:"smooth",block:"start"});
 }));
@@ -180,11 +206,11 @@ function railPlaceCard(p){
 }
 function renderPlaceRails(){
  if(!placeRails)return;
- const rails=placeCategories.map(category=>{
-  if(activePlaceFilter!=="all"&&activePlaceFilter!==category)return "";
-  const places=placeDirectory.filter(p=>isPublishedPlace(p)&&p.category===category&&Boolean(placeCover(p)));
+ const rails=placeSections.map(section=>{
+  if(activePlaceFilter!=="all"&&activePlaceFilter!==section.id)return "";
+  const places=placeDirectory.filter(p=>isPublishedPlace(p)&&sectionNameFor(p)===section.name&&Boolean(placeCover(p)));
   if(!places.length)return "";
-  return '<div class="place-rail-block"><div class="rail-head"><h3>'+escapePlaceHtml(category)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(category)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
+  return '<div class="place-rail-block"><div class="rail-head"><h3>'+escapePlaceHtml(section.name)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(section.name)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
  }).join("");
  placeRails.innerHTML=rails||'<p class="places-empty">لا توجد أماكن متاحة في هذا القسم الآن.</p>';
  placeRails.setAttribute("aria-live","polite");
@@ -192,13 +218,13 @@ function renderPlaceRails(){
 function renderPlaceDirectory(){
  if(!placeGrid)return;
  const q=searchInput?.value||"";
- const visiblePlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ const visiblePlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  const visibleSessions=q?sessions.filter(s=>{
   if(!hasLocalGallery(s))return false;
   const linkedPlace=placeDirectory.find(p=>p.id===s.placeId);
   const isPublic=linkedPlace?isPublishedPlace(linkedPlace):s.published===true;
   const parent=isPublic?linkedPlace:null;
-  return isPublic&&(activePlaceFilter==="all"||s.category===activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...(placeSearchAliases[parent?.id]||[])]);
+  return isPublic&&sessionInFilter(s,activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...(placeSearchAliases[parent?.id]||[])]);
  }):[];
  const results=[...visiblePlaces.map(placeCard),...visibleSessions.map(s=>card(s,true))];
  placeGrid.innerHTML=results.length?results.join(""):'<p class="places-empty">لا توجد أماكن أو جلسات تطابق بحثك. جرّب كلمة أخرى.</p>';
@@ -207,7 +233,7 @@ function renderPlaceDirectory(){
 let placesMap=null,placesMarkers=null;
 function visiblePlacesForChooser(){
  const q=searchInput?.value||"";
- return placeDirectory.filter(p=>isPublishedPlace(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ return placeDirectory.filter(p=>isPublishedPlace(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
 }
 function renderPlacePills(){
  if(!placePills)return;
@@ -225,7 +251,7 @@ function renderPlacesMap(){
  }
  placesMarkers.clearLayers();
  const q=searchInput?.value||"";
- const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&(activePlaceFilter==="all"||p.category===activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  visible.forEach(p=>{
   const marker=L.marker(p.coordinates).addTo(placesMarkers);
   marker.bindPopup('<strong>'+escapePlaceHtml(publicCopy(p.name))+'</strong><br><a href="/places/'+encodeURIComponent(p.id)+'/">تفاصيل المكان</a>');
@@ -269,7 +295,38 @@ function sessionIntro(session){
  return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل"><nav class="session-nav" aria-label="روابط الجلسة">${session.placeId?`<a class="primary-link" href="/places/${encodeURIComponent(session.placeId)}/">${placeName}</a>`:""}${photographerPageFor(photographer)?`<a class="primary-link" href="${photographerPageFor(photographer)}">${escapePlaceHtml(publicCopy(photographer))}</a>`:`<span class="primary-link session-photographer-label">${escapePlaceHtml(publicCopy(photographer))}</span>`}${booking}</nav><div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id,true)}</div></section>${sticky}`;
 }
 
+// الأقسام والقائمة العلوية: بنقرأهم من قاعدة البيانات. لو الطلب فشل، الافتراضي الثابت فوق بيفضل شغال.
+async function loadSections(){
+ try{
+  const response=await fetch("/api/sections",{cache:"no-store"});
+  if(!response.ok)return;
+  const data=await response.json();
+  const list=(Array.isArray(data.sections)?data.sections:[]).filter(section=>section&&section.id&&section.name);
+  if(!list.length)return;
+  placeSections=list.map((section,index)=>({id:String(section.id),name:String(section.name),position:Number.isFinite(Number(section.position))?Number(section.position):index}));
+ }catch{}
+}
+async function loadSiteNav(){
+ try{
+  const response=await fetch("/api/nav",{cache:"no-store"});
+  if(!response.ok)return;
+  const data=await response.json();
+  const items=(Array.isArray(data.items)?data.items:[]).filter(item=>item&&item.label&&item.href);
+  const nav=document.querySelector("#site-nav");
+  if(!items.length||!nav)return;
+  nav.innerHTML=items.map(item=>'<a href="'+escapePlaceHtml(item.href)+'">'+escapePlaceHtml(item.label)+'</a>').join("");
+ }catch{}
+}
+// لينك قسم من القائمة العلوية بيوصل هنا في صورة ?section=<id>، فبنفتح المكان على القسم ده.
+function applySectionFromUrl(){
+ try{
+  const id=new URLSearchParams(location.search).get("section");
+  if(id&&sectionNameById(id))activePlaceFilter=id;
+ }catch{}
+}
+
 async function initializePlaceViews() {
+  await loadSections();
   try {
     const response = await fetch("/api/places", { cache: "no-store" });
     if (response.ok) {
@@ -288,6 +345,7 @@ async function initializePlaceViews() {
             area: record.area,
             description: record.description,
             coordinates,
+            sectionId: record.sectionId || null,
             published: record.published === true
           });
         } else {
@@ -299,6 +357,7 @@ async function initializePlaceViews() {
             area: record.area,
             description: record.description,
             coordinates,
+            sectionId: record.sectionId || null,
             published: record.published === true,
             folder: null,
             session: null
@@ -310,6 +369,8 @@ async function initializePlaceViews() {
     // Keep the existing static directory available if the public API is temporarily unavailable.
   }
   for (const place of placeDirectory) if (isHiddenPlace(place.id)) place.published = false;
+  applySectionFromUrl();
+  renderPlaceFilters();
   renderPlacesSection();
   renderPlacePills();
   renderPlacesMap();
@@ -485,6 +546,7 @@ document.addEventListener("keydown",e=>{
 }}
 
 renderPlacesSection();
+loadSiteNav();
 initializePlaceViews();
 
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */

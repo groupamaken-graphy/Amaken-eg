@@ -7,7 +7,7 @@
 <title>Amaken | أماكن تستحق أن تُحكى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="/assets/css/style.css?v=site9-20261220"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script defer src="/assets/js/app.js?v=site9-20261220"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="/assets/css/style.css?v=site10-20261220"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script defer src="/assets/js/app.js?v=site10-20261220"></script>
 </head>
 <body>
 <header class="site-header">
@@ -24,7 +24,7 @@
 <div class="hero-index"><span></span> PLACES THAT MATTER</div></section>
 <section class="place-chooser" aria-label="اختر مكان التصوير"><div class="section-wrap"><label class="place-search"><span>⌕</span><input id="placeSearch" type="search" placeholder="ابحث باسم المكان أو المنطقة..." aria-label="ابحث عن مكان تصوير"></label><div class="place-pills" id="placePills" role="group" aria-label="اختيار مكان التصوير"><button class="place-filter active" type="button" data-place-pill="all" aria-pressed="true">كل الأماكن</button></div><div id="placesMap" class="places-map" role="application" aria-label="خريطة تفاعلية لأماكن التصوير"></div></div></section>
 <section class="places-section section-wrap" id="places"><div class="section-heading"><div><p class="eyebrow">FIND YOUR SCENE</p><h2>اختر مكان <em>حكايتك</em></h2></div><span class="muted-note">أماكن التصوير المتاحة بالمعرض</span></div>
-<div class="places-toolbar"><div class="place-filters" aria-label="تصفية الأماكن"><button class="place-filter active" data-place-filter="all" aria-pressed="true">كل الأماكن</button><button class="place-filter" data-place-filter="فيلات وحدائق" aria-pressed="false">فيلات وحدائق</button><button class="place-filter" data-place-filter="قاعات ومعمار" aria-pressed="false">قاعات ومعمار</button><button class="place-filter" data-place-filter="أماكن مفتوحة" aria-pressed="false">أماكن مفتوحة</button></div>
+<div class="places-toolbar"><div class="place-filters" id="placeFilters" aria-label="تصفية الأماكن"><button class="place-filter active" data-place-filter="all" aria-pressed="true">كل الأماكن</button><button class="place-filter" data-place-filter="فيلات وحدائق" aria-pressed="false">فيلات وحدائق</button><button class="place-filter" data-place-filter="قاعات ومعمار" aria-pressed="false">قاعات ومعمار</button><button class="place-filter" data-place-filter="أماكن مفتوحة" aria-pressed="false">أماكن مفتوحة</button></div>
 <a class="text-link all-places-toggle" id="allPlacesToggle" href="/#places" aria-controls="placesGrid">عرض كل الأماكن <span>←</span></a></div>
 <div class="place-rails" id="placeRails" aria-label="أماكن التصوير حسب الفئة"></div>
 <div class="place-grid" id="placesGrid" aria-label="نتائج البحث عن الأماكن" hidden></div></section>

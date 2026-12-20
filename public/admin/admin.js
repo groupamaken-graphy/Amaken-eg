@@ -103,7 +103,7 @@ function openEditor(place = null) {
   document.querySelector("#placeId").value = place?.id || "";
   document.querySelector("#placeName").value = place?.name || "";
   document.querySelector("#placeKind").value = place?.kind || "";
-  document.querySelector("#placeCategory").value = place?.category || "فيلات وحدائق";
+  populateSectionSelect(place?.sectionId || sectionIdForName(place?.category) || "");
   document.querySelector("#placeAddress").value = place?.area || "";
   document.querySelector("#placeDescription").value = place?.description || "";
   document.querySelector("#placeLatitude").value = place?.coordinates?.[0] ?? "";
@@ -125,7 +125,7 @@ function formPayload() {
   return {
     name: value("placeName"),
     kind: value("placeKind"),
-    category: value("placeCategory"),
+    sectionId: document.querySelector("#placeSection").value,
     area: value("placeAddress"),
     description: value("placeDescription"),
     latitude: value("placeLatitude"),
@@ -138,7 +138,7 @@ async function togglePublished(place) {
   const updated = {
     name: place.name,
     kind: place.kind,
-    category: place.category,
+    sectionId: place.sectionId || "",
     area: place.area,
     description: place.description,
     latitude: place.coordinates?.[0] ?? null,
@@ -170,7 +170,7 @@ loginForm.addEventListener("submit", async event => {
     loginForm.reset();
     loginMessage.textContent = "";
     showDashboard();
-    await Promise.all([loadPlaces(), loadSubmissions()]);
+    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions()]);
   } catch (error) {
     loginMessage.textContent = error.message;
   } finally {
@@ -190,6 +190,10 @@ document.querySelector("#logoutButton").addEventListener("click", async () => {
     placesList.replaceChildren();
     submissions = [];
     requestsList.replaceChildren();
+    sections = [];
+    navItems = [];
+    sectionsList?.replaceChildren();
+    navList?.replaceChildren();
     requestsBadge.hidden = true;
   } catch (error) {
     placesMessage.textContent = error.message;
@@ -372,9 +376,390 @@ async function checkSession() {
     });
     if (response.ok) {
       showDashboard();
-      await Promise.all([loadPlaces(), loadSubmissions()]);
+      await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions()]);
     }
   } catch {}
 }
 
 checkSession();
+
+/* ─────────── الأقسام ─────────── */
+const sectionsList = document.querySelector("#sectionsList");
+const sectionsMessage = document.querySelector("#sectionsMessage");
+const navList = document.querySelector("#navList");
+const navMessage = document.querySelector("#navMessage");
+const addSectionForm = document.querySelector("#addSectionForm");
+const addNavForm = document.querySelector("#addNavForm");
+const newNavType = document.querySelector("#newNavType");
+const newNavTarget = document.querySelector("#newNavTarget");
+const newNavLabel = document.querySelector("#newNavLabel");
+let sections = [];
+let navItems = [];
+let orderBusy = false;
+
+const sectionIdForName = name => sections.find(section => section.name === name)?.id || "";
+
+function setMessage(node, text, ok = false) {
+  if (!node) return;
+  node.className = ok ? "message ok" : "message";
+  node.textContent = text || "";
+}
+
+function populateSectionSelect(selected) {
+  const select = document.querySelector("#placeSection");
+  if (!select) return;
+  const wanted = selected || select.value;
+  select.replaceChildren();
+  for (const section of sections) {
+    const option = document.createElement("option");
+    option.value = section.id;
+    option.textContent = section.name;
+    select.append(option);
+  }
+  if (wanted && sections.some(section => section.id === wanted)) select.value = wanted;
+  else if (sections.length) select.value = sections[0].id;
+}
+
+function orderButtons(index, total, move) {
+  const wrap = document.createElement("div");
+  wrap.className = "order-buttons";
+  const up = document.createElement("button");
+  up.type = "button";
+  up.className = "icon-button";
+  up.textContent = "↑";
+  up.title = "تحريك لأعلى";
+  up.setAttribute("aria-label", "تحريك لأعلى");
+  up.disabled = index === 0;
+  up.addEventListener("click", () => move(-1));
+  const down = document.createElement("button");
+  down.type = "button";
+  down.className = "icon-button";
+  down.textContent = "↓";
+  down.title = "تحريك لأسفل";
+  down.setAttribute("aria-label", "تحريك لأسفل");
+  down.disabled = index === total - 1;
+  down.addEventListener("click", () => move(1));
+  wrap.append(up, down);
+  return wrap;
+}
+
+function nameInput(value, label, onSave) {
+  const input = document.createElement("input");
+  input.className = "row-name-input";
+  input.value = value;
+  input.maxLength = 40;
+  input.setAttribute("aria-label", label);
+  input.addEventListener("change", () => onSave(input));
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      input.blur();
+    }
+  });
+  return input;
+}
+
+function renderSections() {
+  if (!sectionsList) return;
+  sectionsList.replaceChildren();
+  if (!sections.length) {
+    addText(sectionsList, "p", "muted", "لا توجد أقسام.");
+    return;
+  }
+  sections.forEach((section, index) => {
+    const row = document.createElement("div");
+    row.className = "section-row";
+    const main = document.createElement("div");
+    main.className = "section-row-main";
+    main.append(nameInput(section.name, "اسم القسم", input => renameSection(section, input)));
+    addText(main, "small", "row-count", section.places ? section.places + " مكان في القسم" : "من غير أماكن");
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "small-button secondary";
+    if (section.places > 0) {
+      remove.disabled = true;
+      remove.textContent = "فيه " + section.places + " أماكن";
+      remove.title = "انقل أماكن القسم لقسم تاني الأول";
+    } else {
+      remove.textContent = "حذف";
+      remove.addEventListener("click", () => deleteSection(section));
+    }
+    row.append(orderButtons(index, sections.length, delta => moveSection(section, delta)), main, remove);
+    sectionsList.append(row);
+  });
+}
+
+async function loadSections() {
+  try {
+    const data = await api("/api/admin/sections");
+    sections = Array.isArray(data.sections) ? data.sections : [];
+    renderSections();
+    populateSectionSelect();
+    setMessage(sectionsMessage, "");
+  } catch (error) {
+    setMessage(sectionsMessage, error.message);
+  }
+}
+
+async function renameSection(section, input) {
+  const name = input.value.trim();
+  if (name === section.name) return;
+  if (name.length < 2) {
+    setMessage(sectionsMessage, "اسم القسم لازم يكون حرفين على الأقل.");
+    input.value = section.name;
+    return;
+  }
+  setMessage(sectionsMessage, "جارٍ حفظ اسم القسم…");
+  try {
+    await api("/api/admin/sections/" + encodeURIComponent(section.id), {
+      method: "PUT",
+      body: JSON.stringify({ name })
+    });
+    await Promise.all([loadSections(), loadPlaces()]);
+    setMessage(sectionsMessage, "تم حفظ اسم القسم: " + name, true);
+  } catch (error) {
+    setMessage(sectionsMessage, error.message);
+    input.value = section.name;
+  }
+}
+
+async function moveSection(section, delta) {
+  if (orderBusy) return;
+  const index = sections.findIndex(item => item.id === section.id);
+  const target = index + delta;
+  if (index < 0 || target < 0 || target >= sections.length) return;
+  orderBusy = true;
+  const ids = sections.map(item => item.id);
+  [ids[index], ids[target]] = [ids[target], ids[index]];
+  setMessage(sectionsMessage, "جارٍ حفظ الترتيب…");
+  try {
+    await api("/api/admin/sections/order", { method: "PUT", body: JSON.stringify({ ids }) });
+    await loadSections();
+    setMessage(sectionsMessage, "تم حفظ ترتيب الأقسام.", true);
+  } catch (error) {
+    setMessage(sectionsMessage, error.message);
+  } finally {
+    orderBusy = false;
+  }
+}
+
+async function deleteSection(section) {
+  const ok = window.confirm("حذف قسم «" + section.name + "»؟ القسم فاضي، فمش هيتأثر أي مكان.");
+  if (!ok) return;
+  setMessage(sectionsMessage, "جارٍ حذف القسم…");
+  try {
+    await api("/api/admin/sections/" + encodeURIComponent(section.id), { method: "DELETE" });
+    await Promise.all([loadSections(), loadNav()]);
+    setMessage(sectionsMessage, "تم حذف القسم «" + section.name + "».", true);
+  } catch (error) {
+    setMessage(sectionsMessage, error.message);
+  }
+}
+
+addSectionForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const input = document.querySelector("#newSectionName");
+  const name = input.value.trim();
+  if (name.length < 2) {
+    setMessage(sectionsMessage, "اسم القسم لازم يكون حرفين على الأقل.");
+    return;
+  }
+  const button = addSectionForm.querySelector("button");
+  button.disabled = true;
+  setMessage(sectionsMessage, "جارٍ إضافة القسم…");
+  try {
+    await api("/api/admin/sections", { method: "POST", body: JSON.stringify({ name }) });
+    input.value = "";
+    await loadSections();
+    setMessage(sectionsMessage, "تمت إضافة قسم «" + name + "» في آخر القائمة.", true);
+  } catch (error) {
+    setMessage(sectionsMessage, error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* ─────────── القائمة العلوية ─────────── */
+
+function navTargetLabel(item) {
+  if (item.targetType === "section") {
+    const section = sections.find(entry => entry.id === item.targetId);
+    return "قسم · " + (section ? section.name : "قسم محذوف");
+  }
+  if (item.targetType === "place") {
+    const place = places.find(entry => entry.id === item.targetId);
+    return "مكان · " + (place ? place.name : "مكان محذوف");
+  }
+  return "صفحة داخلية";
+}
+
+function renderNav() {
+  if (!navList) return;
+  navList.replaceChildren();
+  if (!navItems.length) {
+    addText(navList, "p", "muted", "لا توجد عناصر.");
+    return;
+  }
+  navItems.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "nav-row" + (item.visible ? "" : " nav-row-hidden");
+    const main = document.createElement("div");
+    main.className = "nav-row-main";
+    main.append(nameInput(item.label, "اسم العنصر في القائمة", input => renameNav(item, input)));
+    addText(main, "small", "row-count", navTargetLabel(item) + (item.visible ? "" : " · مخفي"));
+    const actions = document.createElement("div");
+    actions.className = "row-actions";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = item.visible ? "small-button secondary" : "small-button";
+    toggle.textContent = item.visible ? "إخفاء" : "إظهار";
+    toggle.addEventListener("click", () => toggleNav(item));
+    actions.append(toggle);
+    if (!item.system) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "small-button secondary";
+      remove.textContent = "حذف";
+      remove.addEventListener("click", () => deleteNav(item));
+      actions.append(remove);
+    }
+    row.append(orderButtons(index, navItems.length, delta => moveNav(item, delta)), main, actions);
+    navList.append(row);
+  });
+}
+
+function populateNavTargets() {
+  if (!newNavTarget) return;
+  const type = newNavType?.value === "place" ? "place" : "section";
+  const options = type === "place"
+    ? places.map(place => ({ id: place.id, label: place.name }))
+    : sections.map(section => ({ id: section.id, label: section.name }));
+  newNavTarget.replaceChildren();
+  for (const option of options) {
+    const node = document.createElement("option");
+    node.value = option.id;
+    node.textContent = option.label;
+    newNavTarget.append(node);
+  }
+  if (newNavLabel && !newNavLabel.dataset.touched) newNavLabel.value = options[0]?.label || "";
+}
+
+async function loadNav() {
+  try {
+    const data = await api("/api/admin/nav");
+    navItems = Array.isArray(data.items) ? data.items : [];
+    renderNav();
+    populateNavTargets();
+    setMessage(navMessage, "");
+  } catch (error) {
+    setMessage(navMessage, error.message);
+  }
+}
+
+async function renameNav(item, input) {
+  const label = input.value.trim();
+  if (label === item.label) return;
+  if (label.length < 2) {
+    setMessage(navMessage, "اسم العنصر لازم يكون حرفين على الأقل.");
+    input.value = item.label;
+    return;
+  }
+  setMessage(navMessage, "جارٍ حفظ اسم العنصر…");
+  try {
+    await api("/api/admin/nav/" + encodeURIComponent(item.id), {
+      method: "PUT",
+      body: JSON.stringify({ label })
+    });
+    await loadNav();
+    setMessage(navMessage, "تم حفظ اسم العنصر: " + label, true);
+  } catch (error) {
+    setMessage(navMessage, error.message);
+    input.value = item.label;
+  }
+}
+
+async function toggleNav(item) {
+  setMessage(navMessage, item.visible ? "جارٍ إخفاء العنصر…" : "جارٍ إظهار العنصر…");
+  try {
+    await api("/api/admin/nav/" + encodeURIComponent(item.id), {
+      method: "PUT",
+      body: JSON.stringify({ visible: !item.visible })
+    });
+    await loadNav();
+    setMessage(navMessage, item.visible ? "العنصر اتخفي من القائمة، وبياناته محفوظة." : "العنصر رجع ظاهر في القائمة.", true);
+  } catch (error) {
+    setMessage(navMessage, error.message);
+  }
+}
+
+async function moveNav(item, delta) {
+  if (orderBusy) return;
+  const index = navItems.findIndex(entry => entry.id === item.id);
+  const target = index + delta;
+  if (index < 0 || target < 0 || target >= navItems.length) return;
+  orderBusy = true;
+  const ids = navItems.map(entry => entry.id);
+  [ids[index], ids[target]] = [ids[target], ids[index]];
+  setMessage(navMessage, "جارٍ حفظ الترتيب…");
+  try {
+    await api("/api/admin/nav/order", { method: "PUT", body: JSON.stringify({ ids }) });
+    await loadNav();
+    setMessage(navMessage, "تم حفظ ترتيب القائمة.", true);
+  } catch (error) {
+    setMessage(navMessage, error.message);
+  } finally {
+    orderBusy = false;
+  }
+}
+
+async function deleteNav(item) {
+  const ok = window.confirm("حذف «" + item.label + "» من القائمة؟ الإخفاء بيسيب بياناته، الحذف لأ.");
+  if (!ok) return;
+  setMessage(navMessage, "جارٍ حذف العنصر…");
+  try {
+    await api("/api/admin/nav/" + encodeURIComponent(item.id), { method: "DELETE" });
+    await loadNav();
+    setMessage(navMessage, "تم حذف العنصر من القائمة.", true);
+  } catch (error) {
+    setMessage(navMessage, error.message);
+  }
+}
+
+newNavType?.addEventListener("change", populateNavTargets);
+newNavTarget?.addEventListener("change", () => {
+  if (!newNavLabel || newNavLabel.dataset.touched) return;
+  newNavLabel.value = newNavTarget.selectedOptions[0]?.textContent || "";
+});
+newNavLabel?.addEventListener("input", () => { newNavLabel.dataset.touched = "1"; });
+
+addNavForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const type = newNavType?.value === "place" ? "place" : "section";
+  const targetId = newNavTarget?.value || "";
+  const label = newNavLabel?.value.trim() || "";
+  if (!targetId) {
+    setMessage(navMessage, "اختار القسم أو المكان اللي العنصر هيوصل له.");
+    return;
+  }
+  if (label.length < 2) {
+    setMessage(navMessage, "اسم العنصر لازم يكون حرفين على الأقل.");
+    return;
+  }
+  const button = addNavForm.querySelector("button");
+  button.disabled = true;
+  setMessage(navMessage, "جارٍ إضافة العنصر…");
+  try {
+    await api("/api/admin/nav", { method: "POST", body: JSON.stringify({ targetType: type, targetId, label }) });
+    if (newNavLabel) {
+      newNavLabel.value = "";
+      delete newNavLabel.dataset.touched;
+    }
+    await loadNav();
+    setMessage(navMessage, "تمت إضافة «" + label + "» في آخر القائمة.", true);
+  } catch (error) {
+    setMessage(navMessage, error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+

@@ -187,7 +187,368 @@ async function handleApi(request, env) {
 }
 
 
-const PLACE_CATEGORIES = new Set(["فيلات وحدائق", "قاعات ومعمار", "أماكن مفتوحة"]);
+/* ─────────── الأقسام والقائمة العلوية ─────────── */
+
+// أقسام الموقع الحالية: نفس الأسماء ونفس الترتيب. تُزرع مرة واحدة كصفوف في قاعدة البيانات،
+// وبعد كده الترتيب والأسماء بتتقرأ من هناك. الكود مش بيفرض ترتيبًا تاني.
+const LEGACY_SECTIONS = [
+  { id: "villas-gardens", name: "فيلات وحدائق" },
+  { id: "halls-architecture", name: "قاعات ومعمار" },
+  { id: "open-air", name: "أماكن مفتوحة" }
+];
+
+// القائمة العلوية الحالية زي ما هي في public/index.html بالظبط.
+const LEGACY_NAV = [
+  { id: "nav-places", label: "أماكن التصوير", targetType: "url", targetId: "/#places" },
+  { id: "nav-ibrahim", label: "جلسات إبراهيم مطر", targetType: "url", targetId: "/photographers/ibrahim-matar/" },
+  { id: "nav-mahmoud", label: "جلسات محمود عادل", targetType: "url", targetId: "/photographers/mahmoud-adel/" },
+  { id: "nav-share", label: "شارك بجلساتك", targetType: "url", targetId: "/share/" }
+];
+
+const NAV_TARGET_TYPES = new Set(["url", "section", "place"]);
+let contentSchemaReady = false;
+
+function randomId(prefix) {
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
+  return prefix + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// The deploy pipeline does not always apply migrations/, so the tables are created once per
+// isolate exactly like the submissions table, and the legacy categories are carried over as-is.
+async function ensureContentSchema(env) {
+  if (contentSchemaReady || !env.DB) return;
+  await env.DB.batch([
+    env.DB.prepare(`
+      CREATE TABLE IF NOT EXISTS sections (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        position INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )
+    `),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_sections_position ON sections (position)"),
+    env.DB.prepare(`
+      CREATE TABLE IF NOT EXISTS nav_items (
+        id TEXT PRIMARY KEY,
+        label TEXT NOT NULL,
+        target_type TEXT NOT NULL CHECK (target_type IN ('url', 'section', 'place')),
+        target_id TEXT NOT NULL,
+        position INTEGER NOT NULL DEFAULT 0,
+        visible INTEGER NOT NULL DEFAULT 1 CHECK (visible IN (0, 1)),
+        system INTEGER NOT NULL DEFAULT 0 CHECK (system IN (0, 1)),
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )
+    `),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_nav_items_position ON nav_items (position)")
+  ]);
+
+  const sectionCount = await env.DB.prepare("SELECT COUNT(*) AS n FROM sections").first();
+  if (!Number(sectionCount?.n)) {
+    await env.DB.batch(LEGACY_SECTIONS.map((section, index) => env.DB.prepare(
+      "INSERT OR IGNORE INTO sections (id, name, position) VALUES (?, ?, ?)"
+    ).bind(section.id, section.name, index)));
+  }
+
+  try {
+    await env.DB.prepare("SELECT section_id FROM admin_places LIMIT 1").first();
+  } catch {
+    // A second isolate may add the column at the same moment; that race is not an error.
+    try {
+      await env.DB.prepare("ALTER TABLE admin_places ADD COLUMN section_id TEXT").run();
+    } catch {}
+  }
+  await env.DB.batch(LEGACY_SECTIONS.map(section => env.DB.prepare(
+    "UPDATE admin_places SET section_id = ? WHERE (section_id IS NULL OR section_id = '') AND category = ?"
+  ).bind(section.id, section.name)));
+
+  const navCount = await env.DB.prepare("SELECT COUNT(*) AS n FROM nav_items").first();
+  if (!Number(navCount?.n)) {
+    await env.DB.batch(LEGACY_NAV.map((item, index) => env.DB.prepare(
+      "INSERT OR IGNORE INTO nav_items (id, label, target_type, target_id, position, visible, system) VALUES (?, ?, ?, ?, ?, 1, 1)"
+    ).bind(item.id, item.label, item.targetType, item.targetId, index)));
+  }
+
+  contentSchemaReady = true;
+}
+
+function sectionRow(row) {
+  return { id: row.id, name: row.name, position: Number(row.position) || 0 };
+}
+
+function navHref(row) {
+  if (row.target_type === "section") return "/?section=" + encodeURIComponent(row.target_id) + "#places";
+  if (row.target_type === "place") return "/places/" + encodeURIComponent(row.target_id) + "/";
+  return row.target_id;
+}
+
+function navRow(row) {
+  return {
+    id: row.id,
+    label: row.label,
+    targetType: row.target_type,
+    targetId: row.target_id,
+    href: navHref(row),
+    visible: row.visible === 1,
+    system: row.system === 1,
+    position: Number(row.position) || 0
+  };
+}
+
+async function sectionById(env, id) {
+  if (typeof id !== "string" || !id) return null;
+  return env.DB.prepare("SELECT id, name, position FROM sections WHERE id = ? LIMIT 1").bind(id).first();
+}
+
+async function sectionByName(env, name) {
+  if (typeof name !== "string" || !name) return null;
+  return env.DB.prepare("SELECT id, name, position FROM sections WHERE name = ? LIMIT 1").bind(name).first();
+}
+
+function cleanName(value, max) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+async function readJsonBody(request, limit = 8000) {
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > limit) return { tooLarge: true };
+  try {
+    return { body: await request.json() };
+  } catch {
+    return { invalid: true };
+  }
+}
+
+async function reorderRows(env, table, ids) {
+  await env.DB.batch(ids.map((id, index) => env.DB.prepare(
+    "UPDATE " + table + " SET position = ?, updated_at = datetime('now') WHERE id = ?"
+  ).bind(index, id)));
+}
+
+async function sectionListWithCounts(env) {
+  const { results } = await env.DB.prepare(`
+    SELECT s.id, s.name, s.position,
+           (SELECT COUNT(*) FROM admin_places p WHERE p.section_id = s.id) AS places
+    FROM sections s
+    ORDER BY s.position, s.rowid
+  `).all();
+  return (results || []).map(row => ({ ...sectionRow(row), places: Number(row.places) || 0 }));
+}
+
+async function handleContentApi(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  if (!env.DB) return json({ error: "قاعدة البيانات غير متاحة." }, 503);
+  await ensureContentSchema(env);
+
+  const isAdmin = path.startsWith("/api/admin/");
+  if (isAdmin) {
+    const session = await validSession(request, env);
+    if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+  }
+  const writable = isAdmin && ["POST", "PUT", "DELETE"].includes(request.method);
+  if (writable && !sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+
+  /* ── قراءة عامة ── */
+
+  if (path === "/api/sections" && request.method === "GET") {
+    const { results } = await env.DB.prepare(
+      "SELECT id, name, position FROM sections ORDER BY position, rowid"
+    ).all();
+    return json({ sections: (results || []).map(sectionRow) });
+  }
+
+  if (path === "/api/nav" && request.method === "GET") {
+    const { results } = await env.DB.prepare(
+      "SELECT id, label, target_type, target_id, position, visible, system FROM nav_items WHERE visible = 1 ORDER BY position, rowid"
+    ).all();
+    return json({
+      items: (results || []).map(row => ({
+        id: row.id,
+        label: row.label,
+        href: navHref(row),
+        position: Number(row.position) || 0
+      }))
+    });
+  }
+
+  /* ── الأقسام ── */
+
+  if (path === "/api/admin/sections" && request.method === "GET") {
+    return json({ sections: await sectionListWithCounts(env) });
+  }
+
+  if (path === "/api/admin/sections" && request.method === "POST") {
+    const parsed = await readJsonBody(request);
+    if (parsed.tooLarge) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    if (parsed.invalid) return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+    const name = cleanName(parsed.body?.name, 40);
+    if (name.length < 2) return json({ error: "اسم القسم مطلوب (حرفين على الأقل)." }, 400);
+    const duplicate = await sectionByName(env, name);
+    if (duplicate) return json({ error: "فيه قسم بنفس الاسم بالفعل." }, 409);
+    const max = await env.DB.prepare("SELECT COALESCE(MAX(position), -1) AS m FROM sections").first();
+    const position = Number(max?.m) + 1;
+    const id = randomId("sec-");
+    await env.DB.prepare("INSERT INTO sections (id, name, position) VALUES (?, ?, ?)")
+      .bind(id, name, position).run();
+    return json({ ok: true, section: { id, name, position, places: 0 } }, 201);
+  }
+
+  if (path === "/api/admin/sections/order" && request.method === "PUT") {
+    const parsed = await readJsonBody(request);
+    if (parsed.tooLarge) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    if (parsed.invalid) return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+    const ids = Array.isArray(parsed.body?.ids) ? parsed.body.ids.filter(id => typeof id === "string") : [];
+    const { results } = await env.DB.prepare("SELECT id FROM sections").all();
+    const current = (results || []).map(row => row.id);
+    const complete = ids.length === current.length &&
+      new Set(ids).size === current.length &&
+      ids.every(id => current.includes(id));
+    if (!complete) return json({ error: "ترتيب الأقسام غير مكتمل. أعد تحميل الصفحة وحاول تاني." }, 400);
+    await reorderRows(env, "sections", ids);
+    return json({ ok: true, sections: await sectionListWithCounts(env) });
+  }
+
+  const sectionMatch = path.match(/^\/api\/admin\/sections\/([A-Za-z0-9_-]{1,48})$/);
+  if (sectionMatch && request.method === "PUT") {
+    const id = sectionMatch[1];
+    const section = await sectionById(env, id);
+    if (!section) return json({ error: "القسم غير موجود." }, 404);
+    const parsed = await readJsonBody(request);
+    if (parsed.tooLarge) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    if (parsed.invalid) return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+    const name = cleanName(parsed.body?.name, 40);
+    if (name.length < 2) return json({ error: "اسم القسم مطلوب (حرفين على الأقل)." }, 400);
+    const duplicate = await sectionByName(env, name);
+    if (duplicate && duplicate.id !== id) return json({ error: "فيه قسم تاني بنفس الاسم." }, 409);
+    await env.DB.batch([
+      env.DB.prepare("UPDATE sections SET name = ?, updated_at = datetime('now') WHERE id = ?").bind(name, id),
+      // الأماكن بتحمل اسم قسمها في عمود category، فإعادة التسمية لازم توصلها كلها.
+      env.DB.prepare("UPDATE admin_places SET category = ?, updated_at = datetime('now') WHERE section_id = ?").bind(name, id)
+    ]);
+    return json({ ok: true, section: { id, name, position: Number(section.position) || 0 } });
+  }
+
+  if (sectionMatch && request.method === "DELETE") {
+    const id = sectionMatch[1];
+    const section = await sectionById(env, id);
+    if (!section) return json({ error: "القسم غير موجود." }, 404);
+    const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_places WHERE section_id = ?").bind(id).first();
+    const places = Number(used?.n) || 0;
+    if (places > 0) {
+      return json({
+        error: "القسم فيه " + places + " أماكن. انقل الأماكن لقسم تاني الأول، وبعد كده احذفه.",
+        places
+      }, 409);
+    }
+    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM sections").first();
+    if ((Number(total?.n) || 0) <= 1) {
+      return json({ error: "لازم يفضل قسم واحد على الأقل على الموقع." }, 409);
+    }
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM sections WHERE id = ?").bind(id),
+      env.DB.prepare("DELETE FROM nav_items WHERE target_type = 'section' AND target_id = ?").bind(id)
+    ]);
+    return json({ ok: true, deleted: id });
+  }
+
+  /* ── القائمة العلوية ── */
+
+  if (path === "/api/admin/nav" && request.method === "GET") {
+    const { results } = await env.DB.prepare(
+      "SELECT id, label, target_type, target_id, position, visible, system FROM nav_items ORDER BY position, rowid"
+    ).all();
+    return json({ items: (results || []).map(navRow) });
+  }
+
+  if (path === "/api/admin/nav" && request.method === "POST") {
+    const parsed = await readJsonBody(request);
+    if (parsed.tooLarge) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    if (parsed.invalid) return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+    const targetType = typeof parsed.body?.targetType === "string" ? parsed.body.targetType : "";
+    const targetId = typeof parsed.body?.targetId === "string" ? parsed.body.targetId.trim() : "";
+    if (!NAV_TARGET_TYPES.has(targetType) || !targetId) {
+      return json({ error: "اختر نوع العنصر والهدف بتاعه." }, 400);
+    }
+    let defaultLabel = "";
+    if (targetType === "section") {
+      const section = await sectionById(env, targetId);
+      if (!section) return json({ error: "القسم غير موجود." }, 404);
+      defaultLabel = section.name;
+    } else if (targetType === "place") {
+      const place = await env.DB.prepare("SELECT name FROM admin_places WHERE id = ? LIMIT 1").bind(targetId).first();
+      if (!place) return json({ error: "المكان غير موجود." }, 404);
+      defaultLabel = place.name;
+    } else {
+      return json({ error: "الإضافة من اللوحة بتسمح بقسم أو مكان بس." }, 400);
+    }
+    const label = cleanName(parsed.body?.label, 40) || cleanName(defaultLabel, 40);
+    if (label.length < 2) return json({ error: "اسم العنصر مطلوب (حرفين على الأقل)." }, 400);
+    const max = await env.DB.prepare("SELECT COALESCE(MAX(position), -1) AS m FROM nav_items").first();
+    const position = Number(max?.m) + 1;
+    const id = randomId("nav-");
+    await env.DB.prepare(
+      "INSERT INTO nav_items (id, label, target_type, target_id, position, visible, system) VALUES (?, ?, ?, ?, ?, 1, 0)"
+    ).bind(id, label, targetType, targetId, position).run();
+    return json({ ok: true, item: { id, label, targetType, targetId, position, visible: true, system: false } }, 201);
+  }
+
+  if (path === "/api/admin/nav/order" && request.method === "PUT") {
+    const parsed = await readJsonBody(request);
+    if (parsed.tooLarge) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    if (parsed.invalid) return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+    const ids = Array.isArray(parsed.body?.ids) ? parsed.body.ids.filter(id => typeof id === "string") : [];
+    const { results } = await env.DB.prepare("SELECT id FROM nav_items").all();
+    const current = (results || []).map(row => row.id);
+    const complete = ids.length === current.length &&
+      new Set(ids).size === current.length &&
+      ids.every(id => current.includes(id));
+    if (!complete) return json({ error: "ترتيب القائمة غير مكتمل. أعد تحميل الصفحة وحاول تاني." }, 400);
+    await reorderRows(env, "nav_items", ids);
+    return json({ ok: true });
+  }
+
+  const navMatch = path.match(/^\/api\/admin\/nav\/([A-Za-z0-9_-]{1,48})$/);
+  if (navMatch && request.method === "PUT") {
+    const id = navMatch[1];
+    const item = await env.DB.prepare(
+      "SELECT id, label, target_type, target_id, position, visible, system FROM nav_items WHERE id = ? LIMIT 1"
+    ).bind(id).first();
+    if (!item) return json({ error: "العنصر غير موجود." }, 404);
+    const parsed = await readJsonBody(request);
+    if (parsed.tooLarge) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    if (parsed.invalid) return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+    const hasLabel = parsed.body?.label !== undefined;
+    const hasVisible = parsed.body?.visible !== undefined;
+    if (!hasLabel && !hasVisible) return json({ error: "مفيش تغيير في الطلب." }, 400);
+    const label = hasLabel ? cleanName(parsed.body.label, 40) : item.label;
+    if (hasLabel && label.length < 2) return json({ error: "اسم العنصر مطلوب (حرفين على الأقل)." }, 400);
+    const visible = hasVisible ? (parsed.body.visible === true ? 1 : 0) : item.visible;
+    await env.DB.prepare(
+      "UPDATE nav_items SET label = ?, visible = ?, updated_at = datetime('now') WHERE id = ?"
+    ).bind(label, visible, id).run();
+    const updated = await env.DB.prepare(
+      "SELECT id, label, target_type, target_id, position, visible, system FROM nav_items WHERE id = ? LIMIT 1"
+    ).bind(id).first();
+    return json({ ok: true, item: navRow(updated) });
+  }
+
+  if (navMatch && request.method === "DELETE") {
+    const id = navMatch[1];
+    const item = await env.DB.prepare("SELECT id, system FROM nav_items WHERE id = ? LIMIT 1").bind(id).first();
+    if (!item) return json({ error: "العنصر غير موجود." }, 404);
+    if (item.system === 1) {
+      return json({ error: "عناصر القائمة الأصلية بتتخفي مش بتتحذف." }, 409);
+    }
+    await env.DB.prepare("DELETE FROM nav_items WHERE id = ?").bind(id).run();
+    return json({ ok: true, deleted: id });
+  }
+
+  return json({ error: "غير موجود." }, 404);
+}
+
 
 function placeRow(row) {
   return {
@@ -195,6 +556,7 @@ function placeRow(row) {
     name: row.name,
     kind: row.kind,
     category: row.category,
+    sectionId: row.section_id || null,
     area: row.area,
     description: row.description,
     coordinates: row.latitude == null || row.longitude == null
@@ -204,11 +566,12 @@ function placeRow(row) {
   };
 }
 
-function validatePlace(body) {
+async function validatePlace(body, env) {
   const value = {
     name: typeof body?.name === "string" ? body.name.trim() : "",
     kind: typeof body?.kind === "string" ? body.kind.trim() : "",
-    category: typeof body?.category === "string" ? body.category : "",
+    category: "",
+    sectionId: "",
     area: typeof body?.area === "string" ? body.area.trim() : "",
     description: typeof body?.description === "string" ? body.description.trim() : "",
     latitude: body?.latitude === "" || body?.latitude == null ? null : Number(body.latitude),
@@ -217,7 +580,14 @@ function validatePlace(body) {
   };
   if (!value.name || value.name.length > 120) return { error: "اسم المكان مطلوب وبحد أقصى 120 حرفًا." };
   if (!value.kind || value.kind.length > 80) return { error: "نوع المكان مطلوب وبحد أقصى 80 حرفًا." };
-  if (!PLACE_CATEGORIES.has(value.category)) return { error: "اختر تصنيفًا صحيحًا للمكان." };
+  // القسم بييجي من جدول الأقسام؛ وبنقبل اسم القسم القديم كمان عشان أي طلب قديم يفضل شغال.
+  const requestedSectionId = typeof body?.sectionId === "string" ? body.sectionId.trim() : "";
+  const requestedCategory = typeof body?.category === "string" ? body.category.trim() : "";
+  const section = (requestedSectionId ? await sectionById(env, requestedSectionId) : null) ||
+    (requestedCategory ? await sectionByName(env, requestedCategory) : null);
+  if (!section) return { error: "اختر قسمًا صحيحًا للمكان." };
+  value.sectionId = section.id;
+  value.category = section.name;
   if (!value.area || value.area.length > 300) return { error: "العنوان مطلوب وبحد أقصى 300 حرف." };
   if (!value.description || value.description.length > 600) return { error: "الوصف مطلوب وبحد أقصى 600 حرف." };
   const hasLat = value.latitude !== null;
@@ -233,6 +603,7 @@ function validatePlace(body) {
 
 async function handlePlaceApi(request, env) {
   const url = new URL(request.url);
+  if (env.DB) await ensureContentSchema(env);
   const isPublicList = url.pathname === "/api/places" && request.method === "GET";
   const isAdminRoute = url.pathname === "/api/admin/places" || url.pathname.startsWith("/api/admin/places/");
   if (!isPublicList && !isAdminRoute) return json({ error: "غير موجود." }, 404);
@@ -243,9 +614,10 @@ async function handlePlaceApi(request, env) {
   }
 
   if (request.method === "GET") {
+    const columns = "id, name, kind, category, section_id, area, description, latitude, longitude, published";
     const query = isPublicList
-      ? "SELECT id, name, kind, category, area, description, latitude, longitude, published FROM admin_places WHERE published = 1 ORDER BY name COLLATE NOCASE"
-      : "SELECT id, name, kind, category, area, description, latitude, longitude, published FROM admin_places ORDER BY name COLLATE NOCASE";
+      ? "SELECT " + columns + " FROM admin_places WHERE published = 1 ORDER BY name COLLATE NOCASE"
+      : "SELECT " + columns + " FROM admin_places ORDER BY name COLLATE NOCASE";
     const { results } = await env.DB.prepare(query).all();
     return json({ places: (results || []).map(placeRow) });
   }
@@ -263,7 +635,7 @@ async function handlePlaceApi(request, env) {
   } catch {
     return json({ error: "بيانات الطلب غير صحيحة." }, 400);
   }
-  const checked = validatePlace(body);
+  const checked = await validatePlace(body, env);
   if (checked.error) return json({ error: checked.error }, 400);
   const p = checked.value;
 
@@ -272,16 +644,16 @@ async function handlePlaceApi(request, env) {
     const suffix = Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
     const id = "place-" + suffix;
     await env.DB.prepare(
-      "INSERT INTO admin_places (id, name, kind, category, area, description, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
-    ).bind(id, p.name, p.kind, p.category, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0).run();
+      "INSERT INTO admin_places (id, name, kind, category, section_id, area, description, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(id, p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0).run();
     return json({ ok: true, place: { id, ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } }, 201);
   }
 
   const match = url.pathname.match(/^\/api\/admin\/places\/([a-zA-Z0-9_-]{1,64})$/);
   if (request.method !== "PUT" || !match) return json({ error: "المكان غير موجود." }, 404);
   const result = await env.DB.prepare(
-    "UPDATE admin_places SET name = ?, kind = ?, category = ?, area = ?, description = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
-  ).bind(p.name, p.kind, p.category, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0, match[1]).run();
+    "UPDATE admin_places SET name = ?, kind = ?, category = ?, section_id = ?, area = ?, description = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
+  ).bind(p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0, match[1]).run();
   if ((result.meta?.changes || 0) !== 1) return json({ error: "المكان غير موجود." }, 404);
   return json({ ok: true, place: { id: match[1], ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } });
 }
@@ -471,6 +843,18 @@ export default {
         return await handlePlaceApi(request, env);
       } catch {
         return json({ error: "تعذر معالجة بيانات الأماكن. حاول لاحقًا." }, 500);
+      }
+    }
+    if (
+      url.pathname === "/api/sections" ||
+      url.pathname === "/api/nav" ||
+      url.pathname.startsWith("/api/admin/sections") ||
+      url.pathname.startsWith("/api/admin/nav")
+    ) {
+      try {
+        return await handleContentApi(request, env);
+      } catch {
+        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
     if (url.pathname === "/api/submissions" || url.pathname.startsWith("/api/admin/submissions")) {
