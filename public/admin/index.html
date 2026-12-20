@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=3">
-<script defer src="/admin/admin.js?v=3"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=4">
+<script defer src="/admin/admin.js?v=4"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -35,6 +35,16 @@
         <button class="secondary logout" id="logoutButton" type="button">تسجيل الخروج</button>
       </div>
     </header>
+
+    <section class="panel requests-panel" aria-labelledby="requestsTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">SUBMISSIONS</p><h2 id="requestsTitle">طلبات المشاركة</h2></div>
+        <span class="pending-badge" id="requestsBadge" hidden></span>
+      </div>
+      <p class="muted">الطلبات الجاية من صفحة «شارك بجلساتك». الموافقة بتسجّل القرار بس؛ الصفحة بتتبني بعد كده.</p>
+      <p class="message" id="requestsMessage" role="status" aria-live="polite"></p>
+      <div class="requests-list" id="requestsList"><p class="muted">جارٍ تحميل الطلبات…</p></div>
+    </section>
 
     <section class="panel manager-panel" aria-labelledby="placesTitle">
       <div class="section-head">

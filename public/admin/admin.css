@@ -56,3 +56,35 @@
 
 /* Keep hidden panels hidden even when a component defines its own display mode. */
 .hidden{display:none!important}
+
+/* Participation requests */
+.requests-panel .pending-badge{background:#fdf3e8;border:1px solid #e8cfa8;color:#8a5f24;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.requests-list{display:grid;gap:12px;margin-top:14px}
+.request-row{display:flex;justify-content:space-between;gap:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;border-right-width:4px}
+.request-row.request-pending{border-right-color:#c5a46d}
+.request-row.request-approved{border-right-color:#7fb27a}
+.request-row.request-rejected{border-right-color:#c98a80}
+.request-main{min-width:0;flex:1}
+.request-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.request-top h3{margin:0;font-size:16px}
+.request-state{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.request-state.pending{background:#fbf3e6;color:#8a5f24}
+.request-state.approved{background:#edf6eb;color:#356a36}
+.request-state.rejected{background:#fbeeec;color:#96402f}
+.request-address{margin:6px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.request-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:0 0 10px;max-width:620px}
+.request-facts>div{background:#faf9f6;border:1px solid #efe9de;border-radius:9px;padding:8px 10px}
+.request-facts dt{color:var(--muted);font-size:11px}
+.request-facts dd{margin:2px 0 0;font-size:13px;overflow-wrap:anywhere}
+.request-facts dd a{color:#8a5f24;text-decoration:underline;text-underline-offset:3px}
+.request-date{color:#9a9488;font-size:11px}
+.request-actions{display:flex;flex-direction:column;gap:7px;flex-shrink:0;justify-content:center}
+.request-actions button{width:auto;margin:0;padding:10px 14px;font-size:12px;white-space:nowrap}
+@media(max-width:650px){
+ .request-row{flex-direction:column}
+ .request-facts{grid-template-columns:1fr;max-width:none}
+ .request-actions{flex-direction:row;width:100%}
+ .request-actions button{flex:1}
+}
+
+.message.ok{color:#356a36}

@@ -286,6 +286,183 @@ async function handlePlaceApi(request, env) {
   return json({ ok: true, place: { id: match[1], ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } });
 }
 
+/* ─────────── «شارك بجلساتك» submissions ─────────── */
+
+const SUBMISSION_STATUSES = new Set(["pending", "approved", "rejected"]);
+const SUBMISSION_COLUMNS = "id, place_name, address, location, person_name, whatsapp, drive_link, status, created_at, updated_at";
+let submissionsSchemaReady = false;
+
+// The panel and the public form must keep working even if the deploy pipeline did not
+// apply migrations/0004_submissions.sql, so the table is created once per isolate.
+async function ensureSubmissionsTable(env) {
+  if (submissionsSchemaReady) return;
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS submissions (
+      id TEXT PRIMARY KEY,
+      place_name TEXT NOT NULL,
+      address TEXT NOT NULL,
+      location TEXT NOT NULL,
+      person_name TEXT NOT NULL,
+      whatsapp TEXT NOT NULL,
+      drive_link TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+      ip_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+  submissionsSchemaReady = true;
+}
+
+function submissionRow(row) {
+  return {
+    id: row.id,
+    placeName: row.place_name,
+    address: row.address,
+    location: row.location,
+    personName: row.person_name,
+    whatsapp: row.whatsapp,
+    driveLink: row.drive_link,
+    status: row.status,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  };
+}
+
+function cleanField(value, max) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeWhatsapp(value) {
+  const digits = String(value || "").replace(/[^0-9]/g, "");
+  if (/^01[0-9]{9}$/.test(digits)) return digits;
+  if (/^201[0-9]{9}$/.test(digits)) return "0" + digits.slice(2);
+  if (/^1[0-9]{9}$/.test(digits)) return "0" + digits;
+  return "";
+}
+
+function validateSubmission(body) {
+  const value = {
+    placeName: cleanField(body?.placeName, 120),
+    address: cleanField(body?.address, 300),
+    location: cleanField(body?.location, 500),
+    personName: cleanField(body?.personName, 120),
+    whatsapp: normalizeWhatsapp(body?.whatsapp),
+    driveLink: cleanField(body?.driveLink, 500)
+  };
+
+  if (value.placeName.length < 2) return { error: "اسم المكان مطلوب." };
+  if (value.address.length < 3) return { error: "عنوان المكان مطلوب." };
+  if (value.location.length < 3) return { error: "اللوكيشن مطلوب: الصق لينك جوجل مابس أو اكتب الوصف." };
+  if (value.personName.length < 2) return { error: "اسم المصور أو مسؤول المكان مطلوب." };
+  if (!value.whatsapp) return { error: "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx." };
+
+  const drive = httpsUrl(value.driveLink);
+  if (!drive) return { error: "لينك جوجل درايف مطلوب، ويبدأ بـ https://." };
+  const host = drive.hostname.toLowerCase();
+  if (host !== "drive.google.com" && host !== "docs.google.com") {
+    return { error: "لينك الصور لازم يكون على جوجل درايف (drive.google.com)." };
+  }
+  value.driveLink = drive.toString();
+  return { value };
+}
+
+async function createSubmission(request, env) {
+  if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+  if (!env.DB) return json({ error: "الخدمة غير متاحة حاليًا." }, 503);
+
+  let body;
+  try {
+    const length = Number(request.headers.get("content-length") || 0);
+    if (length > 8000) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    body = await request.json();
+  } catch {
+    return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+  }
+
+  // Honeypot: a real visitor never fills the hidden field.
+  if (cleanField(body?.website, 40)) return json({ ok: true, stored: false }, 201);
+
+  const checked = validateSubmission(body);
+  if (checked.error) return json({ error: checked.error }, 400);
+  const value = checked.value;
+
+  await ensureSubmissionsTable(env);
+
+  const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "submissions");
+  const random = crypto.getRandomValues(new Uint8Array(12));
+  const id = "sub-" + Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
+
+  // One conditional INSERT keeps the per-IP limit and the write atomic.
+  const result = await env.DB.prepare(`
+    INSERT INTO submissions (id, place_name, address, location, person_name, whatsapp, drive_link, ip_hash)
+    SELECT ?, ?, ?, ?, ?, ?, ?, ?
+    WHERE (
+      SELECT COUNT(*) FROM submissions
+      WHERE ip_hash = ? AND created_at > datetime('now', '-1 hour')
+    ) < 5
+  `).bind(id, value.placeName, value.address, value.location, value.personName, value.whatsapp, value.driveLink, ipHash, ipHash).run();
+
+  if ((result.meta?.changes || 0) !== 1) {
+    return json({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
+  }
+
+  return json({ ok: true, stored: true, submission: { id, status: "pending" } }, 201);
+}
+
+async function handleSubmissionsApi(request, env) {
+  const url = new URL(request.url);
+
+  if (url.pathname === "/api/submissions" && request.method === "POST") {
+    return createSubmission(request, env);
+  }
+  if (url.pathname === "/api/submissions") return json({ error: "الطريقة غير مدعومة." }, 405);
+
+  const session = await validSession(request, env);
+  if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+  if (!env.DB) return json({ error: "قاعدة البيانات غير متاحة." }, 503);
+  await ensureSubmissionsTable(env);
+
+  if (url.pathname === "/api/admin/submissions" && request.method === "GET") {
+    const { results } = await env.DB.prepare(
+      "SELECT " + SUBMISSION_COLUMNS + " FROM submissions ORDER BY created_at DESC, rowid DESC LIMIT 200"
+    ).all();
+    const rows = (results || []).map(submissionRow);
+    const counts = { pending: 0, approved: 0, rejected: 0 };
+    for (const row of rows) if (counts[row.status] !== undefined) counts[row.status] += 1;
+    return json({ submissions: rows, counts });
+  }
+
+  const match = url.pathname.match(/^\/api\/admin\/submissions\/(sub-[a-f0-9]{24})$/);
+  if (!match) return json({ error: "الطلب غير موجود." }, 404);
+  if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
+  if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "بيانات الطلب غير صحيحة." }, 400); }
+  const status = typeof body?.status === "string" ? body.status : "";
+  if (!SUBMISSION_STATUSES.has(status)) return json({ error: "حالة غير صحيحة." }, 400);
+
+  const result = await env.DB.prepare(
+    "UPDATE submissions SET status = ?, updated_at = datetime('now') WHERE id = ?"
+  ).bind(status, match[1]).run();
+  if ((result.meta?.changes || 0) !== 1) return json({ error: "الطلب غير موجود." }, 404);
+
+  const row = await env.DB.prepare("SELECT " + SUBMISSION_COLUMNS + " FROM submissions WHERE id = ? LIMIT 1")
+    .bind(match[1]).first();
+  return json({ ok: true, submission: row ? submissionRow(row) : null });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -294,6 +471,13 @@ export default {
         return await handlePlaceApi(request, env);
       } catch {
         return json({ error: "تعذر معالجة بيانات الأماكن. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/submissions" || url.pathname.startsWith("/api/admin/submissions")) {
+      try {
+        return await handleSubmissionsApi(request, env);
+      } catch {
+        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
     if (url.pathname === "/api/admin" || url.pathname.startsWith("/api/admin/")) {

@@ -551,3 +551,39 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .browse-strip-arrows .round-control{width:32px;height:32px;font-size:15px;display:grid;place-items:center;padding:0;line-height:1}
 .browse-strip-arrows[hidden]{display:none}
 @media(max-width:720px){.browse-strip.browse-strip-rail{display:flex;gap:8px;padding:8px 10px}.browse-strip-arrows .round-control{width:30px;height:30px;font-size:14px}}
+
+/* ─────────── «شارك بجلساتك» submission page ─────────── */
+.share-hero{padding:78px 6vw 34px;background:linear-gradient(120deg,#f1e9dc,#faf8f4);border-bottom:1px solid #eee7db}
+.share-hero .eyebrow{margin-bottom:14px}
+.share-hero h1{font-size:clamp(32px,5vw,55px);line-height:1.5;font-weight:500;margin:0 0 14px;color:#292820}
+.share-hero h1 em{font-style:normal;color:#a7834d}
+.share-hero p{color:#777469;max-width:640px;line-height:2.1;font-size:14px;margin:0}
+.share-section{padding:44px 0 96px}
+.share-form{background:#fff;border:1px solid #e7e1d6;border-radius:18px;padding:30px;box-shadow:0 14px 40px #51442b0d;display:grid;gap:18px;max-width:920px}
+.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.share-field{display:grid;gap:8px;min-width:0}
+.share-field-wide{grid-column:1/-1}
+.share-field label{font-size:13px;color:#39352c;font-weight:600}
+.share-field label span{color:#b4763b}
+.share-field input{width:100%;padding:13px 14px;border:1px solid #e2dbcf;border-radius:10px;background:#faf9f6;color:#292820;font:14px "Cairo",sans-serif}
+.share-field input::placeholder{color:#a9a294}
+.share-field input:focus{outline:2px solid #b99a67;outline-offset:0;border-color:#b99a67;background:#fff}
+.share-field input[dir=ltr]{text-align:left}
+.share-field small{color:#8a8578;font-size:11px;line-height:1.8}
+.share-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.share-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.share-submit{cursor:pointer;font-size:13px;padding:14px 26px;background:#fff;flex:0 0 auto}
+.share-submit[disabled]{opacity:.6;cursor:progress}
+.share-note{color:#777469;font-size:12px;line-height:1.9;margin:0;max-width:620px}
+.share-message{margin:0;font-size:13px;line-height:1.9;padding:13px 15px;border-radius:10px;border:1px solid #e7e1d6;background:#faf8f4;color:#5e5a50}
+.share-message.error{border-color:#e2b7b0;background:#fdf3f1;color:#96402f}
+.share-message.success{border-color:#bcd7b6;background:#f2f8ef;color:#356a36}
+.share-message.pending{border-color:#e2d6c2;background:#fbf7f0;color:#80643b}
+@media(max-width:720px){
+ .share-hero{padding:56px 6% 26px}
+ .share-form{padding:22px}
+ .share-grid{grid-template-columns:1fr;gap:15px}
+ .share-field-wide{grid-column:auto}
+ .share-actions{flex-direction:column-reverse;align-items:stretch;gap:14px}
+ .share-submit{justify-content:center}
+}
