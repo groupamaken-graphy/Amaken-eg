@@ -19,6 +19,7 @@ const sessions=[
 // فلامنجو لوكيشن — جلسة المصور محمود عادل: صوره وباقاته وحجزه خاصة بهذه الجلسة، والمكان مشترك مع جلسة إبراهيم مطر.
 {id:"flamingo-adel",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن — جلسة زفاف",area:"شبرا المظلات — أمام نادي اسكو، شبرا، القاهرة",map:"https://maps.app.goo.gl/Ya2tiAkb22BtfAQPA",category:"فيلات وحدائق",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",phoneDisplay:"01060177884",imageFolder:"flamingo-adel",photoFiles:["08.webp","10.webp","11.webp","35.webp","20.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","21.webp","23.webp","05.webp","06.webp","07.webp","02.webp","04.webp","01.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","32.webp","33.webp","34.webp","31.webp","03.webp","09.webp","18.webp","19.webp","22.webp"],booking:{phone:"201060177884"}},
 {id:"flamingo-team",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شبرا المظلات — أمام نادي اسكو، شبرا، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY SESSION",photographer:"فريق فلامنجو لوكيشن",phone:"201158000952",phoneDisplay:"01158000952",booking:{phone:"201158000952"},imageFolder:"flamingo-team",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp","46.webp","47.webp","48.webp","49.webp","50.webp","51.webp","52.webp","53.webp","54.webp","55.webp","56.webp","57.webp","58.webp"]},
+
 ];
 const base="/photographers/ibrahim-matar";
 // Places the owner asked to keep off the live site until their map pins are confirmed exactly.
@@ -26,7 +27,7 @@ const base="/photographers/ibrahim-matar";
 const hiddenPlaceIds=["happiness-place","panorama-place","el-makan","hawa-palace","salahdin-citadel"];
 const isHiddenPlace=id=>hiddenPlaceIds.includes(String(id||""));
 const isLiveSession=s=>!isHiddenPlace(s.placeId)&&s.published!==false;
-const photographerPageFor=name=>name==="محمود عادل"?"/photographers/mahmoud-adel/":name==="فريق بورتو سيشن"?"/photographers/porto-session/":name==="إبراهيم مطر"?base+"/":null;
+const photographerPageFor=name=>name==="Karem Ahmed"?"/photographers/karem-ahmed/":name==="محمود عادل"?"/photographers/mahmoud-adel/":name==="فريق بورتو سيشن"?"/photographers/porto-session/":name==="إبراهيم مطر"?base+"/":null;
 const heroFiles={rehana:"11.webp",wazir:"01.webp",flamingo:"01.webp"};
 const imageFolder=s=>s.imageFolder||s.id;
 const cleanAddress=value=>String(value||"").replace(/\s+\d{5,7}(?=[.،,]?$)/,"").replace(/[.،,]\s*$/,"").replace(/سعد سليم،\s*سعد سليم/,"سعد سليم");
@@ -41,6 +42,7 @@ const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[
 const sessionCardFiles={"porto":"card.webp"};
 const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFolder(s)]||s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${s.kind}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
+const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${escapePlaceHtml(s.name)}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${escapePlaceHtml(s.kind)}</small><h3>${escapePlaceHtml(s.name)}</h3><p>${escapePlaceHtml(s.area)}</p><div class="card-open"><span>View session</span><span>→</span></div></div></a>`;
 const rail=document.querySelector("#homeSessions");
 // Home sessions rail: Ibrahim Matar's sessions only. Mahmoud Adel has his own block below.
 const sessionPhotographer=s=>s.photographer||"إبراهيم مطر";
@@ -149,6 +151,7 @@ const path=location.pathname;
 const placeDirectory=[
 {id:"loaloa-hotel-place",published:true,coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",kind:"HOTEL LOCATION",category:"أماكن مفتوحة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",folder:"loaloa-hotel",session:"loaloa-hotel",description:"مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل."},
 {id:"al-azhar-park-place",published:true,coordinates:[30.0414258,31.2655811],name:"حديقة الأزهر",kind:"PARK LOCATION",category:"أماكن مفتوحة",area:"10 صلاح سالم، الدرب الأحمر، محافظة القاهرة 4294010",folder:"al-azhar-park",session:"al-azhar-park",description:"حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل."},
+{id:"desert-rose-place",published:true,coordinates:[27.0964446,33.8351792],name:"فندق ديزرت روز — الغردقة",kind:"RESORT LOCATION",category:"فيلات وحدائق",area:"طريق القرى (فيلدج رود)، الغردقة، محافظة البحر الأحمر",folder:"desert-rose",description:"منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed."},
 // هابينيس حلوان place record. Published through the same static exemption the two live places use, since there is no D1 row for it.
 {id:"happiness-place",published:false,coordinates:[29.8504869,31.2945054],name:"هابينيس حلوان",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",folder:"happiness",session:"happiness",description:"موقع تصوير داخل نادي الإنتاج الحربي على كورنيش النيل بحلوان، بجوار متحف ركن فاروق. الصور المعروضة من جلسة المصور محمود عادل."},
 {id:"el-makan",published:true,coordinates:[29.957548,31.1786054],name:"فلامنجو المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع فلامنجو المكان للتصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
@@ -187,9 +190,11 @@ const placeSearchAliases={
  "salahdin-citadel":["قلعة صلاح الدين","القلعه","القلعة","الاباجيه","الأباجية","الخليفه","الخليفة","القاهره","القاهرة"],
  "villa-location":["لوكيشن الفيلا","فيلا","ابو رواش","أبو رواش","كرداسه","كرداسة","الجيزه","الجيزة"]
 };
+placeSearchAliases["desert-rose-place"]=["ديزرت روز","دزرت روز","ديزرت","الغردقة","الغردقه","البحر الاحمر","البحر الأحمر","فندق","hurghada","desert rose","red sea"];
+Object.assign(placePhotoCount,{"desert-rose":4});
 const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const isPublishedPlace=p=>p?.published===true;
-const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
+const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="01.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
 function placeCard(p){
  const image=placeCardCover(p);
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
@@ -331,7 +336,7 @@ async function initializePlaceViews() {
     const response = await fetch("/api/places", { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
-      for (const place of placeDirectory) if (!["loaloa-hotel-place","al-azhar-park-place","porto-session"].includes(place.id)) place.published = false;
+      for (const place of placeDirectory) if (!["loaloa-hotel-place","al-azhar-park-place","porto-session","desert-rose-place"].includes(place.id)) place.published = false;
       for (const record of (Array.isArray(data.places) ? data.places : [])) {
         const existing = placeDirectory.find(place => place.id === record.id);
         const coordinates = Array.isArray(record.coordinates) && record.coordinates.length === 2
@@ -413,11 +418,54 @@ if(placeMatch){
 
 if(path==="/photographers/mahmoud-adel/"||path==="/photographers/mahmoud-adel"){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="محمود عادل");document.title="محمود عادل | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>محمود عادل</h1><p>مصور جلسات تصوير في أماكن متنوعة. استكشف الأعمال واحجز موعدك مباشرة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="vertical-list">${items.map(s=>card(s,true)).join("")}</div></section>`;}
 if(path===base+"/"||path===base){document.title="إبراهيم مطر | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>إبراهيم مطر</h1><p>جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="vertical-list">${sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)==="إبراهيم مطر").map(s=>card(s,true)).join("")}</div></section>`;}
+/* Karem Ahmed - Desert Rose showcase.
+   One curated set on his page, one gallery page. The photo list lives in
+   /assets/js/karem-showcase.js so more photographs can be added without touching this file. */
+const karemShowcase=window.KAREM_SHOWCASE||{photos:[]};
+const karemPhotos=Array.isArray(karemShowcase.photos)?karemShowcase.photos:[];
+const karemPhotoCount=karemPhotos.length;
+const karemShowcasePath="/photographers/karem-ahmed/showcase/";
+const karemBookingUrl="https://wa.me/"+(karemShowcase.booking||"201030730924")+"?text="+encodeURIComponent("Hello Karem, I found your work on Amaken and would like to book a photo session.");
+const karemImg=p=>"/images/showcase/karem-ahmed/"+p.src;
+const karemBookMarkup=()=>`<section class="ks-book section-wrap"><div><p class="eyebrow">BOOK A SESSION</p><h2>Shoot with Karem in Hurghada</h2><p class="ks-book-line">Sessions are booked directly with him on WhatsApp. Desert Rose Resort, Hurghada, Red Sea.</p></div><div class="ks-book-actions"><a class="primary-link ks-book-btn" href="${karemBookingUrl}" target="_blank" rel="noopener">WhatsApp Karem <span>↗</span></a><a class="text-link" href="/places/desert-rose-place/">See the location <span>→</span></a></div></section>`;
+const karemShowcaseCard=()=>`<a class="ks-card" href="${karemShowcasePath}"><div class="ks-card-media"><img src="/images/showcase/karem-ahmed/cover.webp" alt="The Desert Rose Portfolio — Karem Ahmed" loading="eager" fetchpriority="high" decoding="async"><span class="ks-card-count">${karemPhotoCount} photographs</span></div><div class="ks-card-body"><p class="eyebrow">CURATED SHOWCASE</p><h2>${escapePlaceHtml(karemShowcase.title||"The Desert Rose Portfolio")}</h2><p class="ks-card-line">${escapePlaceHtml(karemShowcase.lede||"")}</p><div class="ks-card-meta"><span>${escapePlaceHtml(karemShowcase.place||"Desert Rose Resort, Hurghada")}</span><span class="ks-card-cta">Open the showcase <span aria-hidden="true">→</span></span></div></div></a>`;
+const karemFigure=(p,i)=>`<figure class="ks-fig${i===0?" ks-fig-open":""}" data-index="${i}" style="--ks-ar:${p.w}/${p.h}"><img src="${karemImg(p)}" alt="${escapePlaceHtml(p.caption||"")}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':" "}decoding="async"><figcaption><span>${escapePlaceHtml(p.spot||"Desert Rose")}</span><span>${escapePlaceHtml(p.caption||"")}</span></figcaption></figure>`;
+function karemLightbox(){
+ const box=document.querySelector("#ksLightbox");if(!box)return;
+ const img=box.querySelector(".ks-lb-img");
+ const counter=box.querySelector(".ks-lb-count");
+ const caption=box.querySelector(".ks-lb-caption");
+ let at=0;
+ const show=i=>{if(!karemPhotos.length)return;at=(i+karemPhotos.length)%karemPhotos.length;const p=karemPhotos[at];img.src=karemImg(p);img.alt=p.caption||"";counter.textContent=String(at+1).padStart(2,"0")+" / "+String(karemPhotos.length).padStart(2,"0");caption.textContent=(p.caption||"")+(p.spot?" — "+p.spot:"");};
+ const open=i=>{show(i);box.classList.add("open");box.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";box.querySelector(".ks-lb-next").focus({preventScroll:true});};
+ const close=()=>{box.classList.remove("open");box.setAttribute("aria-hidden","true");document.body.style.overflow="";};
+ document.querySelectorAll(".ks-fig").forEach(fig=>fig.addEventListener("click",()=>open(Number(fig.dataset.index)||0)));
+ box.querySelector(".ks-lb-close").addEventListener("click",close);
+ box.querySelector(".ks-lb-next").addEventListener("click",e=>{e.stopPropagation();show(at+1);});
+ box.querySelector(".ks-lb-prev").addEventListener("click",e=>{e.stopPropagation();show(at-1);});
+ box.addEventListener("click",e=>{if(e.target===box)close();});
+ document.addEventListener("keydown",e=>{if(!box.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1);});
+ let startX=null;
+ box.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;},{passive:true});
+ box.addEventListener("touchend",e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)show(at+(dx<0?1:-1));startX=null;},{passive:true});
+}
+if(path==="/photographers/karem-ahmed/"||path==="/photographers/karem-ahmed"){
+ document.title="Karem Ahmed | Amaken";
+ document.querySelector("main").setAttribute("dir","ltr");
+ document.querySelector("main").innerHTML=`<section class="profile-hero ks-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>Karem Ahmed</h1><p>Portrait and family photographer in Hurghada. He shoots on the Red Sea, at Desert Rose Resort — the gardens, the lagoon, and the beach at sunset.</p></section><section class="ks-section section-wrap">${karemShowcaseCard()}</section>${karemBookMarkup()}`;
+}
+if(path===karemShowcasePath||path===karemShowcasePath.slice(0,-1)){
+ document.title=(karemShowcase.title||"The Desert Rose Portfolio")+" — Karem Ahmed | Amaken";
+ document.querySelector("main").setAttribute("dir","ltr");
+ document.querySelector("main").innerHTML=`<header class="ks-head"><p class="eyebrow">AMAKEN · SHOWCASE</p><h1>${escapePlaceHtml(karemShowcase.title||"The Desert Rose Portfolio")}</h1><p class="ks-lede">${escapePlaceHtml(karemShowcase.lede||"")}</p><div class="ks-meta"><span>${karemPhotoCount} photographs</span><span>${escapePlaceHtml(karemShowcase.place||"Desert Rose Resort, Hurghada")}</span><span>Photographs by Karem Ahmed</span></div></header><section class="ks-gallery">${karemPhotos.map(karemFigure).join("")}</section><div class="ks-lightbox" id="ksLightbox" role="dialog" aria-modal="true" aria-label="The Desert Rose Portfolio" aria-hidden="true"><button class="ks-lb-close" type="button" aria-label="Close">×</button><button class="ks-lb-nav ks-lb-prev" type="button" aria-label="Previous photograph">‹</button><img class="ks-lb-img" alt=""><button class="ks-lb-nav ks-lb-next" type="button" aria-label="Next photograph">›</button><div class="ks-lb-bar"><span class="ks-lb-count">01 / ${karemPhotoCount}</span><span class="ks-lb-caption"></span></div></div>${karemBookMarkup()}<p class="ks-back section-wrap"><a class="text-link" href="/photographers/karem-ahmed/">← Back to Karem Ahmed</a></p>`;
+ karemLightbox();
+}
 if(path==="/photographers/"||path==="/photographers"){
  const photographerProfiles=[
   {name:"محمود عادل",title:"المصور محمود عادل",slug:"mahmoud",page:"/photographers/mahmoud-adel/"},
   {name:"إبراهيم مطر",title:"المصور إبراهيم مطر",slug:"ibrahim",page:"/photographers/ibrahim-matar/"},
-  {name:"فريق بورتو سيشن",title:"فريق تصوير بورتو",slug:"porto",page:"/photographers/porto-session/"}
+  {name:"فريق بورتو سيشن",title:"فريق تصوير بورتو",slug:"porto",page:"/photographers/porto-session/"},
+  {name:"Karem Ahmed",title:"Karem Ahmed",slug:"karem",page:"/photographers/karem-ahmed/"}
  ];
  const groups=photographerProfiles.map(profile=>({...profile,items:sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)===profile.name)}));
  const venues=[...new Map(groups.flatMap(group=>group.items).map(s=>[s.placeId||s.id,s])).values()];
@@ -428,7 +476,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   return `<section class="section-wrap photographers-block" id="${slug}-sessions"><div class="section-heading"><h2>${title}</h2><a class="text-link" href="${page}">صفحة المصور <span>←</span></a></div>${items.length>1?`<div class="horizontal-controls"><span>اسحب الشريط لاستكشاف بقية الجلسات</span><div><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="prev" aria-label="الجلسات السابقة">‹</button><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="next" aria-label="الجلسات التالية">›</button></div></div>`:""}<div class="session-rail" id="${railId}" aria-label="${title}">${items.map(s=>card(s)).join("")}</div></section>`;
  };
  document.title="المصورون | Amaken";
- document.querySelector("main").innerHTML=`<section class="detail-hero photographers-hero" style="--session-hero:url('/images/sessions/qasr/cover.webp')"><p class="eyebrow">AMAKEN · THE PHOTOGRAPHERS</p><h1>مصورو <em>أماكن</em></h1><p>تصفّح جلسات المصورين واختر المكان المناسب لتصويرك.</p></section><div class="section-wrap photographer-browse">${links("المصورون",groups.filter(g=>g.items.length).map(g=>`<a class="place-filter" href="#${g.slug}-sessions">${g.title}</a>`),true)}${links("أماكن التصوير",venues.map(s=>`<a class="place-filter" href="#session-card-${s.id}">${escapePlaceHtml(getSessionPlace(s)?.name?publicCopy(getSessionPlace(s).name):publicCopy(s.name))}</a>`))}</div>`
+ document.querySelector("main").innerHTML=`<section class="detail-hero photographers-hero" style="--session-hero:url('/images/sessions/qasr/cover.webp')"><p class="eyebrow">AMAKEN · THE PHOTOGRAPHERS</p><h1>مصورو <em>أماكن</em></h1><p>تصفّح جلسات المصورين واختر المكان المناسب لتصويرك.</p></section><div class="section-wrap photographer-browse">${links("المصورون",groups.map(g=>g.items.length?`<a class="place-filter" href="#${g.slug}-sessions">${g.title}</a>`:`<a class="place-filter" href="${g.page}">${g.title}</a>`),true)}${links("أماكن التصوير",venues.map(s=>`<a class="place-filter" href="#session-card-${s.id}">${escapePlaceHtml(getSessionPlace(s)?.name?publicCopy(getSessionPlace(s).name):publicCopy(s.name))}</a>`))}</div>`
   +groups.map(photographerRail).join("")
   +`<section class="section-wrap photographers-back"><a class="primary-link" href="/#places">تصفح أماكن التصوير <span>←</span></a></section>`;
  document.querySelectorAll("[data-rail-scroll]").forEach(b=>{const target=document.getElementById(b.dataset.railScroll);b.addEventListener("click",()=>{if(!target)return;const step=Math.round(target.clientWidth*0.8);target.scrollBy({left:(b.dataset.railDir==="next"?-1:1)*step,behavior:"smooth"});});}); const photographerStrip=document.getElementById("photographerStrip");const stripArrows=document.querySelector(".browse-strip-arrows");const syncStripArrows=()=>{if(!photographerStrip||!stripArrows)return;stripArrows.hidden=photographerStrip.scrollWidth-photographerStrip.clientWidth<=4;};syncStripArrows();window.addEventListener("resize",syncStripArrows);document.querySelectorAll("[data-strip-dir]").forEach(b=>b.addEventListener("click",()=>{if(!photographerStrip)return;const step=Math.round(photographerStrip.clientWidth*0.8);photographerStrip.scrollBy({left:(b.dataset.stripDir==="next"?-1:1)*step,behavior:"smooth"});}));let stripDrag=false,stripStartX=0,stripStartLeft=0;photographerStrip?.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;stripDrag=true;stripStartX=e.clientX;stripStartLeft=photographerStrip.scrollLeft;photographerStrip.classList.add("dragging");});window.addEventListener("pointermove",e=>{if(!stripDrag)return;photographerStrip.scrollLeft=stripStartLeft+(e.clientX-stripStartX);});window.addEventListener("pointerup",()=>{if(!stripDrag)return;stripDrag=false;photographerStrip.classList.remove("dragging");});
