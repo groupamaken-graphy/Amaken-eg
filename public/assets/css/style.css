@@ -781,3 +781,6 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .places-tiles .tile.active .tile-ico{background:#f2eadc;border-color:#A7834D;box-shadow:0 2px 8px rgba(167,131,77,.22)}
 .places-tiles .tile.active .tile-lbl{color:#8a6a3c;font-weight:600}
 @media(max-width:720px){.places-tiles .tile-lbl{font-size:10.5px}}
+
+/* The map keeps a margin on both sides; from the icon row down the edge stays right-only. */
+.place-chooser .places-map{width:auto;margin-left:var(--gutter);margin-right:var(--gutter)}
