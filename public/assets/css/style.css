@@ -867,7 +867,9 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .filter-block{margin:0 0 6px}
 .filter-heading{font-size:17px;margin:14px 0 10px;color:#292820}
 .filter-strip{padding:0}
-.filter-strip .tile-row{padding:2px 0 8px;gap:10px}
+.filter-strip .tile-row{padding:2px 0 8px;gap:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.filter-strip .tile-row::-webkit-scrollbar{display:none}
+.filter-strip .tile{flex:0 0 auto}
 .filter-strip .tile{width:88px}
 .filter-strip .tile-ico{width:88px;height:88px;border-radius:20px}
 .filter-strip .tile-lbl{white-space:normal;font-size:11.5px}
