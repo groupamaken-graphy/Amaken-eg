@@ -741,7 +741,7 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 @media(max-width:720px){.place-rail .card-v2{width:160px}}
 
 /* Full-bleed layout (21 Dec 2026): no side gutters, rows run to the screen edges */
-:root{--gutter:14px;--gutter-l:0px}
+:root{--gutter:14px;--gutter-l:var(--gutter)}
 @media(min-width:721px){:root{--gutter:28px}}
 .section-wrap{width:100%;max-width:none;margin:0;padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .site-header{padding-left:var(--gutter-l);padding-right:var(--gutter)}
@@ -784,3 +784,6 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 
 /* The map keeps a margin on both sides; from the icon row down the edge stays right-only. */
 .place-chooser .places-map{width:auto;margin-left:var(--gutter);margin-right:var(--gutter)}
+
+/* Only the card rows and the icon rows keep the right-only edge; text, headings, search, map and footer keep a margin on both sides. */
+.action-strip .tile-row,.row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.gallery,.cover-v2{--gutter-l:0px}
