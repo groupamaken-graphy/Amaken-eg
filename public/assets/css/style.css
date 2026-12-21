@@ -800,3 +800,9 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .action-strip .tile-row,.row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.session-rail{scroll-padding-inline-start:0;scroll-padding-right:0;scroll-padding-left:var(--gutter)}
 .row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.places-tiles .tile-row{margin-left:0;margin-right:calc(-1*var(--gutter));padding-left:var(--gutter);padding-right:0}
 .row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.places-tiles .tile-row{margin-left:calc(-1*var(--gutter))}
+
+/* Final: equal margins on both sides on every page. Nothing runs off either edge. */
+.row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.places-tiles .tile-row,.places-section .place-filters{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
+.action-strip .tile-row,.gallery{margin-left:0;margin-right:0;padding-left:var(--gutter);padding-right:var(--gutter)}
+.hero,.cover-v2{margin-left:var(--gutter);margin-right:var(--gutter)}
+.action-strip .tile-row,.row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.session-rail,.places-section .place-filters{scroll-padding-inline-start:var(--gutter);scroll-padding-right:var(--gutter);scroll-padding-left:var(--gutter)}
