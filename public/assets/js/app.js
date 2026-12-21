@@ -1,5 +1,5 @@
 const sessions=[
-{id:"mosheer",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",imageFolder:"moshir-tantawy",photoFiles:["EMP_3383 copy.jpg","EMP_3387 copy.jpg","EMP_3388 copy.jpg","EMP_3389 copy.jpg","EMP_3393 copy.jpg","EMP_3395 copy.jpg","EMP_3418 copy.jpg","EMP_3424 copy.jpg","EMP_3425 copy.jpg","EMP_3426 copy.jpg","EMP_3428 copy.jpg","EMP_3430 copy.jpg","EMP_3444 copy.jpg","EMP_3445-Enhanced-NR copy.jpg","EMP_3451-Enhanced-NR copy.jpg","EMP_3452-Enhanced-NR copy.jpg","EMP_3453 copy.jpg","EMP_3456 copy.jpg","EMP_3457 copy.jpg","EMP_3458 copy.jpg","EMP_3459 copy.jpg","EMP_3470-Enhanced-NR copy 2.jpg","EMP_3473-Enhanced-NR copy 2.jpg","EMP_3477 copy 2.jpg","EMP_3478 copy 2.jpg","EMP_3479 copy 2.jpg","EMP_3481 copy 2.jpg","EMP_3485 copy 2.jpg","EMP_3495 copy 2.jpg","EMP_3496 copy 2.jpg","EMP_3497-Enhanced-NR copy 2.jpg","EMP_3500-Enhanced-NR copy 2.jpg"]},
+{id:"mosheer",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",imageFolder:"moshir-tantawy",photoFiles:["EMP_3383 copy.jpg","EMP_3387 copy.jpg","EMP_3388 copy.jpg","EMP_3389 copy.jpg","EMP_3393 copy.jpg","EMP_3395 copy.jpg","EMP_3418 copy.jpg","EMP_3424 copy.jpg","EMP_3425 copy.jpg","EMP_3426 copy.jpg","EMP_3428 copy.jpg","EMP_3430 copy.jpg","EMP_3444 copy.jpg","EMP_3445-Enhanced-NR copy.jpg","EMP_3451-Enhanced-NR copy.jpg","EMP_3452-Enhanced-NR copy.jpg","EMP_3453 copy.jpg","EMP_3456 copy.jpg","EMP_3457 copy.jpg","EMP_3458 copy.jpg","EMP_3459 copy.jpg","EMP_3470-Enhanced-NR copy 2.jpg","EMP_3473-Enhanced-NR copy 2.jpg","EMP_3477 copy 2.jpg","EMP_3478 copy 2.jpg","EMP_3479 copy 2.jpg","EMP_3481 copy 2.jpg","EMP_3485 copy 2.jpg","EMP_3495 copy 2.jpg","EMP_3496 copy 2.jpg","EMP_3497-Enhanced-NR copy 2.jpg","EMP_3500-Enhanced-NR copy 2.jpg"]},
 {id:"flamingo",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697.",areaShort:"شارع سعد سليم — شبرا",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY LOCATION",photographer:"إبراهيم مطر",phone:"201069216204",imageFolder:"flamingo"},
 {id:"rehana",placeId:"rehana-place",coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة.",map:"https://www.google.com/maps/search/?api=1&query=29.9598171%2C31.1775049",category:"فيلات وحدائق",kind:"VILLA SESSION"},
 {id:"laura",placeId:"laura-place",coordinates:[30.0817658,31.3806253],name:"قاعة لورا",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة.",map:"https://www.google.com/maps/search/?api=1&query=30.0817658%2C31.3806253",category:"قاعات ومعمار",kind:"EVENT VENUE"},
@@ -7,7 +7,7 @@ const sessions=[
 {id:"plaza",placeId:"plaza-place",coordinates:[30.0520596,31.3270784],name:"بلازا لوكيشن",area:"داخل حديقة، الحي السابع، ثان مدينة نصر، محافظة القاهرة 11125.",map:"https://www.google.com/maps/search/?api=1&query=30.0520596%2C31.3270784",category:"أماكن مفتوحة",kind:"URBAN LOCATION"},
 {id:"qasr",placeId:"qasr-place",coordinates:[30.0583698,31.1656417],name:"لوكيشن القصر",area:"محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة 3732402.",map:"https://www.google.com/maps/search/?api=1&query=30.0583698%2C31.1656417",category:"قاعات ومعمار",kind:"CLASSIC LOCATION"},
 {id:"villa",placeId:"villa-location",coordinates:[30.0598013,31.0972785],name:"فيلا لوكيشن",area:"أبو رواش، كرداسة، محافظة الجيزة 3645013.",map:"https://www.google.com/maps/search/?api=1&query=30.0598013%2C31.0972785",category:"فيلات وحدائق",kind:"PRIVATE VILLA"},
-{id:"madinaty",placeId:"madinaty-place",coordinates:[30.1018607,31.6113755],name:"مدينتي – مدخل 1",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة.",map:"https://www.google.com/maps/search/?api=1&query=30.1018607%2C31.6113755",category:"أماكن مفتوحة",kind:"OPEN AIR"},
+{id:"madinaty",placeId:"madinaty-place",coordinates:[30.1018607,31.6113755],name:"مدينتي",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة.",map:"https://www.google.com/maps/search/?api=1&query=30.1018607%2C31.6113755",category:"أماكن مفتوحة",kind:"OPEN AIR"},
 {id:"maadi-island",placeId:"maadi-island-place",coordinates:[29.9657957,31.2393105],name:"جزيرة المعادي",area:"كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي.",map:"https://www.google.com/maps/search/?api=1&query=29.9657957%2C31.2393105",category:"أماكن مفتوحة",kind:"RIVERSIDE LOCATION"},
 {id:"wazir",placeId:"villa-wazir-place",coordinates:[30.1314817,31.1769569],name:"فيلا الوزير",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة 3677603.",map:"https://www.google.com/maps/search/?api=1&query=30.1314817%2C31.1769569",category:"فيلات وحدائق",kind:"LUXURY VILLA",imageFolder:"villa-wazir"},
 {id:"loaloa-hotel",placeId:"loaloa-hotel-place",coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",map:"https://www.google.com/maps/search/?api=1&query=29.9506863%2C31.2619926",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",imageFolder:"loaloa-hotel",photoFiles:["IMG_0294.webp","IMG_0295.webp","IMG_0296.webp","IMG_0297.webp","IMG_0298.webp","IMG_0300.webp","IMG_0301.webp"]},
@@ -224,7 +224,7 @@ const path=location.pathname;
 const placeDirectory=[
 {id:"loaloa-hotel-place",published:true,coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",kind:"HOTEL LOCATION",category:"أماكن مفتوحة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",folder:"loaloa-hotel",session:"loaloa-hotel",description:"مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل."},
 {id:"al-azhar-park-place",published:true,coordinates:[30.0414258,31.2655811],name:"حديقة الأزهر",kind:"PARK LOCATION",category:"أماكن مفتوحة",area:"10 صلاح سالم، الدرب الأحمر، محافظة القاهرة 4294010",folder:"al-azhar-park",session:"al-azhar-park",description:"حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل."},
-{id:"desert-rose-place",published:true,coordinates:[27.0964446,33.8351792],name:"فندق ديزرت روز — الغردقة",kind:"RESORT LOCATION",category:"فيلات وحدائق",area:"طريق القرى (فيلدج رود)، الغردقة، محافظة البحر الأحمر",folder:"desert-rose",description:"منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed."},
+{id:"desert-rose-place",published:true,coordinates:[27.0964446,33.8351792],name:"Desert Rose Resort",kind:"RESORT LOCATION",category:"فيلات وحدائق",area:"طريق القرى (فيلدج رود)، الغردقة، محافظة البحر الأحمر",folder:"desert-rose",description:"منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed."},
 // هابينيس حلوان place record. Published through the same static exemption the two live places use, since there is no D1 row for it.
 {id:"happiness-place",published:false,coordinates:[29.8504869,31.2945054],name:"هابينيس حلوان",kind:"PHOTOGRAPHY LOCATION",category:"أماكن مفتوحة",area:"داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",folder:"happiness",session:"happiness",description:"موقع تصوير داخل نادي الإنتاج الحربي على كورنيش النيل بحلوان، بجوار متحف ركن فاروق. الصور المعروضة من جلسة المصور محمود عادل."},
 {id:"el-makan",published:true,coordinates:[29.957548,31.1786054],name:"فلامنجو المكان",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",area:"الحرانية، أبو النمرس، محافظة الجيزة 20305",folder:null,session:null,description:"موقع فلامنجو المكان للتصوير في منطقة الحرانية بأبو النمرس بمحافظة الجيزة."},
@@ -234,10 +234,10 @@ const placeDirectory=[
 {id:"villa-wazir-place",published:true,coordinates:[30.1314817,31.1769569],name:"فيلا الوزير",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة 3677603",folder:"villa-wazir",session:"wazir",description:"فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم."},
 {id:"panorama-place",published:false,coordinates:[30.0527055,31.3010154],name:"قاعة بانوراما",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة 4433013",folder:"panorama",session:"panorama",description:"قاعة داخل نادي السكة الحديد بمدينة نصر."},
 {id:"rehana-place",published:true,coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",folder:"rehana",session:"rehana",description:"فيلا تقع بمنطقة الحرانية على طريق سقارة بمحافظة الجيزة."},
-{id:"madinaty-place",published:true,coordinates:[30.1018607,31.6113755],name:"مدينتي – مدخل 1",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",folder:"madinaty",session:"madinaty",description:"موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة."},
+{id:"madinaty-place",published:true,coordinates:[30.1018607,31.6113755],name:"مدينتي",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",folder:"madinaty",session:"madinaty",description:"موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة."},
 {id:"maadi-island-place",published:true,coordinates:[29.9657957,31.2393105],name:"جزيرة المعادي",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي",folder:"maadi-island",session:"maadi-island",description:"وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة."},
 {id:"qasr-place",published:true,coordinates:[30.0583698,31.1656417],name:"لوكيشن القصر",kind:"CLASSIC LOCATION",category:"قاعات ومعمار",area:"محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة 3732402",folder:"qasr",session:"qasr",description:"موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة."},
-{id:"mosheer-place",published:true,coordinates:[30.0175171,31.3825366],name:"مسجد المشير طنطاوي",kind:"ARCHITECTURE",category:"قاعات ومعمار",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510",folder:"moshir-tantawy",session:"mosheer",description:"معلم معماري على محور المشير طنطاوي بمدينة نصر."},
+{id:"mosheer-place",published:true,coordinates:[30.0175171,31.3825366],name:"مسجد المشير",kind:"ARCHITECTURE",category:"قاعات ومعمار",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510",folder:"moshir-tantawy",session:"mosheer",description:"معلم معماري على محور المشير طنطاوي بمدينة نصر."},
 {id:"laura-place",published:true,coordinates:[30.0817658,31.3806253],name:"قاعة لورا",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",folder:"laura",session:"laura",description:"قاعة تقع بمنطقة شيراتون المطار بالقاهرة."},
 {id:"plaza-place",published:true,coordinates:[30.0520596,31.3270784],name:"بلازا لوكيشن",kind:"URBAN LOCATION",category:"أماكن مفتوحة",area:"داخل حديقة، الحي السابع، ثان مدينة نصر، محافظة القاهرة 11125",folder:"plaza",session:"plaza",description:"موقع تصوير داخل حديقة بالحي السابع في مدينة نصر."},
 {id:"hawa-palace",published:true,coordinates:[30.1447401,31.1594511],name:"قصر حوا – Hawa Palace",kind:"PALACE LOCATION",category:"قاعات ومعمار",area:"قصر حوا، صيدة، مركز أوسيم، محافظة الجيزة 11311",folder:null,session:null,description:"قصر يقع بمنطقة صيدة في مركز أوسيم بمحافظة الجيزة."},
@@ -406,6 +406,20 @@ function applySectionFromUrl(){
  }catch{}
 }
 
+// أسماء الأماكن المعدّلة بقرار المستخدم (21 ديسمبر 2026). القاعدة هي المصدر، فالتعديل بيتطبق
+// بعد الدمج مع /api/places وبيوقف لوحده لو الاسم في القاعدة اتغيّر بعد كده من لوحة التحكم.
+const PLACE_RENAMES={
+ "madinaty-place":{from:"مدينتي – مدخل 1",to:"مدينتي"},
+ "mosheer-place":{from:"مسجد المشير طنطاوي",to:"مسجد المشير"}
+};
+function applyPlaceRenames(){
+ for(const id in PLACE_RENAMES){
+  const rule=PLACE_RENAMES[id];
+  const place=placeDirectory.find(p=>p.id===id);
+  if(place&&String(place.name||"").trim()===rule.from)place.name=rule.to;
+  sessions.filter(s=>s.placeId===id).forEach(s=>{if(String(s.name||"").trim()===rule.from)s.name=rule.to;});
+ }
+}
 async function initializePlaceViews() {
   await loadSections();
   try {
@@ -449,6 +463,7 @@ async function initializePlaceViews() {
   } catch {
     // Keep the existing static directory available if the public API is temporarily unavailable.
   }
+  applyPlaceRenames();
   for (const place of placeDirectory) if (isHiddenPlace(place.id)) place.published = false;
   applySectionFromUrl();
   renderPlaceFilters();
