@@ -667,7 +667,7 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .cover-v2 .cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--cv-pos,center 45%)}
 .cover-v2 .cv-veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,15,11,.94) 0%,rgba(18,15,11,.8) 22%,rgba(18,15,11,.5) 46%,rgba(18,15,11,.16) 70%,rgba(18,15,11,0) 90%)}
 .cover-v2 .cv-copy{position:relative;z-index:1;width:min(1180px,88%);margin:0 auto;padding:clamp(44px,7vw,84px) 0 clamp(26px,4vw,44px)}
-.cover-v2 .eyebrow{color:#f0d7ae;margin:0 0 10px}
+.cover-v2 .eyebrow{color:#f0d7ae;margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 .cover-v2 .cv-place{display:flex;align-items:flex-start;gap:clamp(8px,1.2vw,14px);margin:0}
 .cover-v2 .cv-place .pin{margin-top:.45em;flex:0 0 auto}
 .cover-v2 .cv-place h1{margin:0;font-size:clamp(28px,5.2vw,60px);font-weight:600;color:#fff;text-shadow:0 2px 18px #0009}
