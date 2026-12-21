@@ -686,6 +686,9 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .action-strip .tile:hover .tile-ico{transform:translateY(-1px);box-shadow:0 4px 12px rgba(41,40,32,.12)}
 .action-strip .tile-ico svg{width:28px;height:28px}
 .action-strip .tile-lbl{font-size:11.5px;line-height:1.35;text-align:center;color:#3b3931}
+.hero-tiles{padding:18px 0 0}
+.hero-tiles .tile-row{padding:2px 0 6px}
+.hero-tiles .tile-lbl{color:#f7f3eb}
 @media(max-width:720px){.action-strip{padding:14px 0 4px}.action-strip .tile-lbl{font-size:11px}}
 
 .cover-v2 .eyebrow{color:#f0d7ae;margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
