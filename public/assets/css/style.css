@@ -764,3 +764,5 @@ footer{padding-left:var(--gutter);padding-right:var(--gutter)}
  .hero-content{margin:0;padding:22px var(--gutter) 40px;max-width:none}
  .cover-v2 .cv-copy{width:100%;padding:12px var(--gutter) 11px}
 }
+.place-chooser .place-search{max-width:none}
+.place-about p,.session-notes p,.session-intro p,.place-description{max-width:72ch}
