@@ -579,7 +579,7 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .share-field input:focus{outline:2px solid #b99a67;outline-offset:0;border-color:#b99a67;background:#fff}
 .share-field input[dir=ltr]{text-align:left}
 .share-field small{color:#8a8578;font-size:11px;line-height:1.8}
-.share-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.share-hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .share-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .share-submit{cursor:pointer;font-size:13px;padding:14px 26px;background:#fff;flex:0 0 auto}
 .share-submit[disabled]{opacity:.6;cursor:progress}
