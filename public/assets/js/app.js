@@ -312,7 +312,12 @@ function placeCard(p){
 function railPlaceCard(p){
  const image=placeCardCover(p);
  const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
- return '<a class="card-v2" href="/places/'+id+'/"><div class="c2-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+name+'</h3></div></div></div></a>';
+ /* A home card stands for the session shot at that place: it opens the session, not the place. */
+ const sess=sessions.find(x=>x.id===p.session)||sessions.find(x=>x.placeId===p.id);
+ const live=sess&&isLiveSession(sess)&&hasLocalGallery(sess)?sess:null;
+ const href=live?'/sessions/'+encodeURIComponent(live.id)+'/':'/places/'+id+'/';
+ const by=live?'<p class="c2-by">'+escapePlaceHtml(sessionPhotographer(live))+'</p>':'';
+ return '<a class="card-v2" href="'+href+'"><div class="c2-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+name+'</h3></div>'+by+'</div></div></a>';
 }
 function renderPlaceRails(){
  if(!placeRails)return;
