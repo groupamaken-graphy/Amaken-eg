@@ -320,7 +320,7 @@ function renderPlaceRails(){
   if(activePlaceFilter!=="all"&&activePlaceFilter!==section.id)return "";
   const places=placeDirectory.filter(p=>isPublishedPlace(p)&&sectionNameFor(p)===section.name&&Boolean(placeCover(p)));
   if(!places.length)return "";
-  return '<div class="place-rail-block"><div class="rail-head"><h3>'+escapePlaceHtml(section.name)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(section.name)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
+  return '<div class="place-rail-block(section.id==="open-air"?" is-open-air":"")"><div class="rail-head"><h3>'+escapePlaceHtml(section.name)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(section.name)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
  }).join("");
  placeRails.innerHTML=rails||'<p class="places-empty">لا توجد أماكن متاحة في هذا القسم الآن.</p>';
  placeRails.setAttribute("aria-live","polite");
