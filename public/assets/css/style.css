@@ -663,7 +663,7 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 @container (max-width:150px){.c2-copy{padding:9px 9px 8px}.c2-place h3{font-size:12px}.c2-place .pin{width:11px;height:11px}.c2-by{font-size:9.5px}}
 @container (max-width:110px){.c2-copy{padding:7px 7px 6px}.c2-place{gap:4px}.c2-place h3{font-size:10.5px}.c2-place .pin{width:9px;height:9px}.c2-by{font-size:8.5px}}
 @container (max-width:80px){.c2-place .pin{display:none}.c2-place h3{font-size:9px}.c2-by{display:none}}
-.cover-v2{position:relative;display:flex;align-items:flex-end;overflow:hidden;min-height:clamp(300px,38vw,520px);background:#211f1b;color:#fff}
+.cover-v2{position:relative;display:flex;align-items:flex-end;overflow:hidden;min-height:clamp(220px,26vw,380px);background:#211f1b;color:#fff}
 .cover-v2 .cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--cv-pos,center 45%)}
 .cover-v2 .cv-veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,15,11,.94) 0%,rgba(18,15,11,.8) 22%,rgba(18,15,11,.5) 46%,rgba(18,15,11,.16) 70%,rgba(18,15,11,0) 90%)}
 .cover-v2 .cv-copy{position:relative;z-index:1;width:min(1180px,88%);margin:0 auto;padding:clamp(44px,7vw,84px) 0 clamp(26px,4vw,44px)}
@@ -676,8 +676,11 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .cover-v2 .cv-area{margin:10px 0 0;font-size:13.5px;line-height:1.95;color:#f3eee6;max-width:760px;text-shadow:0 1px 10px #0007}
 .cover-v2 .place-hero-status{display:inline-block;margin:12px 0 0;padding:5px 11px;border:1px solid #f0d7ae66;color:#f7eee0;font-size:11px;letter-spacing:.4px}
 @media(max-width:720px){
- .cover-v2{min-height:400px}
+ .cover-v2{min-height:230px}
  .cover-v2 .cv-veil{background:linear-gradient(0deg,rgba(18,15,11,.95) 0%,rgba(18,15,11,.86) 30%,rgba(18,15,11,.5) 58%,rgba(18,15,11,.12) 80%,rgba(18,15,11,0) 96%)}
- .cover-v2 .cv-copy{width:92%;padding:34px 0 26px}
+ .cover-v2 .cv-copy{width:92%;padding:18px 0 16px}
+ .cover-v2 .cv-area{font-size:12px;line-height:1.7;margin-top:6px}
+ .cover-v2 .cv-by{font-size:11.5px;margin-top:4px}
+ .cover-v2 .place-hero-status{margin-top:8px}
  .row-v2{grid-auto-columns:calc((100% - 20px)/3);gap:10px}
 }
