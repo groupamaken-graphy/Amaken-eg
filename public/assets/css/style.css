@@ -679,6 +679,8 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
  .cover-v2{min-height:230px}
  .cover-v2 .cv-veil{background:linear-gradient(0deg,rgba(18,15,11,.95) 0%,rgba(18,15,11,.86) 30%,rgba(18,15,11,.5) 58%,rgba(18,15,11,.12) 80%,rgba(18,15,11,0) 96%)}
  .cover-v2 .cv-copy{width:92%;padding:18px 0 16px}
+ .cover-v2.cv-lt .cv-copy{position:static}
+ .cover-v2.cv-lt .eyebrow{position:absolute;top:14px;right:4%;left:auto;margin:0;z-index:2;text-align:right}
  .cover-v2 .cv-area{font-size:12px;line-height:1.7;margin-top:6px}
  .cover-v2 .cv-by{font-size:11.5px;margin-top:4px}
  .cover-v2 .place-hero-status{margin-top:8px}

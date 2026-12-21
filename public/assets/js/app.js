@@ -64,7 +64,8 @@ const v2Card=(s,eager)=>{const load=eager?'loading="eager" fetchpriority="high"'
 };
 const coverV2=o=>{
  const pos=o.pos?' style="--cv-pos:'+o.pos+'"':'';
- return '<section class="cover-v2"'+pos+'><img class="cv-img" src="'+o.img+'" alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"AMAKEN")+'</p><div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':'')+(o.area?'<p class="cv-area">'+escapePlaceHtml(o.area)+'</p>':'')+(o.status||'')+'</div></section>';
+ const cls='cover-v2'+(o.labelTop?' cv-lt':'');
+ return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'" alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"AMAKEN")+'</p><div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':'')+(o.area?'<p class="cv-area">'+escapePlaceHtml(o.area)+'</p>':'')+(o.status||'')+'</div></section>';
 };
 function fitCardNames(){
  const els=document.querySelectorAll(".c2-place h3");
@@ -466,7 +467,7 @@ if(placeMatch){
 }
 }
 
-if(path==="/photographers/mahmoud-adel/"||path==="/photographers/mahmoud-adel"){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="محمود عادل");document.title="محمود عادل | Amaken";document.querySelector("main").innerHTML=coverV2({img:V2["mahmoud-adel"].cover,pos:V2["mahmoud-adel"].pos,eyebrow:"AMAKEN PHOTOGRAPHER",name:"محمود عادل",area:"مصور جلسات تصوير في أماكن متنوعة. استكشف الأعمال واحجز موعدك مباشرة."})+`<section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="row-v2">${items.map((s,i)=>v2Card(s,i<3)).join("")}</div></section>`;}
+if(path==="/photographers/mahmoud-adel/"||path==="/photographers/mahmoud-adel"){const items=sessions.filter(s=>isLiveSession(s)&&s.photographer==="محمود عادل");document.title="محمود عادل | Amaken";document.querySelector("main").innerHTML=coverV2({img:V2["mahmoud-adel"].cover,pos:V2["mahmoud-adel"].pos,labelTop:true,eyebrow:"AMAKEN PHOTOGRAPHER",name:"محمود عادل",area:"مصور جلسات تصوير في أماكن متنوعة. استكشف الأعمال واحجز موعدك مباشرة."})+`<section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="row-v2">${items.map((s,i)=>v2Card(s,i<3)).join("")}</div></section>`;}
 if(path===base+"/"||path===base){document.title="إبراهيم مطر | Amaken";document.querySelector("main").innerHTML=`<section class="profile-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>إبراهيم مطر</h1><p>جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة.</p></section><section class="section-wrap"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="vertical-list">${sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)==="إبراهيم مطر").map(s=>card(s,true)).join("")}</div></section>`;}
 /* Karem Ahmed - Desert Rose showcase.
    One curated set on his page, one gallery page. The photo list lives in
