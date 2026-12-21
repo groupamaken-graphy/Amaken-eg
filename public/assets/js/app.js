@@ -1160,13 +1160,13 @@ document.addEventListener("click",async event=>{
    الفلتر بيتحفظ في عنوان الصفحة عشان اللينك يفضل شغال لو اتبعت لحد. */
 (function allSessionsPage(){
  if(!/^\/sessions\/?$/.test(location.pathname))return;
- document.title="كل الجلسات | Amaken";
  const main=document.querySelector("main");
  if(!main)return;
  const regionOf=record=>{
   const text=String(record&&record.area||"");
+  const clean=value=>String(value||"").replace(/[0-9\u0660-\u0669]+\s*$/,"").trim();
   const hit=text.match(/محافظة\s+([^،,]+)/);
-  if(hit)return hit[1].trim();
+  if(hit)return clean(hit[1]);
   if(/الغردقة|البحر الأحمر/.test(text))return "البحر الأحمر";
   if(/الجيزة|سقارة|أوسيم|كرداسة|الحرانية/.test(text))return "الجيزة";
   if(/القاهرة|المعادي|مدينة نصر|حلوان/.test(text))return "القاهرة";
@@ -1193,7 +1193,7 @@ document.addEventListener("click",async event=>{
   const search=query.toString();
   history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
   main.innerHTML='<section class="section-wrap all-sessions-head"><p class="eyebrow">ALL SESSIONS</p><h1>كل الجلسات</h1>'
-   +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصور.</p>'
+   +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
    +'<div class="filters">'
    +'<div class="filter-row"><span class="filter-label">المصور</span>'+chips(photographers,"photographer","كل المصورين")+'</div>'
    +'<div class="filter-row"><span class="filter-label">المحافظة</span>'+chips(regions,"region","كل المحافظات")+'</div>'
