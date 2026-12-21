@@ -141,11 +141,20 @@ const placeInFilter=(place,filter)=>filter==="all"||sectionNameFor(place)===sect
 const sessionInFilter=(session,filter)=>filter==="all"||sectionNameFor(getSessionPlace(session)||{category:session?.category})===sectionNameById(filter);
 let activePlaceFilter="all";
 let showAllPlaces=false;
+const CATEGORY_COVERS={
+ all:"/images/hero/flamingo-hero.webp",
+ "villas-gardens":"/images/sessions/flamingo/45.webp",
+ "halls-architecture":"/images/sessions/qasr/cover.webp",
+ "open-air":"/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp"
+};
 function renderPlaceFilters(){
  if(!placeFiltersBox)return;
  if(activePlaceFilter!=="all"&&!sectionNameById(activePlaceFilter))activePlaceFilter="all";
- const button=(value,label)=>'<button class="place-filter'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'">'+escapePlaceHtml(label)+'</button>';
- placeFiltersBox.innerHTML=button("all","كل الأماكن")+placeSections.map(section=>button(section.id,section.name)).join("");
+ const card=(value,label)=>{
+  const cover=CATEGORY_COVERS[value]||CATEGORY_COVERS.all;
+  return '<button class="place-filter'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'" style="--pf:url(\''+cover+'\')"><span>'+escapePlaceHtml(label)+'</span></button>';
+ };
+ placeFiltersBox.innerHTML=card("all","كل الأماكن")+placeSections.map(section=>card(section.id,section.name)).join("");
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;

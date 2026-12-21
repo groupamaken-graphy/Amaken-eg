@@ -726,3 +726,12 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
  .cover-v2 .place-hero-status{display:none}
  .row-v2{grid-auto-columns:160px;gap:10px}
 }
+
+/* Category photo cards (home): square covers with the category name on them */
+.places-section .place-filters{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:10px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;margin:2px 0 8px;cursor:grab}
+.places-section .place-filters::-webkit-scrollbar{display:none}
+.places-section .place-filters .place-filter{flex:0 0 auto;position:relative;width:160px;height:160px;min-height:0;padding:0;border:0;border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;background-color:#e3d8c6;background-position:center;background-size:cover;background-repeat:no-repeat;background-image:linear-gradient(0deg,rgba(18,15,11,.92),rgba(18,15,11,.28) 55%,rgba(18,15,11,.04)),var(--pf);cursor:pointer;scroll-snap-align:start;box-shadow:0 10px 26px #4c402b12;transition:transform .18s ease,box-shadow .18s ease}
+.places-section .place-filters .place-filter:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(41,40,32,.16)}
+.places-section .place-filters .place-filter span{position:relative;z-index:1;width:100%;padding:14px;color:#fff;font:700 15px/1.3 "Cairo",sans-serif;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.places-section .place-filters .place-filter.active{outline:2px solid #A7834D;outline-offset:2px;border:0;background-color:#e3d8c6}
+@media(min-width:721px){.places-section .place-filters .place-filter{width:220px;height:220px}}
