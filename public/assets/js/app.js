@@ -346,8 +346,9 @@ function sessionIntro(session){
  const mapRecord=hasVerifiedCoordinates(place||{})?place:session;
  const canBook=session.id==="porto"||sessionBooking(session);
 
+ const booking=canBook?`<button type="button" class="primary-link session-booking" id="bookNow" data-book-session="${session.id}">حجز موعد</button>`:legacyBookingPhone(session)?`<button type="button" class="primary-link session-booking" id="bookNow">حجز موعد</button>`:"";
  const sticky=canBook?`<button type="button" class="sticky-book" data-book-session="${session.id}">حجز موعد</button>`:legacyBookingPhone(session)?`<button type="button" class="sticky-book" data-sticky-book>حجز موعد</button>`:"";
- return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل"><nav class="session-nav" aria-label="روابط الجلسة">${session.placeId?`<a class="primary-link" href="/places/${encodeURIComponent(session.placeId)}/">${placeName}</a>`:""}${photographerPageFor(photographer)?`<a class="primary-link" href="${photographerPageFor(photographer)}">${escapePlaceHtml(publicCopy(photographer))}</a>`:`<span class="primary-link session-photographer-label">${escapePlaceHtml(publicCopy(photographer))}</span>`}</nav><div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id,true)}</div></section>${sticky}`;
+ return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل"><nav class="session-nav${v2s?" nav-two":""}" aria-label="روابط الجلسة">${session.placeId?`<a class="primary-link" href="/places/${encodeURIComponent(session.placeId)}/">${placeName}</a>`:""}${photographerPageFor(photographer)?`<a class="primary-link" href="${photographerPageFor(photographer)}">${escapePlaceHtml(publicCopy(photographer))}</a>`:`<span class="primary-link session-photographer-label">${escapePlaceHtml(publicCopy(photographer))}</span>`}${v2s?"":booking}</nav><div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id,true)}</div></section>${sticky}`;
 }
 
 // الأقسام والقائمة العلوية: بنقرأهم من قاعدة البيانات. لو الطلب فشل، الافتراضي الثابت فوق بيفضل شغال.
