@@ -651,13 +651,36 @@ const match=path.match(/^\/sessions\/([^/]+)\/?$/);
 if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){document.title="الجلسة غير متاحة | Amaken";document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذه الجلسة غير متاحة حاليًا</h1><p class="place-description">هذه الجلسة غير منشورة حاليًا. يمكنك تصفح بقية الجلسات من صفحة المصور أو من قسم الأماكن.</p><p><a class="text-link" href="/#places">تصفح أماكن التصوير <span>←</span></a></p></section>';}else if(s){document.title=s.name+" | "+(s.photographer||"إبراهيم مطر")+" — Amaken";const availablePhotos=(FOLDER_FILES[imageFolder(s)]&&FOLDER_FILES[imageFolder(s)].length)?FOLDER_FILES[imageFolder(s)]:(s.photoFiles||["cover.webp"]);const photoCount=availablePhotos.length;const folder=imageFolder(s);
  const v2s=(V2[s.id]&&V2[s.id].cover)||"";
  const sessionHeroMarkup=v2s?coverV2({img:v2s,pos:V2[s.id].pos,name:publicCopy(s.name),minimal:true}):`<section class="detail-hero" style="--session-hero:url('${heroImg(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · PHOTOGRAPHY SESSION</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>`;
- const relatedRow=(()=>{if(!v2s)return "";const others=sessions.filter(x=>x.id!==s.id&&isLiveSession(x)&&sessionPhotographer(x)===sessionPhotographer(s)&&(placePhotoCount[imageFolder(x)]||0)>0);if(!others.length)return "";return '<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">MORE SESSIONS</p><h2>جلسات تانية</h2></div></div><div class="row-v2">'+others.map((x,i)=>v2Card(x,i<3)).join("")+'</div></section>';})();const sessionPlace=getSessionPlace(s);
+ const relatedRows=(()=>{
+ if(!v2s)return "";
+ const others=sessions.filter(x=>x.id!==s.id&&isLiveSession(x)&&(placePhotoCount[imageFolder(x)]||0)>0);
+ const samePlace=others.filter(x=>x.placeId&&x.placeId===s.placeId);
+ const samePhotographer=others.filter(x=>sessionPhotographer(x)===sessionPhotographer(s)&&!samePlace.includes(x));
+ const rowOf=(items,eyebrow,title)=>items.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">'+eyebrow+'</p><h2>'+title+'</h2></div></div><div class="row-v2">'+items.map((x,i)=>v2Card(x,i<3)).join("")+'</div></section>':"";
+ const here=getSessionPlace(s);
+ const placeTitle=here?'جلسات تانية في <em>'+escapePlaceHtml(publicCopy(placeDisplayName(here.name)))+'</em>':"جلسات تانية";
+ return rowOf(samePlace,"MORE AT THIS PLACE",placeTitle)
+  +rowOf(samePhotographer,"MORE BY THIS PHOTOGRAPHER","جلسات المصور <em>"+escapePlaceHtml(publicCopy(sessionPhotographer(s)))+"</em>");
+})();
+
+/* مشاركة الجلسة: واتساب وفيسبوك ونسخ الرابط. المعاينة بتطلع بصورة المكان واسمه
+   لأن كل صفحة ليها وسوم مشاركة خاصة بيها. */
+const shareStrip=(()=>{
+ const shareUrl=location.origin+"/sessions/"+s.id+"/";
+ const shareText=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name))+" — جلسة تصوير "+publicCopy(sessionPhotographer(s));
+ const esc=escapePlaceHtml(s.id);
+ return '<section class="session-share" aria-label="شارك الجلسة"><div class="section-wrap"><p class="eyebrow">SHARE</p><h2>شارك الجلسة</h2><p class="share-line">ابعت الجلسة لحد بيدور على مكان تصوير.</p><div class="share-row">'
+  +'<a class="share-btn" href="https://wa.me/?text='+encodeURIComponent(shareText+"\n"+shareUrl)+'" target="_blank" rel="noopener" data-share="'+esc+'">واتساب</a>'
+  +'<a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl)+'" target="_blank" rel="noopener" data-share="'+esc+'">فيسبوك</a>'
+  +'<button class="share-btn" type="button" data-copy="'+escapePlaceHtml(shareUrl)+'" data-share="'+esc+'">نسخ الرابط</button>'
+  +'</div></div></section>';
+})();const sessionPlace=getSessionPlace(s);
  const sessionTiles=v2s?actionStrip([
   ...((sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
   ...(s.placeId?[{icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:"المكان"}]:[]),
   ...(photographerPageFor(sessionPhotographer(s))?[{icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:"المصور"}]:[])
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRow}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">YOUR PHOTOS</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):""}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><button class="primary-link" type="submit">إتمام طلب الحجز ↗</button></form></div>`:""}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${shareStrip}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">YOUR PHOTOS</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):""}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><button class="primary-link" type="submit">إتمام طلب الحجز ↗</button></form></div>`:""}`;
 
 if(!v2s&&s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)){
 const modal=document.querySelector("#bookingModal");
@@ -1097,6 +1120,22 @@ if(shareRoute==="/share"){
  play();
 })();
 
+/* نسخ رابط الجلسة */
+document.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-copy]");
+ if(!button)return;
+ const text=button.getAttribute("data-copy")||location.href;
+ try{await navigator.clipboard.writeText(text);}catch{
+  const box=document.createElement("textarea");box.value=text;box.setAttribute("readonly","");document.body.appendChild(box);box.select();
+  try{document.execCommand("copy");}catch{}
+  box.remove();
+ }
+ const label=button.textContent;
+ button.textContent="اتنسخ الرابط ✓";
+ button.classList.add("is-done");
+ setTimeout(()=>{button.textContent=label;button.classList.remove("is-done");},1800);
+});
+
 /* الأرقام: بلّغ عدّاد الموقع نفسه لما حد يدوس «احجز الجلسة» أو واتساب.
    من غير كوكيز ومن غير أي بيانات شخصية — بس اسم الجلسة والزرار. */
 (function trackClicks(){
@@ -1108,10 +1147,11 @@ if(shareRoute==="/share"){
   fetch("/api/hit",{method:"POST",body,headers:{"content-type":"application/json"},keepalive:true}).catch(()=>{});
  };
  document.addEventListener("click",event=>{
-  const target=event.target.closest("[data-book-session],[data-book-place],a[href*='wa.me'],a[href*='api.whatsapp.com']");
+  const target=event.target.closest("[data-share],[data-book-session],[data-book-place],a[href*='wa.me'],a[href*='api.whatsapp.com']");
   if(!target)return;
-  const detail=target.getAttribute("data-book-session")||target.getAttribute("data-book-place")||location.pathname;
-  const whatsapp=target.matches("a[href*='wa.me'],a[href*='api.whatsapp.com']");
-  send(whatsapp?"whatsapp":"book",detail);
+  const shared=target.getAttribute("data-share");
+  const detail=shared||target.getAttribute("data-book-session")||target.getAttribute("data-book-place")||location.pathname;
+  const whatsapp=!shared&&target.matches("a[href*='wa.me'],a[href*='api.whatsapp.com']");
+  send(shared?"share":whatsapp?"whatsapp":"book",detail);
  },true);
 })();

@@ -835,3 +835,12 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 
 /* Screen-reader-only heading: real page title for search engines, invisible on screen. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* مشاركة الجلسة */
+.session-share{padding:30px 0 6px}
+.session-share h2{margin:6px 0 6px}
+.share-line{margin:0 0 14px;color:#6b6459;font-size:15px}
+.share-row{display:flex;gap:10px;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;border:1px solid #d9d0be;background:#fffdf8;color:#292820;font:inherit;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.share-btn:hover,.share-btn:focus-visible{border-color:#b08a4a;color:#8a6a33}
+.share-btn.is-done{background:#b08a4a;border-color:#b08a4a;color:#fff}
