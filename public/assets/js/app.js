@@ -71,7 +71,7 @@ const coverV2=o=>{
   const attrs=c.tag==='a'?(' href="'+c.href+'"'+(c.blank?' target="_blank" rel="noopener"':'')):(' type="button"'+(c.data?' data-book-session="'+escapePlaceHtml(c.data)+'"':''));
   cta='<'+c.tag+attrs+' class="cv-cta cv-cta-'+c.variant+'">'+escapePlaceHtml(c.label)+'</'+c.tag+'>';
  }
- return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'" alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text"><p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"AMAKEN")+'</p><div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':'')+(o.area?'<p class="cv-area cv-area-f">'+escapePlaceHtml(o.area)+'</p>':'')+(o.areaShort?'<p class="cv-area cv-area-s">'+escapePlaceHtml(o.areaShort)+'</p>':'')+(o.status||'')+'</div>'+cta+'</div></section>';
+ return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'" alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text"><p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"AMAKEN")+'</p><div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':'')+(o.area?'<p class="'+(o.areaShort?'cv-area cv-area-f':'cv-area')+'">'+escapePlaceHtml(o.area)+'</p>':'')+(o.areaShort?'<p class="cv-area cv-area-s">'+escapePlaceHtml(o.areaShort)+'</p>':'')+(o.status||'')+'</div>'+cta+'</div></section>';
 };
 function fitCardNames(){
  const els=document.querySelectorAll(".c2-place h3");
