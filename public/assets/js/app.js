@@ -77,12 +77,12 @@ TILE.fb='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7h2.6l.
 /* كل الأزرار في الموقع بنفس الشكل: مربع، أيقونة، واسم قصير تحتها. */
 const actionTile=opts=>{
  const cls="tile"+(opts.primary?" tile-primary":"")+(opts.extra?" "+opts.extra:"");
- const inner='<span class="tile-ico">'+opts.icon+'</span><span class="tile-lbl">'+escapePlaceHtml(opts.label)+'</span>';
+ const inner='<span class="tile-ico">'+opts.icon+'<span class="tile-lbl">'+escapePlaceHtml(opts.label)+'</span></span>';
  const attrs=opts.attrs||"";
  return opts.href?'<a class="'+cls+'" href="'+opts.href+'"'+attrs+'>'+inner+'</a>':'<button type="button" class="'+cls+'"'+attrs+'>'+inner+'</button>';
 };
 const actionStrip=items=>items&&items.length?'<section class="action-strip" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
- const inner='<span class="tile-ico">'+it.icon+'</span><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span>';
+ const inner='<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>';
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';
  return '<a class="tile" href="'+it.href+'"'+(it.blank?' target="_blank" rel="noopener"':'')+'>'+inner+'</a>';
 }).join('')+'</div></section>':"";
@@ -162,7 +162,7 @@ function renderPlaceFilters(){
  if(!placeFiltersBox)return;
  if(activePlaceFilter!=="all"&&!sectionNameById(activePlaceFilter))activePlaceFilter="all";
  const iconFor=value=>value==="open-air"?TILE.pin:value==="villas-gardens"?TILE.leaf:value==="halls-architecture"?TILE.arch:TILE.grid;
- const tile=(value,label)=>'<button class="tile'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'"><span class="tile-ico">'+iconFor(value)+'</span><span class="tile-lbl">'+escapePlaceHtml(label)+'</span></button>';
+ const tile=(value,label)=>'<button class="tile'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'"><span class="tile-ico">'+iconFor(value)+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
  placeFiltersBox.className="action-strip home-tiles places-tiles";
  placeFiltersBox.innerHTML='<div class="tile-row">'+tile("all","كل الأماكن")+placeSections.map(section=>tile(section.id,section.name)).join("")+'</div>';
 }
@@ -690,7 +690,7 @@ const shareStrip=(()=>{
   ...(s.placeId?[{icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:"المكان"}]:[]),
   ...(photographerPageFor(sessionPhotographer(s))?[{icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:"المصور"}]:[])
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">YOUR PHOTOS</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):""}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}</span><span class="tile-lbl">إتمام الحجز</span></button></div></form></div>`:""}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">YOUR PHOTOS</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):""}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
 
 if(!v2s&&s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)){
 const modal=document.querySelector("#bookingModal");
@@ -846,7 +846,7 @@ function bookingModalEl(){
 <label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
 </div>
 <p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
-<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">'+TILE.calendar+'</span><span class="tile-lbl">إتمام الحجز</span></button></div>
+<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">'+TILE.calendar+'<span class="tile-lbl">إتمام الحجز</span></span></button></div>
 <p class="booking-note">مفيش دفع على الموقع. الطلب يوصل على واتساب، والتأكيد يجيلك من هناك.</p>
 </form>`;
   document.body.appendChild(modal);
@@ -1026,7 +1026,7 @@ if(shareRoute==="/share"){
 <div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية.</small></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+TILE.chat+'</span><span class="tile-lbl">ابعت الطلب</span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
+<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+TILE.chat+'<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
 <p class="share-message" id="shareMessage" role="alert" aria-live="polite" hidden></p>
 </form>
 </section>`;
@@ -1193,7 +1193,7 @@ document.addEventListener("click",async event=>{
  const tile=(key,value,label,icon)=>{
   const on=state[key]===value;
   return '<button class="tile'+(on?" tile-primary":"")+'" type="button" data-filter="'+key+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'
-   +'<span class="tile-ico">'+icon+'</span><span class="tile-lbl">'+escapePlaceHtml(label)+'</span></button>';
+   +'<span class="tile-ico">'+icon+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
  };
  const strip=(heading,list,key,allLabel,icon)=>'<section class="section-wrap filter-block"><h2 class="filter-heading">'+heading+'</h2>'
   +'<div class="action-strip filter-strip"><div class="tile-row">'
