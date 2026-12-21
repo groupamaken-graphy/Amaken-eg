@@ -791,3 +791,10 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 /* Keep the right gutter visible at the start of every scrolling row: snap must align to the padded edge, not the container edge. */
 .action-strip .tile-row,.row-v2,.place-rail,.place-chooser .place-cards,.places-section .place-filters,.photographer-cards,.session-rail{scroll-padding-inline-start:var(--gutter);scroll-padding-right:var(--gutter)}
 .places-tiles .tile-row{margin-right:calc(-1*var(--gutter));margin-left:calc(-1*var(--gutter-l))}
+
+/* Card and icon rows: the gutter is on the left now, the cards run off the right edge. Everything else keeps both margins. */
+.action-strip .tile-row{padding-left:var(--gutter);padding-right:0}
+.row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards{margin-left:calc(-1*var(--gutter));margin-right:0;padding-left:var(--gutter);padding-right:0}
+.places-tiles .tile-row{margin-left:calc(-1*var(--gutter));margin-right:0;padding-left:var(--gutter);padding-right:0}
+.gallery{padding-left:var(--gutter);padding-right:0}
+.action-strip .tile-row,.row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.session-rail{scroll-padding-inline-start:0;scroll-padding-right:0;scroll-padding-left:var(--gutter)}
