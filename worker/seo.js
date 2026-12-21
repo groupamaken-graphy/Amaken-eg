@@ -1,0 +1,124 @@
+// Server-rendered head tags, structured data and sitemap for the Amaken site.
+// The site is a single-page app: one index.html serves every route, so crawlers
+// and link previews would otherwise see the same title, description and image
+// on every page. This module rewrites the head for the route being requested.
+// Data comes from worker/seo-data.js, generated from public/assets/js/app.js
+// by scripts/gen-seo-data.mjs.
+import { SEO } from "./seo-data.js";
+
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ESC[char]);
+const jsonLd = blocks => blocks
+  .map(block => '<script type="application/ld+json">' + JSON.stringify(block).replace(/</g, "\\u003c") + "</script>")
+  .join("");
+
+function normalise(pathname) {
+  if (pathname === "/index.html") return "/";
+  return pathname.endsWith("/") ? pathname : pathname + "/";
+}
+
+function headTags(route, canonical, noindex) {
+  const title = esc(route.title);
+  const description = esc(route.description);
+  const image = esc(route.image || "");
+  const parts = [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}">`,
+    `<link rel="canonical" href="${esc(canonical)}">`,
+    noindex
+      ? '<meta name="robots" content="noindex,follow">'
+      : '<meta name="robots" content="index,follow,max-image-preview:large">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Amaken">',
+    '<meta property="og:locale" content="ar_EG">',
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:url" content="${esc(canonical)}">`
+  ];
+  if (image) {
+    parts.push(
+      `<meta property="og:image" content="${image}">`,
+      '<meta property="og:image:alt" content="' + title + '">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      `<meta name="twitter:image" content="${image}">`
+    );
+  } else {
+    parts.push('<meta name="twitter:card" content="summary">');
+  }
+  parts.push(
+    `<meta name="twitter:title" content="${title}">`,
+    `<meta name="twitter:description" content="${description}">`
+  );
+  if (route.jsonld && route.jsonld.length) parts.push(jsonLd(route.jsonld));
+  return parts.join("\n");
+}
+
+function applyHead(html, head) {
+  let out = html
+    .replace(/<meta\s+name="description"[^>]*>\s*/gi, "")
+    .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, "")
+    .replace(/<meta\s+(?:property|name)="(?:og:[^"]+|twitter:[^"]+|robots)"[^>]*>\s*/gi, "")
+    .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, "");
+  if (/<title>[\s\S]*?<\/title>/i.test(out)) out = out.replace(/<title>[\s\S]*?<\/title>/i, head);
+  else out = out.replace(/<head>/i, "<head>\n" + head);
+  return out;
+}
+
+const FALLBACK_ROUTE = {
+  title: "الصفحة غير موجودة | Amaken",
+  description: "الصفحة التي تبحث عنها غير متاحة على أماكن. تصفح أماكن التصوير والجلسات من الصفحة الرئيسية.",
+  image: "",
+  jsonld: []
+};
+
+function htmlResponse(html) {
+  return new Response(html, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "public, max-age=60, must-revalidate"
+    }
+  });
+}
+
+function sitemapResponse(origin) {
+  const base = SEO.base || origin;
+  const lastmod = SEO.built;
+  const priority = { home: "1.0", session: "0.9", place: "0.8", photographer: "0.7", page: "0.4" };
+  const urls = SEO.sitemap.map(path => {
+    const route = SEO.routes[path];
+    const loc = base + (path === "/" ? "/" : path);
+    const pr = priority[route.type] || "0.5";
+    return `  <url><loc>${esc(loc)}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${pr}</priority></url>`;
+  }).join("\n");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return new Response(xml, {
+    headers: {
+      "content-type": "application/xml; charset=utf-8",
+      "cache-control": "public, max-age=3600"
+    }
+  });
+}
+
+/**
+ * Returns a Response when the request is an HTML page or the sitemap this module
+ * owns, or null when the request should be handled by the assets layer.
+ */
+export async function handleSeo(request, env, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  if (url.pathname === "/sitemap.xml") return sitemapResponse(url.origin);
+
+  const path = normalise(url.pathname);
+  const route = SEO.routes[path];
+  const dynamic = /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
+  if (!route && !dynamic) return null;
+
+  const canonical = (SEO.base || url.origin) + (path === "/" ? "/" : path);
+  const head = route
+    ? headTags(route, canonical, false)
+    : headTags(FALLBACK_ROUTE, canonical, true);
+
+  const assetResponse = await env.ASSETS.fetch(new URL("/index.html", url.origin));
+  if (!assetResponse.ok) return assetResponse;
+  const html = await assetResponse.text();
+  return htmlResponse(applyHead(html, head));
+}

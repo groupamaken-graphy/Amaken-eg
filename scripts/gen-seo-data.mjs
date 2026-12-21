@@ -1,0 +1,355 @@
+// Generates worker/seo-data.js from the site's own data in public/assets/js/app.js.
+// Run after changing sessions or places:  node scripts/gen-seo-data.mjs
+// The worker uses this for page titles, descriptions, structured data and the sitemap.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
+const appSrc = fs.readFileSync(path.join(root, 'public/assets/js/app.js'), 'utf8');
+const BASE = 'https://ph.groupamaken.workers.dev';
+
+function literal(src, marker) {
+  const i = src.indexOf(marker);
+  if (i < 0) throw new Error('marker not found: ' + marker);
+  const open = marker[marker.length - 1];
+  const close = open === '[' ? ']' : '}';
+  let depth = 0, quote = null, esc = false;
+  for (let k = i + marker.length - 1; k < src.length; k++) {
+    const c = src[k];
+    if (quote) {
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
+    if (c === open) depth++;
+    else if (c === close) { depth--; if (!depth) return src.slice(i + marker.length - 1, k + 1); }
+  }
+  throw new Error('unbalanced literal: ' + marker);
+}
+const value = (src, marker) => new Function('return ' + literal(src, marker))();
+
+const sessions = value(appSrc, 'const sessions=[');
+const places = value(appSrc, 'const placeDirectory=[');
+const hiddenPlaceIds = value(appSrc, 'const hiddenPlaceIds=[');
+const V2 = value(appSrc, 'const V2={');
+const heroFiles = value(appSrc, 'const heroFiles={');
+const placePhotoCount = value(appSrc, 'const placePhotoCount={');
+const FOLDER_FILES = value(appSrc, 'const FOLDER_FILES={');
+const PHOTOGRAPHER_PAGES = value(appSrc, 'const PHOTOGRAPHER_PAGES={');
+
+const digits = /[0-9\u0660-\u0669\u06F0-\u06F9]+(?:[.,][0-9\u0660-\u0669\u06F0-\u06F9]+)*/gu;
+const stripDigits = v => String(v ?? '').replace(digits, '').replace(/\s{2,}/g, ' ').replace(/^\s*[,،.:؛–-]+\s*|\s*[,،.:؛–-]+\s*$/g, '').trim();
+const cleanAddress = v => stripDigits(String(v || '').replace(/\s+\d{5,7}(?=[.،,]?$)/, '').replace(/[.،,]\s*$/, ''));
+const displayName = raw => {
+  const t = String(raw || '');
+  const m = t.match(/^(.+?)\s*[\u2013\u2014-]\s*([A-Za-z].*)$/);
+  return m && /[\u0600-\u06FF]/.test(m[1]) ? m[1].trim() : t;
+};
+const folder = s => s.imageFolder || s.id;
+const exists = p => {
+  if (!p) return false;
+  try { return fs.statSync(path.join(root, 'public', decodeURIComponent(p))).isFile(); } catch { return false; }
+};
+const firstExisting = list => list.find(exists) || '';
+
+const placeById = new Map(places.map(p => [p.id, p]));
+const isHidden = id => hiddenPlaceIds.includes(String(id || ''));
+const liveSessions = sessions.filter(s => !isHidden(s.placeId) && s.published !== false);
+const photographerOf = s => s.photographer || 'إبراهيم مطر';
+const coverOf = s => {
+  const f = folder(s);
+  const cfg = V2[s.id] || {};
+  return firstExisting([
+    cfg.cover,
+    cfg.card,
+    s.photoFiles && s.photoFiles[0] ? `/images/sessions/${f}/${s.photoFiles[0]}` : '',
+    heroFiles[s.id] ? `/images/sessions/${f}/${heroFiles[s.id]}` : '',
+    `/images/sessions/${f}/cover.webp`,
+    ...(FOLDER_FILES[f] || []).slice(0, 3).map(n => `/images/sessions/${f}/${n}`)
+  ]);
+};
+const photosOf = (s, max = 8) => {
+  const f = folder(s);
+  const list = (s.photoFiles && s.photoFiles.length ? s.photoFiles : (FOLDER_FILES[f] || []))
+    .map(n => `/images/sessions/${f}/${n}`)
+    .filter(exists);
+  const cover = coverOf(s);
+  const out = cover ? [cover] : [];
+  for (const p of list) if (!out.includes(p)) out.push(p);
+  return out.slice(0, max);
+};
+const placeCoverOf = p => {
+  const cfg = V2[p.id] || {};
+  const linked = sessions.find(s => s.placeId === p.id && s.photoFiles && s.photoFiles.length);
+  return firstExisting([
+    cfg.cover,
+    cfg.card,
+    p.folder ? `/images/sessions/${p.folder}/cover.webp` : '',
+    linked ? coverOf(linked) : '',
+    p.folder ? `/images/sessions/${p.folder}/01.webp` : ''
+  ]);
+};
+const placePhotosOf = (p, max = 6) => {
+  const out = [];
+  const own = placeCoverOf(p);
+  if (own) out.push(own);
+  for (const s of sessions.filter(x => x.placeId === p.id)) for (const ph of photosOf(s, 4)) if (!out.includes(ph)) out.push(ph);
+  return out.slice(0, max);
+};
+const abs = p => (p && /^https?:/.test(p) ? p : BASE + p);
+const photoWord = n => (n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n >= 3 && n <= 10 ? `${n} صور` : `${n} صورة`);
+const sessionWord = n => (n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n >= 3 && n <= 10 ? `${n} جلسات` : `${n} جلسة`);
+const clip = (v, n) => {
+  const t = String(v || '').replace(/\s+/g, ' ').trim();
+  return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s،,.-]+$/, '') + '…';
+};
+
+const routes = {};
+const sitemap = [];
+
+function addRoute(route) {
+  routes[route.path] = route;
+  if (!route.noindex) sitemap.push(route.path);
+}
+
+/* ── الرئيسية ── */
+const homeCover = firstExisting([
+  '/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp',
+  placeCoverOf(placeById.get('al-azhar-park-place') || {}),
+]);
+addRoute({
+  path: '/',
+  type: 'home',
+  title: 'Amaken | أماكن تصوير وجلسات تصوير في مصر',
+  description: clip('أماكن — دليل أماكن التصوير في مصر: شاهد صور الأماكن والجلسات الحقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.', 160),
+  image: abs(homeCover),
+  jsonld: [
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Amaken', alternateName: 'أماكن', url: BASE + '/', inLanguage: 'ar', description: 'دليل أماكن التصوير والجلسات في مصر.' },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'Amaken', alternateName: 'أماكن', url: BASE + '/', logo: abs(homeCover) }
+  ]
+});
+
+/* ── الجلسات ── */
+for (const s of liveSessions) {
+  const place = placeById.get(s.placeId);
+  const name = displayName(place ? place.name : s.name);
+  const area = cleanAddress((place && place.area) || s.area);
+  const areaShort = (place && place.areaShort) || (area.split(/[،,]/)[0] || '').trim();
+  const who = photographerOf(s);
+  const photos = photosOf(s, 8);
+  if (!photos.length) continue;
+  const photoCount = placePhotoCount[folder(s)] || (s.photoFiles || []).length || photos.length;
+  const category = (place && place.category) || s.category || '';
+  const path = `/sessions/${s.id}/`;
+  const description = clip(`جلسة تصوير ${name} مع المصور ${who}${areaShort ? ' في ' + areaShort : ''} — ${photoWord(photoCount)} داخل ${name}${category ? ' (' + category + ')' : ''}. تصفح الصور واحجز جلسة تصويرك من أماكن.`, 165);
+  const geo = Array.isArray((place && place.coordinates) || s.coordinates) && ((place && place.coordinates) || s.coordinates).every(Number.isFinite)
+    ? (place && place.coordinates) || s.coordinates : null;
+  const about = {
+    '@type': 'Place',
+    name,
+    ...(area ? { address: { '@type': 'PostalAddress', streetAddress: area, addressCountry: 'EG' } } : {}),
+    ...(geo ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {})
+  };
+  addRoute({
+    path,
+    type: 'session',
+    title: `${name} | ${who} — Amaken`,
+    description,
+    image: abs(photos[0]),
+    images: photos.map(abs),
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ImageGallery',
+        name: `${name} — جلسة تصوير ${who}`,
+        description,
+        url: BASE + path,
+        inLanguage: 'ar',
+        image: photos.slice(0, 6).map(abs),
+        author: { '@type': 'Person', name: who },
+        about,
+        isPartOf: { '@type': 'WebSite', name: 'Amaken', url: BASE + '/' }
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'أماكن', item: BASE + '/' },
+          { '@type': 'ListItem', position: 2, name, item: BASE + (place && isPublishedPlace(place) ? `/places/${place.id}/` : `/sessions/${s.id}/`) },
+          { '@type': 'ListItem', position: 3, name: `جلسة ${who}`, item: BASE + path }
+        ]
+      }
+    ]
+  });
+}
+function isPublishedPlace(p) { return p && p.published === true && !isHidden(p.id); }
+
+/* ── الأماكن ── */
+for (const p of places) {
+  if (!isPublishedPlace(p)) continue;
+  const photos = placePhotosOf(p, 6);
+  const name = displayName(p.name);
+  const area = cleanAddress(p.area);
+  if (!photos.length) continue;
+  const path = `/places/${p.id}/`;
+  const linked = liveSessions.filter(s => s.placeId === p.id);
+  const base = p.description || `مكان تصوير ${name}${area ? ' في ' + area.split(/[،,]/)[0] : ''} — صور جلسات حقيقية وأماكن تصوير في مصر على أماكن.`;
+  const description = clip(linked.length ? `${base} ${sessionWord(linked.length)} داخل المكان.` : base, 165);
+  const geo = Array.isArray(p.coordinates) && p.coordinates.every(Number.isFinite) ? p.coordinates : null;
+  addRoute({
+    path,
+    type: 'place',
+    title: `${name} | أماكن التصوير — Amaken`,
+    description,
+    image: abs(photos[0]),
+    images: photos.map(abs),
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'TouristAttraction',
+        name,
+        description,
+        url: BASE + path,
+        inLanguage: 'ar',
+        image: photos.slice(0, 5).map(abs),
+        ...(area ? { address: { '@type': 'PostalAddress', streetAddress: area, addressCountry: 'EG' } } : {}),
+        ...(geo ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {}),
+        ...(p.category ? { additionalType: p.category } : {})
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'أماكن', item: BASE + '/' },
+          { '@type': 'ListItem', position: 2, name, item: BASE + path }
+        ]
+      }
+    ],
+    sessions: linked.map(s => ({ path: `/sessions/${s.id}/`, name: displayName(s.name) }))
+  });
+}
+
+/* ── المصورون ── */
+for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
+  const path = `/photographers/${slug}/`;
+  const mine = liveSessions.filter(s => photographerOf(s) === pg.name);
+  const places = [...new Set(mine.map(s => displayName((placeById.get(s.placeId) || {}).name || s.name)))];
+  const cover = firstExisting([pg.cover, ...mine.map(coverOf)]);
+  if (!cover) continue;
+  const description = clip(mine.length
+    ? `جلسات تصوير ${pg.name} على أماكن${places.length ? ': ' + places.slice(0, 4).join('، ') : ''}. شاهد الصور والأماكن واحجز جلسة تصويرك.`
+    : `صفحة المصور ${pg.name} على أماكن — أماكن تصوير وجلسات في مصر.`, 165);
+  addRoute({
+    path,
+    type: 'photographer',
+    title: `${pg.name} | Amaken`,
+    description,
+    image: abs(cover),
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        url: BASE + path,
+        inLanguage: 'ar',
+        mainEntity: {
+          '@type': 'Person',
+          name: pg.name,
+          jobTitle: 'مصور فوتوغرافي',
+          ...(pg.bio ? { description: pg.bio } : {}),
+          ...(mine.length ? { image: abs(cover) } : {})
+        }
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'أماكن', item: BASE + '/' },
+          { '@type': 'ListItem', position: 2, name: pg.name, item: BASE + path }
+        ]
+      }
+    ]
+  });
+}
+
+/* ── صفحة المصورين ── */
+const photographersIndex = Object.entries(PHOTOGRAPHER_PAGES).map(([slug, pg]) => ({
+  slug, name: pg.name, path: `/photographers/${slug}/`, cover: firstExisting([pg.cover]), sessions: liveSessions.filter(s => photographerOf(s) === pg.name).length
+}));
+addRoute({
+  path: '/photographers/',
+  type: 'photographer',
+  title: 'المصورون | Amaken',
+  description: clip(`مصورو أماكن: ${photographersIndex.map(p => p.name).join('، ')} — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.`, 165),
+  image: abs(photographersIndex.find(p => p.cover)?.cover || ''),
+  jsonld: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'المصورون',
+      url: BASE + '/photographers/',
+      inLanguage: 'ar',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: photographersIndex.map((p, i) => ({
+          '@type': 'ListItem', position: i + 1, name: p.name, url: BASE + p.path
+        }))
+      }
+    }
+  ]
+});
+
+/* ── بورتفوليو كريم أحمد ── */
+const karemCover = firstExisting(['/images/showcase/karem-ahmed/cover.webp']);
+if (karemCover) {
+  const path = '/photographers/karem-ahmed/showcase/';
+  addRoute({
+    path,
+    type: 'session',
+    title: 'The Desert Rose Portfolio — Karem Ahmed | Amaken',
+    description: clip('A curated portfolio by Karem Ahmed, photographed at Desert Rose Resort in Hurghada on the Red Sea. Editorial wedding and family sessions on the lagoon.', 165),
+    image: abs(karemCover),
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ImageGallery',
+        name: 'The Desert Rose Portfolio',
+        url: BASE + path,
+        inLanguage: 'en',
+        image: [abs(karemCover)],
+        author: { '@type': 'Person', name: 'Karem Ahmed' },
+        about: { '@type': 'Place', name: 'Desert Rose Resort, Hurghada' }
+      }
+    ]
+  });
+}
+
+/* ── صفحة المشاركة ── */
+addRoute({
+  path: '/share/',
+  type: 'page',
+  title: 'شارك بجلساتك | Amaken',
+  description: clip('عندك مكان تصوير أو جلسة لمصور؟ شاركها مع أماكن واعرضها لآلاف الباحثين عن أماكن تصوير في مصر.', 160),
+  image: abs(homeCover),
+  jsonld: []
+});
+
+const order = ['home', 'session', 'place', 'photographer', 'page'];
+sitemap.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : order.indexOf(routes[a].type) - order.indexOf(routes[b].type) || a.localeCompare(b)));
+
+const out = `// Generated by scripts/gen-seo-data.mjs — do not edit by hand.
+// Source of truth: public/assets/js/app.js (sessions, placeDirectory, hiddenPlaceIds).
+export const SEO = ${JSON.stringify({
+  base: BASE,
+  built: new Date().toISOString().slice(0, 10),
+  home: '/',
+  routes,
+  sitemap
+}, null, 1)};
+`;
+fs.writeFileSync(path.join(root, 'worker/seo-data.js'), out);
+console.log('routes:', Object.keys(routes).length, '| sitemap urls:', sitemap.length);
+console.log(Object.entries(routes).slice(0, 6).map(([p, r]) => `${p} → ${r.title}`).join('\n'));

@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /admin/
+Sitemap: https://ph.groupamaken.workers.dev/sitemap.xml

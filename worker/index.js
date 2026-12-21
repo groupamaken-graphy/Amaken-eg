@@ -1,3 +1,5 @@
+import { handleSeo } from "./seo.js";
+
 const COOKIE = "__Host-amaken_admin";
 const SESSION_SECONDS = 8 * 60 * 60;
 const encoder = new TextEncoder();
@@ -870,6 +872,12 @@ export default {
       } catch {
         return json({ error: "حدث خطأ داخلي. حاول لاحقًا." }, 500);
       }
+    }
+    try {
+      const page = await handleSeo(request, env, url);
+      if (page) return page;
+    } catch {
+      /* fall back to the plain asset below */
     }
     return env.ASSETS.fetch(request);
   }
