@@ -1,4 +1,5 @@
 import { handleSeo } from "./seo.js";
+import { recordEvent, statsSummary } from "./stats.js";
 
 const COOKIE = "__Host-amaken_admin";
 const SESSION_SECONDS = 8 * 60 * 60;
@@ -837,8 +838,33 @@ async function handleSubmissionsApi(request, env) {
   return json({ ok: true, submission: row ? submissionRow(row) : null });
 }
 
+const HIT_NAMES = new Set(["book", "whatsapp", "share", "call"]);
+
+async function handleHit(request, env, ctx) {
+  if (!env?.DB) return json({ ok: false }, 503);
+  const origin = request.headers.get("Origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== new URL(request.url).host) return json({ ok: false }, 403);
+    } catch {
+      return json({ ok: false }, 403);
+    }
+  }
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false }, 400);
+  }
+  const name = String(body?.name || "");
+  if (!HIT_NAMES.has(name)) return json({ ok: false }, 400);
+  const detail = String(body?.detail || "").slice(0, 64).replace(/[^\w\u0600-\u06FF/-]/g, "");
+  recordEvent(env, name, detail, ctx);
+  return json({ ok: true });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/places" || url.pathname === "/api/admin/places" || url.pathname.startsWith("/api/admin/places/")) {
       try {
@@ -866,6 +892,19 @@ export default {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
+    if (url.pathname === "/api/hit" && request.method === "POST") {
+      return handleHit(request, env, ctx);
+    }
+    if (url.pathname === "/api/admin/stats") {
+      const session = await validSession(request, env);
+      if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+      try {
+        const days = new URL(request.url).searchParams.get("days");
+        return json(await statsSummary(env, days));
+      } catch {
+        return json({ error: "تعذر قراءة الأرقام. حاول لاحقًا." }, 500);
+      }
+    }
     if (url.pathname === "/api/admin" || url.pathname.startsWith("/api/admin/")) {
       try {
         return await handleApi(request, env);
@@ -874,7 +913,7 @@ export default {
       }
     }
     try {
-      const page = await handleSeo(request, env, url);
+      const page = await handleSeo(request, env, url, ctx);
       if (page) return page;
     } catch {
       /* fall back to the plain asset below */

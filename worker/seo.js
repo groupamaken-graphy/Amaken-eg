@@ -5,6 +5,7 @@
 // Data comes from worker/seo-data.js, generated from public/assets/js/app.js
 // by scripts/gen-seo-data.mjs.
 import { SEO } from "./seo-data.js";
+import { recordView } from "./stats.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ESC[char]);
@@ -103,7 +104,7 @@ function sitemapResponse(origin) {
  * Returns a Response when the request is an HTML page or the sitemap this module
  * owns, or null when the request should be handled by the assets layer.
  */
-export async function handleSeo(request, env, url) {
+export async function handleSeo(request, env, url, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   if (url.pathname === "/sitemap.xml") return sitemapResponse(url.origin);
 
@@ -120,5 +121,6 @@ export async function handleSeo(request, env, url) {
   const assetResponse = await env.ASSETS.fetch(new URL("/index.html", url.origin));
   if (!assetResponse.ok) return assetResponse;
   const html = await assetResponse.text();
+  if (request.method === "GET") recordView(env, request, path, ctx);
   return htmlResponse(applyHead(html, head));
 }

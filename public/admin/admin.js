@@ -170,7 +170,7 @@ loginForm.addEventListener("submit", async event => {
     loginForm.reset();
     loginMessage.textContent = "";
     showDashboard();
-    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions()]);
+    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions(), loadStats()]);
   } catch (error) {
     loginMessage.textContent = error.message;
   } finally {
@@ -763,3 +763,62 @@ addNavForm?.addEventListener("submit", async event => {
   }
 });
 
+/* ─────────── الأرقام ─────────── */
+let statsDays = 30;
+
+function statBar(value, max) {
+  const width = Math.max(2, Math.round((value / Math.max(1, max)) * 100));
+  return '<span class="stat-bar" style="--w:' + width + '%"></span>';
+}
+
+function renderStats(data) {
+  const grid = document.querySelector("#statsGrid");
+  if (!grid) return;
+  const max = Math.max(1, ...data.pages.map(page => page.n));
+  const cards = '<div class="stat-cards">'
+    + '<div class="stat-card"><small>زيارات في ' + data.days + ' يوم</small><b>' + data.total + '</b></div>'
+    + '<div class="stat-card"><small>زيارات النهارده</small><b>' + data.today + '</b></div>'
+    + '<div class="stat-card"><small>صفحات اتشافت</small><b>' + data.pages.length + '</b></div>'
+    + '</div>';
+  const pages = data.pages.length
+    ? '<table class="stat-table"><thead><tr><th>الصفحة</th><th>زيارات</th></tr></thead><tbody>'
+      + data.pages.map(page => '<tr><td>' + page.label + '</td><td class="stat-num">' + page.n + statBar(page.n, max) + '</td></tr>').join('')
+      + '</tbody></table>'
+    : '<p class="muted">لسه مفيش زيارات متسجلة في المدة دي.</p>';
+  const events = data.events.length
+    ? '<table class="stat-table"><thead><tr><th>الحدث</th><th>مرات</th></tr></thead><tbody>'
+      + data.events.map(event => '<tr><td>' + event.label + (event.detail ? ' · ' + event.detail : '') + '</td><td class="stat-num">' + event.n + '</td></tr>').join('')
+      + '</tbody></table>'
+    : '<p class="muted">لسه مفيش ضغطات متسجلة.</p>';
+  grid.innerHTML = cards
+    + '<h3 class="stat-heading">أكتر الصفحات زيارة</h3>' + pages
+    + '<h3 class="stat-heading">الحجز والمشاركة</h3>' + events;
+}
+
+async function loadStats(days) {
+  if (days) statsDays = days;
+  const grid = document.querySelector("#statsGrid");
+  const message = document.querySelector("#statsMessage");
+  if (!grid) return;
+  try {
+    const response = await fetch("/api/admin/stats?days=" + encodeURIComponent(statsDays), {
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("تعذر تحميل الأرقام.");
+    renderStats(await response.json());
+    if (message) message.textContent = "";
+  } catch (error) {
+    if (message) {
+      message.className = "message";
+      message.textContent = error.message;
+    }
+  }
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("#statsRange [data-days]");
+  if (!button) return;
+  document.querySelectorAll("#statsRange [data-days]").forEach(other => other.classList.toggle("is-on", other === button));
+  loadStats(Number(button.dataset.days) || 30);
+});

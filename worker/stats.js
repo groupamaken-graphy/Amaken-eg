@@ -1,0 +1,103 @@
+// First-party analytics: counts page views and the clicks that matter (booking,
+// WhatsApp, share) in the site's own D1 database. No cookies, no IP addresses,
+// no third-party script and no paid service. Bots and link-preview fetchers are
+// ignored so the numbers reflect people.
+import { SEO } from "./seo-data.js";
+
+let schemaReady = false;
+const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python-requests|axios|scrapy/i;
+const EVENT_LABELS = {
+  book: "ضغطات «احجز الجلسة»",
+  whatsapp: "ضغطات واتساب",
+  share: "ضغطات المشاركة",
+  call: "ضغطات الاتصال"
+};
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+export async function ensureStatsSchema(env) {
+  if (schemaReady || !env?.DB) return;
+  await env.DB.batch([
+    env.DB.prepare(`
+      CREATE TABLE IF NOT EXISTS page_views (
+        day TEXT NOT NULL,
+        path TEXT NOT NULL,
+        n INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (day, path)
+      )
+    `),
+    env.DB.prepare(`
+      CREATE TABLE IF NOT EXISTS site_events (
+        day TEXT NOT NULL,
+        name TEXT NOT NULL,
+        detail TEXT NOT NULL DEFAULT '',
+        n INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (day, name, detail)
+      )
+    `)
+  ]);
+  schemaReady = true;
+}
+
+function runLater(job, ctx) {
+  if (ctx?.waitUntil) ctx.waitUntil(job);
+  else job.catch(() => {});
+  return job;
+}
+
+export function recordView(env, request, path, ctx) {
+  if (!env?.DB || !path || path.startsWith("/admin")) return;
+  const ua = request.headers.get("User-Agent") || "";
+  if (!ua || BOT.test(ua)) return;
+  const job = ensureStatsSchema(env)
+    .then(() => env.DB.prepare(
+      "INSERT INTO page_views (day, path, n) VALUES (?, ?, 1) ON CONFLICT(day, path) DO UPDATE SET n = n + 1"
+    ).bind(today(), path).run())
+    .catch(() => {});
+  runLater(job, ctx);
+}
+
+export function recordEvent(env, name, detail, ctx) {
+  if (!env?.DB) return;
+  const job = ensureStatsSchema(env)
+    .then(() => env.DB.prepare(
+      "INSERT INTO site_events (day, name, detail, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, name, detail) DO UPDATE SET n = n + 1"
+    ).bind(today(), name, detail || "").run())
+    .catch(() => {});
+  runLater(job, ctx);
+}
+
+const labelFor = path => {
+  const route = SEO.routes[path];
+  if (!route) return path;
+  return route.title.replace(/\s*\|\s*Amaken$/, "").replace(/\s*—\s*Amaken$/, "");
+};
+
+export async function statsSummary(env, days) {
+  await ensureStatsSchema(env);
+  const span = Math.min(365, Math.max(1, Number(days) || 30));
+  const since = new Date(Date.now() - (span - 1) * 86400000).toISOString().slice(0, 10);
+
+  const [series, pages, events, totalRow, todayRow] = await Promise.all([
+    env.DB.prepare("SELECT day, SUM(n) AS n FROM page_views WHERE day >= ? GROUP BY day ORDER BY day").bind(since).all(),
+    env.DB.prepare("SELECT path, SUM(n) AS n FROM page_views WHERE day >= ? GROUP BY path ORDER BY n DESC LIMIT 30").bind(since).all(),
+    env.DB.prepare("SELECT name, detail, SUM(n) AS n FROM site_events WHERE day >= ? GROUP BY name, detail ORDER BY n DESC LIMIT 30").bind(since).all(),
+    env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM page_views WHERE day >= ?").bind(since).first(),
+    env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM page_views WHERE day = ?").bind(today()).first()
+  ]);
+
+  return {
+    days: span,
+    since,
+    total: Number(totalRow?.n) || 0,
+    today: Number(todayRow?.n) || 0,
+    series: (series.results || []).map(row => ({ day: row.day, n: Number(row.n) || 0 })),
+    pages: (pages.results || []).map(row => ({ path: row.path, label: labelFor(row.path), n: Number(row.n) || 0 })),
+    events: (events.results || []).map(row => ({
+      name: row.name,
+      detail: row.detail,
+      label: EVENT_LABELS[row.name] || row.name,
+      n: Number(row.n) || 0
+    }))
+  };
+}

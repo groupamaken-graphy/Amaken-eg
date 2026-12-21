@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=5">
-<script defer src="/admin/admin.js?v=5"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=6">
+<script defer src="/admin/admin.js?v=6"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -35,6 +35,20 @@
         <button class="secondary logout" id="logoutButton" type="button">تسجيل الخروج</button>
       </div>
     </header>
+
+    <section class="panel stats-panel" aria-labelledby="statsTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">NUMBERS</p><h2 id="statsTitle">الأرقام</h2></div>
+        <div class="stats-range" id="statsRange">
+          <button type="button" class="secondary" data-days="7">٧ أيام</button>
+          <button type="button" class="secondary is-on" data-days="30">٣٠ يوم</button>
+          <button type="button" class="secondary" data-days="90">٩٠ يوم</button>
+        </div>
+      </div>
+      <p class="muted">زيارات كل صفحة وضغطات الحجز والمشاركة، محسوبة على سيرفر الموقع نفسه: من غير كوكيز، من غير بيانات شخصية، ومن غير أي خدمة مدفوعة.</p>
+      <p class="message" id="statsMessage" role="status" aria-live="polite"></p>
+      <div class="stats-grid" id="statsGrid"><p class="muted">جارٍ تحميل الأرقام…</p></div>
+    </section>
 
     <section class="panel requests-panel" aria-labelledby="requestsTitle">
       <div class="section-head">

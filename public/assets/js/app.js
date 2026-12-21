@@ -1096,3 +1096,22 @@ if(shareRoute==="/share"){
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearInterval(timer);timer=null;}else if(!document.hidden&&!timer)play();});
  play();
 })();
+
+/* الأرقام: بلّغ عدّاد الموقع نفسه لما حد يدوس «احجز الجلسة» أو واتساب.
+   من غير كوكيز ومن غير أي بيانات شخصية — بس اسم الجلسة والزرار. */
+(function trackClicks(){
+ const send=(name,detail)=>{
+  const body=JSON.stringify({name,detail:String(detail||"")});
+  try{
+   if(navigator.sendBeacon){navigator.sendBeacon("/api/hit",new Blob([body],{type:"application/json"}));return;}
+  }catch{}
+  fetch("/api/hit",{method:"POST",body,headers:{"content-type":"application/json"},keepalive:true}).catch(()=>{});
+ };
+ document.addEventListener("click",event=>{
+  const target=event.target.closest("[data-book-session],[data-book-place],a[href*='wa.me'],a[href*='api.whatsapp.com']");
+  if(!target)return;
+  const detail=target.getAttribute("data-book-session")||target.getAttribute("data-book-place")||location.pathname;
+  const whatsapp=target.matches("a[href*='wa.me'],a[href*='api.whatsapp.com']");
+  send(whatsapp?"whatsapp":"book",detail);
+ },true);
+})();
