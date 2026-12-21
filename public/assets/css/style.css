@@ -739,3 +739,28 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 /* Category rails use the same photo-first card as the session rows */
 .place-rail .card-v2{flex:0 0 auto;width:calc((100% - 32px)/3)}
 @media(max-width:720px){.place-rail .card-v2{width:160px}}
+
+/* Full-bleed layout (21 Dec 2026): no side gutters, rows run to the screen edges */
+:root{--gutter:14px}
+@media(min-width:721px){:root{--gutter:28px}}
+.section-wrap{width:100%;max-width:none;margin:0;padding-left:var(--gutter);padding-right:var(--gutter)}
+.site-header{padding-left:var(--gutter);padding-right:var(--gutter)}
+footer{padding-left:var(--gutter);padding-right:var(--gutter)}
+.hero-content{margin-right:0;padding-left:var(--gutter);padding-right:var(--gutter);max-width:680px}
+.detail-hero{padding-left:var(--gutter);padding-right:var(--gutter)}
+.profile-hero{padding-left:var(--gutter);padding-right:var(--gutter)}
+.photographers-hero{padding-left:var(--gutter);padding-right:var(--gutter)}
+.gallery{padding-left:var(--gutter);padding-right:var(--gutter)}
+.gallery-note{padding-left:var(--gutter);padding-right:var(--gutter)}
+.place-detail-copy{width:100%;padding-left:var(--gutter);padding-right:var(--gutter)}
+.place-gallery,.place-gallery-empty{width:100%;padding-left:var(--gutter);padding-right:var(--gutter)}
+.session-location{width:100%;padding-left:var(--gutter);padding-right:var(--gutter)}
+.cover-v2 .cv-copy{width:100%;margin:0;padding-left:var(--gutter);padding-right:var(--gutter)}
+.action-strip .tile-row{padding-left:var(--gutter);padding-right:var(--gutter)}
+.place-chooser .place-cards,.places-section .place-filters{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
+.row-v2,.place-rail{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
+@media(min-width:721px){.place-about>p,.place-detail-copy>p,.place-description,.intro-row>p{max-width:72ch}}
+@media(max-width:720px){
+ .hero-content{margin:0;padding:22px var(--gutter) 40px;max-width:none}
+ .cover-v2 .cv-copy{width:100%;padding:12px var(--gutter) 11px}
+}
