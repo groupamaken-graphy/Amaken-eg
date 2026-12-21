@@ -13,7 +13,6 @@
       "/sitemap.xml",
       "/sessions/*",
       "/places/*",
-      "/photographers/",
       "/photographers/*",
       "/share/*",
       "/api/admin/*",
