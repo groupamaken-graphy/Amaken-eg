@@ -306,13 +306,8 @@ function visiblePlacesForChooser(){
 }
 function renderPlacePills(){
  if(!placePills)return;
- const visible=visiblePlacesForChooser().filter(p=>Boolean(placeCardCover(p)));
- placePills.innerHTML=visible.map(p=>{
-  const img=placeCardCover(p);
-  return '<a class="card-v2" href="/places/'+encodeURIComponent(p.id)+'/">'
-   +'<div class="c2-photo"><img src="'+img+'" alt="'+escapePlaceHtml(publicCopy(p.name))+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="c2-veil"></span>'
-   +'<div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+escapePlaceHtml(publicCopy(p.name))+'</h3></div></div></div></a>';
- }).join("");
+ const visible=visiblePlacesForChooser();
+ placePills.innerHTML=visible.map(p=>'<a class="place-tile" href="/places/'+encodeURIComponent(p.id)+'/">'+escapePlaceHtml(publicCopy(p.name))+'</a>').join("");
 }
 function renderPlacesMap(){
  const el=document.getElementById("placesMap");
