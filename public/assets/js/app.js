@@ -279,8 +279,8 @@ function placeCard(p){
 // Home rails: one swipeable rail per category, only places that have a cover photo.
 function railPlaceCard(p){
  const image=placeCardCover(p);
- const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name))),kind=escapePlaceHtml(publicCopy(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
- return '<a class="rail-card" href="/places/'+id+'/"><div class="card-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · PLACE</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>شاهد المكان</span><span>←</span></div></div></a>';
+ const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
+ return '<a class="card-v2" href="/places/'+id+'/"><div class="c2-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+name+'</h3></div></div></div></a>';
 }
 function renderPlaceRails(){
  if(!placeRails)return;
