@@ -174,10 +174,9 @@ function renderPlacesSection(){
  if(placeRails)placeRails.hidden=resultsMode;
  if(placeGrid)placeGrid.hidden=!resultsMode;
  if(allPlacesToggle){
-  const label=showAllPlaces?"العودة إلى الأقسام ":"عرض كل الأماكن ";
-  if(allPlacesToggle.firstChild&&allPlacesToggle.firstChild.nodeType===3)allPlacesToggle.firstChild.textContent=label;
-  const arrow=allPlacesToggle.querySelector("span");
-  if(arrow)arrow.textContent=showAllPlaces?"→":"←";
+  const label=allPlacesToggle.querySelector(".tile-lbl");
+  if(label)label.textContent=showAllPlaces?"الأقسام":"كل الأماكن";
+  allPlacesToggle.classList.toggle("tile-primary",showAllPlaces);
   allPlacesToggle.setAttribute("aria-expanded",String(showAllPlaces));
  }
  if(resultsMode)renderPlaceDirectory();else renderPlaceRails();
@@ -1180,11 +1179,16 @@ document.addEventListener("click",async event=>{
  const regions=[...new Set(items.map(i=>i.region))].sort((a,b)=>a.localeCompare(b,"ar"));
  const params=new URLSearchParams(location.search);
  const state={photographer:params.get("photographer")||"",region:params.get("region")||""};
- const chips=(list,key,all)=>{
-  const value=state[key];
-  const button=(label,val)=>'<button type="button" class="chip'+(val===value?" is-on":"")+'" data-filter="'+key+'" data-value="'+escapePlaceHtml(val)+'">'+escapePlaceHtml(label)+'</button>';
-  return button(all,"")+list.map(v=>button(v,v)).join("");
+ const tile=(key,value,label,icon)=>{
+  const on=state[key]===value;
+  return '<button class="tile'+(on?" tile-primary":"")+'" type="button" data-filter="'+key+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'
+   +'<span class="tile-ico">'+icon+'</span><span class="tile-lbl">'+escapePlaceHtml(label)+'</span></button>';
  };
+ const strip=(heading,list,key,allLabel,icon)=>'<section class="section-wrap filter-block"><h2 class="filter-heading">'+heading+'</h2>'
+  +'<div class="action-strip filter-strip"><div class="tile-row">'
+  +tile(key,"",allLabel,TILE.grid)
+  +list.map(v=>tile(key,v,v,icon)).join("")
+  +'</div></div></section>';
  const paint=()=>{
   const shown=items.filter(i=>(!state.photographer||i.photographer===state.photographer)&&(!state.region||i.region===state.region));
   const query=new URLSearchParams();
@@ -1194,10 +1198,9 @@ document.addEventListener("click",async event=>{
   history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
   main.innerHTML='<section class="section-wrap all-sessions-head"><p class="eyebrow">ALL SESSIONS</p><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
-   +'<div class="filters">'
-   +'<div class="filter-row"><span class="filter-label">المصور</span>'+chips(photographers,"photographer","كل المصورين")+'</div>'
-   +'<div class="filter-row"><span class="filter-label">المحافظة</span>'+chips(regions,"region","كل المحافظات")+'</div>'
-   +'</div></section>'
+   +'</section>'
+   +strip("المصورين",photographers,"photographer","كل المصورين",TILE.camera)
+   +strip("المحافظات",regions,"region","كل المحافظات",TILE.pin)
    +(shown.length
      ?'<section class="section-wrap"><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
