@@ -1199,7 +1199,7 @@ document.addEventListener("click",async event=>{
    +'<div class="filter-row"><span class="filter-label">المحافظة</span>'+chips(regions,"region","كل المحافظات")+'</div>'
    +'</div></section>'
    +(shown.length
-     ?'<section class="section-wrap"><div class="row-v2" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
+     ?'<section class="section-wrap"><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
   main.querySelectorAll("[data-filter]").forEach(chip=>chip.addEventListener("click",()=>{
    state[chip.dataset.filter]=chip.dataset.value||"";
