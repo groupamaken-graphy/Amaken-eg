@@ -678,8 +678,8 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .cover-v2 .cv-cta-solid:hover{background:#8f6f3e;border-color:#8f6f3e}
 .cover-v2 .cv-cta-ink{background:#292820;border-color:#292820;color:#f7f3ea}
 .cover-v2 .cv-cta-ink:hover{background:#3b392f;border-color:#3b392f}
-.action-strip{width:100%;padding:16px 0 6px}
-.action-strip .tile-row{display:flex;gap:12px;overflow-x:auto;padding:2px 5% 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.action-strip{width:min(1180px,88%);margin:0 auto;padding:16px 0 6px}
+.action-strip .tile-row{display:flex;justify-content:center;gap:14px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .action-strip .tile-row::-webkit-scrollbar{display:none}
 .action-strip .tile{flex:0 0 auto;width:78px;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:none;color:var(--ink)}
 .action-strip .tile-ico{width:78px;height:78px;border-radius:20px;background:#fff;border:1px solid #e7e2d7;display:flex;align-items:center;justify-content:center;color:#A7834D;box-shadow:0 1px 3px rgba(41,40,32,.07);transition:transform .18s ease,box-shadow .18s ease}
@@ -688,10 +688,10 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .action-strip .tile-lbl{font-size:11px;line-height:1.35;text-align:center;color:#3b3931;white-space:nowrap;letter-spacing:-.1px}
 .action-strip .tile-primary .tile-ico{background:#A7834D;border-color:#A7834D;color:#fff;box-shadow:0 2px 8px rgba(167,131,77,.28)}
 .action-strip .tile-primary .tile-lbl{color:#8a6a3c;font-weight:600}
-.hero-tiles{padding:18px 0 0}
+.hero-tiles{width:auto;margin:0;padding:18px 0 0}
 .hero-tiles .tile-row{padding:2px 0 6px}
 .hero-tiles .tile-lbl{color:#f7f3eb}
-@media(max-width:720px){.action-strip{padding:14px 0 4px}.action-strip .tile-lbl{font-size:10.5px}}
+@media(max-width:720px){.action-strip{width:auto;margin:0;padding:14px 0 4px}.action-strip .tile-row{justify-content:space-between;gap:10px;padding:2px 5% 6px}.action-strip .tile-lbl{font-size:10.5px}.action-strip.hero-tiles .tile-row{padding:2px 0 6px}}
 
 .cover-v2 .eyebrow{color:#f0d7ae;margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 .cover-v2 .cv-place{display:flex;align-items:flex-start;gap:clamp(8px,1.2vw,14px);margin:0}
