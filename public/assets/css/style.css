@@ -238,6 +238,8 @@ body.lightbox-open{overflow:hidden}
 .hero-btn-gold{background:#d9b882;color:#1a1509}
 .hero-btn-gold:hover{background:#e7cd9f;transform:translateY(-1px)}
 .hero-btn-ghost{border-color:#f7f3eb66;color:#f7f3eb}
+.hero-btn-outline{border-color:#f0d7ae;color:#fdf7ec;background:rgba(18,15,11,.28)}
+.hero-btn-outline:hover{border-color:#f0d7ae;background:#f0d7ae;color:#221f19}
 .hero-btn-ghost:hover{border-color:#f7f3eb;background:#f7f3eb14}
 
 .place-chooser{padding:34px 0 4px;background:#f7f5f0}
@@ -682,6 +684,10 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .cover-v2 .cv-place .pin{width:clamp(18px,2vw,28px);height:clamp(18px,2vw,28px);color:#f2d9ae}
 .cover-v2 .cv-by{margin:8px 0 0;font-size:clamp(12px,1.3vw,15px);color:#f4efe6;text-shadow:0 1px 8px #0008}
 .cover-v2 .cv-area{margin:10px 0 0;font-size:13.5px;line-height:1.95;color:#f3eee6;max-width:760px;text-shadow:0 1px 10px #0007}
+.cover-v2 .cv-area-s{display:none}
+.place-address-line{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;font-size:13px;line-height:1.9;color:#5c574c}
+.place-address-line .pin-inline{display:inline-flex;margin-top:.35em;color:#A7834D}
+.place-address-line svg{width:15px;height:15px}
 .cover-v2 .place-hero-status{display:inline-block;margin:12px 0 0;padding:5px 11px;border:1px solid #f0d7ae66;color:#f7eee0;font-size:11px;letter-spacing:.4px}
 @media(max-width:720px){
  .cover-v2{min-height:170px}
@@ -690,7 +696,8 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
  .cover-v2 .cv-cta{padding:9px 13px;font-size:11.5px}
  .cover-v2.cv-lt .cv-copy{position:static}
  .cover-v2.cv-lt .eyebrow{position:absolute;top:14px;right:4%;left:auto;margin:0;z-index:2;text-align:right}
- .cover-v2 .cv-area{font-size:11.5px;line-height:1.55;margin-top:5px}
+ .cover-v2 .cv-area-f{display:none}
+ .cover-v2 .cv-area-s{display:block;font-size:11.5px;line-height:1.55;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .cover-v2 .cv-by{font-size:11px;margin-top:3px}
  .cover-v2 .eyebrow{font-size:9.5px;letter-spacing:1.6px;margin:0 0 6px}
  .cover-v2 .cv-place h1{font-size:26px;line-height:1.25}
