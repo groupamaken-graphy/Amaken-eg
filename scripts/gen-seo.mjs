@@ -106,6 +106,7 @@ const placePhotosOf = (p, max = 6) => {
 const abs = p => (p && /^https?:/.test(p) ? p : BASE + p);
 const photoWord = n => (n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n >= 3 && n <= 10 ? `${n} صور` : `${n} صورة`);
 const sessionWord = n => (n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n >= 3 && n <= 10 ? `${n} جلسات` : `${n} جلسة`);
+const photographerWord = n => (n === 1 ? 'مصور واحد' : n === 2 ? 'مصورين' : n >= 3 && n <= 10 ? `${n} مصورين` : `${n} مصور`);
 const clip = (v, n) => {
   const t = String(v || '').replace(/\s+/g, ' ').trim();
   return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s،,.-]+$/, '') + '…';
@@ -277,6 +278,33 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
     ]
   });
 }
+
+/* ── صفحة كل الجلسات ── */
+const allSessions = liveSessions.filter(s => photosOf(s, 1).length);
+const allPlaceNames = [...new Set(allSessions.map(s => displayName((placeById.get(s.placeId) || {}).name || s.name)))];
+const allPhotographers = [...new Set(allSessions.map(photographerOf))];
+addRoute({
+  path: '/sessions/',
+  type: 'session',
+  title: 'كل الجلسات | أماكن تصوير في مصر — Amaken',
+  description: clip(`كل جلسات التصوير على أماكن في مكان واحد: ${sessionWord(allSessions.length)} في ${allPlaceNames.length} مكان مع ${photographerWord(allPhotographers.length)}. فلتر بالمصور أو المحافظة وشوف الصور.`, 165),
+  image: abs(allSessions.map(coverOf).find(Boolean) || homeCover),
+  jsonld: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'كل الجلسات',
+      url: BASE + '/sessions/',
+      inLanguage: 'ar',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: allSessions.map((s, i) => ({
+          '@type': 'ListItem', position: i + 1, name: displayName((placeById.get(s.placeId) || {}).name || s.name), url: BASE + `/sessions/${s.id}/`
+        }))
+      }
+    }
+  ]
+});
 
 /* ── صفحة المصورين ── */
 const photographersIndex = Object.entries(PHOTOGRAPHER_PAGES).map(([slug, pg]) => ({

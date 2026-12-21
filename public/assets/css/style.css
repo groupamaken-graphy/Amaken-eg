@@ -844,3 +844,15 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .share-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;border:1px solid #d9d0be;background:#fffdf8;color:#292820;font:inherit;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
 .share-btn:hover,.share-btn:focus-visible{border-color:#b08a4a;color:#8a6a33}
 .share-btn.is-done{background:#b08a4a;border-color:#b08a4a;color:#fff}
+
+/* صفحة كل الجلسات */
+.all-sessions-head{padding:26px 0 4px}
+.all-sessions-head h1{margin:6px 0 8px}
+.sessions-count{margin:0 0 16px;color:#6b6459;font-size:15px}
+.filters{display:grid;gap:12px;margin:0 0 20px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filter-label{font-size:13px;color:#8a8175;min-width:62px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid #d9d0be;background:#fffdf8;color:#3a362d;font:inherit;font-size:14px;line-height:1;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.chip:hover,.chip:focus-visible{border-color:#b08a4a;color:#8a6a33}
+.chip.is-on{background:#b08a4a;border-color:#b08a4a;color:#fff}
+.sessions-empty{padding:26px 0;color:#6b6459}

@@ -1155,3 +1155,57 @@ document.addEventListener("click",async event=>{
   send(shared?"share":whatsapp?"whatsapp":"book",detail);
  },true);
 })();
+
+/* صفحة كل الجلسات: كل جلسة منشورة في مكان واحد، بفلترة بالمصور والمحافظة.
+   الفلتر بيتحفظ في عنوان الصفحة عشان اللينك يفضل شغال لو اتبعت لحد. */
+(function allSessionsPage(){
+ if(!/^\/sessions\/?$/.test(location.pathname))return;
+ document.title="كل الجلسات | Amaken";
+ const main=document.querySelector("main");
+ if(!main)return;
+ const regionOf=record=>{
+  const text=String(record&&record.area||"");
+  const hit=text.match(/محافظة\s+([^،,]+)/);
+  if(hit)return hit[1].trim();
+  if(/الغردقة|البحر الأحمر/.test(text))return "البحر الأحمر";
+  if(/الجيزة|سقارة|أوسيم|كرداسة|الحرانية/.test(text))return "الجيزة";
+  if(/القاهرة|المعادي|مدينة نصر|حلوان/.test(text))return "القاهرة";
+  return "غير محدد";
+ };
+ const items=sessions.filter(s=>isLiveSession(s)&&(placePhotoCount[imageFolder(s)]||0)>0).map(s=>{
+  const place=getSessionPlace(s)||{};
+  return {s,photographer:sessionPhotographer(s),region:regionOf(place),placeName:publicCopy(placeDisplayName(place.name||s.name))};
+ });
+ const photographers=[...new Set(items.map(i=>i.photographer))].sort((a,b)=>a.localeCompare(b,"ar"));
+ const regions=[...new Set(items.map(i=>i.region))].sort((a,b)=>a.localeCompare(b,"ar"));
+ const params=new URLSearchParams(location.search);
+ const state={photographer:params.get("photographer")||"",region:params.get("region")||""};
+ const chips=(list,key,all)=>{
+  const value=state[key];
+  const button=(label,val)=>'<button type="button" class="chip'+(val===value?" is-on":"")+'" data-filter="'+key+'" data-value="'+escapePlaceHtml(val)+'">'+escapePlaceHtml(label)+'</button>';
+  return button(all,"")+list.map(v=>button(v,v)).join("");
+ };
+ const paint=()=>{
+  const shown=items.filter(i=>(!state.photographer||i.photographer===state.photographer)&&(!state.region||i.region===state.region));
+  const query=new URLSearchParams();
+  if(state.photographer)query.set("photographer",state.photographer);
+  if(state.region)query.set("region",state.region);
+  const search=query.toString();
+  history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
+  main.innerHTML='<section class="section-wrap all-sessions-head"><p class="eyebrow">ALL SESSIONS</p><h1>كل الجلسات</h1>'
+   +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصور.</p>'
+   +'<div class="filters">'
+   +'<div class="filter-row"><span class="filter-label">المصور</span>'+chips(photographers,"photographer","كل المصورين")+'</div>'
+   +'<div class="filter-row"><span class="filter-label">المحافظة</span>'+chips(regions,"region","كل المحافظات")+'</div>'
+   +'</div></section>'
+   +(shown.length
+     ?'<section class="section-wrap"><div class="row-v2" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
+     :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
+  main.querySelectorAll("[data-filter]").forEach(chip=>chip.addEventListener("click",()=>{
+   state[chip.dataset.filter]=chip.dataset.value||"";
+   paint();
+   window.scrollTo({top:0,behavior:"smooth"});
+  }));
+ };
+ paint();
+})();

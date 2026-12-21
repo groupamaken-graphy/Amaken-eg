@@ -2318,6 +2318,117 @@ export const SEO = {
     }
    ]
   },
+  "/sessions/": {
+   "path": "/sessions/",
+   "type": "session",
+   "title": "كل الجلسات | أماكن تصوير في مصر — Amaken",
+   "description": "كل جلسات التصوير على أماكن في مكان واحد: 15 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "CollectionPage",
+     "name": "كل الجلسات",
+     "url": "https://ph.groupamaken.workers.dev/sessions/",
+     "inLanguage": "ar",
+     "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "مسجد المشير",
+        "url": "https://ph.groupamaken.workers.dev/sessions/mosheer/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "فلامنجو لوكيشن",
+        "url": "https://ph.groupamaken.workers.dev/sessions/flamingo/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "فيلا ريحانة",
+        "url": "https://ph.groupamaken.workers.dev/sessions/rehana/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "قاعة لورا",
+        "url": "https://ph.groupamaken.workers.dev/sessions/laura/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "بلازا لوكيشن",
+        "url": "https://ph.groupamaken.workers.dev/sessions/plaza/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "لوكيشن القصر",
+        "url": "https://ph.groupamaken.workers.dev/sessions/qasr/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "لوكيشن الفيلا",
+        "url": "https://ph.groupamaken.workers.dev/sessions/villa/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "مدينتي",
+        "url": "https://ph.groupamaken.workers.dev/sessions/madinaty/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "جزيرة المعادي",
+        "url": "https://ph.groupamaken.workers.dev/sessions/maadi-island/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "فيلا الوزير",
+        "url": "https://ph.groupamaken.workers.dev/sessions/wazir/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "فندق اللؤلؤة",
+        "url": "https://ph.groupamaken.workers.dev/sessions/loaloa-hotel/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "حديقة الأزهر",
+        "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "بورتو سيشن",
+        "url": "https://ph.groupamaken.workers.dev/sessions/porto/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "فلامنجو لوكيشن",
+        "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 15,
+        "name": "فلامنجو لوكيشن",
+        "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/"
+       }
+      ]
+     }
+    }
+   ]
+  },
   "/photographers/": {
    "path": "/photographers/",
    "type": "photographer",
@@ -2402,6 +2513,7 @@ export const SEO = {
  "sitemap": [
   "/",
   "/photographers/karem-ahmed/showcase/",
+  "/sessions/",
   "/sessions/al-azhar-park/",
   "/sessions/flamingo-adel/",
   "/sessions/flamingo-team/",
