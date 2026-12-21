@@ -265,6 +265,10 @@ const placeSearchAliases={
 };
 placeSearchAliases["desert-rose-place"]=["ديزرت روز","دزرت روز","ديزرت","الغردقة","الغردقه","البحر الاحمر","البحر الأحمر","فندق","hurghada","desert rose","red sea"];
 Object.assign(placePhotoCount,{"desert-rose":4});
+
+const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const isPublishedPlace=p=>p?.published===true;
+const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="01.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
 /* Rollout (owner said "عممه", 21 Dec 2026): every place and every session with photos gets the v2 cover + card.
    Five sessions used to borrow another place's photo list; each now reads its own folder. */
 const SESSION_OWN_FOLDER={wazir:"villa-wazir",villa:"villa",qasr:"qasr",madinaty:"madinaty","maadi-island":"maadi-island"};
@@ -295,10 +299,6 @@ const v2Entry=folder=>{const p=FOLDER_PICKS[folder]||{cover:"cover.webp",card:"c
  for(const s of sessions){if(V2[s.id]&&V2[s.id].cover)continue;const folder=imageFolder(s);if((placePhotoCount[folder]||0)>0)V2[s.id]=v2Entry(folder);}
  for(const p of placeDirectory){if(V2[p.id]&&V2[p.id].cover)continue;const linked=sessions.find(s=>s.placeId===p.id&&(placePhotoCount[imageFolder(s)]||0)>0);const folder=p.folder||(linked&&(linked.imageFolder||linked.id));if(!folder||!(placePhotoCount[folder]||0))continue;const entry=v2Entry(folder);const own=placeCover(p);V2[p.id]={cover:own||entry.cover,pos:entry.pos,card:entry.card};}
 })();
-
-const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-const isPublishedPlace=p=>p?.published===true;
-const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="01.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
 function placeCard(p){
  const image=placeCardCover(p);
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
