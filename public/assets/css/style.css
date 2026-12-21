@@ -894,3 +894,5 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .site-header .header-cta.tile .tile-lbl{font-size:10px;color:#4a463c}
 .session-nav-tiles{display:block;padding:4px 0 2px;background:none;border:0}
 .session-nav-tiles .tile-row{gap:12px;justify-content:flex-start}
+
+.action-strip .tile-primary .tile-lbl,.action-strip .tile-primary .tile-lbl{color:#fff}
