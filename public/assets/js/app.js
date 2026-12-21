@@ -68,7 +68,9 @@ const TILE={
  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-5.5A8 8 0 1 1 21 12Z"/></svg>',
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
- camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-2h6.8l1.2 2h1.9A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-9Z"/><circle cx="12" cy="13" r="3.4"/></svg>'
+ camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.9l1.2-2h6.8l1.2 2h1.9A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-9Z"/><circle cx="12" cy="13" r="3.4"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4c0 9-5.5 14-11 14H5c0-8 5-13 11-13 1.5 0 3-.3 4-1Z"/><path d="M4 21c1.5-6 4.5-9.5 9-12"/></svg>',
+ arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 8 5.5V21"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>'
 };
 const actionStrip=items=>items&&items.length?'<section class="action-strip" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
  const inner='<span class="tile-ico">'+it.icon+'</span><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span>';
@@ -150,11 +152,10 @@ const CATEGORY_COVERS={
 function renderPlaceFilters(){
  if(!placeFiltersBox)return;
  if(activePlaceFilter!=="all"&&!sectionNameById(activePlaceFilter))activePlaceFilter="all";
- const card=(value,label)=>{
-  const cover=CATEGORY_COVERS[value]||CATEGORY_COVERS.all;
-  return '<button class="place-filter'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'" style="--pf:url(\''+cover+'\')"><span>'+escapePlaceHtml(label)+'</span></button>';
- };
- placeFiltersBox.innerHTML=card("all","كل الأماكن")+placeSections.map(section=>card(section.id,section.name)).join("");
+ const iconFor=value=>value==="open-air"?TILE.pin:value==="villas-gardens"?TILE.leaf:value==="halls-architecture"?TILE.arch:TILE.grid;
+ const tile=(value,label)=>'<button class="tile'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'"><span class="tile-ico">'+iconFor(value)+'</span><span class="tile-lbl">'+escapePlaceHtml(label)+'</span></button>';
+ placeFiltersBox.className="action-strip home-tiles places-tiles";
+ placeFiltersBox.innerHTML='<div class="tile-row">'+tile("all","كل الأماكن")+placeSections.map(section=>tile(section.id,section.name)).join("")+'</div>';
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;

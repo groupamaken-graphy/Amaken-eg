@@ -774,3 +774,10 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .photographer-cards .place-filter:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(41,40,32,.16)}
 .photographer-cards .place-filter span{position:relative;z-index:1;width:100%;padding:14px;color:#fff;font:700 15px/1.3 "Cairo",sans-serif;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 @media(min-width:721px){.photographer-cards .place-filter{width:220px;height:220px}}
+
+/* Category row under the map: the same square icon tiles as the hero row. */
+.places-tiles{padding:6px 0 2px}
+.places-tiles .tile-row{padding-top:2px}
+.places-tiles .tile.active .tile-ico{background:#f2eadc;border-color:#A7834D;box-shadow:0 2px 8px rgba(167,131,77,.22)}
+.places-tiles .tile.active .tile-lbl{color:#8a6a3c;font-weight:600}
+@media(max-width:720px){.places-tiles .tile-lbl{font-size:10.5px}}
