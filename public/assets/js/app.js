@@ -1064,3 +1064,30 @@ if(shareRoute==="/share"){
     shareSay("وصلنا طلبك واتسجل. اتفتح واتساب برسالة فيها البيانات — ابعت الرسالة عشان الطلب يوصل. لو واتساب مفتحش، دوس ابعت الطلب تاني.","success");
   });
 }
+
+/* Home hero slider: five featured sessions, one at a time, tap a slide to open its session. */
+(function heroSlider(){
+ const root=document.querySelector(".hero-slider");
+ if(!root)return;
+ const slides=Array.prototype.slice.call(root.querySelectorAll(".hs-slide"));
+ const dots=Array.prototype.slice.call(root.querySelectorAll(".hs-dot"));
+ if(slides.length<2)return;
+ let i=0,timer=null;
+ const show=n=>{
+  i=(n+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle("is-on",k===i));
+  dots.forEach((d,k)=>d.classList.toggle("is-on",k===i));
+ };
+ const play=()=>{if(timer)clearInterval(timer);timer=setInterval(()=>show(i+1),5200);};
+ dots.forEach((d,k)=>d.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();show(k);play();}));
+ let x0=null;
+ root.addEventListener("touchstart",e=>{if(e.touches.length===1)x0=e.touches[0].clientX;},{passive:true});
+ root.addEventListener("touchend",e=>{
+  if(x0===null)return;
+  const dx=e.changedTouches[0].clientX-x0;
+  if(Math.abs(dx)>40){show(i+(dx>0?-1:1));play();}
+  x0=null;
+ },{passive:true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearInterval(timer);timer=null;}else if(!document.hidden&&!timer)play();});
+ play();
+})();

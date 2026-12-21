@@ -812,3 +812,23 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .place-rail-block.is-open-air .place-rail{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));padding-left:0;padding-right:var(--gutter);scroll-padding-inline-start:var(--gutter);scroll-padding-left:0}
 /* Every home category card section (including any added later) is edge to edge: right inset, cards run off the left. */
 .place-rail-block .place-rail{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));padding-left:0;padding-right:var(--gutter);scroll-padding-inline-start:var(--gutter);scroll-padding-left:0}
+
+/* Home hero: five slide slider, each slide carries the place, the photographer and the pin, and opens that session. */
+.hero-slider{position:relative;display:block;height:min(730px,88vh);min-height:600px;background:#0e0c09;margin-left:0;margin-right:0;overflow:hidden;padding:0}
+.hs-slides{position:relative;width:100%;height:100%}
+.hs-slide{position:absolute;inset:0;display:flex;align-items:flex-end;background-size:cover;background-position:center 45%;background-repeat:no-repeat;opacity:0;transition:opacity .7s ease;text-decoration:none}
+.hs-slide.is-on{opacity:1}
+.hs-slide:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,12,9,.93) 0%,rgba(14,12,9,.42) 40%,rgba(14,12,9,.05) 72%)}
+.hs-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;width:100%;padding:0 var(--gutter) 34px;text-align:right}
+.hs-place{display:inline-flex;align-items:center;gap:9px;color:#f7f3eb;font:700 clamp(22px,5.6vw,34px)/1.3 "Cairo",sans-serif;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hs-place .pin{width:20px;height:20px;color:#d9b882;flex:0 0 auto}
+.hs-ph{color:#d6cec0;font:600 12.5px/1.4 "Cairo",sans-serif}
+.hs-dots{position:absolute;z-index:2;bottom:14px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.hs-dot{width:22px;height:3px;border:0;padding:0;background:rgba(255,255,255,.42);cursor:pointer}
+.hs-dot.is-on{background:#d9b882}
+@media(max-width:720px){
+ .hero-slider{height:auto;min-height:0}
+ .hs-slides{aspect-ratio:16/10}
+ .hs-copy{padding-bottom:26px}
+ .hs-dots{bottom:10px}
+}
