@@ -807,3 +807,6 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .hero,.cover-v2{margin-left:var(--gutter);margin-right:var(--gutter)}
 .action-strip .tile-row,.row-v2,.place-rail,.place-chooser .place-cards,.photographer-cards,.session-rail,.places-section .place-filters{scroll-padding-inline-start:var(--gutter);scroll-padding-right:var(--gutter);scroll-padding-left:var(--gutter)}
 .places-tiles .tile-row{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter))}
+
+/* Only the home «أماكن مفتوحة» row is edge to edge: right inset, cards run off the left. */
+.place-rail-block.is-open-air .place-rail{margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));padding-left:0;padding-right:var(--gutter);scroll-padding-inline-start:var(--gutter);scroll-padding-left:0}
