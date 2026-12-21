@@ -694,6 +694,6 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
  .cover-v2 .cv-by{font-size:11px;margin-top:3px}
  .cover-v2 .eyebrow{font-size:9.5px;letter-spacing:1.6px;margin:0 0 6px}
  .cover-v2 .cv-place h1{font-size:26px;line-height:1.25}
- .cover-v2 .place-hero-status{margin-top:6px;padding:4px 9px;font-size:10px}
+ .cover-v2 .place-hero-status{display:none}
  .row-v2{grid-auto-columns:calc((100% - 20px)/3);gap:10px}
 }
