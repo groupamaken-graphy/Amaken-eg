@@ -609,7 +609,8 @@ const PHOTOGRAPHER_PAGES={
   body='<section class="section-wrap" id="portfolio"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">جلسات المصور</p><h2>جلسات التصوير</h2></div></div><div class="row-v2">'+items.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>';
  }
  const topTiles=pg.slider?"":actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"كل المصورين"}]);
- const bottomTiles=pg.slider?actionStrip([{icon:TILE.grid,href:"/sessions/",label:"كل الجلسات"},{icon:TILE.camera,href:"/photographers/",label:"كل المصورين"},{icon:TILE.pin,href:"/#places",label:"كل الأماكن"}]):"";
+ /* صفحة المصور بالسلايدر: شريط الأيقونات اللي تحت الفوتر فيه نفس اللينكات، فمفيش شريط تاني هنا */
+ const bottomTiles="";
  document.querySelector("main").innerHTML=head+topTiles+body+bottomTiles
   +(pg.bio?'<section class="section-wrap place-about"><p class="place-description">'+pg.bio+'</p></section>':'');
 })();
