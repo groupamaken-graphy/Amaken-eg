@@ -895,6 +895,8 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .sessions-grid .card-v2{width:auto;flex:1 1 auto}
 @media (min-width:760px){.sessions-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 @media (min-width:1100px){.sessions-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* كروت جلسات المكان: كارتين في الصف على أي عرض، بنفس كارت صفحة كل الجلسات */
+.place-linked-session .sessions-grid.place-session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* أزرار أيقونات الرئيسية وصفحة كل الجلسات */
 .home-shortcuts{padding:0;margin:26px 0 22px}
