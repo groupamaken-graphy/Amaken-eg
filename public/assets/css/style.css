@@ -179,6 +179,8 @@ body.lightbox-open{overflow:hidden}
 .place-about>p:not(.eyebrow){max-width:900px;line-height:2;margin:8px 0 20px}
 .place-map-wrap{width:100%;height:clamp(280px,48vw,480px);overflow:hidden;border:1px solid var(--line);background:#eee9df;margin:22px 0 16px}
 .place-map{display:block;width:100%;height:100%;border:0}
+.venue-map-hint{position:absolute;top:14px;right:14px;z-index:500;display:inline-flex;align-items:center;gap:7px;pointer-events:none;background:#fff;border:1px solid #b99a67;color:#39352c;font:12px "Cairo",sans-serif;padding:9px 14px;line-height:1.6;box-shadow:0 6px 18px #29282022}
+.venue-map-hint svg{width:15px;height:15px;color:#a7834d}
 .venue-map-tap{cursor:pointer}
 .venue-map-tap .leaflet-grab,.venue-map-tap .leaflet-interactive{cursor:pointer}
 .place-linked-session{padding-top:22px;padding-bottom:58px}
@@ -919,7 +921,8 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 
 /* ── الخريطة: فلتر بالفئة، تجميع الدبابيس، وشيت المكان ── */
 .map-pin{display:grid;place-items:center;background:none;border:0}
-.map-pin span{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);border:2px solid #fff;box-shadow:0 3px 10px #00000033}
+.map-pin span{position:relative;display:block;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);border:2px solid #fff;box-shadow:0 3px 10px #00000033}
+.map-pin span::after{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:#fff}
 .venue-map{height:100%;min-height:260px}
 .place-map-figure figcaption .tile-row{margin:0}
 .map-sheet{position:fixed;inset:0;z-index:9000;display:none}

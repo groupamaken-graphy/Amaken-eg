@@ -403,7 +403,7 @@ function renderPlacesMap(){
  const q=searchInput?.value||"";
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  visible.forEach(p=>{
-  const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(placesMarkers);
+  const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]})}).addTo(placesMarkers);
   marker.on("click",()=>openPlaceSheet(p));
  });
 }
@@ -416,7 +416,7 @@ function initInlineMaps(){
   if(!isFinite(lat)||!isFinite(lng))return;
   const map=L.map(el,{scrollWheelZoom:false}).setView([lat,lng],15);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-  const marker=L.marker([lat,lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
+  const marker=L.marker([lat,lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]})}).addTo(map);
   const pid=el.dataset.placeId;
   const dir=el.dataset.dir;
   if(dir){
@@ -444,7 +444,8 @@ function venueMap(record,stillId,openByDefault=false,dirOnTap=false){
  const tapAttrs=dirOnTap?' data-dir="'+dir+'" tabindex="0"':"";
  const ariaLabel=dirOnTap?('خريطة موقع '+name+'، اضغط للاتجاهات'):('خريطة موقع '+name);
  const caption=dirOnTap?'<figcaption><span>© OpenStreetMap</span></figcaption>':'<figcaption><span>© OpenStreetMap</span><div class="tile-row">'+dirTile+'</div></figcaption>';
- return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'"'+tapAttrs+' role="application" aria-label="'+ariaLabel+'"></div></div>'+caption+'</figure>';
+ const hint=dirOnTap?'<span class="venue-map-hint" aria-hidden="true">'+TILE.pin+'الاتجاهات</span>':"";
+ return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'"'+tapAttrs+' role="application" aria-label="'+ariaLabel+'"></div>'+hint+'</div>'+caption+'</figure>';
 }
 const sessionBooking=s=>Boolean(s&&s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")));
 const photographerWhatsapp=name=>{const hit=sessions.find(x=>isLiveSession(x)&&sessionPhotographer(x)===name&&x.booking&&/^20[0-9]{10}$/.test(String(x.booking.phone||"")));return hit?String(hit.booking.phone):"";};
