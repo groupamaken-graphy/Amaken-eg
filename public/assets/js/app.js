@@ -987,7 +987,7 @@ async function bookingDetectSlots(modal){
     bookingState.slotsMode=true;
     bookingSetSlotsMode(modal,true);
     const hint=modal.querySelector(".booking-intro");
-    if(hint)hint.textContent="اختار التاريخ والميعاد المتاح، وبعدها بياناتك. الميعاد بيتقفل باسمك أول ما تأكد، ولو حد خده قبلك مش هتقدر تكمّل.";
+    if(hint)hint.textContent="اختار التاريخ والميعاد المتاح، وبعدها بياناتك. الميعاد بيتحجز باسمك ٢٤ ساعة لحد ما يتأكد العربون، ولو حد خده قبلك مش هتقدر تكمّل.";
     bookingLoadSlots(modal);
   }catch{}
 }
@@ -1078,7 +1078,7 @@ function bookingModalEl(){
     if(name.length<3)return fail(form.querySelector("#bkName"),"اكتب اسمك بالكامل.");
     if(!/^01[0-9]{9}$/.test(phone))return fail(form.querySelector("#bkPhone"),"رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم.");
     if(!dateOk)return fail(form.querySelector("#bkDay"),"اختار تاريخ المناسبة، من النهارده وطالع.");
-    if(!time)return fail(form.querySelector("#bkTime"),"اختار وقت المناسبة.");
+    if(!time)return fail(bookingState.slotsMode?form.querySelector("#bookingSlots"):form.querySelector("#bkTime"),bookingState.slotsMode?"اختار ميعاد من المواعيد المتاحة.":"اختار وقت المناسبة.");
     if(bookingState.packages.length&&!chosen)return fail(form.querySelector("#bookingPackages"),"اختار الباقة الأول.");
     if(error)error.hidden=true;
     const lines=["طلب حجز موعد — Amaken"];
@@ -1134,7 +1134,7 @@ function bookingModalEl(){
       lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون");
       const waUrl="https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n"));
       if(popup){popup.location.href=waUrl;}else{openWa(waUrl);}
-      if(note)note.innerHTML='الميعاد اتقفل باسمك. ابعت الرسالة على واتساب عشان الحجز يتأكد — ولو مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
+      if(note)note.innerHTML='الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي). ابعت الرسالة على واتساب واتفق على العربون، والتأكيد بييجي من المصور — ولو واتساب مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
       bookingMarkMine(form,data.booking.time);
       bookingState.slot=null;
       const input=form.querySelector("#bkTime");
