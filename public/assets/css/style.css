@@ -423,6 +423,32 @@ footer a{min-height:44px}
 .package-phone{font-size:12px;color:var(--muted);letter-spacing:1px;direction:ltr}
 @media(max-width:820px){.package-grid{grid-template-columns:1fr;gap:14px}.place-packages{padding-bottom:60px}.package-price b{font-size:30px}}
 
+/* عرض الجلسة — باقة واحدة بسعر إجمالي واضح */
+.session-offer{padding:24px 0 6px}
+.offer-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 46px;border:1px solid #e4dbcb;background:#fff;padding:32px 34px;box-shadow:0 10px 30px #51442b0d}
+.offer-eyebrow{margin:0 0 6px;font:600 11px "Cairo",sans-serif;color:#a7834d}
+.offer-title{margin:0;font-size:clamp(21px,2.4vw,28px);font-weight:600;line-height:1.6;color:#292820}
+.offer-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin:16px 0 0}
+.offer-price b{font:600 44px/1 "Cairo",sans-serif;color:#a7834d;letter-spacing:-1.5px}
+.offer-price span{font-size:14px;color:#777469}
+.offer-price small{font-size:11.5px;color:#8a6a3c;background:#f7f0e2;border:1px solid #eee0c9;border-radius:20px;padding:3px 10px;line-height:1.7}
+.offer-pct{font-feature-settings:"tnum";letter-spacing:0}
+.offer-deposit{margin:11px 0 0;font-size:11.5px;line-height:1.9;color:#8d8577}
+.offer-actions{margin-top:22px}
+.offer-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;background:#a7834d;color:#fff;padding:14px 30px;font:600 14px "Cairo",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(167,131,77,.25);transition:background .18s ease,transform .18s ease}
+.offer-cta:hover{background:#96713e;transform:translateY(-1px)}
+.offer-cta svg{width:20px;height:20px;flex:0 0 auto}
+.offer-side{border-inline-start:1px solid #ece5d9;padding-inline-start:46px;display:flex;flex-direction:column;justify-content:center}
+.offer-includes{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.offer-includes li{position:relative;padding-right:20px;font-size:13.5px;line-height:1.9;color:#3d3a32}
+.offer-includes li::before{content:"◆";position:absolute;right:0;top:1px;font-size:9px;color:#a7834d}
+@media(max-width:820px){
+ .session-offer{padding:18px 0 4px}
+ .offer-card{grid-template-columns:1fr;gap:0;padding:24px 20px}
+ .offer-side{border-inline-start:0;padding-inline-start:0;margin-top:20px;padding-top:18px;border-top:1px solid #ece5d9}
+ .offer-price b{font-size:40px}
+ .offer-cta{width:100%}
+}
 /* ─────────── حجز موعد: booking form ─────────── */
 body.booking-open{overflow:hidden}
 .booking-box-wide{width:min(640px,100%);max-height:calc(100vh - 36px);overflow:auto}

@@ -1,6 +1,6 @@
 const sessions=[
 {id:"mosheer",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",imageFolder:"moshir-tantawy",photoFiles:["EMP_3383 copy.jpg","EMP_3387 copy.jpg","EMP_3388 copy.jpg","EMP_3389 copy.jpg","EMP_3393 copy.jpg","EMP_3395 copy.jpg","EMP_3418 copy.jpg","EMP_3424 copy.jpg","EMP_3425 copy.jpg","EMP_3426 copy.jpg","EMP_3428 copy.jpg","EMP_3430 copy.jpg","EMP_3444 copy.jpg","EMP_3445-Enhanced-NR copy.jpg","EMP_3451-Enhanced-NR copy.jpg","EMP_3452-Enhanced-NR copy.jpg","EMP_3453 copy.jpg","EMP_3456 copy.jpg","EMP_3457 copy.jpg","EMP_3458 copy.jpg","EMP_3459 copy.jpg","EMP_3470-Enhanced-NR copy 2.jpg","EMP_3473-Enhanced-NR copy 2.jpg","EMP_3477 copy 2.jpg","EMP_3478 copy 2.jpg","EMP_3479 copy 2.jpg","EMP_3481 copy 2.jpg","EMP_3485 copy 2.jpg","EMP_3495 copy 2.jpg","EMP_3496 copy 2.jpg","EMP_3497-Enhanced-NR copy 2.jpg","EMP_3500-Enhanced-NR copy 2.jpg"]},
-{id:"flamingo",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697.",areaShort:"شارع سعد سليم — شبرا",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY LOCATION",photographer:"إبراهيم مطر",phone:"201069216204",imageFolder:"flamingo"},
+{id:"flamingo",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697.",areaShort:"شارع سعد سليم — شبرا",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY LOCATION",photographer:"إبراهيم مطر",phone:"201069216204",imageFolder:"flamingo",offer:{name:"جلسة تصوير مع إبراهيم مطر",price:"3500",priceNote:"السعر الإجمالي للجلسة",deposit:"الحجز بعربون %PCT% فودافون كاش فقط · العربون لا يُسترد",percent:"50%",includes:["رسوم دخول العروسين","مدة الجلسة ساعة ونص","عدد صور مفتوح شامل الإيديت","التسليم على رابط جوجل درايف"]}},
 {id:"rehana",placeId:"rehana-place",coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة.",map:"https://www.google.com/maps/search/?api=1&query=29.9598171%2C31.1775049",category:"فيلات وحدائق",kind:"VILLA SESSION"},
 {id:"laura",placeId:"laura-place",coordinates:[30.0817658,31.3806253],name:"قاعة لورا",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة.",map:"https://www.google.com/maps/search/?api=1&query=30.0817658%2C31.3806253",category:"قاعات ومعمار",kind:"EVENT VENUE"},
 {id:"panorama",placeId:"panorama-place",coordinates:[30.0527055,31.3010154],name:"قاعة بانوراما نادي السكة الحديد",area:"داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة 4433013.",map:"https://www.google.com/maps/search/?api=1&query=30.0527055%2C31.3010154",category:"قاعات ومعمار",kind:"PANORAMIC VENUE"},
@@ -755,6 +755,24 @@ const legacyIbrahimSessions=new Set(["mosheer","rehana","laura","panorama","plaz
 function legacyBookingPhone(s){const phone=s.phone||(legacyIbrahimSessions.has(s.id)?"201069216204":"");return /^20[0-9]{10}$/.test(phone)?phone:"";}
 /* Real file names per photo folder, so a gallery never shows a gap where a photo is missing. */
 const FOLDER_FILES={"al-azhar-park":["7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp","IMG-20220511-WA0019.webp","IMG-20220511-WA0020.webp","IMG-20220511-WA0020__drive-ZpSuHHet.webp","IMG-20220511-WA0022.webp","IMG-20220511-WA0027.webp"],"desert-rose":["01.webp","02.webp","03.webp","04.webp"],"flamingo":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp"],"flamingo-adel":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","cover.webp"],"flamingo-team":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp","46.webp","47.webp","48.webp","49.webp","50.webp","51.webp","52.webp","53.webp","54.webp","55.webp","56.webp","57.webp","58.webp","cover.webp"],"happiness":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","cover.webp"],"laura":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","cover.webp"],"loaloa-hotel":["IMG_0294.webp","IMG_0295.webp","IMG_0296.webp","IMG_0297.webp","IMG_0298.webp","IMG_0300.webp","IMG_0301.webp","cover.webp"],"maadi-island":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","cover.webp"],"madinaty":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","cover.webp"],"moshir-tantawy":["EMP_3383 copy.webp","EMP_3387 copy.webp","EMP_3388 copy.webp","EMP_3389 copy.webp","EMP_3393 copy.webp","EMP_3395 copy.webp","EMP_3418 copy.webp","EMP_3424 copy.webp","EMP_3425 copy.webp","EMP_3426 copy.webp","EMP_3428 copy.webp","EMP_3430 copy.webp","EMP_3444 copy.webp","EMP_3445-Enhanced-NR copy.webp","EMP_3451-Enhanced-NR copy.webp","EMP_3452-Enhanced-NR copy.webp","EMP_3453 copy.webp","EMP_3456 copy.webp","EMP_3457 copy.webp","EMP_3458 copy.webp","EMP_3459 copy.webp","EMP_3470-Enhanced-NR copy 2.webp","EMP_3473-Enhanced-NR copy 2.webp","EMP_3477 copy 2.webp","EMP_3478 copy 2.webp","EMP_3479 copy 2.webp","EMP_3481 copy 2.webp","EMP_3485 copy 2.webp","EMP_3495 copy 2.webp","EMP_3496 copy 2.webp","EMP_3497-Enhanced-NR copy 2.webp","EMP_3500-Enhanced-NR copy 2.webp"],"panorama":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","cover.webp"],"plaza":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","cover.webp"],"porto":["02.webp","03.webp","04.webp","05.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","card.webp","cover.webp"],"qasr":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","cover.webp"],"rehana":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","cover.webp"],"villa":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp","46.webp","47.webp","48.webp","cover.webp"],"villa-wazir":["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp","46.webp","47.webp","48.webp","49.webp","50.webp","51.webp"]};
+/* عرض الجلسة: باقة واحدة بسعر إجمالي واضح — مش اختيار بين باقات. */
+const sessionOfferMarkup=(session,offer)=>{
+ const deposit=escapePlaceHtml(offer.deposit||"").split("%PCT%").join('<span dir="ltr" class="offer-pct">'+escapePlaceHtml(offer.percent||"")+'</span>');
+ const includes=(offer.includes||[]).map(item=>'<li>'+escapePlaceHtml(item)+'</li>').join("");
+ return '<section class="section-wrap session-offer" aria-label="باقة الجلسة"><div class="offer-card">'
+  +'<div class="offer-main">'
+  +'<p class="offer-eyebrow">الباقة</p>'
+  +'<h2 class="offer-title">'+escapePlaceHtml(offer.name)+'</h2>'
+  +'<p class="offer-price"><b>'+escapePlaceHtml(offer.price)+'</b><span>جنيه</span>'+(offer.priceNote?'<small>'+escapePlaceHtml(offer.priceNote)+'</small>':'')+'</p>'
+  +(deposit?'<p class="offer-deposit">'+deposit+'</p>':'')
+  +'<div class="offer-actions"><button type="button" class="offer-cta" data-book-session="'+escapePlaceHtml(session.id)+'">'+TILE.calendar+'<span>احجز موعد</span></button></div>'
+  +'</div>'
+  +'<div class="offer-side">'
+  +'<ul class="offer-includes">'+includes+'</ul>'
+
+  +'</div>'
+  +'</div></section>';
+};
 const match=path.match(/^\/sessions\/([^/]+)\/?$/);
 if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){document.title="الجلسة غير متاحة | Amaken";document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذه الجلسة غير متاحة حاليًا</h1><p class="place-description">هذه الجلسة غير منشورة حاليًا. يمكنك تصفح بقية الجلسات من صفحة المصور أو من قسم الأماكن.</p><p><a class="text-link" href="/#places">تصفح أماكن التصوير <span>←</span></a></p></section>';}else if(s){document.title=s.name+" | "+(s.photographer||"إبراهيم مطر")+" — Amaken";const availablePhotos=(FOLDER_FILES[imageFolder(s)]&&FOLDER_FILES[imageFolder(s)].length)?FOLDER_FILES[imageFolder(s)]:(s.photoFiles||["cover.webp"]);const photoCount=availablePhotos.length;const folder=imageFolder(s);
  const v2s=(V2[s.id]&&V2[s.id].cover)||"";
@@ -787,7 +805,7 @@ const sessionFooterStrip=(()=>{
   ...((sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
 
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}`;
  initInlineMaps();
 
 const lightbox=document.querySelector("#photoLightbox");
@@ -851,7 +869,7 @@ loadSiteNav();
 initializePlaceViews();
 
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */
-const bookingState={place:null,session:null,packages:[],phone:null,preselected:null};
+const bookingState={place:null,session:null,packages:[],phone:null,preselected:null,offer:null};
 const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
 /* الأرقام بتتكتب بأشكال مختلفة على الموبايل: 0106 029 4444 أو +20 106 029 4444 أو 0020… */
 function bookingPhone(value){
@@ -963,6 +981,7 @@ function bookingModalEl(){
     if(bookingState.place)lines.push("المكان: "+bookingState.place);
     if(bookingState.session)lines.push("الجلسة: "+bookingState.session);
     if(chosen)lines.push("الباقة: "+chosen.name+" — "+chosen.price+" جنيه");
+    if(bookingState.offer&&!chosen)lines.push("الباقة: "+bookingState.offer.name+" — "+bookingState.offer.price+" جنيه (السعر الإجمالي)");
     lines.push("الاسم: "+name,"الموبايل: "+phone,"تاريخ المناسبة: "+dateLabel,"الوقت: "+bookingTimeLabel(time));
     const extra=String(f.get("extra")||"").trim();
     if(extra&&extra!=="0")lines.push("عدد الأفراد الإضافيين: "+extra);
@@ -1002,6 +1021,12 @@ function openBooking(config){
   bookingState.session=(config&&config.session)||null;
   bookingState.packages=packages;
   bookingState.phone=bookingDigits(config&&config.phone);
+  bookingState.offer=(config&&config.offer)||null;
+  const extraField=modal.querySelector("#bkExtra");
+  if(extraField){
+    const extraWrap=extraField.closest("label");
+    if(extraWrap){extraWrap.style.display=bookingState.offer?"none":"";if(bookingState.offer)extraField.value="0";}
+  }
   const highlight=packages.find(pk=>pk.highlight);
   bookingState.preselected=(config&&config.packagePrice)||(highlight?highlight.price:(packages[0]?packages[0].price:null));
   renderBookingPackages();
@@ -1011,7 +1036,10 @@ function openBooking(config){
   const note=modal.querySelector(".booking-note");
   if(note)note.textContent="مفيش دفع على الموقع. الطلب يوصل على واتساب، والتأكيد يجيلك من هناك.";
   const intro=modal.querySelector(".booking-intro");
-  if(intro)intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.":"اكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.";
+  if(intro){
+    const offer=bookingState.offer;
+    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك.":"اكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.";
+  }
   modal.hidden=false;
   modal.setAttribute("aria-hidden","false");
   modal.classList.add("open");
@@ -1035,7 +1063,7 @@ function bookingConfigForSession(id){
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone);
   if(!phone)return null;
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,phone:phone,packages:packages};
+  return {place:place?place.name:session.area,session:session.name,phone:phone,packages:packages,offer:session.offer||null};
 }
 document.addEventListener("click",e=>{
   const sticky=e.target.closest("[data-sticky-book]");
