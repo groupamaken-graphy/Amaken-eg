@@ -443,7 +443,7 @@ function venueMap(record,stillId,openByDefault=false,dirOnTap=false){
  const mapId="venueMap-"+(stillId||record.id||"place");
  const tapAttrs=dirOnTap?' data-dir="'+dir+'" tabindex="0"':"";
  const ariaLabel=dirOnTap?('خريطة موقع '+name+'، اضغط للاتجاهات'):('خريطة موقع '+name);
- const caption=dirOnTap?'<figcaption><span>© OpenStreetMap</span></figcaption>':'<figcaption><span>© OpenStreetMap</span><div class="tile-row">'+dirTile+'</div></figcaption>';
+ const caption=dirOnTap?'':'<figcaption><div class="tile-row">'+dirTile+'</div></figcaption>';
  const hint=dirOnTap?'<span class="venue-map-hint" aria-hidden="true">'+TILE.pin+'الاتجاهات</span>':"";
  return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'"'+tapAttrs+' role="application" aria-label="'+ariaLabel+'"></div>'+hint+'</div>'+caption+'</figure>';
 }
@@ -595,8 +595,8 @@ if(placeMatch){
   })();
   const hero=placeCover(p);
   const mapMarkup=venueMap(p,p.id,true,true);
-  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">'+eb("PHOTOGRAPHY SESSIONS","جلسات التصوير")+'</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">'+eb("AMAKEN · SESSION","جلسة تصوير")+'</span></div><div class="card-meta"><small>'+escapePlaceHtml(publicCopy(sessionPhotographer(linked)))+' · '+(placePhotoCount[imageFolder(linked)]||(linked.photoFiles||[]).length)+' صورة</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
-  const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><p class="eyebrow">'+eb("PHOTOGRAPHY SESSIONS","جلسات التصوير")+'</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="row-v2">'+linkedSessions.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>':''):sessionMarkup;
+  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">'+eb("AMAKEN · SESSION","جلسة تصوير")+'</span></div><div class="card-meta"><small>'+escapePlaceHtml(publicCopy(sessionPhotographer(linked)))+' · '+(placePhotoCount[imageFolder(linked)]||(linked.photoFiles||[]).length)+' صورة</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
+  const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="row-v2">'+linkedSessions.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>':''):sessionMarkup;
   const stripPhotos=[];
   for(const ls of linkedSessions){
    for(const src of sessionPhotos(ls)){
@@ -605,16 +605,16 @@ if(placeMatch){
     if(!stripPhotos.includes(src))stripPhotos.push(src);
    }
   }
-  const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><p class="eyebrow">'+eb("FROM THIS PLACE","صور المكان")+'</p><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'" alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
+  const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'" alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
   const bookMarkup=bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div></section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'';
-  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><p class="eyebrow">'+eb("PACKAGES &amp; PRICES","الباقات والأسعار")+'</p><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-place="'+escapePlaceHtml(p.id)+'"'})+'</div></div>':'')+'</section>':'';
+  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-place="'+escapePlaceHtml(p.id)+'"'})+'</div></div>':'')+'</section>':'';
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,minimal:true}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
-  const aboutMarkup='<section class="section-wrap place-about"><p class="eyebrow">'+eb("ABOUT THE PLACE","عن المكان")+'</p><h2>عن المكان</h2><p class="place-description">'+safePlaceDescription+'</p>'+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
+  const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2><p class="place-description">'+safePlaceDescription+'</p>'+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
   const placeTiles=v2Cover?actionStrip([{icon:TILE.grid,href:"#sessions",label:"جلسات المكان"},{icon:TILE.back,href:"/#places",label:"كل الأماكن"}]):'';
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
   document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+karemPlaceShowcase+(v2Cover?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
@@ -649,7 +649,7 @@ const PHOTOGRAPHER_PAGES={
   head='<section class="hero hero-slider" aria-label="جلسات '+escapePlaceHtml(pg.name)+'"><div class="hs-slides">'
    +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'" style="background-image:url(\''+heroImg(s)+'\')"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">'+escapePlaceHtml(sectionOf(s))+'</span></span></a>').join("")
    +'</div><div class="hs-dots">'+picks.map((s,i)=>'<button class="hs-dot'+(i===0?" is-on":"")+'" type="button" aria-label="'+escapePlaceHtml(placeNameOf(s))+'"></button>').join("")+'</div></section>'
-   +'<section class="section-wrap profile-head"><p class="eyebrow">المصور</p><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1></section>';
+   +'<section class="section-wrap profile-head"><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1></section>';
  }else{
   head=coverV2({img:pg.cover,pos:pg.pos,name:pg.name,minimal:true});
  }
@@ -661,7 +661,7 @@ const PHOTOGRAPHER_PAGES={
   if(rest.length)groups.push({id:"more",name:"جلسات أخرى",items:rest});
   body=groups.map((g,gi)=>'<section class="section-wrap photographers-block" id="portfolio-'+escapePlaceHtml(g.id)+'"><div class="section-heading"><div><h2>'+escapePlaceHtml(g.name)+'</h2></div></div><div class="row-v2">'+g.items.map((s,i)=>v2Card(s,gi===0&&i<3)).join("")+'</div></section>').join("");
  }else if(items.length){
-  body='<section class="section-wrap" id="portfolio"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">جلسات المصور</p><h2>جلسات التصوير</h2></div></div><div class="row-v2">'+items.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>';
+  body='<section class="section-wrap" id="portfolio"><div class="section-heading" style="padding-top:45px"><div><h2>جلسات التصوير</h2></div></div><div class="row-v2">'+items.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>';
  }
  const topTiles=pg.slider?"":actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"كل المصورين"}]);
  /* صفحة المصور بالسلايدر: شريط الأيقونات اللي تحت الفوتر فيه نفس اللينكات، فمفيش شريط تاني هنا */
@@ -733,7 +733,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
  document.querySelector("main").innerHTML=
   coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"المصورون",minimal:true})
   +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
-  +`<section class="section-wrap photographers-block" id="photographers"><div class="section-heading"><div><p class="eyebrow">المصورون</p><h2>مصورو <em>أماكن</em></h2></div></div><div class="photographer-cards">${groups.map(g=>`<a class="place-filter" style="--pf:url('${phCover(g.page.split("/")[2])}')" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span>${g.title}</span></a>`).join("")}</div></section>`
+  +`<section class="section-wrap photographers-block" id="photographers"><div class="photographer-cards">${groups.map(g=>`<a class="place-filter" style="--pf:url('${phCover(g.page.split("/")[2])}')" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span>${g.title}</span></a>`).join("")}</div></section>`
   +`<section class="section-wrap photographers-block" id="karem-sessions"><div class="section-heading"><h2>Karem Ahmed</h2><a class="text-link" href="/photographers/karem-ahmed/">صفحة المصور <span>←</span></a></div>${karemShowcaseCard()}</section>`
   +groups.filter(g=>g.items.length).map(photographerRail).join("")
   ;
@@ -1087,7 +1087,7 @@ if(shareRoute==="/share"){
   // Participation requests go to the owner's WhatsApp; the number is never printed on the page.
   const shareWhatsapp="201065234640";
   document.title="شارك بجلساتك | Amaken";
-  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">أماكن · شارك بجلساتك</p><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="shareForm" novalidate>
 <div class="share-grid">
@@ -1182,7 +1182,7 @@ if(placeAddRoute==="/add-place"){
   // Place requests go to the owner's WhatsApp; the number is never printed on the page.
   const placeWhatsapp="201065234640";
   document.title="اضافة مكان | Amaken";
-  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">أماكن · اضافة مكان</p><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="placeForm" novalidate>
 <div class="share-grid">
@@ -1397,7 +1397,7 @@ document.addEventListener("click",async event=>{
   if(state.region)query.set("region",state.region);
   const search=query.toString();
   history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
-  main.innerHTML='<section class="section-wrap all-sessions-head"><p class="eyebrow">كل الجلسات</p><h1>كل الجلسات</h1>'
+  main.innerHTML='<section class="section-wrap all-sessions-head"><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
    +'</section>'
    +strip("المصورين",photographers,"photographer","كل المصورين",TILE.camera)
