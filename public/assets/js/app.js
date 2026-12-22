@@ -1375,11 +1375,14 @@ document.addEventListener("click",async event=>{
  const title=btn.dataset.shareTitle||document.title;
  const label=btn.querySelector(".tile-lbl");
  const say=text=>{if(!label)return;const was=label.textContent;label.textContent=text;setTimeout(()=>{label.textContent=was;},2200);};
- try{
-  if(navigator.share){await navigator.share({title,text:title,url});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);say("اتنسخ اللينك");return;}
-  window.prompt("انسخ لينك الصفحة:",url);
- }catch(e){}
+ if(navigator.share){
+  try{await navigator.share({title,text:title,url});return;}
+  catch(e){if(e&&e.name==="AbortError")return;}
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  try{await navigator.clipboard.writeText(url);say("اتنسخ اللينك");return;}catch(e){}
+ }
+ window.prompt("انسخ لينك الصفحة:",url);
 });
 
 /* صفحة كل الجلسات: كل جلسة منشورة في مكان واحد، بفلترة بالمصور والمحافظة.
