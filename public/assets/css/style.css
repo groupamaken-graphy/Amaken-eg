@@ -937,3 +937,28 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .map-sheet-btn{display:block;background:var(--gold);color:#fff;text-decoration:none;font:700 15px "Cairo",sans-serif;padding:13px;border-radius:12px}
 .map-sheet-close{position:absolute;top:10px;left:12px;width:34px;height:34px;border-radius:50%;border:0;background:#00000066;color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:2}
 body.map-sheet-open{overflow:hidden}
+/* ─── vertical rhythm: one consistent section spacing across pages ─── */
+.places-section{padding-top:48px;padding-bottom:36px}
+.place-rails{padding-bottom:12px}
+.action-strip{padding-top:14px;padding-bottom:4px}
+.place-linked-session{padding-top:40px;padding-bottom:40px}
+.place-about{padding-top:44px;padding-bottom:44px}
+.session-location{padding-top:44px;padding-bottom:12px}
+.session-share{padding-top:32px;padding-bottom:6px}
+.photographers-block{padding-top:36px;padding-bottom:36px}
+.share-section{padding-top:40px;padding-bottom:56px}
+.place-map-wrap{margin-top:18px;margin-bottom:14px}
+footer{min-height:92px;padding-top:24px;padding-bottom:24px}
+@media(max-width:720px){
+ .places-section{padding-top:26px;padding-bottom:20px}
+ .place-rails{padding-bottom:10px}
+ .action-strip{padding-top:10px;padding-bottom:2px}
+ .place-linked-session{padding-top:24px;padding-bottom:24px}
+ .place-about{padding-top:24px;padding-bottom:24px}
+ .session-location{padding-top:26px;padding-bottom:10px}
+ .session-share{padding-top:22px;padding-bottom:4px}
+ .photographers-block{padding-top:20px;padding-bottom:20px}
+ .share-section{padding-top:26px;padding-bottom:36px}
+ .place-map-wrap{margin-top:14px;margin-bottom:12px}
+ footer{min-height:76px;padding:16px 5%;gap:10px}
+}
