@@ -391,23 +391,6 @@ function closePlaceSheet(){
  sheet.classList.remove("is-open");
  document.body.classList.remove("map-sheet-open");
 }
-function clusterPlaces(places,zoom){
- const cell=zoom>=13?0:zoom>=11?0.03:zoom>=9?0.09:0.25;
- if(!cell)return places.map(p=>({type:"pin",place:p}));
- const buckets=new Map();
- places.forEach(p=>{
-  const key=Math.round(p.coordinates[0]/cell)+":"+Math.round(p.coordinates[1]/cell);
-  if(!buckets.has(key))buckets.set(key,[]);
-  buckets.get(key).push(p);
- });
- const out=[];
- buckets.forEach(group=>{
-  if(group.length===1){out.push({type:"pin",place:group[0]});return;}
-  const center=[group.reduce((a,p)=>a+p.coordinates[0],0)/group.length,group.reduce((a,p)=>a+p.coordinates[1],0)/group.length];
-  out.push({type:"cluster",places:group,center:center});
- });
- return out;
-}
 function renderPlacesMap(){
  const el=document.getElementById("placesMap");
  if(!el||!window.L)return;
@@ -415,18 +398,11 @@ function renderPlacesMap(){
   placesMap=L.map(el,{scrollWheelZoom:false}).setView([30.04,31.27],10);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(placesMap);
   placesMarkers=L.layerGroup().addTo(placesMap);
-  placesMap.on("zoomend",()=>renderPlacesMap());
  }
  placesMarkers.clearLayers();
  const q=searchInput?.value||"";
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
- clusterPlaces(visible,placesMap.getZoom()).forEach(node=>{
-  if(node.type==="cluster"){
-   const marker=L.marker(node.center,{icon:L.divIcon({className:"map-cluster",html:"<span>"+node.places.length+"</span>",iconSize:[46,46],iconAnchor:[23,23]})}).addTo(placesMarkers);
-   marker.on("click",()=>placesMap.setView(node.center,Math.min(16,placesMap.getZoom()+2)));
-   return;
-  }
-  const p=node.place;
+ visible.forEach(p=>{
   const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(placesMarkers);
   marker.on("click",()=>openPlaceSheet(p));
  });

@@ -918,8 +918,6 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 /* ── الخريطة: فلتر بالفئة، تجميع الدبابيس، وشيت المكان ── */
 .map-pin{display:grid;place-items:center;background:none;border:0}
 .map-pin span{display:block;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);border:2px solid #fff;box-shadow:0 3px 10px #00000033}
-.map-cluster{display:grid;place-items:center;background:none;border:0}
-.map-cluster span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;font:700 15px "Cairo",sans-serif;border:3px solid #fff;box-shadow:0 6px 18px #00000040}
 .venue-map{height:100%;min-height:260px}
 .place-map-figure figcaption .tile-row{margin:0}
 .map-sheet{position:fixed;inset:0;z-index:9000;display:none}
