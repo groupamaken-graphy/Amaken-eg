@@ -79,6 +79,9 @@ const TILE={
 TILE.copy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>';
 TILE.share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>';
 TILE.fb='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7h2.6l.4-3h-3V9.3c0-.9.3-1.3 1.4-1.3h1.7V5.2C16.2 5.1 15.3 5 14.3 5c-2.3 0-3.8 1.4-3.8 3.9V11H8v3h2.5v7h3Z"/></svg>';
+TILE.people='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3.6 20c0-3 2.4-5.2 5.4-5.2s5.4 2.2 5.4 5.2"/><circle cx="17.2" cy="9" r="2.6"/><path d="M15.8 15.2c2.7.3 4.7 2.4 4.7 4.8"/></svg>';
+TILE.addSession='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9.2A2.5 2.5 0 0 1 4.5 6.7h1.7l1.1-1.9h5.4l1.1 1.9h1.7A2.5 2.5 0 0 1 18 9.2v7.6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 2 16.8V9.2Z"/><circle cx="10" cy="13" r="3"/><path d="M20 2.6v5M17.5 5.1h5"/></svg>';
+TILE.addPlace='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><path d="M11 6.6v6M8 9.6h6"/></svg>';
 /* كل الأزرار في الموقع بنفس الشكل: مربع، أيقونة، واسم قصير تحتها. */
 const actionTile=opts=>{
  const cls="tile"+(opts.primary?" tile-primary":"")+(opts.extra?" "+opts.extra:"");
@@ -86,7 +89,7 @@ const actionTile=opts=>{
  const attrs=opts.attrs||"";
  return opts.href?'<a class="'+cls+'" href="'+opts.href+'"'+attrs+'>'+inner+'</a>':'<button type="button" class="'+cls+'"'+attrs+'>'+inner+'</button>';
 };
-const actionStrip=items=>items&&items.length?'<section class="action-strip" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
+const actionStrip=(items,extra)=>items&&items.length?'<section class="action-strip'+(extra?" "+extra:"")+'" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
  const inner='<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>';
  if(it.nativeShare)return '<button type="button" class="tile" data-native-share="'+escapePlaceHtml(it.nativeShare.url)+'" data-share-title="'+escapePlaceHtml(it.nativeShare.title)+'">'+inner+'</button>';
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';
@@ -797,13 +800,19 @@ if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){doc
    لأن كل صفحة ليها وسوم مشاركة خاصة بيها. */
 const sessionFooterStrip=(()=>{
  const shareUrl=location.origin+"/sessions/"+s.id+"/";
- const shareText=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name))+" — جلسة تصوير "+publicCopy(sessionPhotographer(s));
- const esc=escapePlaceHtml(s.id);
+ const footerPlace=getSessionPlace(s);
+ const placeLabel=publicCopy(placeDisplayName((footerPlace||{}).name||s.name));
+ const photographerLabel=publicCopy(sessionPhotographer(s));
+ const shareText=placeLabel+" — جلسة تصوير "+photographerLabel;
  const items=[];
- if(s.placeId)items.push({icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:"المكان"});
- if(photographerPageFor(sessionPhotographer(s)))items.push({icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:"المصور"});
+ if(s.placeId)items.push({icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
+ if(photographerPageFor(sessionPhotographer(s)))items.push({icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:photographerLabel});
  items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
- return actionStrip(items);
+ items.push({icon:TILE.camera,href:"/sessions/",label:"كل الجلسات"});
+ items.push({icon:TILE.people,href:"/photographers/",label:"كل المصورين"});
+ items.push({icon:TILE.addSession,href:"/share/",label:"اضافة جلسة"});
+ items.push({icon:TILE.addPlace,href:"/add-place/",label:"اضافة مكان"});
+ return actionStrip(items,"strip-footer");
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=v2s?actionStrip([
   ...((sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
