@@ -905,6 +905,9 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 /* شريط أيقونات آخر الصفحة الرئيسية: كل الأماكن، كل الجلسات، كل المصورين، اضافة جلسة، اضافة مكان.
    بيتسحب بالعرض زي باقي شرايط الموقع. */
 .home-tiles{padding:22px 0 10px}
+.home-tiles .tile-row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
+.home-tiles .tile-row::-webkit-scrollbar{display:none}
+.home-tiles .tile{scroll-snap-align:start}
 .home-tiles .tile-lbl{white-space:normal}
 .share-field textarea,.share-field select{width:100%;padding:13px 14px;border:1px solid #e2dbcf;border-radius:10px;background:#faf9f6;color:#292820;font:14px "Cairo",sans-serif}
 .share-field textarea{min-height:110px;resize:vertical;line-height:1.9}
