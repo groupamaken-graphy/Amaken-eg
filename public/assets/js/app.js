@@ -366,6 +366,48 @@ function renderPlacePills(){
  const visible=visiblePlacesForChooser();
  placePills.innerHTML=visible.map(p=>'<a class="place-tile" href="/places/'+encodeURIComponent(p.id)+'/">'+escapePlaceHtml(publicCopy(p.name))+'</a>').join("");
 }
+/* ── الخريطة: فلتر بالفئة، تجميع الدبابيس، وشيت المكان جوه الموقع ── */
+function openPlaceSheet(p){
+ if(!p)return;
+ let sheet=document.getElementById("mapSheet");
+ if(!sheet){
+  sheet=document.createElement("div");
+  sheet.id="mapSheet";
+  sheet.className="map-sheet";
+  sheet.setAttribute("role","dialog");
+  sheet.setAttribute("aria-modal","true");
+  document.body.appendChild(sheet);
+ }
+ const cover=placeCardCover(p)||placeCover(p);
+ const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
+ const area=escapePlaceHtml(publicAddress(p.areaShort||p.area||""));
+ sheet.innerHTML='<div class="map-sheet-backdrop" data-sheet-close></div><div class="map-sheet-card"><button type="button" class="map-sheet-close" data-sheet-close aria-label="إغلاق">×</button>'+(cover?'<img class="map-sheet-img" src="'+cover+'" alt="'+name+'" loading="eager" decoding="async" onerror="this.remove()">':'')+'<div class="map-sheet-body"><h2>'+name+'</h2>'+(area?'<p class="map-sheet-area">'+area+'</p>':'')+'<a class="map-sheet-btn" href="/places/'+encodeURIComponent(p.id)+'/">افتح المكان</a></div></div>';
+ sheet.classList.add("is-open");
+ document.body.classList.add("map-sheet-open");
+}
+function closePlaceSheet(){
+ const sheet=document.getElementById("mapSheet");
+ if(!sheet)return;
+ sheet.classList.remove("is-open");
+ document.body.classList.remove("map-sheet-open");
+}
+function clusterPlaces(places,zoom){
+ const cell=zoom>=13?0:zoom>=11?0.03:zoom>=9?0.09:0.25;
+ if(!cell)return places.map(p=>({type:"pin",place:p}));
+ const buckets=new Map();
+ places.forEach(p=>{
+  const key=Math.round(p.coordinates[0]/cell)+":"+Math.round(p.coordinates[1]/cell);
+  if(!buckets.has(key))buckets.set(key,[]);
+  buckets.get(key).push(p);
+ });
+ const out=[];
+ buckets.forEach(group=>{
+  if(group.length===1){out.push({type:"pin",place:group[0]});return;}
+  const center=[group.reduce((a,p)=>a+p.coordinates[0],0)/group.length,group.reduce((a,p)=>a+p.coordinates[1],0)/group.length];
+  out.push({type:"cluster",places:group,center:center});
+ });
+ return out;
+}
 function renderPlacesMap(){
  const el=document.getElementById("placesMap");
  if(!el||!window.L)return;
@@ -373,13 +415,35 @@ function renderPlacesMap(){
   placesMap=L.map(el,{scrollWheelZoom:false}).setView([30.04,31.27],10);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(placesMap);
   placesMarkers=L.layerGroup().addTo(placesMap);
+  placesMap.on("zoomend",()=>renderPlacesMap());
  }
  placesMarkers.clearLayers();
  const q=searchInput?.value||"";
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
- visible.forEach(p=>{
-  const marker=L.marker(p.coordinates).addTo(placesMarkers);
-  marker.bindPopup('<strong>'+escapePlaceHtml(publicCopy(p.name))+'</strong><br><a href="/places/'+encodeURIComponent(p.id)+'/">تفاصيل المكان</a>');
+ clusterPlaces(visible,placesMap.getZoom()).forEach(node=>{
+  if(node.type==="cluster"){
+   const marker=L.marker(node.center,{icon:L.divIcon({className:"map-cluster",html:"<span>"+node.places.length+"</span>",iconSize:[46,46],iconAnchor:[23,23]})}).addTo(placesMarkers);
+   marker.on("click",()=>placesMap.setView(node.center,Math.min(16,placesMap.getZoom()+2)));
+   return;
+  }
+  const p=node.place;
+  const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(placesMarkers);
+  marker.on("click",()=>openPlaceSheet(p));
+ });
+}
+function initInlineMaps(){
+ if(!window.L)return;
+ document.querySelectorAll(".venue-map[data-lat]").forEach(el=>{
+  if(el.dataset.ready==="1")return;
+  el.dataset.ready="1";
+  const lat=parseFloat(el.dataset.lat),lng=parseFloat(el.dataset.lng);
+  if(!isFinite(lat)||!isFinite(lng))return;
+  const map=L.map(el,{scrollWheelZoom:false}).setView([lat,lng],15);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+  const marker=L.marker([lat,lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
+  const pid=el.dataset.placeId;
+  if(pid)marker.on("click",()=>{const place=placeDirectory.find(p=>p.id===pid);if(place)openPlaceSheet(place);});
+  setTimeout(()=>map.invalidateSize(),150);
  });
 }
 const getSessionPlace=session=>placeDirectory.find(place=>place.id===session.placeId);
@@ -387,11 +451,13 @@ function venueMap(record,stillId,openByDefault=false){
  const name=escapePlaceHtml(publicCopy(record.name));
  const precise=hasVerifiedCoordinates(record);
  const query=encodeURIComponent(precise?record.coordinates.join(","):[record.name,record.area,"مصر"].filter(Boolean).join("، "));
- const embed="https://maps.google.com/maps?q="+query+"&output=embed";
- const link="https://www.google.com/maps/search/?api=1&query="+query;
- const still=precise?placeMapStills[stillId]:null;
- const toggle=still?`<button type="button" class="place-map-toggle" data-map-embed="${embed}" aria-label="عرض الخريطة التفاعلية لموقع ${name}"><img class="place-map-still" src="${still}" alt="خريطة موقع ${name}" loading="lazy"><span class="place-map-cta">عرض الخريطة التفاعلية</span></button>`:openByDefault&&precise?`<div class="place-map-wrap"><iframe class="place-map" src="${embed}" title="خريطة تفاعلية لموقع ${name}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>`:`<div class="tile-row">${actionTile({icon:TILE.pin,label:"الخريطة التفاعلية",attrs:' data-map-embed="'+embed+'"'})}</div>`;
- return `<figure class="place-map-figure">${!precise?`<p class="place-description">الخريطة تفتح نتيجة بحث عن المكان. الدبوس الدقيق غير مؤكد.</p>`:""}${toggle}<figcaption>${still?`<span>© OpenStreetMap</span>`:""}<a class="map-link" href="${link}" target="_blank" rel="noopener">فتح الموقع في خرائط Google ↗</a></figcaption></figure>`;
+ const dir="https://www.google.com/maps/search/?api=1&query="+query;
+ const dirTile=actionTile({icon:TILE.pin,label:"الاتجاهات",href:dir,attrs:' target="_blank" rel="noopener"'});
+ if(!precise){
+  return '<figure class="place-map-figure"><p class="place-description">الدبوس الدقيق للمكان لسه قيد التأكيد، وتقدر توصله بالاتجاهات.</p><div class="tile-row">'+dirTile+'</div></figure>';
+ }
+ const mapId="venueMap-"+(stillId||record.id||"place");
+ return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'" role="application" aria-label="خريطة موقع '+name+'"></div></div><figcaption><span>© OpenStreetMap</span><div class="tile-row">'+dirTile+'</div></figcaption></figure>';
 }
 const sessionBooking=s=>Boolean(s&&s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")));
 const photographerWhatsapp=name=>{const hit=sessions.find(x=>isLiveSession(x)&&sessionPhotographer(x)===name&&x.booking&&/^20[0-9]{10}$/.test(String(x.booking.phone||"")));return hit?String(hit.booking.phone):"";};
@@ -564,6 +630,7 @@ if(placeMatch){
   const placeTiles=v2Cover?actionStrip([{icon:TILE.grid,href:"#sessions",label:"جلسات المكان"},{icon:TILE.back,href:"/#places",label:"كل الأماكن"}]):'';
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
   document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+karemPlaceShowcase+(v2Cover?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
+  initInlineMaps();
  }else{
   document.title="المكان غير متاح | Amaken";
   document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
@@ -722,7 +789,8 @@ const shareStrip=(()=>{
   ...(s.placeId?[{icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:"المكان"}]:[]),
   ...(photographerPageFor(sessionPhotographer(s))?[{icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:"المصور"}]:[])
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):""}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">احجز جلستك</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true)}</div></section>`}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">احجز جلستك</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
+ initInlineMaps();
 
 if(!v2s&&s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)){
 const modal=document.querySelector("#bookingModal");
@@ -1021,24 +1089,9 @@ document.addEventListener("click",e=>{
   }
 });
 document.addEventListener("click",e=>{
-  const toggle=e.target.closest("[data-map-embed]");
-  if(!toggle)return;
-  e.preventDefault();
-  const src=toggle.dataset.mapEmbed;
-  if(!src)return;
-  const frame=document.createElement("iframe");
-  frame.className="place-map";
-  frame.title="خريطة تفاعلية للموقع";
-  frame.src=src;
-  frame.loading="eager";
-  frame.referrerPolicy="no-referrer-when-downgrade";
-  frame.allowFullscreen=true;
-  const wrap=document.createElement("div");
-  wrap.className="place-map-wrap";
-  wrap.appendChild(frame);
-  toggle.replaceWith(wrap);
-  frame.focus({preventScroll:true});
+  if(e.target.closest("[data-sheet-close]")){e.preventDefault();closePlaceSheet();}
 });
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlaceSheet();});
 
 /* ─────────── «شارك بجلساتك»: submission form ─────────── */
 const shareRoute=path.replace(/\/+$/,"");
