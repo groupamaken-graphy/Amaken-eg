@@ -733,6 +733,14 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .hero-tiles .tile-row{padding:2px 0 6px}
 .hero-tiles .tile-lbl{color:#f7f3eb}
 @media(max-width:720px){.action-strip{padding:14px 0 4px}.action-strip .tile-lbl{font-size:10.5px}}
+/* شريط صفحة الجلسة فوق الفوتر: اسم المكان واسم المصور بدل «المكان» و«المصور».
+   الأسماء أطول من الكلمات الثابتة، فبتنزل سطر تاني بدل ما تتقطع. */
+.action-strip.strip-footer{padding:18px 0 10px;border-top:1px solid #ece7db;margin-top:6px}
+.action-strip.strip-footer .tile-row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
+.action-strip.strip-footer .tile-row::-webkit-scrollbar{display:none}
+.action-strip.strip-footer .tile{width:84px;scroll-snap-align:start}
+.action-strip.strip-footer .tile-lbl{white-space:normal;max-width:84px;line-height:1.3}
+@media(max-width:720px){.action-strip.strip-footer .tile{width:76px}.action-strip.strip-footer .tile-lbl{max-width:76px}}
 
 .cover-v2 .eyebrow{color:#f0d7ae;margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 .cover-v2 .cv-place{display:flex;align-items:flex-start;gap:clamp(8px,1.2vw,14px);margin:0}
