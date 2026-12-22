@@ -18,7 +18,7 @@ const sessions=[
 {id:"porto",placeId:"porto-session",coordinates:[29.9808125,31.2314375],name:"بورتو سيشن",area:"كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=29.9808125%2C31.2314375",category:"أماكن مفتوحة",kind:"PHOTOGRAPHY SESSION",photographer:"فريق بورتو سيشن",phone:"201060294444",phoneDisplay:"01060294444",imageFolder:"porto",photoFiles:["02.webp","03.webp","04.webp","05.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp"]},
 // فلامنجو لوكيشن — جلسة المصور محمود عادل: صوره وباقاته وحجزه خاصة بهذه الجلسة، والمكان مشترك مع جلسة إبراهيم مطر.
 {id:"flamingo-adel",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن — جلسة زفاف",area:"شبرا المظلات — أمام نادي اسكو، شبرا، القاهرة",map:"https://maps.app.goo.gl/Ya2tiAkb22BtfAQPA",category:"فيلات وحدائق",kind:"PHOTOGRAPHY SESSION",photographer:"محمود عادل",phone:"201060177884",phoneDisplay:"01060177884",imageFolder:"flamingo-adel",photoFiles:["08.webp","10.webp","11.webp","35.webp","20.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","21.webp","23.webp","05.webp","06.webp","07.webp","02.webp","04.webp","01.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","32.webp","33.webp","34.webp","31.webp","03.webp","09.webp","18.webp","19.webp","22.webp"],booking:{phone:"201060177884"}},
-{id:"flamingo-team",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شبرا المظلات — أمام نادي اسكو، شبرا، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY SESSION",photographer:"فريق فلامنجو لوكيشن",phone:"201158000952",phoneDisplay:"01158000952",booking:{phone:"201158000952"},imageFolder:"flamingo-team",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp","46.webp","47.webp","48.webp","49.webp","50.webp","51.webp","52.webp","53.webp","54.webp","55.webp","56.webp","57.webp","58.webp"]},
+{id:"flamingo-team",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شبرا المظلات — أمام نادي اسكو، شبرا، القاهرة",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY SESSION",photographer:"فريق فلامنجو",phone:"201158000952",phoneDisplay:"01158000952",booking:{phone:"201158000952"},imageFolder:"flamingo-team",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp","46.webp","47.webp","48.webp","49.webp","50.webp","51.webp","52.webp","53.webp","54.webp","55.webp","56.webp","57.webp","58.webp"]},
 
 ];
 const base="/photographers/ibrahim-matar";
@@ -27,7 +27,7 @@ const base="/photographers/ibrahim-matar";
 const hiddenPlaceIds=["happiness-place","panorama-place","el-makan","hawa-palace","salahdin-citadel"];
 const isHiddenPlace=id=>hiddenPlaceIds.includes(String(id||""));
 const isLiveSession=s=>!isHiddenPlace(s.placeId)&&s.published!==false;
-const photographerPageFor=name=>name==="Karem Ahmed"?"/photographers/karem-ahmed/":name==="محمود عادل"?"/photographers/mahmoud-adel/":name==="فريق بورتو سيشن"?"/photographers/porto-session/":name==="إبراهيم مطر"?base+"/":null;
+const photographerPageFor=name=>name==="Karem Ahmed"?"/photographers/karem-ahmed/":name==="محمود عادل"?"/photographers/mahmoud-adel/":name==="فريق بورتو سيشن"?"/photographers/porto-session/":name==="فريق فلامنجو"?"/photographers/flamingo-team/":name==="إبراهيم مطر"?base+"/":null;
 const heroFiles={rehana:"11.webp",wazir:"01.webp",flamingo:"01.webp"};
 const imageFolder=s=>s.imageFolder||s.id;
 const cleanAddress=value=>String(value||"").replace(/\s+\d{5,7}(?=[.،,]?$)/,"").replace(/[.،,]\s*$/,"").replace(/سعد سليم،\s*سعد سليم/,"سعد سليم");
@@ -41,7 +41,10 @@ const hasLocalGallery=s=>s.id!=="mosheer"||Boolean(s.photoFiles?.length);
 const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 const sessionCardFiles={"porto":"card.webp"};
 const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFolder(s)]||s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
-const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${s.kind}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
+/* تسميات عربية لأنواع الأماكن والجلسات — كانت إنجليزي في الكروت */
+const KIND_AR={"ARCHITECTURE & ELEGANCE":"عمارة وأناقة","ARCHITECTURE":"عمارة","CLASSIC LOCATION":"مكان كلاسيكي","EVENT VENUE":"مكان مناسبات","HISTORIC LANDMARK":"معلم تاريخي","HOTEL LOCATION":"فندق","LUXURY VILLA":"فيلا فاخرة","OPEN AIR LOCATION":"مكان مفتوح","OPEN AIR":"مكان مفتوح","PALACE LOCATION":"قصر","PANORAMIC VENUE":"مكان بانورامي","PARK LOCATION":"حديقة","PHOTOGRAPHY LOCATION":"مكان تصوير","PHOTOGRAPHY SESSION":"جلسة تصوير","PRIVATE VILLA":"فيلا خاصة","RESORT LOCATION":"منتجع","RIVERSIDE LOCATION":"على النيل","URBAN LOCATION":"مكان حضري","VILLA LOCATION":"فيلا","VILLA SESSION":"جلسة فيلا"};
+const kindAr=value=>KIND_AR[String(value||"").trim().toUpperCase()]||publicCopy(value);
+const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${escapePlaceHtml(s.name)}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${escapePlaceHtml(s.kind)}</small><h3>${escapePlaceHtml(s.name)}</h3><p>${escapePlaceHtml(s.area)}</p><div class="card-open"><span>View session</span><span>→</span></div></div></a>`;
 /* ===== v2 design (approved 21 Dec 2026): photo-first card + full-width cover ===== */
 const V2={
@@ -277,7 +280,7 @@ Object.assign(placePhotoCount,{"desert-rose":4});
 
 const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const isPublishedPlace=p=>p?.published===true;
-const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="01.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
+const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="02.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.jpg";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
 /* Rollout (owner said "عممه", 21 Dec 2026): every place and every session with photos gets the v2 cover + card.
    Five sessions used to borrow another place's photo list; each now reads its own folder. */
 const SESSION_OWN_FOLDER={wazir:"villa-wazir",villa:"villa",qasr:"qasr",madinaty:"madinaty","maadi-island":"maadi-island"};
@@ -313,8 +316,8 @@ function placeCard(p){
  const photoCount=p.folder?(placePhotoCount[p.folder]||0):0;
  const photoStatus=photoCount?'<small class="place-photo-count">صور متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
- const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name))),kind=escapePlaceHtml(publicCopy(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
- return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">AMAKEN · PLACE</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name))),kind=escapePlaceHtml(kindAr(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 // Home rails: one swipeable rail per category, only places that have a cover photo.
 function railPlaceCard(p){
@@ -529,6 +532,8 @@ if(placeMatch){
   document.title=placeDisplayName(p.name)+" | أماكن التصوير — Amaken";
   const linkedSessions=sessions.filter(s=>s.placeId===p.id&&(placePhotoCount[imageFolder(s)]||0)>0);
   const v2Cover=(V2[p.id]&&V2[p.id].cover)||"";
+  /* صفحة ديزرت روز تفضل إنجليزي زي ما هي — بقية صفحات الأماكن عربي */
+  const EN_PLACE=p.folder==="desert-rose";const eb=(en,ar)=>EN_PLACE?en:ar;
   const karemPlaceShowcase=(()=>{
    const sc=window.KAREM_SHOWCASE||{};const n=Array.isArray(sc.photos)?sc.photos.length:0;
    if(p.folder!=="desert-rose"||!n)return "";
@@ -536,8 +541,8 @@ if(placeMatch){
   })();
   const hero=placeCover(p);
   const mapMarkup=venueMap(p,p.id,true);
-  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>'+escapePlaceHtml(publicCopy(sessionPhotographer(linked)))+' · '+(placePhotoCount[imageFolder(linked)]||(linked.photoFiles||[]).length)+' صورة</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
-  const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SESSIONS</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="row-v2">'+linkedSessions.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>':''):sessionMarkup;
+  const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">'+eb("PHOTOGRAPHY SESSIONS","جلسات التصوير")+'</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">'+eb("AMAKEN · SESSION","جلسة تصوير")+'</span></div><div class="card-meta"><small>'+escapePlaceHtml(publicCopy(sessionPhotographer(linked)))+' · '+(placePhotoCount[imageFolder(linked)]||(linked.photoFiles||[]).length)+' صورة</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
+  const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><p class="eyebrow">'+eb("PHOTOGRAPHY SESSIONS","جلسات التصوير")+'</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="row-v2">'+linkedSessions.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>':''):sessionMarkup;
   const stripPhotos=[];
   for(const ls of linkedSessions){
    for(const src of sessionPhotos(ls)){
@@ -546,16 +551,16 @@ if(placeMatch){
     if(!stripPhotos.includes(src))stripPhotos.push(src);
    }
   }
-  const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><p class="eyebrow">FROM THIS PLACE</p><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'" alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
+  const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><p class="eyebrow">'+eb("FROM THIS PLACE","صور المكان")+'</p><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'" alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
   const bookMarkup=bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div></section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'';
-  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><p class="eyebrow">PACKAGES &amp; PRICES</p><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-place="'+escapePlaceHtml(p.id)+'"'})+'</div></div>':'')+'</section>':'';
+  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><p class="eyebrow">'+eb("PACKAGES &amp; PRICES","الباقات والأسعار")+'</p><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-place="'+escapePlaceHtml(p.id)+'"'})+'</div></div>':'')+'</section>':'';
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
-  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,minimal:true}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">AMAKEN · PHOTOGRAPHY PLACE</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
-  const aboutMarkup='<section class="section-wrap place-about"><p class="eyebrow">ABOUT THE PLACE</p><h2>عن المكان</h2><p class="place-description">'+safePlaceDescription+'</p>'+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
+  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,minimal:true}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
+  const aboutMarkup='<section class="section-wrap place-about"><p class="eyebrow">'+eb("ABOUT THE PLACE","عن المكان")+'</p><h2>عن المكان</h2><p class="place-description">'+safePlaceDescription+'</p>'+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
   const placeTiles=v2Cover?actionStrip([{icon:TILE.grid,href:"#sessions",label:"جلسات المكان"},{icon:TILE.back,href:"/#places",label:"كل الأماكن"}]):'';
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
   document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+karemPlaceShowcase+(v2Cover?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
@@ -569,8 +574,9 @@ if(placeMatch){
 /* Photographer pages (v2 rollout): banner + tiles + portfolio row. Karem Ahmed keeps his own showcase below. */
 const PHOTOGRAPHER_PAGES={
  "mahmoud-adel":{name:"محمود عادل",short:"محمود",cover:"/images/sessions/loaloa-hotel/IMG_0300.webp",pos:"center 40%",bio:""},
- "ibrahim-matar":{name:"إبراهيم مطر",short:"إبراهيم",cover:"/images/sessions/moshir-tantawy/EMP_3383 copy.webp",pos:"center 40%",bio:"جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة."},
+ "ibrahim-matar":{name:"إبراهيم مطر",short:"إبراهيم",slider:true,sections:true,cover:"/images/sessions/moshir-tantawy/EMP_3383 copy.webp",pos:"center 40%",bio:"جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة."},
  "porto-session":{name:"فريق بورتو سيشن",short:"بورتو",cover:"/images/sessions/porto/02.webp",pos:"center 45%",bio:"فريق التصوير الخاص بمكان بورتو سيشن على كورنيش النيل في المعادي. الجلسات تُنفَّذ داخل المكان بمصور من الفريق."},
+ "flamingo-team":{name:"فريق فلامنجو",short:"فلامنجو",cover:"/images/sessions/flamingo-team/36.webp",pos:"center 45%",bio:"فريق التصوير الخاص بمكان فلامنجو لوكيشن في شبرا. الجلسات تُنفَّذ داخل المكان بمصور من الفريق."},
  "karem-ahmed":{name:"Karem Ahmed",short:"Karem",cover:"/images/sessions/desert-rose/02.webp",pos:"center 45%",bio:"",showcase:true}
 };
 (function photographerPage(){
@@ -578,9 +584,33 @@ const PHOTOGRAPHER_PAGES={
  const pg=PHOTOGRAPHER_PAGES[m[1]];if(!pg||pg.showcase)return;
  const items=sessions.filter(s=>isLiveSession(s)&&sessionPhotographer(s)===pg.name&&(placePhotoCount[imageFolder(s)]||0)>0);
  document.title=pg.name+" | Amaken";
- document.querySelector("main").innerHTML=coverV2({img:pg.cover,pos:pg.pos,name:pg.name,minimal:true})
-  +actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"كل المصورين"}])
-  +(items.length?'<section class="section-wrap" id="portfolio"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">THE PORTFOLIO</p><h2>جلسات التصوير</h2></div></div><div class="row-v2">'+items.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>':'')
+ const sessionHref=s=>"/sessions/"+encodeURIComponent(s.id)+"/";
+ const placeNameOf=s=>publicCopy((getSessionPlace(s)||{}).name||s.name);
+ const sectionOf=s=>sectionNameFor(getSessionPlace(s)||{category:s.category});
+ let head;
+ if(pg.slider&&items.length>1){
+  /* هيرو متحرك: أغلفة ٥ جلسات للمصور، بنفس حركة السلايدر الرئيسي */
+  const picks=items.slice(0,5);
+  head='<section class="hero hero-slider" aria-label="جلسات '+escapePlaceHtml(pg.name)+'"><div class="hs-slides">'
+   +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'" style="background-image:url(\''+heroImg(s)+'\')"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">'+escapePlaceHtml(sectionOf(s))+'</span></span></a>').join("")
+   +'</div><div class="hs-dots">'+picks.map((s,i)=>'<button class="hs-dot'+(i===0?" is-on":"")+'" type="button" aria-label="'+escapePlaceHtml(placeNameOf(s))+'"></button>').join("")+'</div></section>'
+   +'<section class="section-wrap profile-head"><p class="eyebrow">المصور</p><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1></section>';
+ }else{
+  head=coverV2({img:pg.cover,pos:pg.pos,name:pg.name,minimal:true});
+ }
+ let body="";
+ if(pg.sections&&items.length){
+  const groups=placeSections.map(sec=>({id:sec.id,name:sec.name,items:items.filter(s=>sectionOf(s)===sec.name)})).filter(g=>g.items.length);
+  const shown=new Set(groups.flatMap(g=>g.items.map(s=>s.id)));
+  const rest=items.filter(s=>!shown.has(s.id));
+  if(rest.length)groups.push({id:"more",name:"جلسات أخرى",items:rest});
+  body=groups.map((g,gi)=>'<section class="section-wrap photographers-block" id="portfolio-'+escapePlaceHtml(g.id)+'"><div class="section-heading"><div><h2>'+escapePlaceHtml(g.name)+'</h2></div></div><div class="row-v2">'+g.items.map((s,i)=>v2Card(s,gi===0&&i<3)).join("")+'</div></section>').join("");
+ }else if(items.length){
+  body='<section class="section-wrap" id="portfolio"><div class="section-heading" style="padding-top:45px"><div><p class="eyebrow">جلسات المصور</p><h2>جلسات التصوير</h2></div></div><div class="row-v2">'+items.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>';
+ }
+ const topTiles=pg.slider?"":actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"كل المصورين"}]);
+ const bottomTiles=pg.slider?actionStrip([{icon:TILE.grid,href:"/sessions/",label:"كل الجلسات"},{icon:TILE.camera,href:"/photographers/",label:"كل المصورين"},{icon:TILE.pin,href:"/#places",label:"كل الأماكن"}]):"";
+ document.querySelector("main").innerHTML=head+topTiles+body+bottomTiles
   +(pg.bio?'<section class="section-wrap place-about"><p class="place-description">'+pg.bio+'</p></section>':'');
 })();
 
@@ -631,7 +661,8 @@ if(path==="/photographers/"||path==="/photographers"){
   {name:"Karem Ahmed",title:"Karem Ahmed",slug:"karem",page:"/photographers/karem-ahmed/"},
   {name:"محمود عادل",title:"المصور محمود عادل",slug:"mahmoud",page:"/photographers/mahmoud-adel/"},
   {name:"إبراهيم مطر",title:"المصور إبراهيم مطر",slug:"ibrahim",page:"/photographers/ibrahim-matar/"},
-  {name:"فريق بورتو سيشن",title:"فريق تصوير بورتو",slug:"porto",page:"/photographers/porto-session/"}
+  {name:"فريق بورتو سيشن",title:"فريق تصوير بورتو",slug:"porto",page:"/photographers/porto-session/"},
+  {name:"فريق فلامنجو",title:"فريق فلامنجو",slug:"flamingo",page:"/photographers/flamingo-team/"}
  ];
  const groups=photographerProfiles.map(profile=>({...profile,items:sessions.filter(s=>isLiveSession(s)&&hasLocalGallery(s)&&sessionPhotographer(s)===profile.name)}));
  const venues=[...new Map(groups.flatMap(group=>group.items).map(s=>[s.placeId||s.id,s])).values()];
@@ -646,7 +677,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
  document.querySelector("main").innerHTML=
   coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"المصورون",minimal:true})
   +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/#sessions",label:"اكتشف الجلسات"}])
-  +`<section class="section-wrap photographers-block" id="photographers"><div class="section-heading"><div><p class="eyebrow">THE PHOTOGRAPHERS</p><h2>مصورو <em>أماكن</em></h2></div></div><div class="photographer-cards">${groups.map(g=>`<a class="place-filter" style="--pf:url('${phCover(g.page.split("/")[2])}')" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span>${g.title}</span></a>`).join("")}</div></section>`
+  +`<section class="section-wrap photographers-block" id="photographers"><div class="section-heading"><div><p class="eyebrow">المصورون</p><h2>مصورو <em>أماكن</em></h2></div></div><div class="photographer-cards">${groups.map(g=>`<a class="place-filter" style="--pf:url('${phCover(g.page.split("/")[2])}')" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span>${g.title}</span></a>`).join("")}</div></section>`
   +`<section class="section-wrap photographers-block" id="karem-sessions"><div class="section-heading"><h2>Karem Ahmed</h2><a class="text-link" href="/photographers/karem-ahmed/">صفحة المصور <span>←</span></a></div>${karemShowcaseCard()}</section>`
   +groups.filter(g=>g.items.length).map(photographerRail).join("")
   +`<section class="section-wrap photographers-back"><div class="tile-row">${actionTile({icon:TILE.grid,label:"أماكن التصوير",href:"/#places"})}</div></section>`;
@@ -661,7 +692,7 @@ const FOLDER_FILES={"al-azhar-park":["7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp"
 const match=path.match(/^\/sessions\/([^/]+)\/?$/);
 if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){document.title="الجلسة غير متاحة | Amaken";document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذه الجلسة غير متاحة حاليًا</h1><p class="place-description">هذه الجلسة غير منشورة حاليًا. يمكنك تصفح بقية الجلسات من صفحة المصور أو من قسم الأماكن.</p><p><a class="text-link" href="/#places">تصفح أماكن التصوير <span>←</span></a></p></section>';}else if(s){document.title=s.name+" | "+(s.photographer||"إبراهيم مطر")+" — Amaken";const availablePhotos=(FOLDER_FILES[imageFolder(s)]&&FOLDER_FILES[imageFolder(s)].length)?FOLDER_FILES[imageFolder(s)]:(s.photoFiles||["cover.webp"]);const photoCount=availablePhotos.length;const folder=imageFolder(s);
  const v2s=(V2[s.id]&&V2[s.id].cover)||"";
- const sessionHeroMarkup=v2s?coverV2({img:v2s,pos:V2[s.id].pos,name:publicCopy(s.name),minimal:true}):`<section class="detail-hero" style="--session-hero:url('${heroImg(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · PHOTOGRAPHY SESSION</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>`;
+ const sessionHeroMarkup=v2s?coverV2({img:v2s,pos:V2[s.id].pos,name:publicCopy(s.name),minimal:true}):`<section class="detail-hero" style="--session-hero:url('${heroImg(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · جلسة تصوير</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>`;
  const relatedRows=(()=>{
  if(!v2s)return "";
  const others=sessions.filter(x=>x.id!==s.id&&isLiveSession(x)&&(placePhotoCount[imageFolder(x)]||0)>0);
@@ -670,8 +701,8 @@ if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){doc
  const rowOf=(items,eyebrow,title)=>items.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">'+eyebrow+'</p><h2>'+title+'</h2></div></div><div class="row-v2">'+items.map((x,i)=>v2Card(x,i<3)).join("")+'</div></section>':"";
  const here=getSessionPlace(s);
  const placeTitle=here?'جلسات تانية في <em>'+escapePlaceHtml(publicCopy(placeDisplayName(here.name)))+'</em>':"جلسات تانية";
- return rowOf(samePlace,"MORE AT THIS PLACE",placeTitle)
-  +rowOf(samePhotographer,"MORE BY THIS PHOTOGRAPHER","جلسات المصور <em>"+escapePlaceHtml(publicCopy(sessionPhotographer(s)))+"</em>");
+ return rowOf(samePlace,"جلسات في نفس المكان",placeTitle)
+  +rowOf(samePhotographer,"جلسات لنفس المصور","جلسات المصور <em>"+escapePlaceHtml(publicCopy(sessionPhotographer(s)))+"</em>");
 })();
 
 /* مشاركة الجلسة: واتساب وفيسبوك ونسخ الرابط. المعاينة بتطلع بصورة المكان واسمه
@@ -690,7 +721,7 @@ const shareStrip=(()=>{
   ...(s.placeId?[{icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:"المكان"}]:[]),
   ...(photographerPageFor(sessionPhotographer(s))?[{icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:"المصور"}]:[])
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">YOUR PHOTOS</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):""}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">BOOK YOUR SESSION</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):""}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">احجز جلستك</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
 
 if(!v2s&&s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)){
 const modal=document.querySelector("#bookingModal");
@@ -833,7 +864,7 @@ function bookingModalEl(){
   modal.setAttribute("aria-hidden","true");
   modal.innerHTML=`<form class="booking-box booking-box-wide" id="bookingForm" novalidate>
 <button type="button" class="close-modal" aria-label="إغلاق">×</button>
-<p class="eyebrow">BOOK YOUR SESSION</p>
+<p class="eyebrow">احجز جلستك</p>
 <h2>حجز موعد</h2>
 <p class="booking-intro">اختار الباقة واكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.</p>
 <div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="الباقة"></div>
@@ -1014,7 +1045,7 @@ if(shareRoute==="/share"){
   // Participation requests go to the owner's WhatsApp; the number is never printed on the page.
   const shareWhatsapp="201065234640";
   document.title="شارك بجلساتك | Amaken";
-  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">AMAKEN · SHARE YOUR SESSION</p><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور أو مسؤول مكان وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">أماكن · شارك بجلساتك</p><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور أو مسؤول مكان وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="shareForm" novalidate>
 <div class="share-grid">
@@ -1207,7 +1238,7 @@ document.addEventListener("click",async event=>{
   if(state.region)query.set("region",state.region);
   const search=query.toString();
   history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
-  main.innerHTML='<section class="section-wrap all-sessions-head"><p class="eyebrow">ALL SESSIONS</p><h1>كل الجلسات</h1>'
+  main.innerHTML='<section class="section-wrap all-sessions-head"><p class="eyebrow">كل الجلسات</p><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
    +'</section>'
    +strip("المصورين",photographers,"photographer","كل المصورين",TILE.camera)

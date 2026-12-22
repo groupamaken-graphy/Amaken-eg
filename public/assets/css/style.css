@@ -896,3 +896,8 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .session-nav-tiles .tile-row{gap:12px;justify-content:flex-start}
 
 .action-strip .tile-primary .tile-lbl,.action-strip .tile-primary .tile-lbl{color:#fff}
+
+/* صفحة المصور: اسم تحت الهيرو المتحرك */
+.profile-head{padding-top:44px;padding-bottom:4px}
+.profile-head .eyebrow{margin:0 0 8px}
+.profile-name{font-size:clamp(30px,6vw,50px);line-height:1.45;font-weight:600;margin:0}

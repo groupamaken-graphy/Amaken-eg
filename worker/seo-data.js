@@ -2,7 +2,7 @@
 // Source of truth: public/assets/js/app.js (sessions, placeDirectory, hiddenPlaceIds).
 export const SEO = {
  "base": "https://ph.groupamaken.workers.dev",
- "built": "2026-12-21",
+ "built": "2026-12-22",
  "routes": {
   "/": {
    "path": "/",
@@ -1180,8 +1180,8 @@ export const SEO = {
   "/sessions/flamingo-team/": {
    "path": "/sessions/flamingo-team/",
    "type": "session",
-   "title": "فلامنجو لوكيشن | فريق فلامنجو لوكيشن — Amaken",
-   "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو لوكيشن في شارع سعد سليم — شبرا — 58 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فلامنجو لوكيشن | فريق فلامنجو — Amaken",
+   "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 58 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
@@ -1197,8 +1197,8 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو لوكيشن",
-     "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو لوكيشن في شارع سعد سليم — شبرا — 58 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو",
+     "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 58 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/",
      "inLanguage": "ar",
      "image": [
@@ -1211,7 +1211,7 @@ export const SEO = {
      ],
      "author": {
       "@type": "Person",
-      "name": "فريق فلامنجو لوكيشن"
+      "name": "فريق فلامنجو"
      },
      "about": {
       "@type": "Place",
@@ -1252,7 +1252,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 3,
-       "name": "جلسة فريق فلامنجو لوكيشن",
+       "name": "جلسة فريق فلامنجو",
        "item": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/"
       }
      ]
@@ -2280,6 +2280,46 @@ export const SEO = {
     }
    ]
   },
+  "/photographers/flamingo-team/": {
+   "path": "/photographers/flamingo-team/",
+   "type": "photographer",
+   "title": "فريق فلامنجو | Amaken",
+   "description": "جلسات تصوير فريق فلامنجو على أماكن: فلامنجو لوكيشن. شاهد الصور والأماكن واحجز جلسة تصويرك.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "ProfilePage",
+     "url": "https://ph.groupamaken.workers.dev/photographers/flamingo-team/",
+     "inLanguage": "ar",
+     "mainEntity": {
+      "@type": "Person",
+      "name": "فريق فلامنجو",
+      "jobTitle": "مصور فوتوغرافي",
+      "description": "فريق التصوير الخاص بمكان فلامنجو لوكيشن في شبرا. الجلسات تُنفَّذ داخل المكان بمصور من الفريق.",
+      "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "فريق فلامنجو",
+       "item": "https://ph.groupamaken.workers.dev/photographers/flamingo-team/"
+      }
+     ]
+    }
+   ]
+  },
   "/photographers/karem-ahmed/": {
    "path": "/photographers/karem-ahmed/",
    "type": "photographer",
@@ -2433,7 +2473,7 @@ export const SEO = {
    "path": "/photographers/",
    "type": "photographer",
    "title": "المصورون | Amaken",
-   "description": "مصورو أماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، Karem Ahmed — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
+   "description": "مصورو أماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
    "jsonld": [
     {
@@ -2466,6 +2506,12 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 4,
+        "name": "فريق فلامنجو",
+        "url": "https://ph.groupamaken.workers.dev/photographers/flamingo-team/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 5,
         "name": "Karem Ahmed",
         "url": "https://ph.groupamaken.workers.dev/photographers/karem-ahmed/"
        }
@@ -2544,6 +2590,7 @@ export const SEO = {
   "/places/villa-location/",
   "/places/villa-wazir-place/",
   "/photographers/",
+  "/photographers/flamingo-team/",
   "/photographers/ibrahim-matar/",
   "/photographers/karem-ahmed/",
   "/photographers/mahmoud-adel/",
