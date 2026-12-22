@@ -35,16 +35,16 @@ export const SEO = {
    "type": "session",
    "title": "مسجد المشير | إبراهيم مطر — Amaken",
    "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 32 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
    "images": [
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3393 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3395 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3418 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3424 copy.jpg"
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3393 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3395 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3418 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3424 copy.webp"
    ],
    "jsonld": [
     {
@@ -55,12 +55,12 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3393 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3395 copy.jpg"
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3393 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3395 copy.webp"
      ],
      "author": {
       "@type": "Person",
@@ -107,6 +107,252 @@ export const SEO = {
        "position": 3,
        "name": "جلسة إبراهيم مطر",
        "item": "https://ph.groupamaken.workers.dev/sessions/mosheer/"
+      }
+     ]
+    }
+   ]
+  },
+  "/sessions/mosheer-2/": {
+   "path": "/sessions/mosheer-2/",
+   "type": "session",
+   "title": "مسجد المشير | إبراهيم مطر — Amaken",
+   "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 37 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
+   "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/02.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/03.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/04.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/05.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/06.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/07.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/08.webp"
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "ImageGallery",
+     "name": "مسجد المشير — جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 37 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-2/",
+     "inLanguage": "ar",
+     "image": [
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/02.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/03.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/04.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/05.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/06.webp"
+     ],
+     "author": {
+      "@type": "Person",
+      "name": "إبراهيم مطر"
+     },
+     "about": {
+      "@type": "Place",
+      "name": "مسجد المشير",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة",
+       "addressCountry": "EG"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 30.0175171,
+       "longitude": 31.3825366
+      }
+     },
+     "isPartOf": {
+      "@type": "WebSite",
+      "name": "Amaken",
+      "url": "https://ph.groupamaken.workers.dev/"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "مسجد المشير",
+       "item": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "جلسة إبراهيم مطر",
+       "item": "https://ph.groupamaken.workers.dev/sessions/mosheer-2/"
+      }
+     ]
+    }
+   ]
+  },
+  "/sessions/mosheer-3/": {
+   "path": "/sessions/mosheer-3/",
+   "type": "session",
+   "title": "مسجد المشير | إبراهيم مطر — Amaken",
+   "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 34 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
+   "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/02.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/03.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/04.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/05.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/06.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/07.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/08.webp"
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "ImageGallery",
+     "name": "مسجد المشير — جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 34 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-3/",
+     "inLanguage": "ar",
+     "image": [
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/02.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/03.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/04.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/05.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/06.webp"
+     ],
+     "author": {
+      "@type": "Person",
+      "name": "إبراهيم مطر"
+     },
+     "about": {
+      "@type": "Place",
+      "name": "مسجد المشير",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة",
+       "addressCountry": "EG"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 30.0175171,
+       "longitude": 31.3825366
+      }
+     },
+     "isPartOf": {
+      "@type": "WebSite",
+      "name": "Amaken",
+      "url": "https://ph.groupamaken.workers.dev/"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "مسجد المشير",
+       "item": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "جلسة إبراهيم مطر",
+       "item": "https://ph.groupamaken.workers.dev/sessions/mosheer-3/"
+      }
+     ]
+    }
+   ]
+  },
+  "/sessions/mosheer-4/": {
+   "path": "/sessions/mosheer-4/",
+   "type": "session",
+   "title": "مسجد المشير | إبراهيم مطر — Amaken",
+   "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 52 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
+   "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/02.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/03.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/04.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/05.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/06.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/07.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/08.webp"
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "ImageGallery",
+     "name": "مسجد المشير — جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 52 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-4/",
+     "inLanguage": "ar",
+     "image": [
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/02.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/03.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/04.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/05.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/06.webp"
+     ],
+     "author": {
+      "@type": "Person",
+      "name": "إبراهيم مطر"
+     },
+     "about": {
+      "@type": "Place",
+      "name": "مسجد المشير",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة",
+       "addressCountry": "EG"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 30.0175171,
+       "longitude": 31.3825366
+      }
+     },
+     "isPartOf": {
+      "@type": "WebSite",
+      "name": "Amaken",
+      "url": "https://ph.groupamaken.workers.dev/"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "مسجد المشير",
+       "item": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "جلسة إبراهيم مطر",
+       "item": "https://ph.groupamaken.workers.dev/sessions/mosheer-4/"
       }
      ]
     }
@@ -1909,27 +2155,30 @@ export const SEO = {
    "path": "/places/mosheer-place/",
    "type": "place",
    "title": "مسجد المشير | أماكن التصوير — Amaken",
-   "description": "معلم معماري على محور المشير طنطاوي بمدينة نصر. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
+   "description": "معلم معماري على محور المشير طنطاوي بمدينة نصر. 4 جلسات داخل المكان.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
    "images": [
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.jpg"
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/02.webp"
    ],
    "jsonld": [
     {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "مسجد المشير",
-     "description": "معلم معماري على محور المشير طنطاوي بمدينة نصر. جلسة واحدة داخل المكان.",
+     "description": "معلم معماري على محور المشير طنطاوي بمدينة نصر. 4 جلسات داخل المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/mosheer-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.jpg"
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp"
      ],
      "address": {
       "@type": "PostalAddress",
@@ -1966,6 +2215,18 @@ export const SEO = {
     {
      "path": "/sessions/mosheer/",
      "name": "مسجد المشير"
+    },
+    {
+     "path": "/sessions/mosheer-2/",
+     "name": "مسجد المشير — الغروب"
+    },
+    {
+     "path": "/sessions/mosheer-3/",
+     "name": "مسجد المشير — النهار"
+    },
+    {
+     "path": "/sessions/mosheer-4/",
+     "name": "مسجد المشير — الليل"
     }
    ]
   },
@@ -2361,8 +2622,8 @@ export const SEO = {
    "path": "/sessions/",
    "type": "session",
    "title": "كل الجلسات | أماكن تصوير في مصر — Amaken",
-   "description": "كل جلسات التصوير على أماكن في مكان واحد: 15 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.jpg",
+   "description": "كل جلسات التصوير على أماكن في مكان واحد: 18 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -2382,84 +2643,102 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 2,
+        "name": "مسجد المشير",
+        "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-2/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "مسجد المشير",
+        "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-3/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "مسجد المشير",
+        "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-4/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 5,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo/"
        },
        {
         "@type": "ListItem",
-        "position": 3,
+        "position": 6,
         "name": "فيلا ريحانة",
         "url": "https://ph.groupamaken.workers.dev/sessions/rehana/"
        },
        {
         "@type": "ListItem",
-        "position": 4,
+        "position": 7,
         "name": "قاعة لورا",
         "url": "https://ph.groupamaken.workers.dev/sessions/laura/"
        },
        {
         "@type": "ListItem",
-        "position": 5,
+        "position": 8,
         "name": "بلازا لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/plaza/"
        },
        {
         "@type": "ListItem",
-        "position": 6,
+        "position": 9,
         "name": "لوكيشن القصر",
         "url": "https://ph.groupamaken.workers.dev/sessions/qasr/"
        },
        {
         "@type": "ListItem",
-        "position": 7,
+        "position": 10,
         "name": "لوكيشن الفيلا",
         "url": "https://ph.groupamaken.workers.dev/sessions/villa/"
        },
        {
         "@type": "ListItem",
-        "position": 8,
+        "position": 11,
         "name": "مدينتي",
         "url": "https://ph.groupamaken.workers.dev/sessions/madinaty/"
        },
        {
         "@type": "ListItem",
-        "position": 9,
+        "position": 12,
         "name": "جزيرة المعادي",
         "url": "https://ph.groupamaken.workers.dev/sessions/maadi-island/"
        },
        {
         "@type": "ListItem",
-        "position": 10,
+        "position": 13,
         "name": "فيلا الوزير",
         "url": "https://ph.groupamaken.workers.dev/sessions/wazir/"
        },
        {
         "@type": "ListItem",
-        "position": 11,
+        "position": 14,
         "name": "فندق اللؤلؤة",
         "url": "https://ph.groupamaken.workers.dev/sessions/loaloa-hotel/"
        },
        {
         "@type": "ListItem",
-        "position": 12,
+        "position": 15,
         "name": "حديقة الأزهر",
         "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/"
        },
        {
         "@type": "ListItem",
-        "position": 13,
+        "position": 16,
         "name": "بورتو سيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/porto/"
        },
        {
         "@type": "ListItem",
-        "position": 14,
+        "position": 17,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/"
        },
        {
         "@type": "ListItem",
-        "position": 15,
+        "position": 18,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/"
        }
@@ -2575,6 +2854,9 @@ export const SEO = {
   "/sessions/loaloa-hotel/",
   "/sessions/maadi-island/",
   "/sessions/madinaty/",
+  "/sessions/mosheer-2/",
+  "/sessions/mosheer-3/",
+  "/sessions/mosheer-4/",
   "/sessions/mosheer/",
   "/sessions/plaza/",
   "/sessions/porto/",
