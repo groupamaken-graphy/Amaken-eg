@@ -993,3 +993,16 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .place-map-wrap{margin-top:14px;margin-bottom:12px}
  footer{min-height:76px;padding:16px 5%;gap:10px}
 }
+
+/* مواعيد الحجز: كل ميعاد زرار، والمحجوز مقفول ومش بيتختار */
+.booking-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.booking-slots[hidden]{display:none!important}
+.booking-slots-hint{grid-column:1/-1;font-size:11.5px;color:#777469;margin:0;line-height:1.7}
+.booking-slot{display:flex;flex-direction:column;align-items:center;gap:2px;background:#faf9f6;border:1px solid #e2dbcf;color:#39352c;font:12.5px "Cairo",sans-serif;padding:9px 4px;cursor:pointer;border-radius:10px;transition:background .15s,border-color .15s,color .15s}
+.booking-slot:hover{border-color:#b99a67}
+.booking-slot.selected{background:#A7834D;border-color:#A7834D;color:#fff}
+.booking-slot.selected small{color:#fff}
+.booking-slot.taken{background:#f1ede5;border-color:#e2dbcf;color:#a49c8d;cursor:not-allowed;text-decoration:line-through}
+.booking-slot.taken small{color:#9c3b2e;font-size:9.5px;text-decoration:none;line-height:1.4}
+.booking-slots.field-invalid{outline:2px solid #9c3b2e;outline-offset:3px;border-radius:10px}
+@media(max-width:720px){.booking-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}

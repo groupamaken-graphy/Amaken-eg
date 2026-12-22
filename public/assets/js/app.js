@@ -869,7 +869,7 @@ loadSiteNav();
 initializePlaceViews();
 
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */
-const bookingState={place:null,session:null,packages:[],phone:null,preselected:null,offer:null};
+const bookingState={place:null,session:null,sessionId:null,packages:[],phone:null,preselected:null,offer:null,slot:null,slotsMode:false};
 const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
 /* الأرقام بتتكتب بأشكال مختلفة على الموبايل: 0106 029 4444 أو +20 106 029 4444 أو 0020… */
 function bookingPhone(value){
@@ -898,6 +898,83 @@ function bookingFillDateSelects(modal){
   year.innerHTML='<option value="">سنة</option>'+[0,1,2,3].map(offset=>'<option value="'+(thisYear+offset)+'">'+(thisYear+offset)+'</option>').join("");
   day.dataset.ready="1";
 }
+/* ─────────── مواعيد الحجز: الميعاد بيتقفل على السيرفر ─────────── */
+function bookingIsoDate(day,month,year){
+  return String(year).padStart(4,"0")+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+}
+function bookingChosenIsoDate(root){
+  const day=root.querySelector("#bkDay"),month=root.querySelector("#bkMonth"),year=root.querySelector("#bkYear");
+  if(!day||!month||!year||!day.value||!month.value||!year.value)return "";
+  return bookingIsoDate(day.value,month.value,year.value);
+}
+function bookingSetSlotsMode(modal,on){
+  const box=modal.querySelector("#bookingSlots");
+  const input=modal.querySelector("#bkTime");
+  if(box)box.hidden=!on;
+  if(input){input.hidden=on;input.required=!on;if(on)input.removeAttribute("required");else input.setAttribute("required","");}
+}
+function bookingApplySlots(root,slots){
+  const box=root.querySelector("#bookingSlots");
+  if(!box)return;
+  const list=Array.isArray(slots)?slots:[];
+  if(!list.length){box.innerHTML='<p class="booking-slots-hint">مفيش مواعيد متاحة في اليوم ده. جرّب يوم تاني.</p>';return;}
+  box.innerHTML=list.map(slot=>{
+    const time=escapePlaceHtml(slot.time);
+    return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+(slot.available?"":'<small>محجوز</small>')+'</button>';
+  }).join("");
+  box.querySelectorAll(".booking-slot").forEach(button=>{
+    if(button.disabled)return;
+    button.addEventListener("click",()=>{
+      box.querySelectorAll(".booking-slot").forEach(node=>node.classList.remove("selected"));
+      button.classList.add("selected");
+      bookingState.slot=button.dataset.slot;
+      const input=root.querySelector("#bkTime");
+      if(input){input.value=button.dataset.slot;input.classList.remove("field-invalid");}
+      box.classList.remove("field-invalid");
+      const error=root.querySelector("#bookingError");
+      if(error)error.hidden=true;
+    });
+  });
+}
+function bookingMarkMine(root,time){
+  const box=root.querySelector("#bookingSlots");
+  if(!box)return;
+  box.querySelectorAll(".booking-slot").forEach(node=>{
+    if(node.dataset.slot!==time)return;
+    node.classList.add("taken","selected");
+    node.disabled=true;
+    if(!node.querySelector("small")){const small=document.createElement("small");small.textContent="محجوز باسمك";node.appendChild(small);}
+  });
+}
+async function bookingLoadSlots(modal){
+  const box=modal.querySelector("#bookingSlots");
+  if(!box||!bookingState.slotsMode||!bookingState.sessionId)return;
+  const date=bookingChosenIsoDate(modal);
+  if(!date){box.innerHTML='<p class="booking-slots-hint">اختار التاريخ الأول عشان نشوف المواعيد المتاحة.</p>';return;}
+  box.innerHTML='<p class="booking-slots-hint">بنجيب المواعيد المتاحة…</p>';
+  try{
+    const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(bookingState.sessionId)+"&date="+encodeURIComponent(date));
+    const data=await response.json().catch(()=>null);
+    if(data&&data.blocking===false){bookingState.slotsMode=false;bookingSetSlotsMode(modal,false);return;}
+    if(!response.ok||!data){box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد. جرّب تاني.</p>';return;}
+    bookingApplySlots(modal,data.slots);
+  }catch{
+    box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد المتاحة. جرّب تاني.</p>';
+  }
+}
+async function bookingDetectSlots(modal){
+  if(!bookingState.sessionId)return;
+  try{
+    const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(bookingState.sessionId));
+    const data=await response.json().catch(()=>null);
+    if(!response.ok||!data||!data.blocking)return;
+    bookingState.slotsMode=true;
+    bookingSetSlotsMode(modal,true);
+    const hint=modal.querySelector(".booking-intro");
+    if(hint)hint.textContent="اختار التاريخ والميعاد المتاح، وبعدها بياناتك. الميعاد بيتقفل باسمك أول ما تأكد، ولو حد خده قبلك مش هتقدر تكمّل.";
+    bookingLoadSlots(modal);
+  }catch{}
+}
 function bookingModalEl(){
   let modal=document.querySelector("#bookingModal");
   if(modal)return modal;
@@ -916,7 +993,7 @@ function bookingModalEl(){
 <label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
 <label>رقم الموبايل<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="رقم للتواصل"></label>
 <label>تاريخ المناسبة<span class="booking-date"><select id="bkDay" name="day" required aria-label="اليوم"></select><select id="bkMonth" name="month" required aria-label="الشهر"></select><select id="bkYear" name="year" required aria-label="السنة"></select></span></label>
-<label>الوقت<input id="bkTime" name="time" type="time" required></label>
+<label class="booking-time wide">الوقت<span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
 <label>عدد الأفراد الإضافيين<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
 <label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
 </div>
@@ -951,7 +1028,17 @@ function bookingModalEl(){
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&modal.classList.contains("open"))close(e);
   });
-  modal.querySelector("#bookingForm").addEventListener("submit",e=>{
+  ["#bkDay","#bkMonth","#bkYear"].forEach(selector=>{
+    const field=modal.querySelector(selector);
+    if(!field)return;
+    field.addEventListener("change",()=>{
+      bookingState.slot=null;
+      const input=modal.querySelector("#bkTime");
+      if(input)input.value="";
+      bookingLoadSlots(modal);
+    });
+  });
+  modal.querySelector("#bookingForm").addEventListener("submit",async e=>{
     e.preventDefault();
     const form=e.currentTarget;
     const f=new FormData(form);
@@ -961,6 +1048,7 @@ function bookingModalEl(){
     const chosenDate=(day&&month&&year)?new Date(Number(year),Number(month)-1,Number(day)):null;
     const dateOk=Boolean(chosenDate)&&chosenDate.getDate()===Number(day)&&chosenDate.getMonth()===Number(month)-1&&chosenDate>=bookingToday();
     const dateLabel=dateOk?String(day).padStart(2,"0")+"/"+String(month).padStart(2,"0")+"/"+year+" ("+bookingWeekdays[chosenDate.getDay()]+")":"";
+    const isoDate=dateOk?bookingIsoDate(day,month,year):"";
     const time=String(f.get("time")||"");
     const packagePrice=String(f.get("package")||"");
     const chosen=bookingState.packages.find(pk=>String(pk.price)===packagePrice);
@@ -989,12 +1077,59 @@ function bookingModalEl(){
     if(notes)lines.push("ملاحظات: "+notes);
     const target=bookingState.phone;
     if(!/^20[0-9]{10}$/.test(target)){error.textContent="الحجز غير متاح هنا حاليًا.";error.hidden=false;return;}
-    const waUrl="https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n"));
-    const link=document.createElement("a");
-    link.href=waUrl;link.target="_blank";link.rel="noopener";
-    document.body.appendChild(link);link.click();link.remove();
     const note=form.querySelector(".booking-note");
-    if(note)note.innerHTML='اتفتح واتساب برسالة فيها طلبك — ابعت الرسالة عشان الطلب يوصل. لو مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
+    const openWa=waUrl=>{
+      const link=document.createElement("a");
+      link.href=waUrl;link.target="_blank";link.rel="noopener";
+      document.body.appendChild(link);link.click();link.remove();
+      if(note)note.innerHTML='اتفتح واتساب برسالة فيها طلبك — ابعت الرسالة عشان الطلب يوصل. لو مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
+    };
+    if(!bookingState.slotsMode){openWa("https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n")));return;}
+    // الميعاد بيتقفل على السيرفر الأول. لو اتحجز في نفس اللحظة، واتساب مابيفتحش خالص.
+    if(!bookingState.slot)return fail(form.querySelector("#bookingSlots"),"اختار ميعاد من المواعيد المتاحة.");
+    const popup=window.open("about:blank","_blank");
+    const submitButton=form.querySelector(".booking-submit");
+    if(submitButton)submitButton.disabled=true;
+    try{
+      const response=await fetch("/api/bookings",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
+        session:bookingState.sessionId,
+        date:isoDate,
+        time:bookingState.slot,
+        name:name,
+        phone:phone,
+        place:bookingState.place||"",
+        package:chosen?(chosen.name+" — "+chosen.price):(bookingState.offer?(bookingState.offer.name+" — "+bookingState.offer.price):""),
+        notes:notes
+      })});
+      const data=await response.json().catch(()=>({}));
+      if(response.status===409){
+        if(popup)popup.close();
+        const taken=bookingState.slot;
+        bookingState.slot=null;
+        const input=form.querySelector("#bkTime");
+        if(input)input.value="";
+        bookingApplySlots(form,data.slots);
+        return fail(form.querySelector("#bookingSlots"),"الميعاد ده اتحجز للتو. اختار ميعاد تاني من المتاح.");
+      }
+      if(!response.ok){
+        if(popup)popup.close();
+        return fail(null,data.error||"تعذر تأكيد الميعاد. جرّب تاني.");
+      }
+      lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون");
+      const waUrl="https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n"));
+      if(popup){popup.location.href=waUrl;}else{openWa(waUrl);}
+      if(note)note.innerHTML='الميعاد اتقفل باسمك. ابعت الرسالة على واتساب عشان الحجز يتأكد — ولو مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
+      bookingMarkMine(form,data.booking.time);
+      bookingState.slot=null;
+      const input=form.querySelector("#bkTime");
+      if(input)input.value="";
+      return;
+    }catch{
+      if(popup)popup.close();
+      return fail(null,"تعذر الاتصال. جرّب تاني.");
+    }finally{
+      if(submitButton)submitButton.disabled=false;
+    }
   });
   return modal;
 }
@@ -1019,6 +1154,9 @@ function openBooking(config){
   const packages=(config&&config.packages)||[];
   bookingState.place=(config&&config.place)||null;
   bookingState.session=(config&&config.session)||null;
+  bookingState.sessionId=(config&&config.sessionId)||null;
+  bookingState.slot=null;
+  bookingState.slotsMode=false;
   bookingState.packages=packages;
   bookingState.phone=bookingDigits(config&&config.phone);
   bookingState.offer=(config&&config.offer)||null;
@@ -1046,6 +1184,12 @@ function openBooking(config){
   document.body.classList.add("booking-open");
   const nameInput=modal.querySelector("#bkName");
   if(nameInput&&!nameInput.value)nameInput.focus({preventScroll:true});
+  const timeInput=modal.querySelector("#bkTime");
+  if(timeInput)timeInput.value="";
+  bookingSetSlotsMode(modal,false);
+  const slotsBox=modal.querySelector("#bookingSlots");
+  if(slotsBox)slotsBox.innerHTML="";
+  bookingDetectSlots(modal);
 }
 function bookingConfigForPlace(id){
  const place=placeDirectory.find(p=>p.id===id);
@@ -1063,7 +1207,7 @@ function bookingConfigForSession(id){
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone);
   if(!phone)return null;
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,phone:phone,packages:packages,offer:session.offer||null};
+  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null};
 }
 document.addEventListener("click",e=>{
   const sticky=e.target.closest("[data-sticky-book]");
