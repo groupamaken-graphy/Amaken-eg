@@ -403,7 +403,7 @@ function renderPlacesMap(){
  const q=searchInput?.value||"";
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  visible.forEach(p=>{
-  const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(placesMarkers);
+  const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]})}).addTo(placesMarkers);
   marker.on("click",()=>openPlaceSheet(p));
  });
 }
@@ -416,7 +416,7 @@ function initInlineMaps(){
   if(!isFinite(lat)||!isFinite(lng))return;
   const map=L.map(el,{scrollWheelZoom:false}).setView([lat,lng],15);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-  const marker=L.marker([lat,lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
+  const marker=L.marker([lat,lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]})}).addTo(map);
   const pid=el.dataset.placeId;
   const dir=el.dataset.dir;
   if(dir){
@@ -444,7 +444,8 @@ function venueMap(record,stillId,openByDefault=false,dirOnTap=false){
  const tapAttrs=dirOnTap?' data-dir="'+dir+'" tabindex="0"':"";
  const ariaLabel=dirOnTap?('خريطة موقع '+name+'، اضغط للاتجاهات'):('خريطة موقع '+name);
  const caption=dirOnTap?'<figcaption><span>© OpenStreetMap</span></figcaption>':'<figcaption><span>© OpenStreetMap</span><div class="tile-row">'+dirTile+'</div></figcaption>';
- return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'"'+tapAttrs+' role="application" aria-label="'+ariaLabel+'"></div></div>'+caption+'</figure>';
+ const hint=dirOnTap?'<span class="venue-map-hint" aria-hidden="true">'+TILE.pin+'الاتجاهات</span>':"";
+ return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'"'+tapAttrs+' role="application" aria-label="'+ariaLabel+'"></div>'+hint+'</div>'+caption+'</figure>';
 }
 const sessionBooking=s=>Boolean(s&&s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")));
 const photographerWhatsapp=name=>{const hit=sessions.find(x=>isLiveSession(x)&&sessionPhotographer(x)===name&&x.booking&&/^20[0-9]{10}$/.test(String(x.booking.phone||"")));return hit?String(hit.booking.phone):"";};
@@ -477,7 +478,7 @@ function sessionIntro(session){
   +(photographerPageFor(photographer)?actionTile({icon:TILE.camera,label:"المصور",href:photographerPageFor(photographer)}):"")
   +(isV2?"":booking);
 const navHtml=`<nav class="session-nav session-nav-tiles" aria-label="روابط الجلسة"><div class="tile-row">${navTiles}</div></nav>`;
- return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل">${isV2?"":navHtml}<div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id,true)}</div></section>${sticky}`;
+ return `<section class="section-wrap session-location" aria-label="مكان الجلسة والتنقل">${isV2?"":navHtml}<div class="session-map"><h2>موقع المكان</h2>${venueMap(mapRecord,place?.id,true,true)}</div></section>${sticky}`;
 }
 
 // الأقسام والقائمة العلوية: بنقرأهم من قاعدة البيانات. لو الطلب فشل، الافتراضي الثابت فوق بيفضل شغال.
@@ -776,7 +777,7 @@ const shareStrip=(()=>{
   ...(s.placeId?[{icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:"المكان"}]:[]),
   ...(photographerPageFor(sessionPhotographer(s))?[{icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:"المصور"}]:[])
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true)}</div></section>`}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">احجز جلستك</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${shareStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">احجز جلستك</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
  initInlineMaps();
 
 if(!v2s&&s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)){
