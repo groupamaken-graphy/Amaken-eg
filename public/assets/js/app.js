@@ -629,10 +629,13 @@ if(placeMatch){
   const placeShareText=publicCopy(rawPlaceName)+" — مكان تصوير على أماكن";
   const placeShareEsc=escapePlaceHtml(p.id);
   const placeFooterStrip=actionStrip([
+   {icon:TILE.camera,href:"/sessions/",label:"كل الجلسات"},
+   {icon:TILE.people,href:"/photographers/",label:"كل المصورين"},
+   {icon:TILE.addSession,href:"/share/",label:"اضافة جلسة"},
+   {icon:TILE.addPlace,href:"/add-place/",label:"اضافة مكان"},
    {icon:TILE.back,href:"/#places",label:"كل الأماكن"},
-   {icon:TILE.grid,href:"#sessions",label:"جلسات المكان"},
    {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
-  ]);
+  ],"strip-footer");
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
   document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+karemPlaceShowcase+(v2Cover?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack+placeFooterStrip;
   initInlineMaps();
