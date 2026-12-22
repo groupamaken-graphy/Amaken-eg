@@ -76,6 +76,7 @@ const TILE={
  arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 8 5.5V21"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>'
 };
 TILE.copy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>';
+TILE.share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>';
 TILE.fb='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7h2.6l.4-3h-3V9.3c0-.9.3-1.3 1.4-1.3h1.7V5.2C16.2 5.1 15.3 5 14.3 5c-2.3 0-3.8 1.4-3.8 3.9V11H8v3h2.5v7h3Z"/></svg>';
 /* كل الأزرار في الموقع بنفس الشكل: مربع، أيقونة، واسم قصير تحتها. */
 const actionTile=opts=>{
@@ -86,6 +87,7 @@ const actionTile=opts=>{
 };
 const actionStrip=items=>items&&items.length?'<section class="action-strip" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
  const inner='<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>';
+ if(it.nativeShare)return '<button type="button" class="tile" data-native-share="'+escapePlaceHtml(it.nativeShare.url)+'" data-share-title="'+escapePlaceHtml(it.nativeShare.title)+'">'+inner+'</button>';
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';
  return '<a class="tile" href="'+it.href+'"'+(it.blank?' target="_blank" rel="noopener"':'')+(it.share?' data-share="'+escapePlaceHtml(it.share)+'"':'')+'>'+inner+'</a>';
 }).join('')+'</div></section>':"";
@@ -622,8 +624,7 @@ if(placeMatch){
   const placeFooterStrip=actionStrip([
    {icon:TILE.back,href:"/#places",label:"كل الأماكن"},
    {icon:TILE.grid,href:"#sessions",label:"جلسات المكان"},
-   {icon:TILE.chat,label:"واتساب",href:"https://wa.me/?text="+encodeURIComponent(placeShareText+"\n"+placeShareUrl),blank:true,share:placeShareEsc},
-   {icon:TILE.fb,label:"فيسبوك",href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(placeShareUrl),blank:true,share:placeShareEsc}
+   {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
   ]);
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
   document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+karemPlaceShowcase+(v2Cover?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack+placeFooterStrip;
@@ -779,8 +780,7 @@ const sessionFooterStrip=(()=>{
  const items=[];
  if(s.placeId)items.push({icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:"المكان"});
  if(photographerPageFor(sessionPhotographer(s)))items.push({icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:"المصور"});
- items.push({icon:TILE.chat,label:"واتساب",href:"https://wa.me/?text="+encodeURIComponent(shareText+"\n"+shareUrl),blank:true,share:esc});
- items.push({icon:TILE.fb,label:"فيسبوك",href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl),blank:true,share:esc});
+ items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
  return actionStrip(items);
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=v2s?actionStrip([
@@ -1365,6 +1365,22 @@ document.addEventListener("click",async event=>{
   send(shared?"share":whatsapp?"whatsapp":"book",detail);
  },true);
 })();
+
+/* كارت «شارك»: بيفتح شيت المشاركة بتاع الموبايل. على الكمبيوتر بينسخ اللينك ويقول للزائر. */
+document.addEventListener("click",async event=>{
+ const btn=event.target.closest("[data-native-share]");
+ if(!btn)return;
+ event.preventDefault();
+ const url=btn.dataset.nativeShare;
+ const title=btn.dataset.shareTitle||document.title;
+ const label=btn.querySelector(".tile-lbl");
+ const say=text=>{if(!label)return;const was=label.textContent;label.textContent=text;setTimeout(()=>{label.textContent=was;},2200);};
+ try{
+  if(navigator.share){await navigator.share({title,text:title,url});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);say("اتنسخ اللينك");return;}
+  window.prompt("انسخ لينك الصفحة:",url);
+ }catch(e){}
+});
 
 /* صفحة كل الجلسات: كل جلسة منشورة في مكان واحد، بفلترة بالمصور والمحافظة.
    الفلتر بيتحفظ في عنوان الصفحة عشان اللينك يفضل شغال لو اتبعت لحد. */
