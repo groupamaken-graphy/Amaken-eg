@@ -1057,7 +1057,7 @@ if(shareRoute==="/share"){
 <div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية.</small></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+TILE.chat+'<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
+<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
 <p class="share-message" id="shareMessage" role="alert" aria-live="polite" hidden></p>
 </form>
 </section>`;
