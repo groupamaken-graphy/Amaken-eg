@@ -205,7 +205,8 @@ const LEGACY_NAV = [
   { id: "nav-places", label: "أماكن التصوير", targetType: "url", targetId: "/#places" },
   { id: "nav-ibrahim", label: "جلسات إبراهيم مطر", targetType: "url", targetId: "/photographers/ibrahim-matar/" },
   { id: "nav-mahmoud", label: "جلسات محمود عادل", targetType: "url", targetId: "/photographers/mahmoud-adel/" },
-  { id: "nav-share", label: "شارك بجلساتك", targetType: "url", targetId: "/share/" }
+  { id: "nav-share", label: "شارك بجلساتك", targetType: "url", targetId: "/share/" },
+  { id: "nav-add-place", label: "اضافة مكان", targetType: "url", targetId: "/add-place/" }
 ];
 
 const NAV_TARGET_TYPES = new Set(["url", "section", "place"]);
@@ -266,6 +267,10 @@ async function ensureContentSchema(env) {
     "UPDATE admin_places SET section_id = ? WHERE (section_id IS NULL OR section_id = '') AND category = ?"
   ).bind(section.id, section.name)));
 
+  // لينك «اضافة مكان» بيتضاف مرة واحدة للقوائم الموجودة كمان، من غير ما يلمس ترتيب المستخدم.
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO nav_items (id, label, target_type, target_id, position, visible, system) VALUES ('nav-add-place', 'اضافة مكان', 'url', '/add-place/', 9, 1, 1)"
+  ).run();
   const navCount = await env.DB.prepare("SELECT COUNT(*) AS n FROM nav_items").first();
   if (!Number(navCount?.n)) {
     await env.DB.batch(LEGACY_NAV.map((item, index) => env.DB.prepare(
