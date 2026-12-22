@@ -418,12 +418,20 @@ function initInlineMaps(){
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
   const marker=L.marker([lat,lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
   const pid=el.dataset.placeId;
-  if(pid)marker.on("click",()=>{const place=placeDirectory.find(p=>p.id===pid);if(place)openPlaceSheet(place);});
+  const dir=el.dataset.dir;
+  if(dir){
+   el.classList.add("venue-map-tap");
+   let last=0;
+   const go=()=>{const t=Date.now();if(t-last<700)return;last=t;window.open(dir,"_blank","noopener");};
+   map.on("click",go);
+   marker.on("click",go);
+   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+  }else if(pid)marker.on("click",()=>{const place=placeDirectory.find(p=>p.id===pid);if(place)openPlaceSheet(place);});
   setTimeout(()=>map.invalidateSize(),150);
  });
 }
 const getSessionPlace=session=>placeDirectory.find(place=>place.id===session.placeId);
-function venueMap(record,stillId,openByDefault=false){
+function venueMap(record,stillId,openByDefault=false,dirOnTap=false){
  const name=escapePlaceHtml(publicCopy(record.name));
  const precise=hasVerifiedCoordinates(record);
  const query=encodeURIComponent(precise?record.coordinates.join(","):[record.name,record.area,"مصر"].filter(Boolean).join("، "));
@@ -433,7 +441,10 @@ function venueMap(record,stillId,openByDefault=false){
   return '<figure class="place-map-figure"><p class="place-description">الدبوس الدقيق للمكان لسه قيد التأكيد، وتقدر توصله بالاتجاهات.</p><div class="tile-row">'+dirTile+'</div></figure>';
  }
  const mapId="venueMap-"+(stillId||record.id||"place");
- return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'" role="application" aria-label="خريطة موقع '+name+'"></div></div><figcaption><span>© OpenStreetMap</span><div class="tile-row">'+dirTile+'</div></figcaption></figure>';
+ const tapAttrs=dirOnTap?' data-dir="'+dir+'" tabindex="0"':"";
+ const ariaLabel=dirOnTap?('خريطة موقع '+name+'، اضغط للاتجاهات'):('خريطة موقع '+name);
+ const caption=dirOnTap?'<figcaption><span>© OpenStreetMap</span></figcaption>':'<figcaption><span>© OpenStreetMap</span><div class="tile-row">'+dirTile+'</div></figcaption>';
+ return '<figure class="place-map-figure"><div class="place-map-wrap"><div class="place-map venue-map" id="'+mapId+'" data-lat="'+record.coordinates[0]+'" data-lng="'+record.coordinates[1]+'" data-name="'+name+'" data-place-id="'+escapePlaceHtml(record.id||"")+'"'+tapAttrs+' role="application" aria-label="'+ariaLabel+'"></div></div>'+caption+'</figure>';
 }
 const sessionBooking=s=>Boolean(s&&s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")));
 const photographerWhatsapp=name=>{const hit=sessions.find(x=>isLiveSession(x)&&sessionPhotographer(x)===name&&x.booking&&/^20[0-9]{10}$/.test(String(x.booking.phone||"")));return hit?String(hit.booking.phone):"";};
@@ -582,7 +593,7 @@ if(placeMatch){
    return '<section class="section-wrap place-linked-session ks-place-section"><div class="section-heading"><div><p class="eyebrow">PHOTOGRAPHY SHOWCASE</p><h2>بورتفوليو <em>كريم أحمد</em> في ديزرت روز</h2></div></div><div class="place-session-list"><a class="vertical-card place-session-card" href="/photographers/karem-ahmed/showcase/"><div class="card-photo"><img src="/images/showcase/karem-ahmed/cover.webp" alt="The Desert Rose Portfolio — Karem Ahmed" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">AMAKEN · SHOWCASE</span></div><div class="card-meta"><small>كريم أحمد · '+n+' صورة</small><h3>The Desert Rose Portfolio</h3><div class="card-open"><span>عرض البورتفوليو</span><span>←</span></div></div></a></div><p class="ks-place-note"><a class="text-link" href="/photographers/karem-ahmed/">صفحة المصور كريم أحمد <span>←</span></a></p></section>';
   })();
   const hero=placeCover(p);
-  const mapMarkup=venueMap(p,p.id,true);
+  const mapMarkup=venueMap(p,p.id,true,true);
   const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><p class="eyebrow">'+eb("PHOTOGRAPHY SESSIONS","جلسات التصوير")+'</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">'+eb("AMAKEN · SESSION","جلسة تصوير")+'</span></div><div class="card-meta"><small>'+escapePlaceHtml(publicCopy(sessionPhotographer(linked)))+' · '+(placePhotoCount[imageFolder(linked)]||(linked.photoFiles||[]).length)+' صورة</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
   const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><p class="eyebrow">'+eb("PHOTOGRAPHY SESSIONS","جلسات التصوير")+'</p><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="row-v2">'+linkedSessions.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>':''):sessionMarkup;
   const stripPhotos=[];
