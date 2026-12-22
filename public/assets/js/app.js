@@ -1026,10 +1026,12 @@ function openBooking(config){
   bookingState.packages=packages;
   bookingState.phone=bookingDigits(config&&config.phone);
   bookingState.offer=(config&&config.offer)||null;
+  /* عدد الأفراد الإضافيين مالوش لازمة غير في الأماكن اللي بتزوّد سعر للفرد (بورتو) */
   const extraField=modal.querySelector("#bkExtra");
   if(extraField){
     const extraWrap=extraField.closest("label");
-    if(extraWrap){extraWrap.style.display=bookingState.offer?"none":"";if(bookingState.offer)extraField.value="0";}
+    const perPerson=Boolean(config&&config.perPersonExtra);
+    if(extraWrap){extraWrap.style.display=perPerson?"":"none";if(!perPerson)extraField.value="0";}
   }
   const highlight=packages.find(pk=>pk.highlight);
   bookingState.preselected=(config&&config.packagePrice)||(highlight?highlight.price:(packages[0]?packages[0].price:null));
@@ -1054,7 +1056,7 @@ function openBooking(config){
 function bookingConfigForPlace(id){
  const place=placeDirectory.find(p=>p.id===id);
  if(!place||!isPublishedPlace(place))return null;
- if(place.id==="porto-session")return {place:place.name,phone:place.phone||(place.booking&&place.booking.phone),packages:place.packages||[]};
+ if(place.id==="porto-session")return {place:place.name,phone:place.phone||(place.booking&&place.booking.phone),packages:place.packages||[],perPersonExtra:true};
  const bookable=sessions.filter(s=>s.placeId===place.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
  if(bookable.length!==1)return null;
  return bookingConfigForSession(bookable[0].id);
@@ -1067,7 +1069,7 @@ function bookingConfigForSession(id){
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone);
   if(!phone)return null;
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,phone:phone,packages:packages,offer:session.offer||null};
+  return {place:place?place.name:session.area,session:session.name,phone:phone,packages:packages,offer:session.offer||null,perPersonExtra:session.id==="porto"};
 }
 document.addEventListener("click",e=>{
   const sticky=e.target.closest("[data-sticky-book]");

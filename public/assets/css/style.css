@@ -474,7 +474,7 @@ body.booking-open{overflow:hidden}
 .booking-box-wide .booking-submit .tile-lbl{font-size:14px;font-weight:600;color:#fff}
 .booking-note{font-size:11px;color:#777469;line-height:1.8;margin:10px 0 0}
 .booking-box-wide .field-invalid{border-color:#9c3b2e!important;background:#fdf4f2}
-.booking-note a{color:#9c3b2e;text-decoration:underline}
+.booking-note a{color:inherit;text-decoration:underline}
 @media(max-width:720px){
   .booking-modal{padding:10px}
   .booking-box-wide{width:100%;max-height:94vh;padding:22px 18px}
