@@ -442,8 +442,13 @@ body.booking-open{overflow:hidden}
 .booking-grid input{width:100%;background:#faf9f6;border:1px solid #e2dbcf;padding:12px;color:#292820;font:13px "Cairo",sans-serif;margin-top:6px}
 .booking-grid input:focus{outline:2px solid #b99a67;outline-offset:0;border-color:#b99a67}
 .booking-error{color:#9c3b2e;font-size:12px;margin:14px 0 0}
-.booking-box-wide .booking-submit{width:100%;justify-content:center;margin-top:20px;cursor:pointer;background:#fff}
+.booking-box-wide .booking-submit{width:100%;justify-content:center;margin-top:20px;cursor:pointer;background:#A7834D;border-radius:14px;padding:14px 18px;display:flex;flex-direction:row;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(167,131,77,.25)}
+.booking-box-wide .booking-submit .tile-ico{width:auto;height:auto;background:none;border:0;box-shadow:none;flex-direction:row;gap:10px;padding:0;color:#fff}
+.booking-box-wide .booking-submit .tile-ico svg{width:20px;height:20px}
+.booking-box-wide .booking-submit .tile-lbl{font-size:14px;font-weight:600;color:#fff}
 .booking-note{font-size:11px;color:#777469;line-height:1.8;margin:10px 0 0}
+.booking-box-wide .field-invalid{border-color:#9c3b2e!important;background:#fdf4f2}
+.booking-note a{color:#9c3b2e;text-decoration:underline}
 @media(max-width:720px){
   .booking-modal{padding:10px}
   .booking-box-wide{width:100%;max-height:94vh;padding:22px 18px}

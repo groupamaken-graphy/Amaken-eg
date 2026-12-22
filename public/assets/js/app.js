@@ -787,58 +787,9 @@ const sessionFooterStrip=(()=>{
   ...((sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
 
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}${s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)?`<div class="booking-modal" id="bookingModal" hidden aria-hidden="true"><form class="booking-box" id="bookingForm"><button type="button" class="close-modal" aria-label="إغلاق">×</button><p class="eyebrow">احجز جلستك</p><h2>حجز موعد تصوير</h2><p>أدخل بياناتك وسنرسل طلب الحجز مباشرة إلى المصور ${s.photographer||"إبراهيم مطر"} عبر واتساب.</p><label for="clientName">الاسم</label><input id="clientName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"><label for="eventDate">تاريخ المناسبة</label><input id="eventDate" name="date" type="date" required><label for="eventTime">الساعة</label><input id="eventTime" name="time" type="time" required><div class="tile-row"><button class="tile tile-primary" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div></form></div>`:""}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}`;
  initInlineMaps();
 
-if(!v2s&&s.id!=="porto"&&!sessionBooking(s)&&legacyBookingPhone(s)){
-const modal=document.querySelector("#bookingModal");
-const bookNow=document.querySelector("#bookNow");
-const bookingForm=document.querySelector("#bookingForm");
-const eventDateInput=document.querySelector("#eventDate");
-const clientNameInput=document.querySelector("#clientName");
-const now=new Date();
-const localToday=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-eventDateInput.min=localToday;
-function closeBooking(event){
- if(event){event.preventDefault();event.stopPropagation();}
- modal.classList.remove("open");
- modal.hidden=true;
- modal.setAttribute("aria-hidden","true");
- bookNow.focus({preventScroll:true});
-}
-bookNow.addEventListener("click",()=>{
- modal.hidden=false;
- modal.setAttribute("aria-hidden","false");
- modal.classList.add("open");
- clientNameInput.focus();
-});
-modal.querySelector(".close-modal").addEventListener("click",e=>closeBooking(e));
-// Only dismiss the modal when the gesture starts on the backdrop itself.
-// Native Android date/time pickers can retarget their closing click to the backdrop.
-let backdropPointerStarted=false;
-modal.addEventListener("pointerdown",e=>{backdropPointerStarted=e.target===modal;},true);
-modal.addEventListener("click",e=>{
- const dismiss=e.target===modal&&backdropPointerStarted;
- backdropPointerStarted=false;
- if(dismiss)closeBooking(e);
-});
-bookingForm.addEventListener("click",e=>e.stopPropagation());
-[eventDateInput,bookingForm.querySelector("#eventTime")].forEach(input=>{
- input.addEventListener("pointerdown",()=>{backdropPointerStarted=false;},true);
- input.addEventListener("click",e=>e.stopPropagation());
-});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&modal.classList.contains("open"))closeBooking(e);
-});
-bookingForm.addEventListener("submit",e=>{
- e.preventDefault();
- if(!bookingForm.reportValidity())return;
- const f=new FormData(bookingForm);
- const photographer=s.photographer||"إبراهيم مطر";const phone=legacyBookingPhone(s);const msg=["طلب حجز جلسة تصوير — Amaken","المصور: "+photographer,"الجلسة: "+s.name,"المكان: "+s.area,"اسم العميل: "+f.get("name"),"تاريخ المناسبة: "+f.get("date"),"الساعة: "+f.get("time")].join("\n");
- if(!phone)return;
- window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener");
-});
-}
 const lightbox=document.querySelector("#photoLightbox");
 const lightboxImage=lightbox.querySelector(".lightbox-image");
 const gallery=document.querySelector(".gallery");
@@ -902,6 +853,14 @@ initializePlaceViews();
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */
 const bookingState={place:null,session:null,packages:[],phone:null,preselected:null};
 const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
+/* الأرقام بتتكتب بأشكال مختلفة على الموبايل: 0106 029 4444 أو +20 106 029 4444 أو 0020… */
+function bookingPhone(value){
+  let d=bookingDigits(value);
+  if(d.startsWith("0020"))d=d.slice(4);
+  else if(d.startsWith("20")&&d.length>=12)d=d.slice(2);
+  if(d.length===10&&d.startsWith("1"))d="0"+d;
+  return d;
+}
 const bookingWeekdays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const bookingMonths=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 function bookingToday(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
@@ -944,7 +903,7 @@ function bookingModalEl(){
 <label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
 </div>
 <p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
-<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">'+TILE.calendar+'<span class="tile-lbl">إتمام الحجز</span></span></button></div>
+<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div>
 <p class="booking-note">مفيش دفع على الموقع. الطلب يوصل على واتساب، والتأكيد يجيلك من هناك.</p>
 </form>`;
   document.body.appendChild(modal);
@@ -965,9 +924,11 @@ function bookingModalEl(){
     if(dismiss)close(e);
   });
   modal.querySelector("form").addEventListener("click",e=>e.stopPropagation());
-  modal.querySelectorAll("input").forEach(input=>{
+  modal.querySelectorAll("input,select").forEach(input=>{
     input.addEventListener("pointerdown",()=>{backdropPointerStarted=false;},true);
     input.addEventListener("click",e=>e.stopPropagation());
+    input.addEventListener("input",()=>input.classList.remove("field-invalid"));
+    input.addEventListener("change",()=>input.classList.remove("field-invalid"));
   });
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&modal.classList.contains("open"))close(e);
@@ -977,7 +938,7 @@ function bookingModalEl(){
     const form=e.currentTarget;
     const f=new FormData(form);
     const name=String(f.get("name")||"").trim();
-    const phone=bookingDigits(f.get("phone"));
+    const phone=bookingPhone(f.get("phone"));
     const day=String(f.get("day")||""),month=String(f.get("month")||""),year=String(f.get("year")||"");
     const chosenDate=(day&&month&&year)?new Date(Number(year),Number(month)-1,Number(day)):null;
     const dateOk=Boolean(chosenDate)&&chosenDate.getDate()===Number(day)&&chosenDate.getMonth()===Number(month)-1&&chosenDate>=bookingToday();
@@ -986,13 +947,17 @@ function bookingModalEl(){
     const packagePrice=String(f.get("package")||"");
     const chosen=bookingState.packages.find(pk=>String(pk.price)===packagePrice);
     const error=form.querySelector("#bookingError");
-    const valid=name.length>=3&&/^01[0-9]{9}$/.test(phone)&&dateOk&&time&&(bookingState.packages.length?Boolean(chosen):true);
-    if(!valid){
-      if(error)error.hidden=false;
-      const firstBad=!name||name.length<3?form.querySelector("#bkName"):(!/^01[0-9]{9}$/.test(phone)?form.querySelector("#bkPhone"):(!dateOk?form.querySelector("#bkDay"):(!time?form.querySelector("#bkTime"):null)));
-      if(firstBad)firstBad.focus({preventScroll:true});
-      return;
-    }
+    const fail=(el,message)=>{
+      if(error){error.textContent=message;error.hidden=false;}
+      form.querySelectorAll(".field-invalid").forEach(node=>node.classList.remove("field-invalid"));
+      if(el){el.classList.add("field-invalid");el.focus({preventScroll:true});}
+      if(error)error.scrollIntoView({block:"center",behavior:"smooth"});
+    };
+    if(name.length<3)return fail(form.querySelector("#bkName"),"اكتب اسمك بالكامل.");
+    if(!/^01[0-9]{9}$/.test(phone))return fail(form.querySelector("#bkPhone"),"رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم.");
+    if(!dateOk)return fail(form.querySelector("#bkDay"),"اختار تاريخ المناسبة، من النهارده وطالع.");
+    if(!time)return fail(form.querySelector("#bkTime"),"اختار وقت المناسبة.");
+    if(bookingState.packages.length&&!chosen)return fail(form.querySelector("#bookingPackages"),"اختار الباقة الأول.");
     if(error)error.hidden=true;
     const lines=["طلب حجز موعد — Amaken"];
     if(bookingState.place)lines.push("المكان: "+bookingState.place);
@@ -1005,9 +970,12 @@ function bookingModalEl(){
     if(notes)lines.push("ملاحظات: "+notes);
     const target=bookingState.phone;
     if(!/^20[0-9]{10}$/.test(target)){error.textContent="الحجز غير متاح هنا حاليًا.";error.hidden=false;return;}
-    window.open("https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+    const waUrl="https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n"));
+    const link=document.createElement("a");
+    link.href=waUrl;link.target="_blank";link.rel="noopener";
+    document.body.appendChild(link);link.click();link.remove();
     const note=form.querySelector(".booking-note");
-    if(note)note.textContent="اتفتح واتساب برسالة فيها طلبك — ابعت الرسالة عشان الطلب يوصل. لو مفتحش، دوس إتمام طلب الحجز تاني.";
+    if(note)note.innerHTML='اتفتح واتساب برسالة فيها طلبك — ابعت الرسالة عشان الطلب يوصل. لو مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
   });
   return modal;
 }
