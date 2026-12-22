@@ -902,18 +902,12 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .profile-head .eyebrow{margin:0 0 8px}
 .profile-name{font-size:clamp(30px,6vw,50px);line-height:1.45;font-weight:600;margin:0}
 
-/* شريط أيقونات فوق الفوتر: كل الأماكن، كل الجلسات، كل المصورين، اضافة جلسة، اضافة مكان */
-.site-tiles{padding:22px 0 10px}
-.site-tiles .tile-row{justify-content:center;overflow:visible;padding-left:5%;padding-right:5%}
-.site-tiles .tile-lbl{white-space:normal}
+/* شريط أيقونات آخر الصفحة الرئيسية: كل الأماكن، كل الجلسات، كل المصورين، اضافة جلسة، اضافة مكان.
+   بيتسحب بالعرض زي باقي شرايط الموقع. */
+.home-tiles{padding:22px 0 10px}
+.home-tiles .tile-lbl{white-space:normal}
 .share-field textarea,.share-field select{width:100%;padding:13px 14px;border:1px solid #e2dbcf;border-radius:10px;background:#faf9f6;color:#292820;font:14px "Cairo",sans-serif}
 .share-field textarea{min-height:110px;resize:vertical;line-height:1.9}
 .share-field select:focus,.share-field textarea:focus{outline:2px solid #b99a67;border-color:#b99a67;background:#fff}
 .share-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a9a294 50%),linear-gradient(135deg,#a9a294 50%,transparent 50%);background-position:calc(0% + 18px) calc(50% - 2px),calc(0% + 23px) calc(50% - 2px);background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-@media(max-width:720px){
- .site-tiles .tile-row{gap:8px;justify-content:space-between}
- .site-tiles .tile{width:60px;gap:6px}
- .site-tiles .tile-ico{width:60px;height:60px;border-radius:16px}
- .site-tiles .tile-ico svg{width:22px;height:22px}
- .site-tiles .tile-lbl{font-size:9.5px;line-height:1.3}
-}
+
