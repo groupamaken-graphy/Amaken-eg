@@ -574,7 +574,7 @@ if(placeMatch){
 /* Photographer pages (v2 rollout): banner + tiles + portfolio row. Karem Ahmed keeps his own showcase below. */
 const PHOTOGRAPHER_PAGES={
  "mahmoud-adel":{name:"محمود عادل",short:"محمود",cover:"/images/sessions/loaloa-hotel/IMG_0300.webp",pos:"center 40%",bio:""},
- "ibrahim-matar":{name:"إبراهيم مطر",short:"إبراهيم",slider:true,sections:true,cover:"/images/sessions/moshir-tantawy/EMP_3383 copy.webp",pos:"center 40%",bio:"جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة."},
+ "ibrahim-matar":{name:"إبراهيم مطر",short:"إبراهيم",slider:true,sections:true,cover:"/images/sessions/moshir-tantawy/EMP_3383 copy.webp",pos:"center 40%",bio:""},
  "porto-session":{name:"فريق بورتو سيشن",short:"بورتو",cover:"/images/sessions/porto/02.webp",pos:"center 45%",bio:"فريق التصوير الخاص بمكان بورتو سيشن على كورنيش النيل في المعادي. الجلسات تُنفَّذ داخل المكان بمصور من الفريق."},
  "flamingo-team":{name:"فريق فلامنجو",short:"فلامنجو",cover:"/images/sessions/flamingo-team/36.webp",pos:"center 45%",bio:"فريق التصوير الخاص بمكان فلامنجو لوكيشن في شبرا. الجلسات تُنفَّذ داخل المكان بمصور من الفريق."},
  "karem-ahmed":{name:"Karem Ahmed",short:"Karem",cover:"/images/sessions/desert-rose/02.webp",pos:"center 45%",bio:"",showcase:true}
@@ -1045,7 +1045,7 @@ if(shareRoute==="/share"){
   // Participation requests go to the owner's WhatsApp; the number is never printed on the page.
   const shareWhatsapp="201065234640";
   document.title="شارك بجلساتك | Amaken";
-  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">أماكن · شارك بجلساتك</p><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور أو مسؤول مكان وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">أماكن · شارك بجلساتك</p><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="shareForm" novalidate>
 <div class="share-grid">
@@ -1131,6 +1131,123 @@ if(shareRoute==="/share"){
     ];
     window.open("https://wa.me/"+shareWhatsapp+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
     shareSay("وصلنا طلبك واتسجل. اتفتح واتساب برسالة فيها البيانات — ابعت الرسالة عشان الطلب يوصل. لو واتساب مفتحش، دوس ابعت الطلب تاني.","success");
+  });
+}
+
+/* ─────────── «اضافة مكان»: form for whoever runs a photo location ─────────── */
+const placeAddRoute=path.replace(/\/+$/,"");
+if(placeAddRoute==="/add-place"){
+  // Place requests go to the owner's WhatsApp; the number is never printed on the page.
+  const placeWhatsapp="201065234640";
+  document.title="اضافة مكان | Amaken";
+  document.querySelector("main").innerHTML=`<section class="share-hero"><p class="eyebrow">أماكن · اضافة مكان</p><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p></section>
+<section class="section-wrap share-section">
+<form class="share-form" id="placeForm" novalidate>
+<div class="share-grid">
+<div class="share-field"><label for="plName">اسم المكان <span>*</span></label><input id="plName" name="placeName" maxlength="120" required placeholder="مثال: فيلا ريحانة" autocomplete="organization"></div>
+<div class="share-field"><label for="plCategory">نوع المكان <span>*</span></label><select id="plCategory" name="category" required><option value="">اختار النوع</option><option>فيلا</option><option>قاعة أو استوديو</option><option>لوكيشن مفتوح</option><option>فندق أو منتجع</option><option>أخرى</option></select></div>
+<div class="share-field"><label for="plPerson">اسم مسؤول المكان <span>*</span></label><input id="plPerson" name="personName" maxlength="120" required placeholder="اسمك بالكامل" autocomplete="name"></div>
+<div class="share-field"><label for="plWhatsapp">رقم التليفون أو واتساب <span>*</span></label><input id="plWhatsapp" name="whatsapp" inputmode="tel" dir="ltr" maxlength="20" required placeholder="01xxxxxxxxx"><small>الرقم بيوصل لصاحب الموقع بس، ومش بيتنشر على الموقع.</small></div>
+<div class="share-field share-field-wide"><label for="plAddress">العنوان <span>*</span></label><input id="plAddress" name="address" maxlength="300" required placeholder="الشارع والمنطقة والمحافظة"></div>
+<div class="share-field share-field-wide"><label for="plLocation">اللوكيشن على جوجل ماب <span>*</span></label><input id="plLocation" name="location" maxlength="500" dir="ltr" required placeholder="https://maps.app.goo.gl/..."><small>الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول.</small></div>
+<div class="share-field"><label for="plFees">الرسوم <span>*</span></label><input id="plFees" name="fees" maxlength="120" required placeholder="مثال: 1500 جنيه للجلسة"><small>لو الرسوم بتختلف حسب اليوم أو عدد الساعات، اكتبها في العروض تحت.</small></div>
+<div class="share-field"><label for="plCapacity">عدد الأفراد أو السعة <span>*</span></label><input id="plCapacity" name="capacity" maxlength="120" required placeholder="مثال: 20 فرد"></div>
+<div class="share-field"><label for="plHours">أوقات العمل والمتاح</label><input id="plHours" name="hours" maxlength="200" placeholder="مثال: كل يوم من 10ص لـ 8م، أو حسب الحجز"></div>
+<div class="share-field"><label for="plPhotos">لينك صور المكان</label><input id="plPhotos" name="photos" dir="ltr" maxlength="500" placeholder="https://drive.google.com/..."><small>فولدر درايف أو لينك صور. لو مفيش، ابعتها على واتساب بعد الطلب.</small></div>
+<div class="share-field share-field-wide"><label for="plRooms">تفاصيل الغرف أو المساحات</label><textarea id="plRooms" name="rooms" maxlength="800" placeholder="مثال: 3 غرف، صالة كبيرة، حديقة، حمام للعرايس..."></textarea></div>
+<div class="share-field share-field-wide"><label for="plOffers">عروض أو باقات المكان</label><textarea id="plOffers" name="offers" maxlength="1200" placeholder="اكتب كل العروض اللي عندك: باقة ساعتين، خصم أيام الأسبوع، سعر الساعة الزيادة..."></textarea></div>
+<div class="share-field share-field-wide"><label for="plNotes">أي تفاصيل تانية</label><textarea id="plNotes" name="notes" maxlength="800" placeholder="حاجات مهمة: موقف، مدخل، كهربا، تجهيزات، مسؤول التصوير..."></textarea></div>
+</div>
+<div class="share-hp" aria-hidden="true"><label for="plWebsite">موقعك</label><input id="plWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.pin}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
+<p class="share-message" id="placeMessage" role="alert" aria-live="polite" hidden></p>
+</form>
+</section>`;
+
+  const placeForm=document.querySelector("#placeForm");
+  const placeMessage=document.querySelector("#placeMessage");
+  const placeValue=selector=>String(document.querySelector(selector)?.value||"").trim();
+  const placeDigits=value=>String(value||"").replace(/[^0-9]/g,"");
+  function placeSay(text,tone){
+    placeMessage.hidden=false;
+    placeMessage.textContent=text;
+    placeMessage.className="share-message"+(tone?" "+tone:"");
+  }
+  function placeCheck(){
+    if(placeValue("#plName").length<2)return "اكتب اسم المكان.";
+    if(!placeValue("#plCategory"))return "اختار نوع المكان.";
+    if(placeValue("#plPerson").length<2)return "اكتب اسم مسؤول المكان.";
+    if(placeValue("#plAddress").length<3)return "اكتب عنوان المكان.";
+    if(placeValue("#plLocation").length<3)return "اكتب اللوكيشن أو الصق لينك جوجل مابس.";
+    const phone=placeDigits(placeValue("#plWhatsapp"));
+    if(!/^(20)?0?1[0-9]{9}$/.test(phone))return "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx.";
+    if(!placeValue("#plFees"))return "اكتب الرسوم أو السعر التقريبي للجلسة.";
+    if(!placeValue("#plCapacity"))return "اكتب عدد الأفراد أو سعة المكان.";
+    const photos=placeValue("#plPhotos");
+    if(photos&&!/^https?:\/\//i.test(photos))return "لينك الصور لازم يبدأ بـ https://.";
+    return "";
+  }
+  placeForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const problem=placeCheck();
+    if(problem){placeSay(problem,"error");return;}
+    const button=placeForm.querySelector(".share-submit");
+    button.disabled=true;
+    placeSay("بنبعت طلبك…","pending");
+    const payload={
+      kind:"place",
+      placeName:placeValue("#plName"),
+      category:placeValue("#plCategory"),
+      personName:placeValue("#plPerson"),
+      whatsapp:placeValue("#plWhatsapp"),
+      address:placeValue("#plAddress"),
+      location:placeValue("#plLocation"),
+      fees:placeValue("#plFees"),
+      capacity:placeValue("#plCapacity"),
+      hours:placeValue("#plHours"),
+      photos:placeValue("#plPhotos"),
+      rooms:placeValue("#plRooms"),
+      offers:placeValue("#plOffers"),
+      notes:placeValue("#plNotes"),
+      website:String(document.querySelector("#plWebsite")?.value||"")
+    };
+    let data={};
+    let ok=false;
+    try{
+      const response=await fetch("/api/submissions",{
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"content-type":"application/json"},
+        body:JSON.stringify(payload)
+      });
+      try{data=await response.json();}catch{}
+      ok=response.ok;
+      if(!response.ok)placeSay(data.error||"مقدرناش نسجل الطلب. جرّب تاني.","error");
+    }catch{
+      placeSay("النت قطع والطلب مجابش. جرّب تاني.","error");
+    }finally{
+      button.disabled=false;
+    }
+    if(!ok)return;
+    const lines=[
+      "طلب إضافة مكان على أماكن",
+      "المكان: "+payload.placeName,
+      "النوع: "+payload.category,
+      "العنوان: "+payload.address,
+      "اللوكيشن: "+payload.location,
+      "المسؤول: "+payload.personName,
+      "واتساب: "+payload.whatsapp,
+      "الرسوم: "+payload.fees,
+      "السعة: "+payload.capacity,
+      payload.hours?"أوقات العمل: "+payload.hours:"",
+      payload.photos?"صور: "+payload.photos:"",
+      payload.rooms?"الغرف: "+payload.rooms:"",
+      payload.offers?"العروض: "+payload.offers:"",
+      payload.notes?"تفاصيل تانية: "+payload.notes:""
+    ].filter(Boolean);
+    window.open("https://wa.me/"+placeWhatsapp+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+    placeSay("وصلنا طلبك واتسجل. اتفتح واتساب برسالة فيها البيانات — ابعت الرسالة عشان الطلب يوصل. لو واتساب مفتحش، دوس ابعت الطلب تاني.","done");
+    placeForm.reset();
   });
 }
 

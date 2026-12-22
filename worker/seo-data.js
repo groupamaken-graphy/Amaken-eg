@@ -2216,7 +2216,6 @@ export const SEO = {
       "@type": "Person",
       "name": "إبراهيم مطر",
       "jobTitle": "مصور فوتوغرافي",
-      "description": "جلسات تصوير تختار المكان بعناية، وتحوّل تفاصيله إلى جزء من الحكاية. اكتشف الأماكن والجلسات المتاحة.",
       "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp"
      }
     },
@@ -2551,7 +2550,15 @@ export const SEO = {
    "path": "/share/",
    "type": "page",
    "title": "شارك بجلساتك | Amaken",
-   "description": "عندك مكان تصوير أو جلسة لمصور؟ شاركها مع أماكن واعرضها لآلاف الباحثين عن أماكن تصوير في مصر.",
+   "description": "لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعت بيانات المكان والصور وفريق أماكن يراجع الطلب قبل النشر.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
+   "jsonld": []
+  },
+  "/add-place/": {
+   "path": "/add-place/",
+   "type": "page",
+   "title": "اضافة مكان | Amaken",
+   "description": "عندك مكان تصوير وعايزه يظهر على أماكن؟ ابعت الاسم والعنوان والرسوم والسعة وتفاصيل الغرف والعروض، وفريق أماكن يراجع الطلب قبل النشر.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
    "jsonld": []
   }
@@ -2595,6 +2602,7 @@ export const SEO = {
   "/photographers/karem-ahmed/",
   "/photographers/mahmoud-adel/",
   "/photographers/porto-session/",
+  "/add-place/",
   "/share/"
  ]
 };

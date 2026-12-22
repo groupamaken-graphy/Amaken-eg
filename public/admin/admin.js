@@ -291,16 +291,30 @@ function renderRequests() {
     const top = document.createElement("div");
     top.className = "request-top";
     addText(top, "h3", "", item.placeName);
+    addText(top, "span", "request-kind", item.kind === "place" ? "مكان" : "جلسة");
     addText(top, "span", "request-state " + item.status, STATUS_LABELS[item.status] || item.status);
     main.append(top);
     addText(main, "p", "request-address", item.address);
 
     const facts = document.createElement("dl");
     facts.className = "request-facts";
-    factRow(facts, "المصور / المسؤول", item.personName);
+    const isPlace = item.kind === "place";
+    const details = item.details && typeof item.details === "object" ? item.details : {};
+    factRow(facts, isPlace ? "مسؤول المكان" : "المصور / المسؤول", item.personName);
     factRow(facts, "واتساب", item.whatsapp, whatsappHref(item.whatsapp), item.whatsapp);
     factRow(facts, "اللوكيشن", item.location, safeHref(item.location), /^https?:/i.test(item.location) ? "فتح اللوكيشن" : "");
-    factRow(facts, "درايف الصور", item.driveLink, safeHref(item.driveLink), "فتح فولدر الصور");
+    if (isPlace) {
+      factRow(facts, "نوع المكان", details.category || "");
+      factRow(facts, "الرسوم", details.fees || "");
+      factRow(facts, "السعة", details.capacity || "");
+      factRow(facts, "أوقات العمل", details.hours || "");
+      factRow(facts, "الغرف / المساحات", details.rooms || "");
+      factRow(facts, "عروض المكان", details.offers || "");
+      factRow(facts, "تفاصيل تانية", details.notes || "");
+      if (item.driveLink) factRow(facts, "لينك الصور", item.driveLink, safeHref(item.driveLink), "فتح الصور");
+    } else {
+      factRow(facts, "درايف الصور", item.driveLink, safeHref(item.driveLink), "فتح فولدر الصور");
+    }
     main.append(facts);
     addText(main, "small", "request-date", requestDate(item.createdAt));
 

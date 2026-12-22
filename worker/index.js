@@ -664,7 +664,7 @@ async function handlePlaceApi(request, env) {
 /* ─────────── «شارك بجلساتك» submissions ─────────── */
 
 const SUBMISSION_STATUSES = new Set(["pending", "approved", "rejected"]);
-const SUBMISSION_COLUMNS = "id, place_name, address, location, person_name, whatsapp, drive_link, status, created_at, updated_at";
+const SUBMISSION_COLUMNS = "id, kind, place_name, address, location, person_name, whatsapp, drive_link, details, status, created_at, updated_at";
 let submissionsSchemaReady = false;
 
 // The panel and the public form must keep working even if the deploy pipeline did not
@@ -686,6 +686,13 @@ async function ensureSubmissionsTable(env) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
+  // الطلبات بقت نوعين: جلسة (مصور) ومكان (مسؤول مكان). الأعمدة دي بتتضاف مرة واحدة.
+  for (const statement of [
+    "ALTER TABLE submissions ADD COLUMN kind TEXT NOT NULL DEFAULT 'session'",
+    "ALTER TABLE submissions ADD COLUMN details TEXT NOT NULL DEFAULT ''"
+  ]) {
+    try { await env.DB.prepare(statement).run(); } catch {}
+  }
   submissionsSchemaReady = true;
 }
 
@@ -695,9 +702,13 @@ function submissionRow(row) {
     placeName: row.place_name,
     address: row.address,
     location: row.location,
+    kind: row.kind === "place" ? "place" : "session",
     personName: row.person_name,
     whatsapp: row.whatsapp,
     driveLink: row.drive_link,
+    details: (() => {
+      try { const parsed = JSON.parse(row.details || "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }
+    })(),
     status: row.status,
     createdAt: row.created_at,
     updatedAt: row.updated_at
@@ -727,6 +738,7 @@ function normalizeWhatsapp(value) {
 }
 
 function validateSubmission(body) {
+  if (body?.kind === "place") return validatePlaceSubmission(body);
   const value = {
     placeName: cleanField(body?.placeName, 120),
     address: cleanField(body?.address, 300),
@@ -749,7 +761,64 @@ function validateSubmission(body) {
     return { error: "لينك الصور لازم يكون على جوجل درايف (drive.google.com)." };
   }
   value.driveLink = drive.toString();
-  return { value };
+  return { value: { ...value, kind: "session", details: "" } };
+}
+
+/* طلب إضافة مكان: لصاحب المكان أو المسؤول عنه، وفيه تفاصيل المكان والرسوم والسعة والعروض. */
+function validatePlaceSubmission(body) {
+  const value = {
+    placeName: cleanField(body?.placeName, 120),
+    category: cleanField(body?.category, 60),
+    address: cleanField(body?.address, 300),
+    location: cleanField(body?.location, 500),
+    personName: cleanField(body?.personName, 120),
+    whatsapp: normalizeWhatsapp(body?.whatsapp),
+    fees: cleanField(body?.fees, 120),
+    capacity: cleanField(body?.capacity, 120),
+    hours: cleanField(body?.hours, 200),
+    rooms: cleanField(body?.rooms, 800),
+    offers: cleanField(body?.offers, 1200),
+    notes: cleanField(body?.notes, 800),
+    photos: cleanField(body?.photos, 500)
+  };
+
+  if (value.placeName.length < 2) return { error: "اسم المكان مطلوب." };
+  if (!value.category) return { error: "اختر نوع المكان." };
+  if (value.address.length < 3) return { error: "عنوان المكان مطلوب." };
+  if (value.location.length < 3) return { error: "اللوكيشن مطلوب: الصق لينك جوجل مابس أو اكتب الوصف." };
+  if (value.personName.length < 2) return { error: "اسم مسؤول المكان مطلوب." };
+  if (!value.whatsapp) return { error: "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx." };
+  if (!value.fees) return { error: "اكتب الرسوم أو السعر التقريبي للجلسة." };
+  if (!value.capacity) return { error: "اكتب عدد الأفراد أو سعة المكان." };
+
+  if (value.photos) {
+    const photos = httpsUrl(value.photos);
+    if (!photos) return { error: "لينك الصور لازم يبدأ بـ https://." };
+    value.photos = photos.toString();
+  }
+
+  const details = JSON.stringify({
+    category: value.category,
+    fees: value.fees,
+    capacity: value.capacity,
+    hours: value.hours,
+    rooms: value.rooms,
+    offers: value.offers,
+    notes: value.notes
+  });
+
+  return {
+    value: {
+      kind: "place",
+      placeName: value.placeName,
+      address: value.address,
+      location: value.location,
+      personName: value.personName,
+      whatsapp: value.whatsapp,
+      driveLink: value.photos,
+      details
+    }
+  };
 }
 
 async function createSubmission(request, env) {
@@ -759,7 +828,7 @@ async function createSubmission(request, env) {
   let body;
   try {
     const length = Number(request.headers.get("content-length") || 0);
-    if (length > 8000) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    if (length > 24000) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
     body = await request.json();
   } catch {
     return json({ error: "بيانات الطلب غير صحيحة." }, 400);
@@ -780,19 +849,19 @@ async function createSubmission(request, env) {
 
   // One conditional INSERT keeps the per-IP limit and the write atomic.
   const result = await env.DB.prepare(`
-    INSERT INTO submissions (id, place_name, address, location, person_name, whatsapp, drive_link, ip_hash)
-    SELECT ?, ?, ?, ?, ?, ?, ?, ?
+    INSERT INTO submissions (id, kind, place_name, address, location, person_name, whatsapp, drive_link, details, ip_hash)
+    SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
     WHERE (
       SELECT COUNT(*) FROM submissions
       WHERE ip_hash = ? AND created_at > datetime('now', '-1 hour')
     ) < 5
-  `).bind(id, value.placeName, value.address, value.location, value.personName, value.whatsapp, value.driveLink, ipHash, ipHash).run();
+  `).bind(id, value.kind, value.placeName, value.address, value.location, value.personName, value.whatsapp, value.driveLink, value.details, ipHash, ipHash).run();
 
   if ((result.meta?.changes || 0) !== 1) {
     return json({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
   }
 
-  return json({ ok: true, stored: true, submission: { id, status: "pending" } }, 201);
+  return json({ ok: true, stored: true, submission: { id, kind: value.kind, status: "pending" } }, 201);
 }
 
 async function handleSubmissionsApi(request, env) {
