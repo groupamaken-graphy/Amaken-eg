@@ -447,6 +447,12 @@ footer a{min-height:44px}
 .book-bar-villa:hover{background:#172d27}
 @media(max-width:820px){.book-bar{padding:16px 14px;font-size:15px;gap:9px}.book-bar svg{width:20px;height:20px}.book-bar-wrap{margin-top:22px}.package-lead,.fees-intro{font-size:13.5px;line-height:2}}
 .fees-card{border:1px solid var(--line);background:var(--panel);padding:22px 26px;max-width:880px;margin:0 auto}
+/* شريط «أحسن صور الجلسة» تحت الهيرو: الصور بعرضها الطبيعي، من غير قص، وبتتسحب بالعرض. */
+.session-photo-strip{padding:10px 0 14px}
+.photo-strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;padding:2px 5% 8px}
+.photo-strip::-webkit-scrollbar{display:none}
+.photo-strip img{height:clamp(190px,29vw,330px);width:auto;flex:0 0 auto;border-radius:16px;scroll-snap-align:start;box-shadow:0 2px 12px rgba(41,40,32,.12);background:#efe9dd}
+@media(max-width:720px){.session-photo-strip{padding:6px 0 10px}.photo-strip{gap:8px;padding:2px 12px 6px}.photo-strip img{height:205px;border-radius:12px}}
 .fees-rows{display:flex;flex-direction:column}
 .fee-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .fee-row:last-child{border-bottom:0;padding-bottom:6px}
