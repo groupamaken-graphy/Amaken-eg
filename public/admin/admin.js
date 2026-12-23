@@ -14,6 +14,9 @@ const bookingsList = document.querySelector("#bookingsList");
 const bookingsMessage = document.querySelector("#bookingsMessage");
 const bookingsBadge = document.querySelector("#bookingsBadge");
 let bookings = [];
+const hoursList = document.querySelector("#hoursList");
+const hoursMessage = document.querySelector("#hoursMessage");
+let hours = [];
 let places = [];
 let submissions = [];
 let requestBusy = false;
@@ -174,7 +177,7 @@ loginForm.addEventListener("submit", async event => {
     loginForm.reset();
     loginMessage.textContent = "";
     showDashboard();
-    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions(), loadStats(), loadBookings()]);
+    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions(), loadStats(), loadBookings(), loadHours()]);
   } catch (error) {
     loginMessage.textContent = error.message;
   } finally {
@@ -947,5 +950,134 @@ async function setBookingStatus(id, status) {
   } catch (error) {
     bookingsMessage.className = "message";
     bookingsMessage.textContent = error.message;
+  }
+}
+
+
+/* ─────────── مواعيد الحجز لكل مكان ─────────── */
+const WEEKDAY_LABELS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+function clockOptions(selected) {
+  let html = "";
+  for (let minutes = 6 * 60; minutes <= 23 * 60 + 30; minutes += 30) {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    const value = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+    html += '<option value="' + minutes + '"' + (Number(selected) === minutes ? " selected" : "") + ">" + value + "</option>";
+  }
+  return html;
+}
+
+function renderHours() {
+  hoursList.replaceChildren();
+  if (!hours.length) {
+    addText(hoursList, "p", "muted", "لا توجد أماكن لها مواعيد بعد.");
+    return;
+  }
+  for (const item of hours) {
+    const days = String(item.days || "").split(",").map(v => v.trim()).filter(Boolean);
+    const card = document.createElement("article");
+    card.className = "request-row request-" + (item.enabled ? "approved" : "pending");
+    const main = document.createElement("div");
+    main.className = "request-main";
+    const top = document.createElement("div");
+    top.className = "request-top";
+    addText(top, "h3", "", item.place || item.session_id);
+    addText(top, "span", "request-kind", item.session_id);
+    addText(top, "span", "request-state " + (item.enabled ? "approved" : "pending"), item.enabled ? "شغال" : "مقفول");
+    main.append(top);
+
+    const daysRow = document.createElement("div");
+    daysRow.className = "hours-days";
+    WEEKDAY_LABELS.forEach((label, index) => {
+      const wrap = document.createElement("label");
+      wrap.className = "hours-day";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = days.includes(String(index));
+      box.dataset.day = String(index);
+      wrap.append(box, document.createTextNode(label));
+      daysRow.append(wrap);
+    });
+    main.append(daysRow);
+
+    const times = document.createElement("div");
+    times.className = "hours-times";
+    const openSelect = document.createElement("select");
+    openSelect.innerHTML = clockOptions(item.open_min);
+    const closeSelect = document.createElement("select");
+    closeSelect.innerHTML = clockOptions(item.close_min);
+    const duration = document.createElement("input");
+    duration.type = "number";
+    duration.min = "30";
+    duration.step = "15";
+    duration.value = String(item.duration_min);
+    duration.className = "hours-duration";
+    const note = document.createElement("input");
+    note.type = "text";
+    note.value = item.note || "";
+    note.placeholder = "ملاحظات (فرق الشتا والصيف)";
+    note.className = "hours-note";
+    const enabled = document.createElement("input");
+    enabled.type = "checkbox";
+    enabled.checked = Boolean(item.enabled);
+    const enabledWrap = document.createElement("label");
+    enabledWrap.className = "hours-enabled";
+    enabledWrap.append(enabled, document.createTextNode("مفعّل"));
+
+    const openWrap = document.createElement("label");
+    openWrap.append(document.createTextNode("من "), openSelect);
+    const closeWrap = document.createElement("label");
+    closeWrap.append(document.createTextNode("لـ "), closeSelect);
+    const durWrap = document.createElement("label");
+    durWrap.append(document.createTextNode("مدة الجلسة (دقيقة) "), duration);
+    times.append(openWrap, closeWrap, durWrap, enabledWrap, note);
+    main.append(times);
+
+    const actions = document.createElement("div");
+    actions.className = "place-row-actions";
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "small-button";
+    save.textContent = "حفظ المواعيد";
+    save.addEventListener("click", () => saveHours(item.session_id, {
+      days: [...daysRow.querySelectorAll("input")].filter(box => box.checked).map(box => box.dataset.day),
+      openMin: Number(openSelect.value),
+      closeMin: Number(closeSelect.value),
+      durationMin: Number(duration.value),
+      enabled: enabled.checked,
+      note: note.value
+    }));
+    actions.append(save);
+    card.append(main, actions);
+    hoursList.append(card);
+  }
+}
+
+async function loadHours() {
+  hoursMessage.textContent = "جارٍ تحميل المواعيد…";
+  try {
+    const data = await api("/api/admin/hours");
+    hours = Array.isArray(data.hours) ? data.hours : [];
+    renderHours();
+    hoursMessage.className = "message ok";
+    hoursMessage.textContent = "تم تحميل مواعيد " + hours.length + " مكانًا.";
+  } catch (error) {
+    hoursMessage.className = "message";
+    hoursMessage.textContent = error.message;
+  }
+}
+
+async function saveHours(sessionId, payload) {
+  hoursMessage.className = "message";
+  hoursMessage.textContent = "جارٍ الحفظ…";
+  try {
+    await api("/api/admin/hours/" + sessionId, { method: "PUT", body: JSON.stringify(payload) });
+    await loadHours();
+    hoursMessage.className = "message ok";
+    hoursMessage.textContent = "المواعيد اتحفظت. الشبكة بتتغير على الموقع على طول.";
+  } catch (error) {
+    hoursMessage.className = "message";
+    hoursMessage.textContent = error.message;
   }
 }

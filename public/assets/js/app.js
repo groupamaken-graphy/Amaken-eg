@@ -973,6 +973,7 @@ async function bookingLoadSlots(modal){
     const data=await response.json().catch(()=>null);
     if(data&&data.blocking===false){bookingState.slotsMode=false;bookingSetSlotsMode(modal,false);return;}
     if(!response.ok||!data){box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد. جرّب تاني.</p>';return;}
+    if(data.message&&(!data.slots||!data.slots.length)){box.innerHTML='<p class="booking-slots-hint">'+escapePlaceHtml(data.message)+'</p>';return;}
     bookingApplySlots(modal,data.slots);
   }catch{
     box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد المتاحة. جرّب تاني.</p>';

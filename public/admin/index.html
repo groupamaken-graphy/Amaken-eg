@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=7">
-<script defer src="/admin/admin.js?v=7"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=10">
+<script defer src="/admin/admin.js?v=10"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -58,6 +58,15 @@
       <p class="muted">الطلبات الجاية من صفحة «شارك بجلساتك». الموافقة بتسجّل القرار بس؛ الصفحة بتتبني بعد كده.</p>
       <p class="message" id="requestsMessage" role="status" aria-live="polite"></p>
       <div class="requests-list" id="requestsList"><p class="muted">جارٍ تحميل الطلبات…</p></div>
+    <section class="panel requests-panel" aria-labelledby="hoursTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">HOURS</p><h2 id="hoursTitle">مواعيد الحجز</h2></div>
+      </div>
+      <p class="muted">مواعيد كل مكان. المكان اللي مواعيده مش متظبطة هنا مابيعرضش شبكة مواعيد، والعميل بيكمل على واتساب زي الأول. لو فيه فرق بين الشتا والصيف اكتبه في الملاحظات.</p>
+      <p class="message" id="hoursMessage" role="status" aria-live="polite"></p>
+      <div class="requests-list" id="hoursList"><p class="muted">جارٍ تحميل المواعيد…</p></div>
+    </section>
+
     <section class="panel requests-panel" aria-labelledby="bookingsTitle">
       <div class="section-head">
         <div><p class="eyebrow">BOOKINGS</p><h2 id="bookingsTitle">الحجوزات</h2></div>

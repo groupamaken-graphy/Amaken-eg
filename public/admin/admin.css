@@ -150,3 +150,14 @@
   #bookingsList .place-row-actions button{flex:1 1 0;padding:11px 10px}
   #bookingsList .request-facts{grid-template-columns:1fr}
 }
+
+/* مواعيد الحجز: أيام وأوقات */
+.hours-days{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.hours-day{display:inline-flex;align-items:center;gap:5px;background:#faf9f6;border:1px solid #efe9de;border-radius:8px;padding:6px 9px;font-size:12px;margin:0}
+.hours-day input{width:auto;margin:0;padding:0}
+.hours-times{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hours-times label{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;color:var(--muted)}
+.hours-times select,.hours-times input[type=number]{width:auto;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:12px Arial,"Cairo",sans-serif;direction:ltr}
+.hours-duration{width:72px!important}
+.hours-note{flex:1 1 180px;min-width:150px;padding:7px 9px!important;border:1px solid var(--line);border-radius:8px;font:12px Arial,"Cairo",sans-serif}
+.hours-enabled{color:var(--ink)!important}
