@@ -1897,7 +1897,7 @@ export const SEO = {
    "path": "/places/rehana-place/",
    "type": "place",
    "title": "فيلا ريحانة | أماكن التصوير — Amaken",
-   "description": "فيلا تقع بمنطقة الحرانية على طريق سقارة بمحافظة الجيزة. جلسة واحدة داخل المكان.",
+   "description": "جلسة واحدة داخل المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
@@ -1911,7 +1911,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فيلا ريحانة",
-     "description": "فيلا تقع بمنطقة الحرانية على طريق سقارة بمحافظة الجيزة. جلسة واحدة داخل المكان.",
+     "description": "جلسة واحدة داخل المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/rehana-place/",
      "inLanguage": "ar",
      "image": [
