@@ -439,7 +439,12 @@ footer a{min-height:44px}
 .package-lead{margin:0 0 26px;font-size:14.5px;line-height:2.1;color:#332f28;max-width:820px}
 .fees-intro{margin:0 auto 20px;max-width:880px;font-size:14.5px;line-height:2.1;color:#332f28}
 .book-bar-wrap{max-width:880px;margin:28px auto 0}
-.book-bar-hero{padding:0 16px;margin:24px auto 6px}
+.book-bar-hero{max-width:min(1180px,88%);padding:0;margin:24px auto 6px}
+.session-hero-line{max-width:min(1180px,88%);margin:14px auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+.gallery .photo-placeholder{display:none}
+.gallery-group{margin-top:6px}
+.gallery-label{margin:18px 0 0;padding:0 6vw;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.package-foot{margin:14px 0 0;color:var(--muted);font-size:12.5px}
 .book-bar{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:19px 22px;border:0;border-radius:3px;cursor:pointer;font:600 16.5px "Cairo",sans-serif;text-align:center;line-height:1.5;letter-spacing:0}
 .book-bar svg{width:22px;height:22px;flex:0 0 auto}
 .book-bar-session{background:#A7834D;color:#fff;box-shadow:0 6px 18px rgba(167,131,77,.22)}
