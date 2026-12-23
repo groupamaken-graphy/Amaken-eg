@@ -2,7 +2,7 @@ const sessions=[
 {id:"mosheer",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",imageFolder:"moshir-tantawy",photoFiles:["EMP_3383 copy.webp","EMP_3387 copy.webp","EMP_3388 copy.webp","EMP_3389 copy.webp","EMP_3393 copy.webp","EMP_3395 copy.webp","EMP_3418 copy.webp","EMP_3424 copy.webp","EMP_3425 copy.webp","EMP_3426 copy.webp","EMP_3428 copy.webp","EMP_3430 copy.webp","EMP_3444 copy.webp","EMP_3445-Enhanced-NR copy.webp","EMP_3451-Enhanced-NR copy.webp","EMP_3452-Enhanced-NR copy.webp","EMP_3453 copy.webp","EMP_3456 copy.webp","EMP_3457 copy.webp","EMP_3458 copy.webp","EMP_3459 copy.webp","EMP_3470-Enhanced-NR copy 2.jpg","EMP_3473-Enhanced-NR copy 2.jpg","EMP_3477 copy 2.jpg","EMP_3478 copy 2.jpg","EMP_3479 copy 2.jpg","EMP_3481 copy 2.jpg","EMP_3485 copy 2.jpg","EMP_3495 copy 2.jpg","EMP_3496 copy 2.jpg","EMP_3497-Enhanced-NR copy 2.jpg","EMP_3500-Enhanced-NR copy 2.jpg"]},
 {id:"mosheer-2",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير — الغروب",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",booking:{phone:"201069216204"},imageFolder:"moshir-tantawy-2",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp"]},{id:"mosheer-3",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير — النهار",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",booking:{phone:"201069216204"},imageFolder:"moshir-tantawy-3",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp"]},{id:"mosheer-4",placeId:"mosheer-place",coordinates:[30.0175171,31.3825366],name:"مسجد المشير — الليل",area:"محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة 4440510.",map:"https://www.google.com/maps/search/?api=1&query=30.0175171%2C31.3825366",category:"قاعات ومعمار",kind:"ARCHITECTURE & ELEGANCE",photographer:"إبراهيم مطر",booking:{phone:"201069216204"},imageFolder:"moshir-tantawy-4",photoFiles:["01.webp","02.webp","03.webp","04.webp","05.webp","06.webp","07.webp","08.webp","09.webp","10.webp","11.webp","12.webp","13.webp","14.webp","15.webp","16.webp","17.webp","18.webp","19.webp","20.webp","21.webp","22.webp","23.webp","24.webp","25.webp","26.webp","27.webp","28.webp","29.webp","30.webp","31.webp","32.webp","33.webp","34.webp","35.webp","36.webp","37.webp","38.webp","39.webp","40.webp","41.webp","42.webp","43.webp","44.webp","45.webp","46.webp","47.webp","48.webp","49.webp","50.webp","51.webp","52.webp"]},
 {id:"flamingo",placeId:"flamingo-location",coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697.",areaShort:"شارع سعد سليم — شبرا",map:"https://www.google.com/maps/search/?api=1&query=30.1022778%2C31.2466544",category:"فيلات وحدائق",kind:"PHOTOGRAPHY LOCATION",photographer:"إبراهيم مطر",phone:"201069216204",imageFolder:"flamingo",offer:{name:"جلسة تصوير مع إبراهيم مطر",price:"3500",priceNote:"السعر الإجمالي للجلسة",deposit:"الحجز بعربون %PCT% فودافون كاش فقط · العربون لا يُسترد",percent:"50%",includes:["رسوم دخول العروسين","مدة الجلسة ساعة ونص","عدد صور مفتوح شامل الإيديت","التسليم على رابط جوجل درايف"]}},
-{id:"rehana",placeId:"rehana-place",coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة.",map:"https://www.google.com/maps/search/?api=1&query=29.9598171%2C31.1775049",category:"فيلات وحدائق",kind:"VILLA SESSION"},
+{id:"rehana",placeId:"rehana-place",coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة.",map:"https://www.google.com/maps/search/?api=1&query=29.9598171%2C31.1775049",category:"فيلات وحدائق",kind:"VILLA SESSION",packages:[{name:"باقة الساعة",price:"7500",note:"ساعة تصوير واحدة داخل الفيلا",features:["التصوير مع المصور إبراهيم مطر","صور معدّلة تُسلَّم على رابط جوجل درايف"],highlight:false},{name:"باقة الساعتين",price:"9500",note:"ساعتين تصوير داخل الفيلا",features:["التصوير مع المصور إبراهيم مطر","وقت أطول لتغيير الفستان وأكثر من مكان جوه الفيلا","صور معدّلة تُسلَّم على رابط جوجل درايف"],highlight:true}],packagesLead:"الأسعار دي لحجز جلسة تصوير في فيلا ريحانة مع المصور إبراهيم مطر. السعر شامل دخول العروسين وفردين معاهم، وأي فرد إضافي 200 جنيه.",packagesNote:"الحجز بيكتمل بدفع المبلغ كامل كاش عن طريق المصور إبراهيم مطر."},
 {id:"laura",placeId:"laura-place",coordinates:[30.0817658,31.3806253],name:"قاعة لورا",area:"ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة.",map:"https://www.google.com/maps/search/?api=1&query=30.0817658%2C31.3806253",category:"قاعات ومعمار",kind:"EVENT VENUE"},
 {id:"panorama",placeId:"panorama-place",coordinates:[30.0527055,31.3010154],name:"قاعة بانوراما نادي السكة الحديد",area:"داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة 4433013.",map:"https://www.google.com/maps/search/?api=1&query=30.0527055%2C31.3010154",category:"قاعات ومعمار",kind:"PANORAMIC VENUE"},
 {id:"plaza",placeId:"plaza-place",coordinates:[30.0520596,31.3270784],name:"بلازا لوكيشن",area:"داخل حديقة، الحي السابع، ثان مدينة نصر، محافظة القاهرة 11125.",map:"https://www.google.com/maps/search/?api=1&query=30.0520596%2C31.3270784",category:"أماكن مفتوحة",kind:"URBAN LOCATION"},
@@ -89,6 +89,16 @@ const actionTile=opts=>{
  const attrs=opts.attrs||"";
  return opts.href?'<a class="'+cls+'" href="'+opts.href+'"'+attrs+'>'+inner+'</a>':'<button type="button" class="'+cls+'"'+attrs+'>'+inner+'</button>';
 };
+const packagesSection=(entity,opts)=>{
+ opts=opts||{};
+ if(!entity||!entity.packages||!entity.packages.length)return "";
+ const bookAttr=opts.bookAttr||(' data-book-place="'+escapePlaceHtml(entity.id)+'"');
+ const payNote=opts.payNote||"";
+ const lead=opts.lead?'<p class="package-lead">'+escapePlaceHtml(opts.lead)+'</p>':"";
+ const bar=opts.bar?'<div class="book-bar-wrap"><button type="button" class="book-bar book-bar-session"'+bookAttr+'>'+TILE.calendar+'<span>'+escapePlaceHtml(opts.bookLabel||"احجز")+'</span></button></div>':'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:opts.bookLabel||"احجز موعد",primary:true,attrs:bookAttr})+'</div></div>';
+ return '<section class="section-wrap place-packages'+(opts.inline?" place-packages-inline":"")+'"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div>'+lead+'<div class="package-grid">'+entity.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+(payNote?'<p class="package-pay-note">'+escapePlaceHtml(payNote)+'</p>':'')+bar+'</section>';
+};
+
 const actionStrip=(items,extra)=>items&&items.length?'<section class="action-strip'+(extra?" "+extra:"")+'" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
  const inner='<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>';
  if(it.nativeShare)return '<button type="button" class="tile" data-native-share="'+escapePlaceHtml(it.nativeShare.url)+'" data-share-title="'+escapePlaceHtml(it.nativeShare.title)+'">'+inner+'</button>';
@@ -251,7 +261,7 @@ const placeDirectory=[
 {id:"flamingo-location",published:true,coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",areaShort:"شارع سعد سليم — شبرا",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697",folder:"flamingo",session:"flamingo",description:"موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات."},
 {id:"villa-wazir-place",published:true,coordinates:[30.1314817,31.1769569],name:"فيلا الوزير",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة 3677603",folder:"villa-wazir",session:"wazir",description:"فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم."},
 {id:"panorama-place",published:false,coordinates:[30.0527055,31.3010154],name:"قاعة بانوراما",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة 4433013",folder:"panorama",session:"panorama",description:"قاعة داخل نادي السكة الحديد بمدينة نصر."},
-{id:"rehana-place",published:true,coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",folder:"rehana",session:"rehana",description:"فيلا تقع بمنطقة الحرانية على طريق سقارة بمحافظة الجيزة."},
+{id:"rehana-place",published:true,coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",folder:"rehana",session:"rehana",description:"فيلا تقع بمنطقة الحرانية على طريق سقارة بمحافظة الجيزة.",fees:{title:"رسوم دخول الفيلا",note:"الحجز مباشرة مع المكان",rows:[{label:"ساعة واحدة",price:"3000"},{label:"ساعتين",price:"4500"}],includes:["العروسين","المصور والمساعد","فردين مع العروسين"],intro:"الأسعار دي لحجز الفيلا لوحدها، لو هتيجي بمصورك الخاص. باقات التصوير مع المصور إبراهيم مطر موجودة في صفحة الجلسة.",extra:"الفرد الإضافي: 200 جنيه",book:{phone:"201146351570",label:"احجز الفيلا بس — هات مصورك",message:"استفسار عن حجز فيلا ريحانة"}}},
 {id:"madinaty-place",published:true,coordinates:[30.1018607,31.6113755],name:"مدينتي",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",folder:"madinaty",session:"madinaty",description:"موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة."},
 {id:"maadi-island-place",published:true,coordinates:[29.9657957,31.2393105],name:"جزيرة المعادي",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي",folder:"maadi-island",session:"maadi-island",description:"وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة."},
 {id:"qasr-place",published:true,coordinates:[30.0583698,31.1656417],name:"لوكيشن القصر",kind:"CLASSIC LOCATION",category:"قاعات ومعمار",area:"محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة 3732402",folder:"qasr",session:"qasr",description:"موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة."},
@@ -618,7 +628,17 @@ if(placeMatch){
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
   const bookMarkup=bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div></section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'';
-  const packagesMarkup=(p.packages&&p.packages.length)?'<section class="section-wrap place-packages"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div><div class="package-grid">'+p.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+((p.packages&&p.packages.length)?'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-place="'+escapePlaceHtml(p.id)+'"'})+'</div></div>':'')+'</section>':'';
+  const packagesMarkup=packagesSection(p,{payNote:p.packagesNote});
+  const feesMarkup=(()=>{
+   const f=p.fees;
+   if(!f)return "";
+   const rows=(f.rows||[]).map(r=>'<div class="fee-row"><span class="fee-label">'+escapePlaceHtml(r.label)+'</span><span class="fee-price"><b>'+escapePlaceHtml(r.price)+'</b><span>جنيه</span></span></div>').join("");
+   const inc=(f.includes||[]).map(x=>'<li>'+escapePlaceHtml(x)+'</li>').join("");
+   const book=f.book||{};
+   const wa=book.phone?'https://wa.me/'+escapePlaceHtml(book.phone)+'?text='+escapePlaceHtml(encodeURIComponent(book.message||"استفسار عن حجز المكان")):"";
+   const btn=wa?'<div class="book-bar-wrap"><a class="book-bar book-bar-villa" href="'+wa+'" target="_blank" rel="noopener">'+TILE.calendar+'<span>'+escapePlaceHtml(book.label||"احجز المكان")+'</span></a></div>':"";
+   return '<section class="section-wrap place-fees"><div class="section-heading"><div><h2>'+escapePlaceHtml(f.title||"رسوم الدخول")+'</h2></div><span class="muted-note">'+escapePlaceHtml(f.note||"الحجز مباشرة مع المكان")+'</span></div>'+(f.intro?'<p class="fees-intro">'+escapePlaceHtml(f.intro)+'</p>':'')+'<div class="fees-card"><div class="fees-rows">'+rows+'</div>'+(inc?'<ul class="package-features">'+inc+'</ul>':'')+(f.extra?'<p class="fees-extra">'+escapePlaceHtml(f.extra)+'</p>':'')+'</div>'+btn+'</section>';
+  })();
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
@@ -637,7 +657,7 @@ if(placeMatch){
    {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
   ],"strip-footer");
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+karemPlaceShowcase+(v2Cover?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack+placeFooterStrip;
+  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack+placeFooterStrip;
   initInlineMaps();
  }else{
   document.title="المكان غير متاح | Amaken";
@@ -821,7 +841,7 @@ const sessionFooterStrip=(()=>{
   ...((sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
 
  ]):"";
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,inline:true,bar:true})}<section class="gallery" aria-label="معرض صور الجلسة">${availablePhotos.map((file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`).join("")}</section><div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div><p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}`;
  initInlineMaps();
 
 const lightbox=document.querySelector("#photoLightbox");
@@ -885,7 +905,7 @@ loadSiteNav();
 initializePlaceViews();
 
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */
-const bookingState={place:null,session:null,sessionId:null,packages:[],phone:null,preselected:null,offer:null,slot:null,slotsMode:false};
+const bookingState={place:null,session:null,sessionId:null,packages:[],phone:null,preselected:null,offer:null,payNote:null,slot:null,slotsMode:false};
 const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
 /* الأرقام بتتكتب بأشكال مختلفة على الموبايل: 0106 029 4444 أو +20 106 029 4444 أو 0020… */
 function bookingPhone(value){
@@ -1135,7 +1155,7 @@ function bookingModalEl(){
       lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون");
       const waUrl="https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n"));
       if(popup){popup.location.href=waUrl;}else{openWa(waUrl);}
-      if(note)note.innerHTML='الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي). ابعت الرسالة على واتساب واتفق على العربون، والتأكيد بييجي من المصور — ولو واتساب مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
+      if(note)note.innerHTML=(bookingState.payNote?escapePlaceHtml(bookingState.payNote):'الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي). ابعت الرسالة على واتساب واتفق على العربون، والتأكيد بييجي من المصور')+' — ولو واتساب مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
       bookingMarkMine(form,data.booking.time);
       bookingState.slot=null;
       const input=form.querySelector("#bkTime");
@@ -1177,6 +1197,7 @@ function openBooking(config){
   bookingState.packages=packages;
   bookingState.phone=bookingDigits(config&&config.phone);
   bookingState.offer=(config&&config.offer)||null;
+  bookingState.payNote=(config&&config.payNote)||null;
   /* عدد الأفراد الإضافيين مالوش لازمة غير في الأماكن اللي بتزوّد سعر للفرد (بورتو) */
   const extraField=modal.querySelector("#bkExtra");
   if(extraField){
@@ -1191,7 +1212,7 @@ function openBooking(config){
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
-  if(note)note.textContent="مفيش دفع على الموقع. الطلب يوصل على واتساب، والتأكيد يجيلك من هناك.";
+  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الطلب يوصل على واتساب، والتأكيد يجيلك من هناك.";
   const intro=modal.querySelector(".booking-intro");
   if(intro){
     const offer=bookingState.offer;
@@ -1226,7 +1247,7 @@ function bookingConfigForSession(id){
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone);
   if(!phone)return null;
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,perPersonExtra:session.id==="porto"};
+  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,payNote:(session.packagesNote)||(place&&place.payNote)||null,perPersonExtra:session.id==="porto"};
 }
 document.addEventListener("click",e=>{
   const sticky=e.target.closest("[data-sticky-book]");
