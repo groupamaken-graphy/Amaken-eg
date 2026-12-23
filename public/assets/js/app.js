@@ -261,7 +261,7 @@ const placeDirectory=[
 {id:"flamingo-location",published:true,coordinates:[30.1022778,31.2466544],name:"فلامنجو لوكيشن",kind:"PHOTOGRAPHY LOCATION",category:"فيلات وحدائق",areaShort:"شارع سعد سليم — شبرا",area:"شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة 11697",folder:"flamingo",session:"flamingo",description:"موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات."},
 {id:"villa-wazir-place",published:true,coordinates:[30.1314817,31.1769569],name:"فيلا الوزير",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة 3677603",folder:"villa-wazir",session:"wazir",description:"فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم."},
 {id:"panorama-place",published:false,coordinates:[30.0527055,31.3010154],name:"قاعة بانوراما",kind:"EVENT VENUE",category:"قاعات ومعمار",area:"داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة 4433013",folder:"panorama",session:"panorama",description:"قاعة داخل نادي السكة الحديد بمدينة نصر."},
-{id:"rehana-place",published:true,coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",folder:"rehana",session:"rehana",fees:{title:"رسوم دخول الفيلا",rows:[{label:"ساعة واحدة",price:"3000"},{label:"ساعتين",price:"4500"}],includes:["العروسين","المصور والمساعد","فردين مع العروسين"],extra:"الفرد الإضافي: 200 جنيه"}},
+{id:"rehana-place",published:true,coordinates:[29.9598171,31.1775049],name:"فيلا ريحانة",kind:"VILLA SESSION",category:"فيلات وحدائق",area:"Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",folder:"rehana",session:"rehana",hideDescription:true,fees:{title:"رسوم دخول الفيلا",rows:[{label:"ساعة واحدة",price:"3000"},{label:"ساعتين",price:"4500"}],includes:["العروسين","المصور والمساعد","فردين مع العروسين"],extra:"الفرد الإضافي: 200 جنيه"}},
 {id:"madinaty-place",published:true,coordinates:[30.1018607,31.6113755],name:"مدينتي",kind:"OPEN AIR LOCATION",category:"أماكن مفتوحة",area:"مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",folder:"madinaty",session:"madinaty",description:"موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة."},
 {id:"maadi-island-place",published:true,coordinates:[29.9657957,31.2393105],name:"جزيرة المعادي",kind:"RIVERSIDE LOCATION",category:"أماكن مفتوحة",area:"كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي",folder:"maadi-island",session:"maadi-island",description:"وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة."},
 {id:"qasr-place",published:true,coordinates:[30.0583698,31.1656417],name:"لوكيشن القصر",kind:"CLASSIC LOCATION",category:"قاعات ومعمار",area:"محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة 3732402",folder:"qasr",session:"qasr",description:"موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة."},
@@ -601,7 +601,7 @@ if(placeMatch){
   const rawPlaceName=publicCopy(placeDisplayName(p.name)),rawPlaceArea=publicAddress(p.area);
   const safePlaceName=escapePlaceHtml(rawPlaceName);
   const safePlaceArea=escapePlaceHtml(rawPlaceArea);
-  const safePlaceDescription=p.description?escapePlaceHtml(publicCopy(p.description)):"";
+  const safePlaceDescription=(p.description&&!p.hideDescription)?escapePlaceHtml(publicCopy(p.description)):"";
   document.title=placeDisplayName(p.name)+" | أماكن التصوير — Amaken";
   const linkedSessions=sessions.filter(s=>s.placeId===p.id&&(placePhotoCount[imageFolder(s)]||0)>0);
   const v2Cover=(V2[p.id]&&V2[p.id].cover)||"";
