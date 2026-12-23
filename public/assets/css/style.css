@@ -52,6 +52,10 @@ body{background:#f7f5f0;color:#292820}
 .places-section{color:#292820}.muted-note{color:#777469}.place-tags span{border-color:#ded6c9;color:#615b50;background:#fff}
 .photographer-promo{background:linear-gradient(110deg,#eee5d7,#f8f6f1 72%)}.promo-inner h2{color:#292820}.promo-inner>p:not(.eyebrow){color:#777469}
 footer{border-color:#e7e1d6;color:#777469;background:#fff}footer .brand{color:#292820}
+footer .footer-links{display:flex;align-items:center;gap:10px;font-size:12px;color:#777469}
+footer .footer-links a{color:#8a6a3c;border-bottom:1px solid transparent}
+footer .footer-links a:hover{border-bottom-color:#b99a67}
+footer .footer-links span{opacity:.45}
 .profile-hero{background:linear-gradient(120deg,#eee4d4,#f8f6f1 75%);color:#292820}.profile-hero p{color:#777469}
 .detail-hero{color:#292820;background:linear-gradient(120deg,#f1e9dc,#faf8f4)}.detail-hero p{color:#777469}
 .gallery figure{background:linear-gradient(145deg,#eee4d2,#d9cbb6)}
@@ -767,11 +771,12 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 /* شريط صفحة الجلسة فوق الفوتر: اسم المكان واسم المصور بدل «المكان» و«المصور».
    الأسماء أطول من الكلمات الثابتة، فبتنزل سطر تاني بدل ما تتقطع. */
 .action-strip.strip-footer{padding:18px 0 10px;border-top:1px solid #ece7db;margin-top:6px}
-.action-strip.strip-footer .tile-row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
+.action-strip.strip-footer .tile-row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;justify-content:center;gap:16px;max-width:760px;margin:0 auto}
 .action-strip.strip-footer .tile-row::-webkit-scrollbar{display:none}
 .action-strip.strip-footer .tile{width:84px;scroll-snap-align:start}
 .action-strip.strip-footer .tile-lbl{white-space:normal;max-width:84px;line-height:1.3}
-@media(max-width:720px){.action-strip.strip-footer .tile{width:76px}.action-strip.strip-footer .tile-lbl{max-width:76px}}
+/* الموبايل: خمس أيقونات بتدخل شاشة واحدة من غير قص، مهما كان عرض الشاشة. */
+@media(max-width:720px){.action-strip.strip-footer .tile-row{gap:6px;max-width:100%;padding-left:12px;padding-right:12px}.action-strip.strip-footer .tile{width:calc((100% - 24px)/5)}.action-strip.strip-footer .tile-ico{width:100%;height:auto;aspect-ratio:1;border-radius:16px}.action-strip.strip-footer .tile-lbl{max-width:100%;font-size:10px}}
 
 .cover-v2 .eyebrow{color:#f0d7ae;margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 .cover-v2 .cv-place{display:flex;align-items:flex-start;gap:clamp(8px,1.2vw,14px);margin:0}
@@ -978,8 +983,8 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .profile-head .eyebrow{margin:0 0 8px}
 .profile-name{font-size:clamp(30px,6vw,50px);line-height:1.45;font-weight:600;margin:0}
 
-/* شريط أيقونات آخر الصفحة الرئيسية: كل الأماكن، كل الجلسات، كل المصورين، اضافة جلسة، اضافة مكان.
-   بيتسحب بالعرض زي باقي شرايط الموقع. */
+/* شريط أيقونات آخر الصفحة الرئيسية: الجلسات، المصورين، شارك.
+   نفس ترتيب شريط آخر الصفحة في باقي الصفحات. */
 .home-tiles{padding:22px 0 10px}
 .home-tiles .tile-row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
 .home-tiles .tile-row::-webkit-scrollbar{display:none}

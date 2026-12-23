@@ -649,11 +649,9 @@ if(placeMatch){
   const placeShareText=publicCopy(rawPlaceName)+" — مكان تصوير على أماكن";
   const placeShareEsc=escapePlaceHtml(p.id);
   const placeFooterStrip=actionStrip([
-   {icon:TILE.camera,href:"/sessions/",label:"كل الجلسات"},
-   {icon:TILE.people,href:"/photographers/",label:"كل المصورين"},
-   {icon:TILE.addSession,href:"/share/",label:"اضافة جلسة"},
-   {icon:TILE.addPlace,href:"/add-place/",label:"اضافة مكان"},
-   {icon:TILE.back,href:"/#places",label:"كل الأماكن"},
+   {icon:TILE.pin,href:"/#places",label:"الأماكن"},
+   {icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
+   {icon:TILE.people,href:"/photographers/",label:"المصورين"},
    {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
   ],"strip-footer");
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
@@ -830,11 +828,9 @@ const sessionFooterStrip=(()=>{
  const items=[];
  if(s.placeId)items.push({icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
  if(photographerPageFor(sessionPhotographer(s)))items.push({icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:photographerLabel});
+ items.push({icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
+ items.push({icon:TILE.people,href:"/photographers/",label:"المصورين"});
  items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
- items.push({icon:TILE.camera,href:"/sessions/",label:"كل الجلسات"});
- items.push({icon:TILE.people,href:"/photographers/",label:"كل المصورين"});
- items.push({icon:TILE.addSession,href:"/share/",label:"اضافة جلسة"});
- items.push({icon:TILE.addPlace,href:"/add-place/",label:"اضافة مكان"});
  return actionStrip(items,"strip-footer");
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=v2s?actionStrip([
@@ -1545,6 +1541,10 @@ document.addEventListener("click",async event=>{
   send(shared?"share":whatsapp?"whatsapp":"book",detail);
  },true);
 })();
+
+/* كارت «شارك» في آخر الصفحة الرئيسية: اللينك بيتبني من عنوان الموقع نفسه. */
+const homeShareTile=document.querySelector("[data-share-home]");
+if(homeShareTile){homeShareTile.dataset.nativeShare=location.origin+"/";homeShareTile.dataset.shareTitle="أماكن — أماكن وحكايات";}
 
 /* كارت «شارك»: بيفتح شيت المشاركة بتاع الموبايل. على الكمبيوتر بينسخ اللينك ويقول للزائر. */
 document.addEventListener("click",async event=>{
