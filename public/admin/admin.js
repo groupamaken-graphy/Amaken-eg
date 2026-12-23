@@ -900,7 +900,7 @@ function renderBookings() {
 
     const actions = document.createElement("div");
     actions.className = "place-row-actions";
-    if (item.status !== "confirmed") {
+    if (item.status === "pending") {
       const confirmButton = document.createElement("button");
       confirmButton.type = "button";
       confirmButton.className = "small-button";
@@ -908,7 +908,7 @@ function renderBookings() {
       confirmButton.addEventListener("click", () => setBookingStatus(item.id, "confirmed"));
       actions.append(confirmButton);
     }
-    if (item.status !== "cancelled") {
+    if (item.status === "pending" || item.status === "confirmed") {
       const cancelButton = document.createElement("button");
       cancelButton.type = "button";
       cancelButton.className = "small-button secondary";
