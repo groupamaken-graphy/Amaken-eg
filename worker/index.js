@@ -870,7 +870,9 @@ export default {
       url.pathname === "/api/bookings" ||
       url.pathname.startsWith("/api/bookings/") ||
       url.pathname === "/api/admin/bookings" ||
-      url.pathname.startsWith("/api/admin/bookings/")
+      url.pathname.startsWith("/api/admin/bookings/") ||
+      url.pathname === "/api/admin/hours" ||
+      url.pathname.startsWith("/api/admin/hours/")
     ) {
       try {
         return await handleBookingApi(request, env);
