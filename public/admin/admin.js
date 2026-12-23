@@ -10,6 +10,10 @@ const editorMessage = document.querySelector("#editorMessage");
 const requestsList = document.querySelector("#requestsList");
 const requestsMessage = document.querySelector("#requestsMessage");
 const requestsBadge = document.querySelector("#requestsBadge");
+const bookingsList = document.querySelector("#bookingsList");
+const bookingsMessage = document.querySelector("#bookingsMessage");
+const bookingsBadge = document.querySelector("#bookingsBadge");
+let bookings = [];
 let places = [];
 let submissions = [];
 let requestBusy = false;
@@ -170,7 +174,7 @@ loginForm.addEventListener("submit", async event => {
     loginForm.reset();
     loginMessage.textContent = "";
     showDashboard();
-    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions(), loadStats()]);
+    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions(), loadStats(), loadBookings()]);
   } catch (error) {
     loginMessage.textContent = error.message;
   } finally {
@@ -836,3 +840,112 @@ document.addEventListener("click", event => {
   document.querySelectorAll("#statsRange [data-days]").forEach(other => other.classList.toggle("is-on", other === button));
   loadStats(Number(button.dataset.days) || 30);
 });
+
+
+/* ─────────── الحجوزات: مبدئي / مؤكد / ملغي ─────────── */
+const BOOKING_STATUS_LABELS = {
+  pending: "مبدئي — مستني تأكيد",
+  confirmed: "مؤكد",
+  cancelled: "ملغي",
+  expired: "انتهى وقته"
+};
+
+function bookingClock(minutes) {
+  const h = Math.floor(Number(minutes) / 60);
+  const m = Number(minutes) % 60;
+  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+}
+
+function bookingDay(value) {
+  const parts = String(value || "").split("-");
+  if (parts.length !== 3) return value || "";
+  const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  const days = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  const ok = !Number.isNaN(date.getTime());
+  return parts[2] + "/" + parts[1] + "/" + parts[0] + (ok ? " (" + days[date.getDay()] + ")" : "");
+}
+
+function renderBookings() {
+  bookingsList.replaceChildren();
+  const live = bookings.filter(item => item.status === "pending").length;
+  bookingsBadge.hidden = live === 0;
+  bookingsBadge.textContent = live ? live + " مستني تأكيد" : "";
+  if (!bookings.length) {
+    addText(bookingsList, "p", "muted", "لا توجد حجوزات حتى الآن.");
+    return;
+  }
+  for (const item of bookings) {
+    const card = document.createElement("article");
+    card.className = "request-row request-" + (item.status === "confirmed" ? "approved" : item.status === "cancelled" || item.status === "expired" ? "rejected" : "pending");
+
+    const main = document.createElement("div");
+    main.className = "request-main";
+    const top = document.createElement("div");
+    top.className = "request-top";
+    addText(top, "h3", "", bookingDay(item.date) + " · " + bookingClock(item.start_min) + "–" + bookingClock(item.end_min));
+    addText(top, "span", "request-kind", item.photographer_name || item.photographer_key);
+    addText(top, "span", "request-state " + (item.status === "confirmed" ? "approved" : item.status === "cancelled" || item.status === "expired" ? "rejected" : "pending"), BOOKING_STATUS_LABELS[item.status] || item.status);
+    main.append(top);
+    addText(main, "p", "request-address", (item.place || "") + (item.session_id ? " · " + item.session_id : ""));
+
+    const facts = document.createElement("dl");
+    facts.className = "request-facts";
+    factRow(facts, "العميل", item.client_name);
+    factRow(facts, "الموبايل", item.client_phone, "tel:" + item.client_phone, item.client_phone);
+    if (item.package) factRow(facts, "الباقة", item.package);
+    if (item.notes) factRow(facts, "ملاحظات", item.notes);
+    factRow(facts, "رقم الحجز", item.id);
+    if (item.status === "pending" && item.expires_at) factRow(facts, "الميعاد محفوظ لحد", item.expires_at + " UTC");
+    main.append(facts);
+
+    const actions = document.createElement("div");
+    actions.className = "place-row-actions";
+    if (item.status === "pending") {
+      const confirmButton = document.createElement("button");
+      confirmButton.type = "button";
+      confirmButton.className = "small-button";
+      confirmButton.textContent = "تأكيد الحجز";
+      confirmButton.addEventListener("click", () => setBookingStatus(item.id, "confirmed"));
+      actions.append(confirmButton);
+    }
+    if (item.status === "pending" || item.status === "confirmed") {
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.className = "small-button secondary";
+      cancelButton.textContent = "إلغاء وفك الميعاد";
+      cancelButton.addEventListener("click", () => setBookingStatus(item.id, "cancelled"));
+      actions.append(cancelButton);
+    }
+    card.append(main, actions);
+    bookingsList.append(card);
+  }
+}
+
+async function loadBookings() {
+  bookingsMessage.textContent = "جارٍ تحميل الحجوزات…";
+  try {
+    const data = await api("/api/admin/bookings");
+    bookings = Array.isArray(data.bookings) ? data.bookings : [];
+    renderBookings();
+    const live = bookings.filter(item => item.status === "pending").length;
+    bookingsMessage.className = "message ok";
+    bookingsMessage.textContent = "تم تحميل " + bookings.length + " حجزًا" + (live ? "، منهم " + live + " مستني تأكيد." : ".");
+  } catch (error) {
+    bookingsMessage.className = "message";
+    bookingsMessage.textContent = error.message;
+  }
+}
+
+async function setBookingStatus(id, status) {
+  bookingsMessage.className = "message";
+  bookingsMessage.textContent = status === "confirmed" ? "جارٍ تأكيد الحجز…" : "جارٍ إلغاء الحجز…";
+  try {
+    await api("/api/admin/bookings/" + id, { method: "PUT", body: JSON.stringify({ status }) });
+    await loadBookings();
+    bookingsMessage.className = "message ok";
+    bookingsMessage.textContent = status === "confirmed" ? "الحجز اتأكد." : "الحجز اتلغى والميعاد اتفك.";
+  } catch (error) {
+    bookingsMessage.className = "message";
+    bookingsMessage.textContent = error.message;
+  }
+}
