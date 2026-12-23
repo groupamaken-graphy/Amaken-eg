@@ -445,6 +445,9 @@ footer a{min-height:44px}
 .gallery-group{margin-top:6px}
 .gallery-label{margin:18px 0 0;padding:0 6vw;color:var(--muted);font-size:12px;letter-spacing:.08em}
 .package-foot{margin:14px 0 0;color:var(--muted);font-size:12.5px}
+.package-block{display:flex;flex-direction:column}
+.package-addon{margin:10px 0 0;padding:14px 20px;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:inherit;font-size:14px;line-height:1.9;text-align:center}
+@media(min-width:821px){.package-addon{max-width:880px;margin-inline:auto;margin-top:12px}}
 .cv-by-line{margin:8px 0 0;color:#efe9dd;font-size:15px;letter-spacing:.02em}
 .package-grid.package-slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .package-grid.package-slider::-webkit-scrollbar{display:none}
