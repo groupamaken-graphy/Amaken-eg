@@ -451,7 +451,7 @@ footer a{min-height:44px}
 .session-photo-strip{padding:10px 0 14px}
 .photo-strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;padding:2px 5% 8px}
 .photo-strip::-webkit-scrollbar{display:none}
-.photo-strip img{height:clamp(170px,16vw,225px);width:auto;flex:0 0 auto;border-radius:16px;scroll-snap-align:start;box-shadow:0 2px 12px rgba(41,40,32,.12);background:#efe9dd}
+.photo-strip img{height:clamp(150px,14.6vw,210px);width:auto;flex:0 0 auto;border-radius:16px;scroll-snap-align:start;box-shadow:0 2px 12px rgba(41,40,32,.12);background:#efe9dd}
 @media(max-width:720px){.session-photo-strip{padding:6px 0 10px}.photo-strip{gap:8px;padding:2px 12px 6px}.photo-strip img{height:205px;border-radius:12px}}
 .fees-rows{display:flex;flex-direction:column}
 .fee-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
