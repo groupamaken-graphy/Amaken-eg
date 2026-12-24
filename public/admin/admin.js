@@ -409,12 +409,13 @@ async function checkSession() {
     if (response.ok) {
       showDashboard();
       /* كل قسم بيتحمّل لوحده: لو قسم فشل، الباقي بيفضل شغال والقائمة مش بتختفي. */
+      /* الجلسات بتتحمّل معاهم بالتوازي، مش بعدهم، عشان قائمتها ما تستناش حد. */
       const jobs = [
+        ["الجلسات", loadSessions],
         ["الأقسام", loadSections],
         ["القائمة العلوية", loadNav],
         ["الأماكن", loadPlaces],
-        ["طلبات المشاركة", loadSubmissions],
-        ["الجلسات", loadSessions]
+        ["طلبات المشاركة", loadSubmissions]
       ];
       const results = await Promise.allSettled(jobs.map(job => job[1]()));
       results.forEach((result, index) => {
