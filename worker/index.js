@@ -923,6 +923,18 @@ export default {
     } catch {
       /* fall back to the plain asset below */
     }
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    /* أي لينك مش موجود بياخد صفحة الخطأ بلغة الموقع، بدل صفحة الخطأ العامة. */
+    if (assetResponse.status === 404 && (request.method === "GET" || request.method === "HEAD") && !url.pathname.startsWith("/api/")) {
+      try {
+        const fallback = await env.ASSETS.fetch(new Request(new URL("/404.html", url).toString(), { method: "GET", headers: request.headers }));
+        if (fallback.ok) {
+          const headers = new Headers(fallback.headers);
+          headers.set("cache-control", "no-store");
+          return new Response(fallback.body, { status: 404, headers });
+        }
+      } catch {}
+    }
+    return assetResponse;
   }
 };
