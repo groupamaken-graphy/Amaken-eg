@@ -95,10 +95,12 @@
      if(syn){expanded.add(syn);expanded.add(stripAl(syn));}
    }
    const list=[...expanded];
+   /* البحث بيبدأ من أول حرف: «م» لوحدها بتدوّر في أي جزء من الاسم،
+      وكل حرف زيادة بيضيّق النتايج. */
    return terms.every(term=>{
      const bare=stripAl(normalize(term));
-     if(bare.length>=2&&haystack.includes(bare))return true;
-     return variants(term).some(variant=>variant.length>=2&&(list.includes(variant)||list.some(word=>word.startsWith(variant))));
+     if(bare&&haystack.includes(bare))return true;
+     return variants(term).some(variant=>variant&&(list.includes(variant)||list.some(word=>word.startsWith(variant))));
    });
  };
 

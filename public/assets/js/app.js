@@ -200,6 +200,28 @@ function renderPlacesSection(){
  if(resultsMode)renderPlaceDirectory();else renderPlaceRails();
 }
 searchInput?.addEventListener("input",()=>{showAllPlaces=false;renderPlacesSection();renderPlacePills();renderPlacesMap()});
+
+/* على الموبايل: لما الكيبورد يفتح، مربع البحث بيطلع لأول الشاشة
+   عشان نتايج البحث تبان تحته في المساحة اللي فوق الكيبورد. */
+(function(){
+ const box=document.querySelector(".place-search");
+ if(!box||!searchInput)return;
+ const narrow=()=>window.matchMedia("(max-width:720px)").matches;
+ const align=()=>{
+  if(!narrow()||document.activeElement!==searchInput)return;
+  const header=document.querySelector(".site-header");
+  const headerH=header&&getComputedStyle(header).position!=="static"?header.getBoundingClientRect().height:0;
+  const target=Math.max(0,box.getBoundingClientRect().top+window.scrollY-headerH-10);
+  if(Math.abs(window.scrollY-target)>6)window.scrollTo({top:target,behavior:"auto"});
+ };
+ let raf=0;
+ const alignSoon=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(align);};
+ searchInput.addEventListener("focus",()=>{alignSoon();setTimeout(alignSoon,90);setTimeout(alignSoon,260);});
+ if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",alignSoon);
+ }
+ searchInput.addEventListener("blur",()=>cancelAnimationFrame(raf));
+})();
 allPlacesToggle?.addEventListener("click",e=>{
  e.preventDefault();
  showAllPlaces=!showAllPlaces;
@@ -311,14 +333,55 @@ function visiblePlacesForChooser(){
  const q=searchInput?.value||"";
  return placeDirectory.filter(p=>isPublishedPlace(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
 }
+/* كل اللي ممكن العميل يكتبه ويلاقي الجلسة: اسم الجلسة، المكان، المنطقة، المصور، النوع، وأي اسم متسجل */
+function sessionSearchValues(s){
+ const place=getSessionPlace(s)||{};
+ return [s.name,place.name,s.area,place.area,s.photographer,sessionPhotographer(s),
+  ...(placeSearchAliases[place.id]||[]),...(placeSearchAliases[s.id]||[])];
+}
+/* الترتيب: اللي اسمه بيبدأ بالحرف الأول، وبعده اللي اسمه فيه الحرف، وبعده المصور، وبعده المنطقة.
+   عشان أول حرف ما يرجّعش نفس الكروت بترتيب عشوائي. */
+function sessionSearchScore(s,q){
+ const terms=normalizeSearchText(q).split(" ").filter(Boolean);
+ if(!terms.length)return 0;
+ const place=getSessionPlace(s)||{};
+ const groups=[
+  [normalizeSearchText(s.name),normalizeSearchText(place.name)],
+  [normalizeSearchText(sessionPhotographer(s))],
+  [normalizeSearchText(s.area),normalizeSearchText(place.area)],
+  [normalizeSearchText((placeSearchAliases[place.id]||[]).join(" ")),normalizeSearchText((placeSearchAliases[s.id]||[]).join(" "))]
+ ];
+ let score=0;
+ for(const term of terms){
+  let best=Infinity;
+  groups.forEach((values,index)=>{
+   for(const value of values){
+    if(!value)continue;
+    if(value.split(" ").some(word=>word.startsWith(term)))best=Math.min(best,index*2);
+    else if(value.includes(term))best=Math.min(best,index*2+1);
+   }
+  });
+  score+=best===Infinity?99:best;
+ }
+ return score;
+}
+/* أول حرف ممكن يطابق جلسات كتير، فبنحدد عدد الكروت بدل ما نحمّل صور كتير على الموبايل */
+function searchCardLimit(q){
+ const n=q.replace(/\s+/g,"").length;
+ if(n<=1)return 8;
+ if(n===2)return 12;
+ return Infinity;
+}
 function renderPlacePills(){
  if(!placePills)return;
  const q=((searchInput&&searchInput.value)||"").trim();
  /* نتايج البحث بقت كروت جلسات: صورة الكارت الجاهزة، وتفتح صفحة الجلسة نفسها */
  if(q){
-  const hitPlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
-  const ids=new Set(hitPlaces.map(p=>p.id));
-  const hits=sessions.filter(s=>isLiveSession(s)&&ids.has(s.placeId));
+  const hits=sessions.filter(s=>isLiveSession(s)&&matchesSearch(q,sessionSearchValues(s)))
+   .map((s,index)=>({s,index,score:sessionSearchScore(s,q)}))
+   .sort((a,b)=>a.score-b.score||a.index-b.index)
+   .slice(0,searchCardLimit(q))
+   .map(item=>item.s);
   if(hits.length){
    placePills.classList.add("search-cards");
    placePills.innerHTML=hits.map(s=>{
@@ -328,14 +391,16 @@ function renderPlacePills(){
      const photo=img(s);
      return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+photo+'" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+SC_PIN+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
     }
-    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="/images/cards/'+encodeURIComponent(s.id)+'.jpg" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
+    const cardBase="/images/cards/"+encodeURIComponent(s.id);
+    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
    }).join("");
    return;
   }
  }
+ /* شريط أيقونات الأماكن فوق الخريطة اتشال: البحث بيعرض كروت جلسات بس،
+    و«كل الأماكن» لسه متاحة من زرارها في الصفحة ومن القائمة. */
  placePills.classList.remove("search-cards");
- const visible=visiblePlacesForChooser();
- placePills.innerHTML=visible.map(p=>'<a class="place-tile" href="/places/'+encodeURIComponent(p.id)+'/">'+escapePlaceHtml(publicCopy(p.name))+'</a>').join("");
+ placePills.innerHTML="";
 }
 /* ── الخريطة: فلتر بالفئة، تجميع الدبابيس، وشيت المكان جوه الموقع ── */
 function openPlaceSheet(p){
