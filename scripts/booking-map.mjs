@@ -58,10 +58,18 @@ const map = {};
 for (const session of sessions) {
   if (!session || !session.id) continue;
   const photographer = keyFor(session.photographer);
+  // مدة كل باقة (لو الباقة ليها مدة في البيانات): «باقة الساعتين» بتقفل ساعتين مش ساعة.
+  const packages = {};
+  for (const item of session.packages || []) {
+    if (!item || !item.name) continue;
+    const minutes = Number(item.durationMin);
+    if (Number.isFinite(minutes) && minutes >= 30) packages[item.name] = minutes;
+  }
   map[session.id] = {
     place: session.placeId || '',
     photographerKey: photographer.key,
-    photographerName: photographer.name
+    photographerName: photographer.name,
+    packages
   };
 }
 

@@ -274,20 +274,30 @@ async function resolveSession(env, sessionId) {
       sessionId,
       placeId: known.place || "",
       photographerKey: known.photographerKey || "",
-      photographerName: known.photographerName || ""
+      photographerName: known.photographerName || "",
+      packages: known.packages || {}
     };
   }
   try {
     const row = await env.DB.prepare(
-      "SELECT id, place_id, photographer FROM site_sessions WHERE id = ? AND status = 'published' LIMIT 1"
+      "SELECT id, place_id, photographer, packages FROM site_sessions WHERE id = ? AND status = 'published' LIMIT 1"
     ).bind(sessionId).first();
     if (row) {
       const name = String(row.photographer || "").trim() || "إبراهيم مطر";
+      const packages = {};
+      try {
+        const list = JSON.parse(row.packages || "[]");
+        for (const item of Array.isArray(list) ? list : []) {
+          const minutes = Number(item?.durationMin);
+          if (item?.name && Number.isFinite(minutes) && minutes >= 30) packages[item.name] = minutes;
+        }
+      } catch {}
       return {
         sessionId,
         placeId: row.place_id || "",
         photographerKey: PHOTOGRAPHER_KEYS[name] || name,
-        photographerName: name
+        photographerName: name,
+        packages
       };
     }
   } catch {}
@@ -381,6 +391,7 @@ async function createBooking(request, env, ctx) {
   const name = cleanText(body?.name, 80);
   const phone = String(body?.phone || "").replace(/[^0-9]/g, "");
   const packageLabel = cleanText(body?.package, 80);
+  const packageName = cleanText(body?.packageName, 80);
   const notes = cleanText(body?.notes, 300);
   const place = cleanText(body?.place, 120);
 
@@ -399,6 +410,15 @@ async function createBooking(request, env, ctx) {
 
   const slot = buildSlots(row).find(item => item.time === time);
   if (!slot) return json({ error: "اختار ميعاد من المواعيد المتاحة." }, 400);
+
+  // الباقة اللي ليها مدة (زي «باقة الساعتين») بتقفل الميعاد بمقدتها، مش بمدة المكان.
+  const packageMinutes = Number(session.packages?.[packageName] || 0);
+  const holdMinutes = packageMinutes >= 30 ? packageMinutes : Number(row.duration_min);
+  if (slot.start + holdMinutes > Number(row.close_min)) {
+    return json({ error: "الباقة دي أطول من الوقت الفاضل في اليوم ده. اختار ميعاد بدري أو باقة تانية." }, 400);
+  }
+  slot.end = slot.start + holdMinutes;
+  slot.endTime = timeLabel(slot.end);
 
   const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "bookings");
   const random = crypto.getRandomValues(new Uint8Array(12));

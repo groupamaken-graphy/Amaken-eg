@@ -88,102 +88,125 @@ export const SESSION_BOOKING = {
   "mosheer": {
     "place": "mosheer-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "mosheer-2": {
     "place": "mosheer-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "mosheer-3": {
     "place": "mosheer-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "mosheer-4": {
     "place": "mosheer-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "flamingo": {
     "place": "flamingo-location",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "rehana": {
     "place": "rehana-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {
+      "باقة الساعة": 60,
+      "باقة الساعتين": 120
+    }
   },
   "laura": {
     "place": "laura-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "panorama": {
     "place": "panorama-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "plaza": {
     "place": "plaza-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "qasr": {
     "place": "qasr-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "villa": {
     "place": "villa-location",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "madinaty": {
     "place": "madinaty-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "maadi-island": {
     "place": "maadi-island-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "wazir": {
     "place": "villa-wazir-place",
     "photographerKey": "ibrahim-matar",
-    "photographerName": "إبراهيم مطر"
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
   },
   "loaloa-hotel": {
     "place": "loaloa-hotel-place",
     "photographerKey": "mahmoud-adel",
-    "photographerName": "محمود عادل"
+    "photographerName": "محمود عادل",
+    "packages": {}
   },
   "al-azhar-park": {
     "place": "al-azhar-park-place",
     "photographerKey": "mahmoud-adel",
-    "photographerName": "محمود عادل"
+    "photographerName": "محمود عادل",
+    "packages": {}
   },
   "happiness": {
     "place": "happiness-place",
     "photographerKey": "mahmoud-adel",
-    "photographerName": "محمود عادل"
+    "photographerName": "محمود عادل",
+    "packages": {}
   },
   "porto": {
     "place": "porto-session",
     "photographerKey": "porto-team",
-    "photographerName": "فريق بورتو سيشن"
+    "photographerName": "فريق بورتو سيشن",
+    "packages": {}
   },
   "flamingo-adel": {
     "place": "flamingo-location",
     "photographerKey": "mahmoud-adel",
-    "photographerName": "محمود عادل"
+    "photographerName": "محمود عادل",
+    "packages": {}
   },
   "flamingo-team": {
     "place": "flamingo-location",
     "photographerKey": "flamingo-team",
-    "photographerName": "فريق فلامنجو"
+    "photographerName": "فريق فلامنجو",
+    "packages": {}
   }
 };
 
