@@ -1079,7 +1079,23 @@ function renderHours() {
     closeWrap.append(document.createTextNode("لـ "), closeSelect);
     const durWrap = document.createElement("label");
     durWrap.append(document.createTextNode("مدة الجلسة (دقيقة) "), duration);
-    times.append(openWrap, closeWrap, durWrap, enabledWrap, note);
+    const gap = document.createElement("input");
+    gap.type = "number";
+    gap.min = "0";
+    gap.step = "15";
+    gap.value = String(item.gap_min === undefined || item.gap_min === null ? 15 : item.gap_min);
+    gap.className = "hours-duration";
+    const gapWrap = document.createElement("label");
+    gapWrap.append(document.createTextNode("راحة بعد الجلسة (دقيقة) "), gap);
+    const step = document.createElement("input");
+    step.type = "number";
+    step.min = "30";
+    step.step = "15";
+    step.value = String(item.step_min === undefined || item.step_min === null ? 30 : item.step_min);
+    step.className = "hours-duration";
+    const stepWrap = document.createElement("label");
+    stepWrap.append(document.createTextNode("ميعاد جديد كل (دقيقة) "), step);
+    times.append(openWrap, closeWrap, durWrap, gapWrap, stepWrap, enabledWrap, note);
     main.append(times);
 
     const actions = document.createElement("div");
@@ -1093,6 +1109,8 @@ function renderHours() {
       openMin: Number(openSelect.value),
       closeMin: Number(closeSelect.value),
       durationMin: Number(duration.value),
+      gapMin: Number(gap.value),
+      stepMin: Number(step.value),
       enabled: enabled.checked,
       note: note.value
     }));

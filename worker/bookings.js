@@ -20,8 +20,8 @@ import {
 // (worker/calendar.js). التقويم مش شرط: لو الجسر وقع الحجز بيفضل محفوظ والميعاد مقفول.
 
 const BOOKING_CONFIG = {
-  gapMin: 15, // راحة بين الجلسات
-  stepMin: 30, // الميعاد كل نص ساعة
+  gapMin: 15, // راحة بين الجلسات (افتراضي، وكل مكان بيقدر يغيّرها)
+  stepMin: 30, // كل قد إيه يظهر ميعاد جديد (افتراضي، وكل مكان بيقدر يغيّره)
   holdHours: 24, // الحجز اللي ماتأكدش بيتفك لوحده
   maxPerIpPerHour: 8,
   maxDaysAhead: 180
@@ -36,6 +36,8 @@ const PLACE_HOURS_SEED = [
     openMin: 12 * 60,
     closeMin: 20 * 60,
     durationMin: 90,
+    gapMin: 15,
+    stepMin: 30,
     note: "من 12 الضهر لـ 8 بالليل. الشتا والصيف زي بعض لحد ما يتقال غير كده."
   },
   {
@@ -43,16 +45,20 @@ const PLACE_HOURS_SEED = [
     days: "0,1,2,3,4,5,6",
     openMin: 12 * 60,
     closeMin: 17 * 60,
-    durationMin: 90,
-    note: "من 12 الضهر لـ 5 العصر."
+    durationMin: 60,
+    gapMin: 30,
+    stepMin: 90,
+    note: "جلسة ساعة، وبعدها نص ساعة راحة. من 12 الضهر لـ 5 العصر."
   },
   {
     placeId: "mosheer-place",
     days: "0,1,2,3,4,5,6",
     openMin: 12 * 60,
     closeMin: 17 * 60,
-    durationMin: 90,
-    note: "من 12 الضهر لـ 5 العصر."
+    durationMin: 60,
+    gapMin: 30,
+    stepMin: 90,
+    note: "جلسة ساعة، وبعدها نص ساعة راحة. من 12 الضهر لـ 5 العصر."
   }
 ];
 
@@ -60,7 +66,7 @@ const BOOKING_STATUSES = new Set(["pending", "confirmed", "cancelled", "expired"
 const BOOKING_COLUMNS =
   "id, session_id, photographer_key, photographer_name, place, date, start_min, end_min, client_name, client_phone, package, notes, status, expires_at, google_event_id, calendar_error, created_at, updated_at";
 const HOURS_COLUMNS =
-  "place_id, place, days, open_min, close_min, duration_min, enabled, note, updated_at";
+  "place_id, place, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note, updated_at";
 
 let schemaReady = false;
 
@@ -102,11 +108,21 @@ async function ensureSchema(env) {
       open_min INTEGER NOT NULL,
       close_min INTEGER NOT NULL,
       duration_min INTEGER NOT NULL DEFAULT 90,
+      gap_min INTEGER NOT NULL DEFAULT 15,
+      step_min INTEGER NOT NULL DEFAULT 30,
       enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
       note TEXT NOT NULL DEFAULT '',
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
+  for (const column of [
+    "ALTER TABLE booking_place_hours ADD COLUMN gap_min INTEGER NOT NULL DEFAULT 15",
+    "ALTER TABLE booking_place_hours ADD COLUMN step_min INTEGER NOT NULL DEFAULT 30"
+  ]) {
+    try {
+      await env.DB.prepare(column).run();
+    } catch {}
+  }
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS booking_settings (
       key TEXT PRIMARY KEY,
@@ -128,9 +144,9 @@ async function ensureSchema(env) {
   for (const row of PLACE_HOURS_SEED) {
     try {
       await env.DB.prepare(
-        `INSERT OR IGNORE INTO booking_place_hours (place_id, place, days, open_min, close_min, duration_min, enabled, note)
-         VALUES (?, ?, ?, ?, ?, ?, 1, ?)`
-      ).bind(row.placeId, placeName(row.placeId), row.days, row.openMin, row.closeMin, row.durationMin, row.note).run();
+        `INSERT OR IGNORE INTO booking_place_hours (place_id, place, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
+      ).bind(row.placeId, placeName(row.placeId), row.days, row.openMin, row.closeMin, row.durationMin, row.gapMin, row.stepMin, row.note).run();
     } catch {}
   }
   // باقي الأماكن بتظهر في اللوحة مقفولة، وأول ما مواعيدها تتكتب وتتفعّل الشبكة بتظهر عندها بس.
@@ -138,8 +154,8 @@ async function ensureSchema(env) {
     if (PLACE_HOURS_SEED.some(row => row.placeId === place.id)) continue;
     try {
       await env.DB.prepare(
-        `INSERT OR IGNORE INTO booking_place_hours (place_id, place, days, open_min, close_min, duration_min, enabled, note)
-         VALUES (?, ?, '0,1,2,3,4,5,6', 600, 1320, 90, 0, 'محتاج مواعيد المكان')`
+        `INSERT OR IGNORE INTO booking_place_hours (place_id, place, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note)
+         VALUES (?, ?, '0,1,2,3,4,5,6', 600, 1320, 90, 15, 30, 0, 'محتاج مواعيد المكان')`
       ).bind(place.id, place.name).run();
     } catch {}
   }
@@ -209,21 +225,32 @@ function openDays(row) {
     .filter(value => /^[0-6]$/.test(value));
 }
 
+function slotStep(row) {
+  const step = Number(row.step_min) || BOOKING_CONFIG.stepMin;
+  return step > 0 ? step : BOOKING_CONFIG.stepMin;
+}
+
+function slotGap(row) {
+  const gap = row.gap_min === undefined || row.gap_min === null ? BOOKING_CONFIG.gapMin : Number(row.gap_min);
+  return Number.isFinite(gap) && gap >= 0 ? gap : BOOKING_CONFIG.gapMin;
+}
+
 function buildSlots(row) {
   const slots = [];
   const openMin = Number(row.open_min);
   const closeMin = Number(row.close_min);
   const duration = Number(row.duration_min);
   const last = closeMin - duration;
-  for (let start = openMin; start <= last; start += BOOKING_CONFIG.stepMin) {
+  for (let start = openMin; start <= last; start += slotStep(row)) {
     slots.push({ start, end: start + duration, time: timeLabel(start), endTime: timeLabel(start + duration) });
   }
   return slots;
 }
 
-function overlaps(slot, rows) {
+function overlaps(slot, rows, gapMin) {
+  const gap = gapMin === undefined ? BOOKING_CONFIG.gapMin : gapMin;
   for (const row of rows) {
-    if (row.start_min < slot.end + BOOKING_CONFIG.gapMin && row.end_min + BOOKING_CONFIG.gapMin > slot.start) return true;
+    if (row.start_min < slot.end + gap && row.end_min + gap > slot.start) return true;
   }
   return false;
 }
@@ -280,6 +307,8 @@ function slotsPayload(row, slots) {
     blocking: true,
     place: row.place || "",
     duration: Number(row.duration_min),
+    gap: slotGap(row),
+    step: slotStep(row),
     openTime: timeLabel(Number(row.open_min)),
     closeTime: timeLabel(Number(row.close_min)),
     days: openDays(row),
@@ -311,10 +340,11 @@ async function availability(request, env, url) {
 
   await releaseExpiredBookings(env);
   const rows = await loadActiveBookings(env, session.photographerKey, date);
+  const gap = slotGap(row);
   const slots = buildSlots(row).map(slot => ({
     time: slot.time,
     endTime: slot.endTime,
-    available: !overlaps(slot, rows)
+    available: !overlaps(slot, rows, gap)
   }));
   return json(slotsPayload(row, slots));
 }
@@ -400,11 +430,12 @@ async function createBooking(request, env, ctx) {
 
   if ((result.meta?.changes || 0) !== 1) {
     const rows = await loadActiveBookings(env, session.photographerKey, date);
-    if (overlaps(slot, rows)) {
+    const gap = slotGap(row);
+    if (overlaps(slot, rows, gap)) {
       return json({
         error: "الميعاد ده اتحجز. اختار ميعاد تاني.",
         code: "slot_taken",
-        slots: buildSlots(row).map(item => ({ time: item.time, endTime: item.endTime, available: !overlaps(item, rows) }))
+        slots: buildSlots(row).map(item => ({ time: item.time, endTime: item.endTime, available: !overlaps(item, rows, gap) }))
       }, 409);
     }
     return json({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
@@ -526,6 +557,8 @@ async function handleBookingApi(request, env, ctx) {
     const openMin = Number(body?.openMin);
     const closeMin = Number(body?.closeMin);
     const durationMin = Number(body?.durationMin);
+    const gapMin = body?.gapMin === undefined ? 15 : Number(body?.gapMin);
+    const stepMin = body?.stepMin === undefined ? 30 : Number(body?.stepMin);
     const enabled = body?.enabled ? 1 : 0;
     if (!days) return json({ error: "اختار يوم واحد على الأقل." }, 400);
     if (!Number.isInteger(openMin) || !Number.isInteger(closeMin) || openMin < 0 || closeMin > 24 * 60 || closeMin <= openMin) {
@@ -537,12 +570,18 @@ async function handleBookingApi(request, env, ctx) {
     if (durationMin > closeMin - openMin) {
       return json({ error: "مدة الجلسة أطول من ساعات المكان." }, 400);
     }
+    if (!Number.isInteger(gapMin) || gapMin < 0 || gapMin > 180) {
+      return json({ error: "الفاصل بعد الجلسة غير صحيح." }, 400);
+    }
+    if (!Number.isInteger(stepMin) || stepMin < 30 || stepMin > 240) {
+      return json({ error: "ميعاد جديد كل قد إيه غير صحيح." }, 400);
+    }
     const existing = await env.DB.prepare("SELECT place_id FROM booking_place_hours WHERE place_id = ?").bind(hoursMatch[1]).first();
     if (!existing) return json({ error: "المكان غير موجود." }, 404);
     await env.DB.prepare(
-      `UPDATE booking_place_hours SET days = ?, open_min = ?, close_min = ?, duration_min = ?, enabled = ?, note = ?, updated_at = datetime('now')
+      `UPDATE booking_place_hours SET days = ?, open_min = ?, close_min = ?, duration_min = ?, gap_min = ?, step_min = ?, enabled = ?, note = ?, updated_at = datetime('now')
        WHERE place_id = ?`
-    ).bind(days, openMin, closeMin, durationMin, enabled, cleanText(body?.note, 200), hoursMatch[1]).run();
+    ).bind(days, openMin, closeMin, durationMin, gapMin, stepMin, enabled, cleanText(body?.note, 200), hoursMatch[1]).run();
     return json({ ok: true, placeId: hoursMatch[1] });
   }
 
