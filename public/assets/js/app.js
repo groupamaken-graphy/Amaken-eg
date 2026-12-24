@@ -793,8 +793,9 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
 }
 const portoTeamPath="/photographers/porto-session/";
 
-const legacyIbrahimSessions=new Set(["mosheer","rehana","laura","panorama","plaza","qasr","villa","madinaty","maadi-island","wazir"]);
-function legacyBookingPhone(s){const phone=s.phone||(legacyIbrahimSessions.has(s.id)?"201069216204":"");return /^20[0-9]{10}$/.test(phone)?phone:"";}
+// الحجز بقى صريح: جلسة ليها booking.phone في بياناتها، أو phone قديم. مفيش قايمة أسماء مستخبية.
+// (قاعدته: مفيش زرار حجز على أي صفحة إلا لما يبعت الباقة ويقول ضيف ميعاد حجز — ٢٤ ديسمبر ٢٠٢٦)
+function legacyBookingPhone(s){const phone=s.phone||"";return /^20[0-9]{10}$/.test(phone)?phone:"";}
 /* Real file names per photo folder, so a gallery never shows a gap where a photo is missing. */
 ;
 /* عرض الجلسة: باقة واحدة بسعر إجمالي واضح — مش اختيار بين باقات. */
