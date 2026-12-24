@@ -357,7 +357,8 @@ function renderPlacePills(){
    placePills.innerHTML=hits.map(s=>{
     const place=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name));
     const who=publicCopy(sessionPhotographer(s));
-    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="/images/cards/'+encodeURIComponent(s.id)+'.jpg" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
+    const cardBase="/images/cards/"+encodeURIComponent(s.id);
+    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
    }).join("");
    return;
   }
