@@ -29,6 +29,13 @@ function panelNotice(text) {
   box.textContent = text;
 }
 
+/* أي قسم فشل يتحمّل بيقولها في أول اللوحة بكلام واضح، مش يسيب مكانه فاضي من غير سبب. */
+function noteLoadFailure(name, error) {
+  const raw = error && error.message ? String(error.message) : "";
+  const arabic = /[\u0600-\u06FF]/.test(raw);
+  panelNotice("تعذر تحميل " + name + ". " + (arabic ? raw : "حدّث الصفحة وحاول تاني."));
+}
+
 function showDashboard() {
   loginPanel.classList.add("hidden");
   dashboardPanel.classList.remove("hidden");
@@ -109,6 +116,7 @@ async function loadPlaces() {
     refreshSessionPlaceOptions();
     placesMessage.textContent = "تم تحميل " + places.length + " مكانًا.";
   } catch (error) {
+    noteLoadFailure("الأماكن", error);
     placesMessage.textContent = error.message;
   }
 }
@@ -186,7 +194,7 @@ loginForm.addEventListener("submit", async event => {
     loginForm.reset();
     loginMessage.textContent = "";
     showDashboard();
-    await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions(), loadStats(), loadBookings(), loadHours()]);
+    await loadPanelData();
   } catch (error) {
     loginMessage.textContent = error.message;
   } finally {
@@ -371,6 +379,7 @@ async function loadSubmissions() {
     requestsMessage.className = "message ok";
     requestsMessage.textContent = submissions.length ? "تم تحميل " + submissions.length + " طلبًا." : "";
   } catch (error) {
+    noteLoadFailure("طلبات المشاركة", error);
     requestsMessage.className = "message";
     requestsMessage.textContent = error.message;
   }
@@ -398,29 +407,39 @@ async function setRequestStatus(item, status, button) {
   }
 }
 
+/* كل أقسام اللوحة بتتحمّل من نفس المكان، سواء دخلت من صفحة الدخول أو الصفحة اتحدّثت. */
+/* كل قسم بيتحمّل لوحده: لو قسم فشل، الباقي بيفضل شغال وقائمة الجلسات مش بتختفي. */
+const panelLoaders = [
+  ["الجلسات", loadSessions],
+  ["الأقسام", loadSections],
+  ["القائمة العلوية", loadNav],
+  ["الأماكن", loadPlaces],
+  ["طلبات المشاركة", loadSubmissions],
+  ["الإحصاءات", loadStats],
+  ["الحجوزات", loadBookings],
+  ["المواعيد", loadHours]
+];
+
+async function loadPanelData() {
+  const notice = document.querySelector("#panelNotice");
+  if (notice) { notice.hidden = true; notice.textContent = ""; }
+  const results = await Promise.allSettled(panelLoaders.map(job => job[1]()));
+  const failed = [];
+  results.forEach((result, index) => {
+    if (result.status === "rejected") failed.push(panelLoaders[index][0]);
+  });
+  if (failed.length) panelNotice("تعذر تحميل " + failed.join(" و") + ". حدّث الصفحة وحاول تاني.");
+}
+
 async function checkSession() {
   try {
-    const notice = document.querySelector("#panelNotice");
-    if (notice) { notice.hidden = true; notice.textContent = ""; }
     const response = await fetch("/api/admin/me", {
       credentials: "same-origin",
       cache: "no-store"
     });
     if (response.ok) {
       showDashboard();
-      /* كل قسم بيتحمّل لوحده: لو قسم فشل، الباقي بيفضل شغال والقائمة مش بتختفي. */
-      /* الجلسات بتتحمّل معاهم بالتوازي، مش بعدهم، عشان قائمتها ما تستناش حد. */
-      const jobs = [
-        ["الجلسات", loadSessions],
-        ["الأقسام", loadSections],
-        ["القائمة العلوية", loadNav],
-        ["الأماكن", loadPlaces],
-        ["طلبات المشاركة", loadSubmissions]
-      ];
-      const results = await Promise.allSettled(jobs.map(job => job[1]()));
-      results.forEach((result, index) => {
-        if (result.status === "rejected") panelNotice("تعذر تحميل " + jobs[index][0] + ". حدّث الصفحة وحاول تاني.");
-      });
+      await loadPanelData();
     }
   } catch {}
 }
@@ -541,6 +560,7 @@ async function loadSections() {
     populateSectionSelect();
     setMessage(sectionsMessage, "");
   } catch (error) {
+    noteLoadFailure("الأقسام", error);
     setMessage(sectionsMessage, error.message);
   }
 }
@@ -696,6 +716,7 @@ async function loadNav() {
     populateNavTargets();
     setMessage(navMessage, "");
   } catch (error) {
+    noteLoadFailure("القائمة العلوية", error);
     setMessage(navMessage, error.message);
   }
 }
@@ -853,6 +874,7 @@ async function loadStats(days) {
     renderStats(await response.json());
     if (message) message.textContent = "";
   } catch (error) {
+    noteLoadFailure("الإحصاءات", error);
     if (message) {
       message.className = "message";
       message.textContent = error.message;
@@ -957,6 +979,7 @@ async function loadBookings() {
     bookingsMessage.className = "message ok";
     bookingsMessage.textContent = "تم تحميل " + bookings.length + " حجزًا" + (live ? "، منهم " + live + " مستني تأكيد." : ".");
   } catch (error) {
+    noteLoadFailure("الحجوزات", error);
     bookingsMessage.className = "message";
     bookingsMessage.textContent = error.message;
   }
@@ -1086,6 +1109,7 @@ async function loadHours() {
     hoursMessage.className = "message ok";
     hoursMessage.textContent = "تم تحميل مواعيد " + hours.length + " مكانًا.";
   } catch (error) {
+    noteLoadFailure("المواعيد", error);
     hoursMessage.className = "message";
     hoursMessage.textContent = error.message;
   }
@@ -1165,6 +1189,7 @@ async function loadSessions() {
       ? "تم تحميل " + siteSessions.length + " جلسة مضافة من اللوحة."
       : "لسه مفيش جلسات مضافة من اللوحة.";
   } catch (error) {
+    noteLoadFailure("الجلسات", error);
     sessionsMessage.textContent = error.message;
   }
 }
