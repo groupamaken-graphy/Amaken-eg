@@ -185,6 +185,19 @@ async function releaseExpiredBookings(env) {
   } catch {}
 }
 
+function bookingNowCairo() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    const get = type => (parts.find(part => part.type === type) || {}).value || "";
+    return get("year") + "-" + get("month") + "-" + get("day") + " " + get("hour") + ":" + get("minute");
+  } catch {
+    return new Date().toISOString().slice(0, 16).replace("T", " ");
+  }
+}
+
 function bookingTodayCairo() {
   try {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
@@ -499,8 +512,45 @@ function cleanDays(value) {
   return days.sort().join(",");
 }
 
-function calendarSummary(settings) {
-  return { enabled: Boolean(settings.enabled), url: settings.url, secretSet: Boolean(settings.secret) };
+function calendarSummary(settings, check) {
+  return {
+    enabled: Boolean(settings.enabled),
+    url: settings.url,
+    secretSet: Boolean(settings.secret),
+    lastCheck: check || { at: "", ok: null, error: "" }
+  };
+}
+
+// نتيجة آخر «اختبار اتصال» بتتحفظ، عشان اللوحة ماتقولش «شغال» وهي مش متأكدة.
+async function saveCalendarCheck(env, result) {
+  const rows = [
+    ["calendar_check_at", bookingNowCairo()],
+    ["calendar_check_ok", result.ok ? "1" : "0"],
+    ["calendar_check_error", result.ok ? "" : String(result.error || "").slice(0, 200)]
+  ];
+  for (const [key, value] of rows) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO booking_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) " +
+        "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')"
+      ).bind(key, value).run();
+    } catch {}
+  }
+}
+
+async function calendarCheck(env) {
+  const out = { at: "", ok: null, error: "" };
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT key, value FROM booking_settings WHERE key IN ('calendar_check_at', 'calendar_check_ok', 'calendar_check_error')"
+    ).all();
+    for (const row of results || []) {
+      if (row.key === "calendar_check_at") out.at = String(row.value || "");
+      if (row.key === "calendar_check_ok") out.ok = String(row.value || "") === "1";
+      if (row.key === "calendar_check_error") out.error = String(row.value || "");
+    }
+  } catch {}
+  return out;
 }
 
 async function handleBookingApi(request, env, ctx) {
@@ -524,7 +574,11 @@ async function handleBookingApi(request, env, ctx) {
     const { results } = await env.DB.prepare(
       "SELECT " + BOOKING_COLUMNS + " FROM bookings ORDER BY date ASC, start_min ASC LIMIT 300"
     ).all();
-    return json({ bookings: results || [], config: BOOKING_CONFIG, calendar: calendarSummary(await calendarSettings(env)) });
+    return json({
+      bookings: results || [],
+      config: BOOKING_CONFIG,
+      calendar: calendarSummary(await calendarSettings(env), await calendarCheck(env))
+    });
   }
 
   if (url.pathname === "/api/admin/hours" && request.method === "GET") {
@@ -536,7 +590,7 @@ async function handleBookingApi(request, env, ctx) {
 
   if (url.pathname === "/api/admin/calendar") {
     if (request.method === "GET") {
-      return json(calendarSummary(await calendarSettings(env)));
+      return json(calendarSummary(await calendarSettings(env), await calendarCheck(env)));
     }
     if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
     if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
@@ -553,12 +607,13 @@ async function handleBookingApi(request, env, ctx) {
     const values = { url: target, enabled: Boolean(body?.enabled) };
     if (typeof body?.secret === "string" && body.secret.trim()) values.secret = cleanText(body.secret, 80);
     await saveCalendarSettings(env, values);
-    return json({ ok: true, calendar: calendarSummary(await calendarSettings(env)) });
+    return json({ ok: true, calendar: calendarSummary(await calendarSettings(env), await calendarCheck(env)) });
   }
 
   if (url.pathname === "/api/admin/calendar/test" && request.method === "POST") {
     if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
     const result = await callCalendar(env, { action: "ping" });
+    await saveCalendarCheck(env, result);
     if (!result.ok) return json({ ok: false, error: result.error }, 400);
     return json({ ok: true, calendar: result.calendar || "" });
   }
