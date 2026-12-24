@@ -305,6 +305,23 @@ function visiblePlacesForChooser(){
 }
 function renderPlacePills(){
  if(!placePills)return;
+ const q=((searchInput&&searchInput.value)||"").trim();
+ /* نتايج البحث بقت كروت جلسات: صورة الكارت الجاهزة، وتفتح صفحة الجلسة نفسها */
+ if(q){
+  const hitPlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+  const ids=new Set(hitPlaces.map(p=>p.id));
+  const hits=sessions.filter(s=>isLiveSession(s)&&ids.has(s.placeId));
+  if(hits.length){
+   placePills.classList.add("search-cards");
+   placePills.innerHTML=hits.map(s=>{
+    const place=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name));
+    const who=publicCopy(sessionPhotographer(s));
+    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="/images/cards/'+encodeURIComponent(s.id)+'.jpg" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
+   }).join("");
+   return;
+  }
+ }
+ placePills.classList.remove("search-cards");
  const visible=visiblePlacesForChooser();
  placePills.innerHTML=visible.map(p=>'<a class="place-tile" href="/places/'+encodeURIComponent(p.id)+'/">'+escapePlaceHtml(publicCopy(p.name))+'</a>').join("");
 }
