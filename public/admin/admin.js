@@ -1164,11 +1164,17 @@ function renderCalendar(state) {
   calendarSecret.value = "";
   calendarSecret.placeholder = state.secretSet ? "السر محفوظ — سيبه فاضي لو مش عايز تغيّره" : "السر";
   calendarEnabled.checked = Boolean(state.enabled);
+  const check = state.lastCheck || {};
   if (calendarBadge) {
-    const on = Boolean(state.enabled && state.url);
+    let label = "مش متظبط";
+    if (state.enabled && state.url) {
+      if (check.ok === true) label = "شغال";
+      else if (check.ok === false) label = "مش شغال";
+      else label = "لسه ما اتجربش";
+    }
     calendarBadge.hidden = false;
-    calendarBadge.textContent = on ? "شغال" : "مش متظبط";
-    calendarBadge.className = "pending-badge" + (on ? "" : " muted");
+    calendarBadge.textContent = label;
+    calendarBadge.className = "pending-badge" + (label === "شغال" ? "" : " muted");
   }
 }
 
@@ -1179,9 +1185,17 @@ async function loadCalendar() {
     const state = await api("/api/admin/calendar");
     renderCalendar(state);
     calendarMessage.className = "message ok";
-    calendarMessage.textContent = state.enabled && state.url
-      ? "التقويم متظبط. كل حجز جديد بيتكتب فيه."
-      : "التقويم مش متظبط لسه: الحجوزات بتتحفظ على الموقع، بس مش بتظهر في التقويم.";
+    const check = state.lastCheck || {};
+    if (!state.enabled || !state.url) {
+      calendarMessage.textContent = "التقويم مش متظبط لسه: الحجوزات بتتحفظ على الموقع، بس مش بتظهر في التقويم.";
+    } else if (check.ok === true) {
+      calendarMessage.textContent = "التقويم شغال — آخر اختبار نجح" + (check.at ? " (" + check.at + ")" : "") + ".";
+    } else if (check.ok === false) {
+      calendarMessage.className = "message";
+      calendarMessage.textContent = "آخر اختبار فشل" + (check.at ? " (" + check.at + ")" : "") + ": " + (check.error || "السبب مش معروف") + " — الحجوزات بتتحفظ على الموقع، بس مش بتظهر في التقويم.";
+    } else {
+      calendarMessage.textContent = "التقويم متظبط، بس لسه ما اتجربش. دوس «اختبار الاتصال».";
+    }
   } catch (error) {
     noteLoadFailure("التقويم", error);
     calendarMessage.className = "message";
