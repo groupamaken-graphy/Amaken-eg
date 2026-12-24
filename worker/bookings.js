@@ -1,59 +1,76 @@
 import { json, sameOrigin, hashIp, validSession } from "./http.js";
+import { PLACES, SESSION_BOOKING, PHOTOGRAPHER_KEYS } from "./booking-map.js";
+import {
+  calendarSettings,
+  saveCalendarSettings,
+  callCalendar,
+  pushBookingToCalendar,
+  syncBookingStatusToCalendar
+} from "./calendar.js";
 
 // الحجوزات: الميعاد بيتقفل في قاعدة البيانات قبل ما العميل يروح واتساب.
 // الجدول ده هو مصدر الحقيقة الوحيد للمواعيد المتاحة، والفحص بيحصل جوه قاعدة البيانات
 // نفسها (INSERT ... WHERE NOT EXISTS) عشان اتنين ميحجزوش نفس الميعاد في نفس اللحظة.
 //
-// المواعيد بقت لكل مكان/جلسة في جدول booking_hours. أي جلسة مالهاش صف مفعّل
-// مابتعرضش شبكة مواعيد خالص، والعميل بيكمل على واتساب زي الأول.
+// المواعيد لكل مكان في جدول booking_place_hours، والجلسات بتاخد مواعيد مكانها
+// من الخريطة المولّدة worker/booking-map.js. أي مكان مواعيده مش مفعّلة مابيعرضش
+// شبكة مواعيد خالص، والعميل بيكمل على واتساب زي الأول.
+//
+// بعد ما الحجز يتحفظ، بيتكتب في تقويم «حجوزات Amaken» عن طريق جسر Apps Script
+// (worker/calendar.js). التقويم مش شرط: لو الجسر وقع الحجز بيفضل محفوظ والميعاد مقفول.
 
 const BOOKING_CONFIG = {
-  gapMin: 15, // راحة بين الجلسات
-  stepMin: 30, // الميعاد كل نص ساعة
+  gapMin: 15, // راحة بين الجلسات (افتراضي، وكل مكان بيقدر يغيّرها)
+  stepMin: 30, // كل قد إيه يظهر ميعاد جديد (افتراضي، وكل مكان بيقدر يغيّره)
   holdHours: 24, // الحجز اللي ماتأكدش بيتفك لوحده
   maxPerIpPerHour: 8,
   maxDaysAhead: 180
 };
 
-// البذرة الأولى: الأماكن اللي مواعيدها اتأكدت من صاحب المكان.
-// أي مكان تاني بيتضاف من لوحة التحكم، مش من الكود.
-const HOURS_SEED = [
+// بذرة أول مرة بس. بعد كده المصدر الوحيد للمواعيد هو جدول booking_place_hours
+// اللي بيتعدّل من لوحة التحكم: ساعة الفتح والقفل، المدة، الأيام، والملاحظات (صيف/شتا).
+const PLACE_HOURS_SEED = [
   {
-    sessionId: "flamingo",
-    photographer: "ibrahim-matar",
-    photographerName: "إبراهيم مطر",
-    place: "فلامنجو لوكيشن",
+    placeId: "flamingo-location",
     days: "0,1,2,3,4,5,6",
     openMin: 12 * 60,
     closeMin: 20 * 60,
     durationMin: 90,
+    gapMin: 15,
+    stepMin: 30,
     note: "من 12 الضهر لـ 8 بالليل. الشتا والصيف زي بعض لحد ما يتقال غير كده."
+  },
+  {
+    placeId: "rehana-place",
+    days: "0,1,2,3,4,5,6",
+    openMin: 12 * 60,
+    closeMin: 17 * 60,
+    durationMin: 60,
+    gapMin: 30,
+    stepMin: 90,
+    note: "جلسة ساعة، وبعدها نص ساعة راحة. من 12 الضهر لـ 5 العصر."
+  },
+  {
+    placeId: "mosheer-place",
+    days: "0,1,2,3,4,5,6",
+    openMin: 12 * 60,
+    closeMin: 17 * 60,
+    durationMin: 60,
+    gapMin: 30,
+    stepMin: 90,
+    note: "جلسة ساعة، وبعدها نص ساعة راحة. من 12 الضهر لـ 5 العصر."
   }
-];
-
-// أماكن معروفة على الموقع ومواعيدها لسه مش متأكدة: بتظهر في لوحة التحكم مقفولة،
-// وأول ما المواعيد تتكتب وتتفعّل الشبكة بتظهر عندها بس.
-const HOURS_PLACEHOLDERS = [
-  { sessionId: "flamingo-adel", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "فلامنجو لوكيشن — جلسة زفاف" },
-  { sessionId: "flamingo-team", photographer: "flamingo-team", photographerName: "فريق فلامنجو", place: "فلامنجو لوكيشن" },
-  { sessionId: "porto", photographer: "porto-team", photographerName: "فريق بورتو سيشن", place: "بورتو سيشن" },
-  { sessionId: "mosheer", photographer: "ibrahim-matar", photographerName: "إبراهيم مطر", place: "مسجد المشير طنطاوي" },
-  { sessionId: "villa", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "فيلا لوكيشن" },
-  { sessionId: "madinaty", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "مدينتي – مدخل 1" },
-  { sessionId: "maadi-island", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "جزيرة المعادي" },
-  { sessionId: "wazir", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "فيلا الوزير" },
-  { sessionId: "loaloa-hotel", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "فندق اللؤلؤة" },
-  { sessionId: "al-azhar-park", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "حديقة الأزهر" },
-  { sessionId: "happiness", photographer: "mahmoud-adel", photographerName: "محمود عادل", place: "هابينيس حلوان" }
 ];
 
 const BOOKING_STATUSES = new Set(["pending", "confirmed", "cancelled", "expired"]);
 const BOOKING_COLUMNS =
-  "id, session_id, photographer_key, photographer_name, place, date, start_min, end_min, client_name, client_phone, package, notes, status, expires_at, google_event_id, created_at, updated_at";
+  "id, session_id, photographer_key, photographer_name, place, date, start_min, end_min, client_name, client_phone, package, notes, status, expires_at, google_event_id, calendar_error, created_at, updated_at";
 const HOURS_COLUMNS =
-  "session_id, photographer_key, photographer_name, place, days, open_min, close_min, duration_min, enabled, note, updated_at";
+  "place_id, place, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note, updated_at";
 
 let schemaReady = false;
+
+const placeName = placeId => (PLACES.find(place => place.id === placeId) || {}).name || placeId;
 
 async function ensureSchema(env) {
   if (schemaReady) return;
@@ -74,23 +91,42 @@ async function ensureSchema(env) {
       status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'cancelled', 'expired')),
       expires_at TEXT,
       google_event_id TEXT NOT NULL DEFAULT '',
+      calendar_error TEXT NOT NULL DEFAULT '',
       ip_hash TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
+  try {
+    await env.DB.prepare("ALTER TABLE bookings ADD COLUMN calendar_error TEXT NOT NULL DEFAULT ''").run();
+  } catch {}
   await env.DB.prepare(`
-    CREATE TABLE IF NOT EXISTS booking_hours (
-      session_id TEXT PRIMARY KEY,
-      photographer_key TEXT NOT NULL,
-      photographer_name TEXT NOT NULL,
+    CREATE TABLE IF NOT EXISTS booking_place_hours (
+      place_id TEXT PRIMARY KEY,
       place TEXT NOT NULL DEFAULT '',
       days TEXT NOT NULL DEFAULT '0,1,2,3,4,5,6',
       open_min INTEGER NOT NULL,
       close_min INTEGER NOT NULL,
       duration_min INTEGER NOT NULL DEFAULT 90,
+      gap_min INTEGER NOT NULL DEFAULT 15,
+      step_min INTEGER NOT NULL DEFAULT 30,
       enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
       note TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+  for (const column of [
+    "ALTER TABLE booking_place_hours ADD COLUMN gap_min INTEGER NOT NULL DEFAULT 15",
+    "ALTER TABLE booking_place_hours ADD COLUMN step_min INTEGER NOT NULL DEFAULT 30"
+  ]) {
+    try {
+      await env.DB.prepare(column).run();
+    } catch {}
+  }
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS booking_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL DEFAULT '',
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
@@ -104,22 +140,39 @@ async function ensureSchema(env) {
       await env.DB.prepare(statement).run();
     } catch {}
   }
-  for (const row of HOURS_SEED) {
+  // الأماكن اللي مواعيدها متأكدة: بتتفتح من الأول، وأي تعديل بعد كده من اللوحة بيفضل.
+  for (const row of PLACE_HOURS_SEED) {
     try {
       await env.DB.prepare(
-        `INSERT OR IGNORE INTO booking_hours (session_id, photographer_key, photographer_name, place, days, open_min, close_min, duration_min, enabled, note)
+        `INSERT OR IGNORE INTO booking_place_hours (place_id, place, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
-      ).bind(row.sessionId, row.photographer, row.photographerName, row.place, row.days, row.openMin, row.closeMin, row.durationMin, row.note).run();
+      ).bind(row.placeId, placeName(row.placeId), row.days, row.openMin, row.closeMin, row.durationMin, row.gapMin, row.stepMin, row.note).run();
     } catch {}
   }
-  for (const row of HOURS_PLACEHOLDERS) {
+  // باقي الأماكن بتظهر في اللوحة مقفولة، وأول ما مواعيدها تتكتب وتتفعّل الشبكة بتظهر عندها بس.
+  for (const place of PLACES) {
+    if (PLACE_HOURS_SEED.some(row => row.placeId === place.id)) continue;
     try {
       await env.DB.prepare(
-        `INSERT OR IGNORE INTO booking_hours (session_id, photographer_key, photographer_name, place, days, open_min, close_min, duration_min, enabled, note)
-         VALUES (?, ?, ?, ?, '0,1,2,3,4,5,6', 600, 1320, 90, 0, 'محتاج مواعيد المكان')`
-      ).bind(row.sessionId, row.photographer, row.photographerName, row.place).run();
+        `INSERT OR IGNORE INTO booking_place_hours (place_id, place, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note)
+         VALUES (?, ?, '0,1,2,3,4,5,6', 600, 1320, 90, 15, 30, 0, 'محتاج مواعيد المكان')`
+      ).bind(place.id, place.name).run();
     } catch {}
   }
+  // ترحيل المواعيد القديمة اللي كانت لكل جلسة (جدول booking_hours) للمواعيد الجديدة لكل مكان.
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT session_id, days, open_min, close_min, duration_min, note FROM booking_hours WHERE enabled = 1"
+    ).all();
+    for (const row of results || []) {
+      const mapped = SESSION_BOOKING[row.session_id];
+      if (!mapped || !mapped.place) continue;
+      await env.DB.prepare(
+        `UPDATE booking_place_hours SET days = ?, open_min = ?, close_min = ?, duration_min = ?, note = ?, updated_at = datetime('now')
+         WHERE place_id = ?`
+      ).bind(row.days, row.open_min, row.close_min, row.duration_min, row.note || "", mapped.place).run();
+    }
+  } catch {}
   schemaReady = true;
 }
 
@@ -172,21 +225,32 @@ function openDays(row) {
     .filter(value => /^[0-6]$/.test(value));
 }
 
+function slotStep(row) {
+  const step = Number(row.step_min) || BOOKING_CONFIG.stepMin;
+  return step > 0 ? step : BOOKING_CONFIG.stepMin;
+}
+
+function slotGap(row) {
+  const gap = row.gap_min === undefined || row.gap_min === null ? BOOKING_CONFIG.gapMin : Number(row.gap_min);
+  return Number.isFinite(gap) && gap >= 0 ? gap : BOOKING_CONFIG.gapMin;
+}
+
 function buildSlots(row) {
   const slots = [];
   const openMin = Number(row.open_min);
   const closeMin = Number(row.close_min);
   const duration = Number(row.duration_min);
   const last = closeMin - duration;
-  for (let start = openMin; start <= last; start += BOOKING_CONFIG.stepMin) {
+  for (let start = openMin; start <= last; start += slotStep(row)) {
     slots.push({ start, end: start + duration, time: timeLabel(start), endTime: timeLabel(start + duration) });
   }
   return slots;
 }
 
-function overlaps(slot, rows) {
+function overlaps(slot, rows, gapMin) {
+  const gap = gapMin === undefined ? BOOKING_CONFIG.gapMin : gapMin;
   for (const row of rows) {
-    if (row.start_min < slot.end + BOOKING_CONFIG.gapMin && row.end_min + BOOKING_CONFIG.gapMin > slot.start) return true;
+    if (row.start_min < slot.end + gap && row.end_min + gap > slot.start) return true;
   }
   return false;
 }
@@ -200,17 +264,61 @@ async function loadActiveBookings(env, photographerKey, date) {
   return results || [];
 }
 
-async function hoursFor(env, sessionId) {
+// الجلسة -> المكان اللي فيه المواعيد + المصور اللي الميعاد بيتقفل باسمه.
+// الجلسات المعروفة بتيجي من الخريطة المولّدة، والجلسات المضافة من اللوحة من جدول site_sessions.
+async function resolveSession(env, sessionId) {
+  if (!/^[a-z0-9-]{2,40}$/.test(sessionId)) return null;
+  const known = SESSION_BOOKING[sessionId];
+  if (known) {
+    return {
+      sessionId,
+      placeId: known.place || "",
+      photographerKey: known.photographerKey || "",
+      photographerName: known.photographerName || "",
+      packages: known.packages || {}
+    };
+  }
+  try {
+    const row = await env.DB.prepare(
+      "SELECT id, place_id, photographer, packages FROM site_sessions WHERE id = ? AND status = 'published' LIMIT 1"
+    ).bind(sessionId).first();
+    if (row) {
+      const name = String(row.photographer || "").trim() || "إبراهيم مطر";
+      const packages = {};
+      try {
+        const list = JSON.parse(row.packages || "[]");
+        for (const item of Array.isArray(list) ? list : []) {
+          const minutes = Number(item?.durationMin);
+          if (item?.name && Number.isFinite(minutes) && minutes >= 30) packages[item.name] = minutes;
+        }
+      } catch {}
+      return {
+        sessionId,
+        placeId: row.place_id || "",
+        photographerKey: PHOTOGRAPHER_KEYS[name] || name,
+        photographerName: name,
+        packages
+      };
+    }
+  } catch {}
+  return null;
+}
+
+async function hoursFor(env, placeId) {
+  if (!placeId) return null;
   const row = await env.DB.prepare(
-    "SELECT " + HOURS_COLUMNS + " FROM booking_hours WHERE session_id = ? AND enabled = 1 LIMIT 1"
-  ).bind(sessionId).first();
+    "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours WHERE place_id = ? AND enabled = 1 LIMIT 1"
+  ).bind(placeId).first();
   return row || null;
 }
 
 function slotsPayload(row, slots) {
   return {
     blocking: true,
+    place: row.place || "",
     duration: Number(row.duration_min),
+    gap: slotGap(row),
+    step: slotStep(row),
     openTime: timeLabel(Number(row.open_min)),
     closeTime: timeLabel(Number(row.close_min)),
     days: openDays(row),
@@ -224,7 +332,8 @@ async function availability(request, env, url) {
   const date = String(url.searchParams.get("date") || "");
   if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
   await ensureSchema(env);
-  const row = await hoursFor(env, sessionId);
+  const session = await resolveSession(env, sessionId);
+  const row = session ? await hoursFor(env, session.placeId) : null;
   // البوابة: مفيش مواعيد متأكدة للمكان ده = مفيش شبكة، والفورم القديم زي ما هو.
   if (!row) return json({ blocking: false, slots: [] });
   if (!date) return json(slotsPayload(row, []));
@@ -240,11 +349,12 @@ async function availability(request, env, url) {
   }
 
   await releaseExpiredBookings(env);
-  const rows = await loadActiveBookings(env, row.photographer_key, date);
+  const rows = await loadActiveBookings(env, session.photographerKey, date);
+  const gap = slotGap(row);
   const slots = buildSlots(row).map(slot => ({
     time: slot.time,
     endTime: slot.endTime,
-    available: !overlaps(slot, rows)
+    available: !overlaps(slot, rows, gap)
   }));
   return json(slotsPayload(row, slots));
 }
@@ -257,7 +367,7 @@ function cleanText(value, max) {
     .slice(0, max);
 }
 
-async function createBooking(request, env) {
+async function createBooking(request, env, ctx) {
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
   if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
 
@@ -272,7 +382,8 @@ async function createBooking(request, env) {
 
   await ensureSchema(env);
   const sessionId = cleanText(body?.session, 40);
-  const row = await hoursFor(env, sessionId);
+  const session = await resolveSession(env, sessionId);
+  const row = session ? await hoursFor(env, session.placeId) : null;
   if (!row) return json({ error: "الحجز غير متاح هنا حاليًا." }, 400);
 
   const date = cleanText(body?.date, 10);
@@ -280,6 +391,7 @@ async function createBooking(request, env) {
   const name = cleanText(body?.name, 80);
   const phone = String(body?.phone || "").replace(/[^0-9]/g, "");
   const packageLabel = cleanText(body?.package, 80);
+  const packageName = cleanText(body?.packageName, 80);
   const notes = cleanText(body?.notes, 300);
   const place = cleanText(body?.place, 120);
 
@@ -299,9 +411,19 @@ async function createBooking(request, env) {
   const slot = buildSlots(row).find(item => item.time === time);
   if (!slot) return json({ error: "اختار ميعاد من المواعيد المتاحة." }, 400);
 
+  // الباقة اللي ليها مدة (زي «باقة الساعتين») بتقفل الميعاد بمقدتها، مش بمدة المكان.
+  const packageMinutes = Number(session.packages?.[packageName] || 0);
+  const holdMinutes = packageMinutes >= 30 ? packageMinutes : Number(row.duration_min);
+  if (slot.start + holdMinutes > Number(row.close_min)) {
+    return json({ error: "الباقة دي أطول من الوقت الفاضل في اليوم ده. اختار ميعاد بدري أو باقة تانية." }, 400);
+  }
+  slot.end = slot.start + holdMinutes;
+  slot.endTime = timeLabel(slot.end);
+
   const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "bookings");
   const random = crypto.getRandomValues(new Uint8Array(12));
   const id = "bk-" + Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
+  const placeLabel = place || row.place;
 
   // الفحص والكتابة في أمر واحد: لو حد تاني خد الميعاد في نفس اللحظة، الصف مش هيتكتب.
   const result = await env.DB.prepare(`
@@ -320,23 +442,42 @@ async function createBooking(request, env) {
         AND end_min + ? > ?
     )
   `).bind(
-    id, sessionId, row.photographer_key, row.photographer_name, place || row.place, date, slot.start, slot.end,
+    id, sessionId, session.photographerKey, session.photographerName, placeLabel, date, slot.start, slot.end,
     name, phone, packageLabel, notes, BOOKING_CONFIG.holdHours, ipHash,
     ipHash, BOOKING_CONFIG.maxPerIpPerHour,
-    row.photographer_key, date, slot.end + BOOKING_CONFIG.gapMin, BOOKING_CONFIG.gapMin, slot.start
+    session.photographerKey, date, slot.end + BOOKING_CONFIG.gapMin, BOOKING_CONFIG.gapMin, slot.start
   ).run();
 
   if ((result.meta?.changes || 0) !== 1) {
-    const rows = await loadActiveBookings(env, row.photographer_key, date);
-    if (overlaps(slot, rows)) {
+    const rows = await loadActiveBookings(env, session.photographerKey, date);
+    const gap = slotGap(row);
+    if (overlaps(slot, rows, gap)) {
       return json({
         error: "الميعاد ده اتحجز. اختار ميعاد تاني.",
         code: "slot_taken",
-        slots: buildSlots(row).map(item => ({ time: item.time, endTime: item.endTime, available: !overlaps(item, rows) }))
+        slots: buildSlots(row).map(item => ({ time: item.time, endTime: item.endTime, available: !overlaps(item, rows, gap) }))
       }, 409);
     }
     return json({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
   }
+
+  // التقويم بعد الحفظ، من غير ما نأخّر رد الموقع على العميل.
+  const booking = {
+    id,
+    session_id: sessionId,
+    photographer_name: session.photographerName,
+    place: placeLabel,
+    date,
+    start_min: slot.start,
+    end_min: slot.end,
+    client_name: name,
+    client_phone: phone,
+    package: packageLabel,
+    notes,
+    status: "pending"
+  };
+  const sync = pushBookingToCalendar(env, booking).catch(() => {});
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(sync);
 
   return json({
     ok: true,
@@ -345,7 +486,8 @@ async function createBooking(request, env) {
       date,
       time: slot.time,
       endTime: slot.endTime,
-      photographer: row.photographer_name,
+      photographer: session.photographerName,
+      place: placeLabel,
       holdUntil: new Date(Date.now() + BOOKING_CONFIG.holdHours * 3600 * 1000).toISOString()
     }
   }, 201);
@@ -357,14 +499,18 @@ function cleanDays(value) {
   return days.sort().join(",");
 }
 
-async function handleBookingApi(request, env) {
+function calendarSummary(settings) {
+  return { enabled: Boolean(settings.enabled), url: settings.url, secretSet: Boolean(settings.secret) };
+}
+
+async function handleBookingApi(request, env, ctx) {
   const url = new URL(request.url);
 
   if (url.pathname === "/api/bookings/availability" && request.method === "GET") {
     return availability(request, env, url);
   }
   if (url.pathname === "/api/bookings" && request.method === "POST") {
-    return createBooking(request, env);
+    return createBooking(request, env, ctx);
   }
   if (url.pathname === "/api/bookings") return json({ error: "الطريقة غير مدعومة." }, 405);
 
@@ -378,14 +524,43 @@ async function handleBookingApi(request, env) {
     const { results } = await env.DB.prepare(
       "SELECT " + BOOKING_COLUMNS + " FROM bookings ORDER BY date ASC, start_min ASC LIMIT 300"
     ).all();
-    return json({ bookings: results || [], config: BOOKING_CONFIG });
+    return json({ bookings: results || [], config: BOOKING_CONFIG, calendar: calendarSummary(await calendarSettings(env)) });
   }
 
   if (url.pathname === "/api/admin/hours" && request.method === "GET") {
     const { results } = await env.DB.prepare(
-      "SELECT " + HOURS_COLUMNS + " FROM booking_hours ORDER BY place ASC"
+      "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours ORDER BY place ASC"
     ).all();
     return json({ hours: results || [] });
+  }
+
+  if (url.pathname === "/api/admin/calendar") {
+    if (request.method === "GET") {
+      return json(calendarSummary(await calendarSettings(env)));
+    }
+    if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+    }
+    const target = String(body?.url || "").trim();
+    if (target && !/^https:\/\/script\.google\.com\//.test(target)) {
+      return json({ error: "الرابط لازم يكون رابط جسر Apps Script (يبدأ بـ https://script.google.com/)." }, 400);
+    }
+    const values = { url: target, enabled: Boolean(body?.enabled) };
+    if (typeof body?.secret === "string" && body.secret.trim()) values.secret = cleanText(body.secret, 80);
+    await saveCalendarSettings(env, values);
+    return json({ ok: true, calendar: calendarSummary(await calendarSettings(env)) });
+  }
+
+  if (url.pathname === "/api/admin/calendar/test" && request.method === "POST") {
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    const result = await callCalendar(env, { action: "ping" });
+    if (!result.ok) return json({ ok: false, error: result.error }, 400);
+    return json({ ok: true, calendar: result.calendar || "" });
   }
 
   const hoursMatch = url.pathname.match(/^\/api\/admin\/hours\/([a-z0-9-]{2,40})$/);
@@ -402,6 +577,8 @@ async function handleBookingApi(request, env) {
     const openMin = Number(body?.openMin);
     const closeMin = Number(body?.closeMin);
     const durationMin = Number(body?.durationMin);
+    const gapMin = body?.gapMin === undefined ? 15 : Number(body?.gapMin);
+    const stepMin = body?.stepMin === undefined ? 30 : Number(body?.stepMin);
     const enabled = body?.enabled ? 1 : 0;
     if (!days) return json({ error: "اختار يوم واحد على الأقل." }, 400);
     if (!Number.isInteger(openMin) || !Number.isInteger(closeMin) || openMin < 0 || closeMin > 24 * 60 || closeMin <= openMin) {
@@ -410,13 +587,22 @@ async function handleBookingApi(request, env) {
     if (!Number.isInteger(durationMin) || durationMin < 30 || durationMin > 600) {
       return json({ error: "مدة الجلسة غير صحيحة." }, 400);
     }
-    const existing = await env.DB.prepare("SELECT session_id FROM booking_hours WHERE session_id = ?").bind(hoursMatch[1]).first();
+    if (durationMin > closeMin - openMin) {
+      return json({ error: "مدة الجلسة أطول من ساعات المكان." }, 400);
+    }
+    if (!Number.isInteger(gapMin) || gapMin < 0 || gapMin > 180) {
+      return json({ error: "الفاصل بعد الجلسة غير صحيح." }, 400);
+    }
+    if (!Number.isInteger(stepMin) || stepMin < 30 || stepMin > 240) {
+      return json({ error: "ميعاد جديد كل قد إيه غير صحيح." }, 400);
+    }
+    const existing = await env.DB.prepare("SELECT place_id FROM booking_place_hours WHERE place_id = ?").bind(hoursMatch[1]).first();
     if (!existing) return json({ error: "المكان غير موجود." }, 404);
     await env.DB.prepare(
-      `UPDATE booking_hours SET days = ?, open_min = ?, close_min = ?, duration_min = ?, enabled = ?, note = ?, updated_at = datetime('now')
-       WHERE session_id = ?`
-    ).bind(days, openMin, closeMin, durationMin, enabled, cleanText(body?.note, 200), hoursMatch[1]).run();
-    return json({ ok: true, sessionId: hoursMatch[1] });
+      `UPDATE booking_place_hours SET days = ?, open_min = ?, close_min = ?, duration_min = ?, gap_min = ?, step_min = ?, enabled = ?, note = ?, updated_at = datetime('now')
+       WHERE place_id = ?`
+    ).bind(days, openMin, closeMin, durationMin, gapMin, stepMin, enabled, cleanText(body?.note, 200), hoursMatch[1]).run();
+    return json({ ok: true, placeId: hoursMatch[1] });
   }
 
   const match = url.pathname.match(/^\/api\/admin\/bookings\/(bk-[a-f0-9]{24})$/);
@@ -437,6 +623,12 @@ async function handleBookingApi(request, env) {
     "UPDATE bookings SET status = ?, updated_at = datetime('now'), expires_at = CASE WHEN ? = 'confirmed' THEN NULL ELSE expires_at END WHERE id = ?"
   ).bind(status, status, match[1]).run();
   if ((result.meta?.changes || 0) !== 1) return json({ error: "الحجز غير موجود." }, 404);
+
+  const row = await env.DB.prepare("SELECT " + BOOKING_COLUMNS + " FROM bookings WHERE id = ?").bind(match[1]).first();
+  if (row) {
+    const sync = syncBookingStatusToCalendar(env, row).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(sync);
+  }
   return json({ ok: true, id: match[1], status });
 }
 

@@ -64,7 +64,7 @@
       <div class="section-head">
         <div><p class="eyebrow">HOURS</p><h2 id="hoursTitle">مواعيد الحجز</h2></div>
       </div>
-      <p class="muted">مواعيد كل مكان. المكان اللي مواعيده مش متظبطة هنا مابيعرضش شبكة مواعيد، والعميل بيكمل على واتساب زي الأول. لو فيه فرق بين الشتا والصيف اكتبه في الملاحظات.</p>
+      <p class="muted">مواعيد كل مكان، وكل جلسات المكان بتاخد نفس المواعيد. المكان اللي مواعيده مش متظبطة هنا مابيعرضش شبكة مواعيد، والعميل بيكمل على واتساب زي الأول. الميعاد بيتقفل على المصور، يعني حجز في مكان بيمنع نفس المصور في أي مكان تاني في نفس الوقت. لو فيه فرق بين الشتا والصيف اكتبه في الملاحظات.</p>
       <p class="message" id="hoursMessage" role="status" aria-live="polite"></p>
       <div class="requests-list" id="hoursList"><p class="muted">جارٍ تحميل المواعيد…</p></div>
     </section>
@@ -79,6 +79,30 @@
       <div class="requests-list" id="bookingsList"><p class="muted">جارٍ تحميل الحجوزات…</p></div>
     </section>
 
+    </section>
+
+    <section class="panel requests-panel" aria-labelledby="calendarTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">CALENDAR</p><h2 id="calendarTitle">تقويم الحجوزات</h2></div>
+        <span class="pending-badge" id="calendarBadge" hidden></span>
+      </div>
+      <p class="muted">كل حجز بيتكتب في تقويم «حجوزات Amaken» على groupamaken@gmail.com عن طريق جسر مجاني على Google Apps Script. الصق رابط الجسر والسر هنا ودوس «اختبار الاتصال». من غير الرابط ده الحجز بيتحفظ على الموقع والميعاد بيتقفل عادي، بس مش بيظهر في التقويم.</p>
+      <p class="message" id="calendarMessage" role="status" aria-live="polite"></p>
+      <form class="inline-add" id="calendarForm">
+        <label for="calendarUrl">رابط الجسر (من Apps Script)</label>
+        <div class="inline-add-row">
+          <input id="calendarUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <label for="calendarSecret">السر اللي كتبته في السكربت</label>
+        <div class="inline-add-row">
+          <input id="calendarSecret" type="text" autocomplete="off" placeholder="السر">
+        </div>
+        <div class="inline-add-row">
+          <label class="hours-enabled"><input type="checkbox" id="calendarEnabled"> مفعّل</label>
+          <button type="submit">حفظ</button>
+          <button type="button" id="calendarTest">اختبار الاتصال</button>
+        </div>
+      </form>
     </section>
 
     <section class="panel sections-panel" aria-labelledby="sectionsTitle">

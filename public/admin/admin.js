@@ -417,7 +417,8 @@ const panelLoaders = [
   ["طلبات المشاركة", loadSubmissions],
   ["الإحصاءات", loadStats],
   ["الحجوزات", loadBookings],
-  ["المواعيد", loadHours]
+  ["المواعيد", loadHours],
+  ["التقويم", loadCalendar]
 ];
 
 async function loadPanelData() {
@@ -944,6 +945,7 @@ function renderBookings() {
     if (item.notes) factRow(facts, "ملاحظات", item.notes);
     factRow(facts, "رقم الحجز", item.id);
     if (item.status === "pending" && item.expires_at) factRow(facts, "الميعاد محفوظ لحد", item.expires_at + " UTC");
+    factRow(facts, "التقويم", item.google_event_id ? "متسجل في التقويم" : item.calendar_error ? "مش متسجل: " + item.calendar_error : "لسه ما اتسجلش");
     main.append(facts);
 
     const actions = document.createElement("div");
@@ -1028,8 +1030,8 @@ function renderHours() {
     main.className = "request-main";
     const top = document.createElement("div");
     top.className = "request-top";
-    addText(top, "h3", "", item.place || item.session_id);
-    addText(top, "span", "request-kind", item.session_id);
+    addText(top, "h3", "", item.place || item.place_id);
+    addText(top, "span", "request-kind", item.place_id);
     addText(top, "span", "request-state " + (item.enabled ? "approved" : "pending"), item.enabled ? "شغال" : "مقفول");
     main.append(top);
 
@@ -1077,7 +1079,23 @@ function renderHours() {
     closeWrap.append(document.createTextNode("لـ "), closeSelect);
     const durWrap = document.createElement("label");
     durWrap.append(document.createTextNode("مدة الجلسة (دقيقة) "), duration);
-    times.append(openWrap, closeWrap, durWrap, enabledWrap, note);
+    const gap = document.createElement("input");
+    gap.type = "number";
+    gap.min = "0";
+    gap.step = "15";
+    gap.value = String(item.gap_min === undefined || item.gap_min === null ? 15 : item.gap_min);
+    gap.className = "hours-duration";
+    const gapWrap = document.createElement("label");
+    gapWrap.append(document.createTextNode("راحة بعد الجلسة (دقيقة) "), gap);
+    const step = document.createElement("input");
+    step.type = "number";
+    step.min = "30";
+    step.step = "15";
+    step.value = String(item.step_min === undefined || item.step_min === null ? 30 : item.step_min);
+    step.className = "hours-duration";
+    const stepWrap = document.createElement("label");
+    stepWrap.append(document.createTextNode("ميعاد جديد كل (دقيقة) "), step);
+    times.append(openWrap, closeWrap, durWrap, gapWrap, stepWrap, enabledWrap, note);
     main.append(times);
 
     const actions = document.createElement("div");
@@ -1086,11 +1104,13 @@ function renderHours() {
     save.type = "button";
     save.className = "small-button";
     save.textContent = "حفظ المواعيد";
-    save.addEventListener("click", () => saveHours(item.session_id, {
+    save.addEventListener("click", () => saveHours(item.place_id, {
       days: [...daysRow.querySelectorAll("input")].filter(box => box.checked).map(box => box.dataset.day),
       openMin: Number(openSelect.value),
       closeMin: Number(closeSelect.value),
       durationMin: Number(duration.value),
+      gapMin: Number(gap.value),
+      stepMin: Number(step.value),
       enabled: enabled.checked,
       note: note.value
     }));
@@ -1115,17 +1135,95 @@ async function loadHours() {
   }
 }
 
-async function saveHours(sessionId, payload) {
+async function saveHours(placeId, payload) {
   hoursMessage.className = "message";
   hoursMessage.textContent = "جارٍ الحفظ…";
   try {
-    await api("/api/admin/hours/" + sessionId, { method: "PUT", body: JSON.stringify(payload) });
+    await api("/api/admin/hours/" + placeId, { method: "PUT", body: JSON.stringify(payload) });
     await loadHours();
     hoursMessage.className = "message ok";
     hoursMessage.textContent = "المواعيد اتحفظت. الشبكة بتتغير على الموقع على طول.";
   } catch (error) {
     hoursMessage.className = "message";
     hoursMessage.textContent = error.message;
+  }
+}
+
+
+/* ─────────── تقويم الحجوزات (جسر Apps Script) ─────────── */
+const calendarForm = document.querySelector("#calendarForm");
+const calendarUrl = document.querySelector("#calendarUrl");
+const calendarSecret = document.querySelector("#calendarSecret");
+const calendarEnabled = document.querySelector("#calendarEnabled");
+const calendarMessage = document.querySelector("#calendarMessage");
+const calendarBadge = document.querySelector("#calendarBadge");
+
+function renderCalendar(state) {
+  if (!calendarForm) return;
+  calendarUrl.value = state.url || "";
+  calendarSecret.value = "";
+  calendarSecret.placeholder = state.secretSet ? "السر محفوظ — سيبه فاضي لو مش عايز تغيّره" : "السر";
+  calendarEnabled.checked = Boolean(state.enabled);
+  if (calendarBadge) {
+    const on = Boolean(state.enabled && state.url);
+    calendarBadge.hidden = false;
+    calendarBadge.textContent = on ? "شغال" : "مش متظبط";
+    calendarBadge.className = "pending-badge" + (on ? "" : " muted");
+  }
+}
+
+async function loadCalendar() {
+  if (!calendarForm) return;
+  calendarMessage.textContent = "جارٍ تحميل إعدادات التقويم…";
+  try {
+    const state = await api("/api/admin/calendar");
+    renderCalendar(state);
+    calendarMessage.className = "message ok";
+    calendarMessage.textContent = state.enabled && state.url
+      ? "التقويم متظبط. كل حجز جديد بيتكتب فيه."
+      : "التقويم مش متظبط لسه: الحجوزات بتتحفظ على الموقع، بس مش بتظهر في التقويم.";
+  } catch (error) {
+    noteLoadFailure("التقويم", error);
+    calendarMessage.className = "message";
+    calendarMessage.textContent = error.message;
+  }
+}
+
+if (calendarForm) {
+  calendarForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    calendarMessage.className = "message";
+    calendarMessage.textContent = "جارٍ الحفظ…";
+    const body = {
+      url: calendarUrl.value.trim(),
+      enabled: calendarEnabled.checked
+    };
+    if (calendarSecret.value.trim()) body.secret = calendarSecret.value.trim();
+    try {
+      const state = await api("/api/admin/calendar", { method: "PUT", body: JSON.stringify(body) });
+      renderCalendar(state.calendar || {});
+      calendarMessage.className = "message ok";
+      calendarMessage.textContent = "الإعدادات اتحفظت.";
+    } catch (error) {
+      calendarMessage.className = "message";
+      calendarMessage.textContent = error.message;
+    }
+  });
+
+  const testButton = document.querySelector("#calendarTest");
+  if (testButton) {
+    testButton.addEventListener("click", async () => {
+      calendarMessage.className = "message";
+      calendarMessage.textContent = "بنجرب الاتصال بالجسر…";
+      try {
+        const data = await api("/api/admin/calendar/test", { method: "POST" });
+        calendarMessage.className = "message ok";
+        calendarMessage.textContent = "الجسر ردّ تمام" + (data.calendar ? " — التقويم: " + data.calendar : "") + ".";
+      } catch (error) {
+        calendarMessage.className = "message";
+        calendarMessage.textContent = error.message;
+      }
+    });
   }
 }
 

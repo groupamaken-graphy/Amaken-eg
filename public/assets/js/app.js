@@ -1159,6 +1159,7 @@ function bookingModalEl(){
         phone:phone,
         place:bookingState.place||"",
         package:chosen?(chosen.name+" — "+chosen.price):(bookingState.offer?(bookingState.offer.name+" — "+bookingState.offer.price):""),
+        packageName:chosen?chosen.name:(bookingState.offer?bookingState.offer.name:""),
         notes:notes
       })});
       const data=await response.json().catch(()=>({}));
