@@ -53,6 +53,12 @@ const displayName = raw => {
   const m = t.match(/^(.+?)\s*[\u2013\u2014-]\s*([A-Za-z].*)$/);
   return m && /[\u0600-\u06FF]/.test(m[1]) ? m[1].trim() : t;
 };
+/* صورة المشاركة ١٢٠٠×٦٣٠ اللي بتتعمل بـ scripts/share-images.mjs، لو موجودة. */
+const shareImage = id => {
+  const file = path.join(root, 'public', 'images', 'share', id + '.jpg');
+  return fs.existsSync(file) ? `/images/share/${id}.jpg` : '';
+};
+
 const folder = s => s.imageFolder || s.id;
 const exists = p => {
   if (!p) return false;
@@ -164,7 +170,7 @@ for (const s of liveSessions) {
     type: 'session',
     title: `${name} | ${who} — Amaken`,
     description,
-    image: abs(photos[0]),
+    image: abs(shareImage(s.id) || photos[0]),
     images: photos.map(abs),
     jsonld: [
       {
