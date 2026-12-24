@@ -306,6 +306,40 @@ addRoute({
   ]
 });
 
+/* ── صفحة كل الأماكن ── */
+const indexPlaces = places.filter(p => p.published !== false && !isHidden(p.id));
+const placeRegionOf = place => {
+  const text = String(place && place.area || '');
+  if (/البحر الأحمر|الغردقة/.test(text)) return 'البحر الأحمر';
+  if (/الجيزة/.test(text)) return 'الجيزة';
+  if (/القاهرة|المعادي|مدينة نصر|حلوان|التجمع|مصر الجديدة/.test(text)) return 'القاهرة';
+  return 'غير محدد';
+};
+const placeRegions = [...new Set(indexPlaces.map(placeRegionOf))].filter(r => r !== 'غير محدد');
+const placeWord = n => (n === 1 ? 'مكان واحد' : n === 2 ? 'مكانين' : n >= 3 && n <= 10 ? `${n} أماكن` : `${n} مكان`);
+addRoute({
+  path: '/places/',
+  type: 'place',
+  title: 'كل أماكن التصوير | أماكن تصوير في مصر — Amaken',
+  description: clip(`كل أماكن التصوير على أماكن في صفحة واحدة: ${placeWord(indexPlaces.length)} في ${placeRegions.join('، ')}. افتح صفحة المكان وشوف جلساته وصوره.`, 165),
+  image: abs(indexPlaces.map(placeCoverOf).find(Boolean) || homeCover),
+  jsonld: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'كل الأماكن',
+      url: BASE + '/places/',
+      inLanguage: 'ar',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: indexPlaces.map((p, i) => ({
+          '@type': 'ListItem', position: i + 1, name: displayName(p.name), url: BASE + `/places/${p.id}/`
+        }))
+      }
+    }
+  ]
+});
+
 /* ── صفحة المصورين ── */
 const photographersIndex = Object.entries(PHOTOGRAPHER_PAGES).map(([slug, pg]) => ({
   slug, name: pg.name, path: `/photographers/${slug}/`, cover: firstExisting([pg.cover]), sessions: liveSessions.filter(s => photographerOf(s) === pg.name).length

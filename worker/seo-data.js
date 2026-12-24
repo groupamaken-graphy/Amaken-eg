@@ -2,7 +2,7 @@
 // Source of truth: public/assets/js/app.js (sessions, placeDirectory, hiddenPlaceIds).
 export const SEO = {
  "base": "https://ph.groupamaken.workers.dev",
- "built": "2026-12-22",
+ "built": "2026-12-24",
  "routes": {
   "/": {
    "path": "/",
@@ -1897,7 +1897,7 @@ export const SEO = {
    "path": "/places/rehana-place/",
    "type": "place",
    "title": "فيلا ريحانة | أماكن التصوير — Amaken",
-   "description": "جلسة واحدة داخل المكان.",
+   "description": "مكان تصوير فيلا ريحانة في Harraneya Sakkara — صور جلسات حقيقية وأماكن تصوير في مصر على أماكن. جلسة واحدة داخل المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
@@ -1911,7 +1911,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فيلا ريحانة",
-     "description": "جلسة واحدة داخل المكان.",
+     "description": "مكان تصوير فيلا ريحانة في Harraneya Sakkara — صور جلسات حقيقية وأماكن تصوير في مصر على أماكن. جلسة واحدة داخل المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/rehana-place/",
      "inLanguage": "ar",
      "image": [
@@ -2747,6 +2747,111 @@ export const SEO = {
     }
    ]
   },
+  "/places/": {
+   "path": "/places/",
+   "type": "place",
+   "title": "كل أماكن التصوير | أماكن تصوير في مصر — Amaken",
+   "description": "كل أماكن التصوير على أماكن في صفحة واحدة: 14 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "CollectionPage",
+     "name": "كل الأماكن",
+     "url": "https://ph.groupamaken.workers.dev/places/",
+     "inLanguage": "ar",
+     "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "فندق اللؤلؤة",
+        "url": "https://ph.groupamaken.workers.dev/places/loaloa-hotel-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "حديقة الأزهر",
+        "url": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Desert Rose Resort",
+        "url": "https://ph.groupamaken.workers.dev/places/desert-rose-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "بورتو سيشن",
+        "url": "https://ph.groupamaken.workers.dev/places/porto-session/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "فلامنجو لوكيشن",
+        "url": "https://ph.groupamaken.workers.dev/places/flamingo-location/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "فيلا الوزير",
+        "url": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "فيلا ريحانة",
+        "url": "https://ph.groupamaken.workers.dev/places/rehana-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "مدينتي",
+        "url": "https://ph.groupamaken.workers.dev/places/madinaty-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "جزيرة المعادي",
+        "url": "https://ph.groupamaken.workers.dev/places/maadi-island-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "لوكيشن القصر",
+        "url": "https://ph.groupamaken.workers.dev/places/qasr-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "مسجد المشير",
+        "url": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "قاعة لورا",
+        "url": "https://ph.groupamaken.workers.dev/places/laura-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "بلازا لوكيشن",
+        "url": "https://ph.groupamaken.workers.dev/places/plaza-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "لوكيشن الفيلا",
+        "url": "https://ph.groupamaken.workers.dev/places/villa-location/"
+       }
+      ]
+     }
+    }
+   ]
+  },
   "/photographers/": {
    "path": "/photographers/",
    "type": "photographer",
@@ -2864,6 +2969,7 @@ export const SEO = {
   "/sessions/rehana/",
   "/sessions/villa/",
   "/sessions/wazir/",
+  "/places/",
   "/places/al-azhar-park-place/",
   "/places/desert-rose-place/",
   "/places/flamingo-location/",

@@ -598,6 +598,7 @@ async function initializePlaceViews() {
     renderPlacePills();
     renderPlacesMap();
   }
+  if (/^\/places\/?$/.test(path)) renderAllPlacesPage();
   const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
 if(placeMatch){
  const p=placeDirectory.find(x=>x.id===placeMatch[1]&&isPublishedPlace(x));
@@ -1585,6 +1586,59 @@ document.addEventListener("click",async event=>{
  }
  window.prompt("انسخ لينك الصفحة:",url);
 });
+
+function placeRegionOf(place){
+ const text=String(place&&place.area||"");
+ if(/البحر الأحمر|الغردقة/.test(text))return "البحر الأحمر";
+ if(/الجيزة/.test(text))return "الجيزة";
+ if(/القاهرة|المعادي|مدينة نصر|حلوان|التجمع|مصر الجديدة/.test(text))return "القاهرة";
+ return "غير محدد";
+}
+/* صفحة كل الأماكن: عرض بصري لكل الأماكن المنشورة، من غير فلاتر ولا أقسام.
+   حيطة صور: شبكة ١٢ عمود، كل صف ليه إيقاعه (عريض / مربع / طويل)، والاسم والمنطقة على الصورة. */
+function renderAllPlacesPage(){
+ const main=document.querySelector("main");
+ if(!main)return;
+ const items=placeDirectory.filter(p=>isPublishedPlace(p));
+ if(!items.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
+ const regionCount={};
+ items.forEach(p=>{const r=placeRegionOf(p);regionCount[r]=(regionCount[r]||0)+1;});
+ const regionTotal=Object.keys(regionCount).filter(r=>r!=="غير محدد").length;
+ const thumbOf=url=>{const m=String(url||"").match(/\/images\/sessions\/(.+)$/);if(!m)return "";let rel=m[1];try{rel=decodeURIComponent(rel);}catch(e){}return "/images/thumbs/"+rel.replace(/[\/ ]/g,"_");};
+ const SHELVES=[[3,4,5],[4,4,4],[6,6]];
+ const TAIL={1:[12],2:[6,6],3:[4,4,4],4:[3,3,3,3],5:[3,4,5]};
+ const plan=[]; let i=0, s=0;
+ /* أول صف: كارت العنوان (٣ أعمدة فوق بعض) + كارت صغير تحته + صورة عريضة + صورة مربعة */
+ [[1,3,3,2],[4,1,6,4],[10,1,3,4]].forEach(([col,row,cols,rows])=>{if(items[i])plan.push({place:items[i++],cols,rows,col,row});});
+ while(i<items.length){
+  const shelf=SHELVES[s%SHELVES.length]; s++;
+  const left=items.length-i;
+  if(left<shelf.length){ /* آخر صف: نقفل الصفحة على خط واحد بدل ما نسيب فراغ */
+   const tail=TAIL[left]||[12];
+   tail.forEach(w=>plan.push({place:items[i++],cols:w,rows:4}));
+   break;
+  }
+  shelf.forEach(w=>plan.push({place:items[i++],cols:w,rows:4}));
+ }
+ const card=(entry,index)=>{
+  const p=entry.place, cols=entry.cols;
+  const image=placeCardCover(p), thumb=thumbOf(image);
+  const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
+  const region=escapePlaceHtml(placeRegionOf(p));
+  const pos=cols<=3?"center 36%":"center 42%";
+  /* الصور الصغيرة والمتوسطة بتاخد النسخة المصغّرة، والكارت الافتتاحي بس بياخد الأصل */
+  const src=index===0?(image||thumb):(thumb||image);
+  const cls="pg-card"+(cols>=6?" pg-wide":"")+(cols<=3?" pg-tall":"")+(index===0?" pg-hero":"");
+  return '<a class="'+cls+'" href="/places/'+encodeURIComponent(p.id)+'/" style="grid-column:'+(entry.col?entry.col+' / span '+cols:'span '+cols)+';grid-row:'+(entry.row?entry.row+' / span '+entry.rows:'span '+entry.rows)+'">'
+   +'<img src="'+escapePlaceHtml(String(src).replace(/ /g,"%20"))+'" alt="'+name+'" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="object-position:'+pos+'" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')||this.src" data-fallback="'+escapePlaceHtml(String(image||"").replace(/ /g,"%20"))+'">'
+   +'<span class="pg-shade"></span>'
+   +'<span class="pg-meta"><span class="pg-name">'+name+'</span><span class="pg-region">'+region+'</span></span></a>';
+ };
+ main.innerHTML='<section class="pg-wrap"><div class="pg-grid">'
+  +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.</p></div>'
+  +plan.map(card).join("")
+  +'</div></section>';
+}
 
 /* صفحة كل الجلسات: كل جلسة منشورة في مكان واحد، بفلترة بالمصور والمحافظة.
    الفلتر بيتحفظ في عنوان الصفحة عشان اللينك يفضل شغال لو اتبعت لحد. */

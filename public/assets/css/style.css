@@ -104,6 +104,7 @@ footer .footer-links span{opacity:.45}
 .gallery-note{padding:0 6vw 10px;color:var(--muted);font-size:12px}
 .gallery figure.image-missing{display:none}
 @media(max-width:900px){.place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* variant C: three section photo tiles in one row + compact region control */
 @media(max-width:560px){.place-grid{grid-template-columns:1fr}.place-grid .vertical-card .card-photo{height:260px;min-height:260px}.place-filters{gap:7px}.place-filter{padding:8px 12px}}
 
 
@@ -948,8 +949,42 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .share-btn.is-done{background:#b08a4a;border-color:#b08a4a;color:#fff}
 
 /* صفحة كل الجلسات */
-.all-sessions-head{padding:26px 0 4px}
+/* صفحة كل الأماكن: حيطة صور بمقاسات مختلطة */
+.pg-wrap{padding:20px var(--gutter) 44px var(--gutter-l)}
+.pg-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:90px;gap:14px;grid-auto-flow:dense}
+.pg-lead{grid-column:1 / span 3;grid-row:1 / span 2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:16px 18px;background:#fbf7ef;border:1px solid #ece3d2;border-radius:14px}
+.pg-lead:before{content:"";width:40px;height:2px;background:var(--gold);margin-bottom:4px}
+.pg-lead h1{margin:0;font-size:36px;line-height:1.1;letter-spacing:-.6px}
+.pg-count{margin:0;font-size:13px;color:#8a7f6b}
+.pg-card{position:relative;display:block;border-radius:14px;overflow:hidden;background:#e9e3d6;box-shadow:0 1px 3px rgba(20,18,12,.09)}
+.pg-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.pg-card:hover img{transform:scale(1.03)}
+.pg-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,10,7,.8) 0%,rgba(12,10,7,.3) 32%,rgba(12,10,7,0) 62%)}
+.pg-meta{position:absolute;left:15px;right:15px;bottom:13px;display:flex;flex-direction:column;gap:2px;color:#fff}
+.pg-name{font-size:16px;font-weight:600;line-height:1.25}
+.pg-region{font-size:12px;color:rgba(255,255,255,.7)}
+.pg-tall .pg-name{font-size:15px}
+.pg-wide .pg-name{font-size:20px}
+.pg-wide .pg-meta{left:18px;right:18px;bottom:15px}
+@media(max-width:700px){
+.pg-wrap{padding:14px 12px 30px 12px}
+.pg-grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
+.pg-lead,.pg-card{grid-column:span 1 !important;grid-row:auto !important}
+.pg-lead{grid-column:span 2 !important;padding:20px 18px;justify-content:flex-start}
+.pg-lead h1{font-size:26px}
+.pg-card{aspect-ratio:1/1;align-self:start;border-radius:12px}
+.pg-card.pg-wide{grid-column:span 2 !important;aspect-ratio:3/2}
+.pg-card.pg-hero{grid-column:span 2 !important;aspect-ratio:4/5}
+.pg-meta{left:11px;right:11px;bottom:10px}
+.pg-name,.pg-tall .pg-name,.pg-wide .pg-name{font-size:14px}
+.pg-region{font-size:11px}
+}
+.all-sessions-head{padding:26px var(--gutter) 4px var(--gutter-l)}
 .all-sessions-head h1{margin:6px 0 8px}
+/* فلاتر صفحة كل الأماكن: كارت صورة لكل فلتر بدل أيقونة، والاسم على الصورة. */
+/* variant B: compact filter card + one photo grid */
+
+
 .sessions-count{margin:0 0 16px;color:#6b6459;font-size:15px}
 .filters{display:grid;gap:12px;margin:0 0 20px}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}

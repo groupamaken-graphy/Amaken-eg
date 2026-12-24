@@ -171,6 +171,13 @@ async function ensureContentSchema(env) {
   await env.DB.prepare(
     "INSERT OR IGNORE INTO nav_items (id, label, target_type, target_id, position, visible, system) VALUES ('nav-add-place', 'اضافة مكان', 'url', '/add-place/', 9, 1, 1)"
   ).run();
+  // لينك «كل الأماكن» بيتضاف مرة واحدة جنب «أماكن التصوير» مباشرةً، وبعد كده ترتيبه في إيده من اللوحة.
+  const allPlacesNav = await env.DB.prepare(
+    "INSERT OR IGNORE INTO nav_items (id, label, target_type, target_id, position, visible, system) VALUES ('nav-all-places', 'كل الأماكن', 'url', '/places/', 1, 1, 1)"
+  ).run();
+  if (Number(allPlacesNav?.meta?.changes || 0) > 0) {
+    await env.DB.prepare("UPDATE nav_items SET position = position + 1 WHERE id <> 'nav-all-places' AND position >= 1").run();
+  }
   const navCount = await env.DB.prepare("SELECT COUNT(*) AS n FROM nav_items").first();
   if (!Number(navCount?.n)) {
     await env.DB.batch(LEGACY_NAV.map((item, index) => env.DB.prepare(
