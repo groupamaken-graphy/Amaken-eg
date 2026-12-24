@@ -52,7 +52,9 @@ const respAttrs=(src,phoneVw,deskVw)=>{
  const w=IMG_SIZES[src];
  if(!w)return "";
  const base=src.replace(/\.webp$/i,"");
- return ' srcset="'+base+'.480.webp 480w, '+base+'.960.webp 960w, '+src+' '+w+'w" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
+ /* المسافة في اسم الملف بتقطع الـ srcset، فلازم تتحول %20 */
+ const enc=u=>encodeURI(u).replace(/#/g,"%23");
+ return ' srcset="'+enc(base)+'.480.webp 480w, '+enc(base)+'.960.webp 960w, '+enc(src)+' '+w+'w" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
 };
 const fullAttr=src=>IMG_SIZES[src]?' data-full="'+src+'"':"";
 const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}"${respAttrs(cardImg(s),50,100)}${fullAttr(cardImg(s))} alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
@@ -126,7 +128,7 @@ const coverV2=o=>{
  }
  const eyebrow=o.minimal?'':'<p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"AMAKEN")+'</p>';
   const sub=(o.minimal?'':(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':''))+(o.minimal?'':(o.area?'<p class="'+(o.areaShort?'cv-area cv-area-f':'cv-area')+'">'+escapePlaceHtml(o.area)+'</p>':''))+(o.minimal?'':(o.areaShort?'<p class="cv-area cv-area-s">'+escapePlaceHtml(o.areaShort)+'</p>':''))+(o.minimal?'':(o.status||''))+(o.byLine?'<p class="cv-by cv-by-line">'+escapePlaceHtml(o.byLine)+'</p>':'');
- return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'" alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'+eyebrow+'<div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+sub+'</div>'+cta+'</div></section>';
+ return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'"'+respAttrs(o.img,100,100)+fullAttr(o.img)+' alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'+eyebrow+'<div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+sub+'</div>'+cta+'</div></section>';
 };
 function fitCardNames(){
  const els=document.querySelectorAll(".c2-place h3");
@@ -700,7 +702,7 @@ const PHOTOGRAPHER_PAGES={
   /* هيرو متحرك: أغلفة ٥ جلسات للمصور، بنفس حركة السلايدر الرئيسي */
   const picks=items.slice(0,5);
   head='<section class="hero hero-slider" aria-label="جلسات '+escapePlaceHtml(pg.name)+'"><div class="hs-slides">'
-   +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'" style="background-image:url(\''+heroImg(s)+'\')"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">'+escapePlaceHtml(sectionOf(s))+'</span></span></a>').join("")
+   +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'"><img class="hs-img" src="'+heroImg(s)+'"'+respAttrs(heroImg(s),100,100)+' alt="" loading="eager"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">'+escapePlaceHtml(sectionOf(s))+'</span></span></a>').join("")
    +'</div><div class="hs-dots">'+picks.map((s,i)=>'<button class="hs-dot'+(i===0?" is-on":"")+'" type="button" aria-label="'+escapePlaceHtml(placeNameOf(s))+'"></button>').join("")+'</div></section>'
    +'<section class="section-wrap profile-head"><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1></section>';
  }else{
@@ -1516,7 +1518,7 @@ if(placeAddRoute==="/add-place"){
  if(slides.length<2)return;
  let i=0,timer=null;
  /* صور السلايدر بتتحمّل وقت الحاجة: الصورة الظاهرة واللي بعدها بس، بدل الخمسة كلهم. */
- const paint=s=>{const u=s&&s.getAttribute("data-bg");if(u&&s.style.backgroundImage.indexOf(u)<0)s.style.backgroundImage="url('"+u+"')";};
+ const paint=s=>{const img=s&&s.querySelector("img.hs-img");if(!img||img.getAttribute("src"))return;const u=img.getAttribute("data-src");if(!u)return;const set=img.getAttribute("data-srcset");if(set)img.setAttribute("srcset",set);img.setAttribute("src",u);};
  const show=n=>{
   if(!root.isConnected)return;
   i=(n+slides.length)%slides.length;
