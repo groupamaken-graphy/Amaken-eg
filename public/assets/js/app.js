@@ -248,6 +248,8 @@ placePills?.addEventListener("click",e=>{
  document.querySelector("#places")?.scrollIntoView({behavior:"smooth",block:"start"});
 },true);
 const path=location.pathname;
+/* صفحات الجلسات والأماكن والمصورين بتستبدل محتوى الرئيسية كلها، فمش بنرسم أقسام الرئيسية عليها. */
+const nonHomeRoute=/^\/(sessions|places|photographers|share|add-place)(\/|$)/.test(path);
 /* Place profiles — independent of photographer profiles */
 const placeDirectory=[
 {id:"loaloa-hotel-place",published:true,coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",kind:"HOTEL LOCATION",category:"أماكن مفتوحة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",folder:"loaloa-hotel",session:"loaloa-hotel",description:"مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل."},
@@ -590,10 +592,12 @@ async function initializePlaceViews() {
   applyPlaceRenames();
   for (const place of placeDirectory) if (isHiddenPlace(place.id)) place.published = false;
   applySectionFromUrl();
-  renderPlaceFilters();
-  renderPlacesSection();
-  renderPlacePills();
-  renderPlacesMap();
+  if (!nonHomeRoute) {
+    renderPlaceFilters();
+    renderPlacesSection();
+    renderPlacePills();
+    renderPlacesMap();
+  }
   const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
 if(placeMatch){
  const p=placeDirectory.find(x=>x.id===placeMatch[1]&&isPublishedPlace(x));
@@ -909,7 +913,7 @@ document.addEventListener("keydown",e=>{
 });
 }}
 
-renderPlacesSection();
+if(!nonHomeRoute)renderPlacesSection();
 loadSiteNav();
 initializePlaceViews();
 
@@ -1500,12 +1504,16 @@ if(placeAddRoute==="/add-place"){
  const dots=Array.prototype.slice.call(root.querySelectorAll(".hs-dot"));
  if(slides.length<2)return;
  let i=0,timer=null;
+ /* صور السلايدر بتتحمّل وقت الحاجة: الصورة الظاهرة واللي بعدها بس، بدل الخمسة كلهم. */
+ const paint=s=>{const u=s&&s.getAttribute("data-bg");if(u&&s.style.backgroundImage.indexOf(u)<0)s.style.backgroundImage="url('"+u+"')";};
  const show=n=>{
+  if(!root.isConnected)return;
   i=(n+slides.length)%slides.length;
   slides.forEach((s,k)=>s.classList.toggle("is-on",k===i));
   dots.forEach((d,k)=>d.classList.toggle("is-on",k===i));
+  paint(slides[i]);paint(slides[(i+1)%slides.length]);
  };
- const play=()=>{if(timer)clearInterval(timer);timer=setInterval(()=>show(i+1),5200);};
+ const play=()=>{if(timer)clearInterval(timer);timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);timer=null;return;}show(i+1);},5200);};
  dots.forEach((d,k)=>d.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();show(k);play();}));
  let x0=null;
  root.addEventListener("touchstart",e=>{if(e.touches.length===1)x0=e.touches[0].clientX;},{passive:true});

@@ -72,6 +72,24 @@ const FALLBACK_ROUTE = {
   jsonld: []
 };
 
+const LEAFLET_CSS = /<link\s+rel="stylesheet"\s+href="https:\/\/unpkg\.com\/leaflet[^>]*>\s*/i;
+const LEAFLET_JS = /<script\s+defer\s+src="https:\/\/unpkg\.com\/leaflet[^>]*><\/script>\s*/i;
+const MAP_ROUTE = path => path === "/" || /^\/(places|sessions)\/[^/]+\/$/.test(path);
+
+/**
+ * Trims the shared shell for the route being served: the homepage hero photos
+ * load on demand instead of on every page, and the map library ships only to
+ * the pages that actually show a map. The markup itself stays the same.
+ */
+function trimForRoute(html, path) {
+  let out = html;
+  if (path !== "/") {
+    out = out.replace(/(<a class="hs-slide[^"]*"[^>]*?)\s+style="background-image:url\('([^']+)'\)"/g, '$1 data-bg="$2"');
+  }
+  if (!MAP_ROUTE(path)) out = out.replace(LEAFLET_CSS, "").replace(LEAFLET_JS, "");
+  return out;
+}
+
 function htmlResponse(html) {
   return new Response(html, {
     headers: {
@@ -122,5 +140,5 @@ export async function handleSeo(request, env, url, ctx) {
   if (!assetResponse.ok) return assetResponse;
   const html = await assetResponse.text();
   if (request.method === "GET") recordView(env, request, path, ctx);
-  return htmlResponse(applyHead(html, head));
+  return htmlResponse(trimForRoute(applyHead(html, head), path));
 }
