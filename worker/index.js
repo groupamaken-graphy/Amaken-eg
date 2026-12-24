@@ -880,10 +880,12 @@ export default {
       url.pathname === "/api/admin/bookings" ||
       url.pathname.startsWith("/api/admin/bookings/") ||
       url.pathname === "/api/admin/hours" ||
-      url.pathname.startsWith("/api/admin/hours/")
+      url.pathname.startsWith("/api/admin/hours/") ||
+      url.pathname === "/api/admin/calendar" ||
+      url.pathname === "/api/admin/calendar/test"
     ) {
       try {
-        return await handleBookingApi(request, env);
+        return await handleBookingApi(request, env, ctx);
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
