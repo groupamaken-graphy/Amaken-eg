@@ -5,6 +5,7 @@
 // Data comes from worker/seo-data.js, generated from public/assets/js/app.js
 // by scripts/gen-seo-data.mjs.
 import { SEO } from "./seo-data.js";
+import { PRERENDER } from "./prerender-manifest.js";
 import { recordView } from "./stats.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -119,6 +120,28 @@ function sitemapResponse(origin) {
 }
 
 /**
+ * Puts the page's own content inside the served HTML. The site renders every
+ * page in the browser, so a crawler — or a visitor on a slow connection — would
+ * otherwise get an empty page and wait for the script. scripts/prerender.mjs
+ * captures the rendered <main> of each session and place page; here it replaces
+ * the shell's content. app.js still renders the same markup once it loads, so
+ * nothing about the page changes.
+ */
+async function withPrerendered(html, path, env, url) {
+  const entry = PRERENDER[path];
+  if (!entry) return html;
+  try {
+    const response = await env.ASSETS.fetch(new URL(entry.file, url.origin));
+    if (!response.ok) return html;
+    const origin = SEO.base || url.origin;
+    const fragment = (await response.text()).split("{{origin}}").join(origin);
+    return html.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, (_match, open, close) => open + fragment + close);
+  } catch {
+    return html;
+  }
+}
+
+/**
  * Returns a Response when the request is an HTML page or the sitemap this module
  * owns, or null when the request should be handled by the assets layer.
  */
@@ -140,5 +163,6 @@ export async function handleSeo(request, env, url, ctx) {
   if (!assetResponse.ok) return assetResponse;
   const html = await assetResponse.text();
   if (request.method === "GET") recordView(env, request, path, ctx);
-  return htmlResponse(trimForRoute(applyHead(html, head), path));
+  const trimmed = trimForRoute(applyHead(html, head), path);
+  return htmlResponse(await withPrerendered(trimmed, path, env, url));
 }
