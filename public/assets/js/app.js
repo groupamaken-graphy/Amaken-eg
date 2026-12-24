@@ -882,12 +882,12 @@ function closeLightbox(){
  lightbox.setAttribute("aria-hidden","true");
  document.body.classList.remove("lightbox-open");
 }
-gallery.addEventListener("click",e=>{
+galleries.forEach(gallery=>gallery.addEventListener("click",e=>{
  const figure=e.target.closest("figure");
  if(!figure||!gallery.contains(figure)||figure.classList.contains("image-missing"))return;
  e.preventDefault();
  openLightbox(galleryFigures.indexOf(figure));
-});
+}));
 galleryFigures.forEach((figure,i)=>{
  figure.setAttribute("role","button");
  figure.setAttribute("tabindex","0");
