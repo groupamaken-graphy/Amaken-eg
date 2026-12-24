@@ -662,6 +662,19 @@ async function handleBookingApi(request, env, ctx) {
 
   const match = url.pathname.match(/^\/api\/admin\/bookings\/(bk-[a-f0-9]{24})$/);
   if (!match) return json({ error: "الحجز غير موجود." }, 404);
+
+  /* الحجز الملغي بس هو اللي ينفع يتمسح، عشان ما نمسحش حجز حقيقي بالغلط. */
+  if (request.method === "DELETE") {
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    const row = await env.DB.prepare("SELECT status FROM bookings WHERE id = ?").bind(match[1]).first();
+    if (!row) return json({ error: "الحجز غير موجود." }, 404);
+    if (row.status !== "cancelled" && row.status !== "expired") {
+      return json({ error: "ينفع نمسح الحجز الملغي بس. ألغي الحجز الأول وبعدين امسحه." }, 400);
+    }
+    await env.DB.prepare("DELETE FROM bookings WHERE id = ?").bind(match[1]).run();
+    return json({ ok: true, id: match[1], deleted: true });
+  }
+
   if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
 

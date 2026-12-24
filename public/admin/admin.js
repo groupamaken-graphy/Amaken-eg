@@ -966,6 +966,14 @@ function renderBookings() {
       cancelButton.addEventListener("click", () => setBookingStatus(item.id, "cancelled"));
       actions.append(cancelButton);
     }
+    if (item.status === "cancelled" || item.status === "expired") {
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "small-button secondary";
+      removeButton.textContent = "حذف";
+      removeButton.addEventListener("click", () => deleteBooking(item));
+      actions.append(removeButton);
+    }
     card.append(main, actions);
     bookingsList.append(card);
   }
@@ -982,6 +990,21 @@ async function loadBookings() {
     bookingsMessage.textContent = "تم تحميل " + bookings.length + " حجزًا" + (live ? "، منهم " + live + " مستني تأكيد." : ".");
   } catch (error) {
     noteLoadFailure("الحجوزات", error);
+    bookingsMessage.className = "message";
+    bookingsMessage.textContent = error.message;
+  }
+}
+
+async function deleteBooking(item) {
+  if (!confirm("تحذف حجز " + item.client_name + " يوم " + bookingDay(item.date) + "؟ الحذف للنهائي.")) return;
+  bookingsMessage.className = "message";
+  bookingsMessage.textContent = "جارٍ حذف الحجز…";
+  try {
+    await api("/api/admin/bookings/" + encodeURIComponent(item.id), { method: "DELETE" });
+    await loadBookings();
+    bookingsMessage.className = "message ok";
+    bookingsMessage.textContent = "الحجز اتمسح.";
+  } catch (error) {
     bookingsMessage.className = "message";
     bookingsMessage.textContent = error.message;
   }
