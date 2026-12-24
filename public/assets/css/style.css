@@ -1130,3 +1130,12 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .booking-slot.taken small{color:#9c3b2e;font-size:9.5px;text-decoration:none;line-height:1.4}
 .booking-slots.field-invalid{outline:2px solid #9c3b2e;outline-offset:3px;border-radius:10px}
 @media(max-width:720px){.booking-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* أقرب مواعيد فاضية على صفحة الجلسة */
+.session-slots h2{font-size:19px;margin:0 0 12px}
+.slot-chips{display:flex;gap:10px;flex-wrap:wrap}
+.slot-chip{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border:1px solid #d9cfb8;border-radius:12px;background:#fffdf8;cursor:pointer;text-align:center;font:inherit}
+.slot-chip b{font-size:14px;font-weight:700}
+.slot-chip span{font-size:13px;color:#8a6a2f}
+.slot-chip:hover{border-color:#8a6a2f}
+.slots-note{margin:12px 0 0;font-size:13px;color:#6b6459;line-height:1.9}
