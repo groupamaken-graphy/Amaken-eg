@@ -45,7 +45,17 @@ const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFol
 /* تسميات عربية لأنواع الأماكن والجلسات — كانت إنجليزي في الكروت */
 const KIND_AR={"ARCHITECTURE & ELEGANCE":"عمارة وأناقة","ARCHITECTURE":"عمارة","CLASSIC LOCATION":"مكان كلاسيكي","EVENT VENUE":"مكان مناسبات","HISTORIC LANDMARK":"معلم تاريخي","HOTEL LOCATION":"فندق","LUXURY VILLA":"فيلا فاخرة","OPEN AIR LOCATION":"مكان مفتوح","OPEN AIR":"مكان مفتوح","PALACE LOCATION":"قصر","PANORAMIC VENUE":"مكان بانورامي","PARK LOCATION":"حديقة","PHOTOGRAPHY LOCATION":"مكان تصوير","PHOTOGRAPHY SESSION":"جلسة تصوير","PRIVATE VILLA":"فيلا خاصة","RESORT LOCATION":"منتجع","RIVERSIDE LOCATION":"على النيل","URBAN LOCATION":"مكان حضري","VILLA LOCATION":"فيلا","VILLA SESSION":"جلسة فيلا"};
 const kindAr=value=>KIND_AR[String(value||"").trim().toUpperCase()]||publicCopy(value);
-const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
+/* مقاسات الصور: الأصل بيفضل زي ما هو، وجنبه نسختين أصغر (480 و960) بيتولّدوا
+   بـ scripts/sizes.mjs. الموبايل بينزّل الأصغر، والديسكتوب بيفضل على 960 أو الأصل. */
+const IMG_SIZES=window.IMAGE_SIZES||{};
+const respAttrs=(src,phoneVw,deskVw)=>{
+ const w=IMG_SIZES[src];
+ if(!w)return "";
+ const base=src.replace(/\.webp$/i,"");
+ return ' srcset="'+base+'.480.webp 480w, '+base+'.960.webp 960w, '+src+' '+w+'w" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
+};
+const fullAttr=src=>IMG_SIZES[src]?' data-full="'+src+'"':"";
+const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}"${respAttrs(cardImg(s),50,100)}${fullAttr(cardImg(s))} alt="${s.name}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${escapePlaceHtml(s.name)}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${escapePlaceHtml(s.kind)}</small><h3>${escapePlaceHtml(s.name)}</h3><p>${escapePlaceHtml(s.area)}</p><div class="card-open"><span>View session</span><span>→</span></div></div></a>`;
 /* ===== v2 design (approved 21 Dec 2026): photo-first card + full-width cover ===== */
 const V2={
@@ -64,7 +74,7 @@ const v2Card=(s,eager)=>{const load=eager?'loading="eager" fetchpriority="high"'
  const place=getSessionPlace(s);
  const placeName=publicCopy(place?placeDisplayName(place.name):s.name);
  const who=sessionPhotographer(s);
- return '<a class="card-v2" href="/sessions/'+s.id+'/"><div class="c2-photo"><img src="'+photo+'" alt="'+escapePlaceHtml(placeName)+'" '+load+' onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+escapePlaceHtml(placeName)+'</h3></div><p class="c2-by">'+escapePlaceHtml(who)+'</p></div></div></a>';
+ return '<a class="card-v2" href="/sessions/'+s.id+'/"><div class="c2-photo"><img src="'+photo+'"'+respAttrs(photo,50,100)+fullAttr(photo)+' alt="'+escapePlaceHtml(placeName)+'" '+load+' onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+escapePlaceHtml(placeName)+'</h3></div><p class="c2-by">'+escapePlaceHtml(who)+'</p></div></div></a>';
 };
 const TILE={
  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
@@ -338,7 +348,7 @@ function placeCard(p){
  const photoStatus=photoCount?'<small class="place-photo-count">صور متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
  const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name))),kind=escapePlaceHtml(kindAr(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
- return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 // Home rails: one swipeable rail per category, only places that have a cover photo.
 function railPlaceCard(p){
@@ -349,7 +359,7 @@ function railPlaceCard(p){
  const live=sess&&isLiveSession(sess)&&hasLocalGallery(sess)?sess:null;
  const href=live?'/sessions/'+encodeURIComponent(live.id)+'/':'/places/'+id+'/';
  const by=live?'<p class="c2-by">'+escapePlaceHtml(sessionPhotographer(live))+'</p>':'';
- return '<a class="card-v2" href="'+href+'"><div class="c2-photo"><img src="'+escapePlaceHtml(image)+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+name+'</h3></div>'+by+'</div></div></a>';
+ return '<a class="card-v2" href="'+href+'"><div class="c2-photo"><img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+name+'</h3></div>'+by+'</div></div></a>';
 }
 function renderPlaceRails(){
  if(!placeRails)return;
@@ -629,7 +639,7 @@ if(placeMatch){
     if(!stripPhotos.includes(src))stripPhotos.push(src);
    }
   }
-  const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'" alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
+  const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'"'+respAttrs(src,47,100)+fullAttr(src)+' alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
   const bookMarkup=bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div></section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'';
@@ -645,7 +655,7 @@ if(placeMatch){
    return '<section class="section-wrap place-fees"><div class="section-heading"><div><h2>'+escapePlaceHtml(f.title||"رسوم الدخول")+'</h2></div>'+(f.note?'<span class="muted-note">'+escapePlaceHtml(f.note)+'</span>':'')+'</div>'+(f.intro?'<p class="fees-intro">'+escapePlaceHtml(f.intro)+'</p>':'')+'<div class="fees-card"><div class="fees-rows">'+rows+'</div>'+(inc?'<ul class="package-features">'+inc+'</ul>':'')+(f.extra?'<p class="fees-extra">'+escapePlaceHtml(f.extra)+'</p>':'')+'</div>'+btn+'</section>';
   })();
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
-  const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'" alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
+  const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'"'+respAttrs(hero,100,100)+fullAttr(hero)+' alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,minimal:true}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
   const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
@@ -811,7 +821,7 @@ if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){doc
  const stripList=(s.photoStrip||[]).filter(f=>availablePhotos.indexOf(f)>=0);
  const stripFiles=stripList.length?stripList:(s.photoFirst?availablePhotos.slice(0,6):[]);
  const galleryFiles=stripFiles.length?availablePhotos.filter(f=>stripFiles.indexOf(f)<0):availablePhotos;
- const photoStripMarkup=stripFiles.length?'<section class="session-photo-strip" aria-label="احسن صور الجلسة"><div class="photo-strip">'+stripFiles.map(f=>'<img src="/images/sessions/'+folder+'/'+f+'" alt="'+escapePlaceHtml(publicCopy(s.name))+'" loading="eager" decoding="async">').join('')+'</div></section>':'';
+ const photoStripMarkup=stripFiles.length?'<section class="session-photo-strip" aria-label="احسن صور الجلسة"><div class="photo-strip">'+stripFiles.map(f=>{const u="/images/sessions/"+folder+"/"+f;return '<img src="'+u+'"'+respAttrs(u,60,100)+fullAttr(u)+' alt="'+escapePlaceHtml(publicCopy(s.name))+'" loading="eager" decoding="async">';}).join('')+'</div></section>':'';
  const v2s=(V2[s.id]&&V2[s.id].cover)||"";
  const sessionHeroMarkup=v2s?coverV2({img:v2s,pos:V2[s.id].pos,name:publicCopy(s.name),minimal:true,byLine:s.heroBy}):`<section class="detail-hero" style="--session-hero:url('${heroImg(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · جلسة تصوير</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>`;
  const relatedRows=(()=>{
@@ -847,7 +857,7 @@ const sessionFooterStrip=(()=>{
 
  ]):"";
  const heroBookMarkup=s.heroBookBar?'<div class="book-bar-wrap book-bar-hero"><button type="button" class="book-bar book-bar-session" data-book-session="'+escapePlaceHtml(s.id)+'">'+TILE.calendar+'<span>احجز جلستك الآن</span></button></div>':"";
- const photoFigure=(file,i)=>`<figure><img src="/images/sessions/${folder}/${file}" alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`;
+ const photoFigure=(file,i)=>{const full="/images/sessions/"+folder+"/"+file;return `<figure><img src="${full}"${respAttrs(full,47,100)}${fullAttr(full)} alt="${s.name} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`;};
  const galleryMarkup=(()=>{
   const groups=(s.galleryGroups||[]).map(g=>({label:g.label,files:(g.files||[]).filter(f=>availablePhotos.indexOf(f)>=0&&stripFiles.indexOf(f)<0)})).filter(g=>g.files.length);
   if(!groups.length)return `<section class="gallery" aria-label="معرض صور الجلسة">${galleryFiles.map(photoFigure).join("")}</section>`;
@@ -867,7 +877,7 @@ function showPhoto(i){
  if(!galleryFigures.length)return;
  photoIndex=(i+galleryFigures.length)%galleryFigures.length;
  const source=galleryFigures[photoIndex].querySelector("img");
- lightboxImage.src=source.currentSrc||source.src;
+ lightboxImage.src=source.dataset.full||source.src;
  lightboxImage.alt=source.alt||"صورة من ألبوم "+s.name;
 
 }
