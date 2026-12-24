@@ -1730,7 +1730,10 @@ function renderAllPlacesPage(){
  main.innerHTML='<section class="pg-wrap"><div class="pg-grid">'
   +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.</p></div>'
   +plan.map(card).join("")
-  +'</div></section>';
+  +'</div></section>'
+  +'<section class="section-wrap area-links"><h2 class="filter-heading">أماكن التصوير حسب المنطقة</h2><div class="area-list">'
+  +['maadi|المعادي','nasr-city|مدينة نصر','giza|الجيزة وأوسيم'].map(a=>{const [slug,label]=a.split('|');return '<a href="/areas/'+slug+'/">'+label+'</a>';}).join('')
+  +'<a href="/areas/">كل المناطق</a></div></section>';
 }
 
 /* صفحة كل الجلسات: كل جلسة منشورة في مكان واحد، بفلترة بالمصور والمحافظة.

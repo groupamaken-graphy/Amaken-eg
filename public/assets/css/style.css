@@ -1139,3 +1139,8 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .slot-chip span{font-size:13px;color:#8a6a2f}
 .slot-chip:hover{border-color:#8a6a2f}
 .slots-note{margin:12px 0 0;font-size:13px;color:#6b6459;line-height:1.9}
+
+/* روابط المناطق في صفحة كل الأماكن */
+.area-links{padding-top:6px}
+.area-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.area-list a{padding:9px 16px;border-radius:999px;border:1px solid #d9cfb8;color:#8a6a2f;text-decoration:none;font-size:14px}
