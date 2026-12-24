@@ -273,10 +273,10 @@ body.lightbox-open{overflow:hidden}
 .search-card-live{position:relative;display:block;background:#0e0c09;--cw:148px}
 .search-card-live>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 /* نفس تدرّج الكارت الجاهز: شفاف لحد ٥٢٪ من الارتفاع وبعدها يوصل ٠٫٨ أسود في الآخر */
-.search-card-live .sc-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 52%,rgba(0,0,0,.33) 74%,rgba(0,0,0,.55) 85%,rgba(0,0,0,.77) 96%,rgba(0,0,0,.8) 100%)}
-.search-card-live .sc-copy{position:absolute;right:calc(var(--cw)*.0556);bottom:calc(var(--cw)*.05);left:calc(var(--cw)*.08);display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--cw)*.0083);color:#fff}
-.search-card-live .sc-line{display:flex;align-items:flex-end;gap:calc(var(--cw)*.0176);min-width:0}
-.search-card-live .sc-pin{width:calc(var(--cw)*.0435);height:calc(var(--cw)*.0556);flex:0 0 auto;color:#f6dbae;margin-bottom:calc(var(--cw)*.006)}
+.search-card-live .sc-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 52%,rgba(0,0,0,.12) 65%,rgba(0,0,0,.21) 75%,rgba(0,0,0,.3) 85%,rgba(0,0,0,.62) 95%,rgba(0,0,0,.7) 100%)}
+.search-card-live .sc-copy{position:absolute;right:calc(var(--cw)*.0556);bottom:calc(var(--cw)*.0602);left:calc(var(--cw)*.02);display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--cw)*.0391);color:#fff;direction:rtl}
+.search-card-live .sc-line{display:flex;align-items:flex-end;gap:calc(var(--cw)*.026);min-width:0}
+.search-card-live .sc-pin{width:calc(var(--cw)*.0453);height:calc(var(--cw)*.0553);flex:0 0 auto;color:#f6dbae;margin-bottom:calc(var(--cw)*-.028)}
 .search-card-live .sc-name{font-family:Cairo,"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:calc(var(--cw)*.0889);line-height:1;letter-spacing:-.1px;text-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .search-card-live .sc-by{font-family:Cairo,"Noto Kufi Arabic",sans-serif;font-weight:400;font-style:normal;font-size:calc(var(--cw)*.0352);line-height:1;color:#f7f5f0;text-shadow:0 1px 3px rgba(0,0,0,.45);white-space:nowrap}
 @media(max-width:720px){.search-card-live{--cw:128px}}

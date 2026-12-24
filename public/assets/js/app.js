@@ -47,6 +47,7 @@ const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="
 /* ===== v2 design (approved 21 Dec 2026): photo-first card + full-width cover ===== */
 ;
 const V2PIN='<svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const SC_PIN='<svg class="sc-pin" viewBox="5 3 14 18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const v2Card=(s,eager)=>{const load=eager?'loading="eager" fetchpriority="high"':'loading="lazy"';
  const cfg=V2[s.id]||{};
  const photo=cfg.card||cardImg(s);
@@ -325,7 +326,7 @@ function renderPlacePills(){
     const who=publicCopy(sessionPhotographer(s));
     if(s.addedFromPanel){
      const photo=img(s);
-     return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+photo+'" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+V2PIN.replace('class="pin"','class="sc-pin"')+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
+     return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+photo+'" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+SC_PIN+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
     }
     return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="/images/cards/'+encodeURIComponent(s.id)+'.jpg" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
    }).join("");
