@@ -1,0 +1,126 @@
+{
+  "recorded_at": "2026-12-24T20:57:43.644Z",
+  "base": "https://ph.groupamaken.workers.dev",
+  "routes": {
+    "/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "أماكن تصوير وجلسات تصوير في مصر — Amaken",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    },
+    "/places/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "كل الأماكن",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    },
+    "/sessions/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "كل الجلسات",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    },
+    "/sessions/rehana/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "فيلا ريحانة",
+      "gallery": 18,
+      "book": 1,
+      "noindex": false
+    },
+    "/sessions/flamingo/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "فلامنجو لوكيشن",
+      "gallery": 18,
+      "book": 1,
+      "noindex": false
+    },
+    "/sessions/mosheer/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "مسجد المشير",
+      "gallery": 32,
+      "book": 0,
+      "noindex": false
+    },
+    "/sessions/villa/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "فيلا لوكيشن",
+      "gallery": 49,
+      "book": 0,
+      "noindex": false
+    },
+    "/sessions/plaza/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "بلازا لوكيشن",
+      "gallery": 29,
+      "book": 0,
+      "noindex": false
+    },
+    "/sessions/qasr/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "لوكيشن القصر",
+      "gallery": 25,
+      "book": 0,
+      "noindex": false
+    },
+    "/sessions/porto/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "بورتو سيشن",
+      "gallery": 15,
+      "book": 1,
+      "noindex": false
+    },
+    "/photographers/ibrahim-matar/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "إبراهيم مطر",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    },
+    "/photographers/mahmoud-adel/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "محمود عادل",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    },
+    "/about/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "عن المشروع",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    },
+    "/share/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "شارك بجلساتك",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    },
+    "/add-place/": {
+      "status": "complete",
+      "tag": "site125-20261224",
+      "h1": "اضافة مكان",
+      "gallery": 0,
+      "book": 0,
+      "noindex": false
+    }
+  }
+}
