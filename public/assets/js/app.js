@@ -836,6 +836,17 @@ if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){doc
   +(s.hidePhotographerRow?"":rowOf(samePhotographer,"جلسات لنفس المصور","جلسات المصور <em>"+escapePlaceHtml(publicCopy(sessionPhotographer(s)))+"</em>"));
 })();
 
+/* رسالة المشاركة: بتتبني من بيانات الجلسة نفسها، عشان اللي يستقبل اللينك
+   يعرف المكان والمصور من غير ما يفتح. */
+function sessionShareMessage(placeLabel,photographerLabel,url){
+ const place=String(placeLabel||"").trim();
+ const who=String(photographerLabel||"").trim();
+ let head="جلسة تصوير";
+ if(place)head+=" في "+place;
+ if(who)head+=" مع "+who;
+ return head+" — صور حقيقية من الجلسة على أماكن\n"+url;
+}
+
 /* مشاركة الجلسة: واتساب وفيسبوك ونسخ الرابط. المعاينة بتطلع بصورة المكان واسمه
    لأن كل صفحة ليها وسوم مشاركة خاصة بيها. */
 const sessionFooterStrip=(()=>{
@@ -843,7 +854,7 @@ const sessionFooterStrip=(()=>{
  const footerPlace=getSessionPlace(s);
  const placeLabel=publicCopy(placeDisplayName((footerPlace||{}).name||s.name));
  const photographerLabel=publicCopy(sessionPhotographer(s));
- const shareText=placeLabel+" — جلسة تصوير "+photographerLabel;
+ const shareText=sessionShareMessage(placeLabel,photographerLabel,shareUrl);
  const items=[];
  if(s.placeId)items.push({icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
  if(photographerPageFor(sessionPhotographer(s)))items.push({icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:photographerLabel});
@@ -1593,7 +1604,7 @@ document.addEventListener("click",async event=>{
   catch(e){if(e&&e.name==="AbortError")return;}
  }
  if(navigator.clipboard&&navigator.clipboard.writeText){
-  try{await navigator.clipboard.writeText(url);say("اتنسخ اللينك");return;}catch(e){}
+  try{await navigator.clipboard.writeText(title&&title.indexOf(url)>-1?title:url);say("اتنسخت الرسالة");return;}catch(e){}
  }
  window.prompt("انسخ لينك الصفحة:",url);
 });
