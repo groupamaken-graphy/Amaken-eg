@@ -7,6 +7,7 @@
 import { SEO } from "./seo-data.js";
 import { PRERENDER } from "./prerender-manifest.js";
 import { recordView } from "./stats.js";
+import { loadPublishedSessions, sessionsScript, sessionRouteMeta } from "./site-sessions.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ESC[char]);
@@ -100,16 +101,19 @@ function htmlResponse(html) {
   });
 }
 
-function sitemapResponse(origin) {
+async function sitemapResponse(origin, env) {
   const base = SEO.base || origin;
   const lastmod = SEO.built;
   const priority = { home: "1.0", session: "0.9", place: "0.8", photographer: "0.7", page: "0.4" };
+  const extra = (await loadPublishedSessions(env))
+    .filter(session => !SEO.sitemap.includes("/sessions/" + session.id + "/"))
+    .map(session => "  <url><loc>" + esc(base + "/sessions/" + session.id + "/") + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>");
   const urls = SEO.sitemap.map(path => {
     const route = SEO.routes[path];
     const loc = base + (path === "/" ? "/" : path);
     const pr = priority[route.type] || "0.5";
     return `  <url><loc>${esc(loc)}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${pr}</priority></url>`;
-  }).join("\n");
+  }).concat(extra).join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   return new Response(xml, {
     headers: {
@@ -147,11 +151,13 @@ async function withPrerendered(html, path, env, url) {
  */
 export async function handleSeo(request, env, url, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
-  if (url.pathname === "/sitemap.xml") return sitemapResponse(url.origin);
+  if (url.pathname === "/sitemap.xml") return sitemapResponse(url.origin, env);
 
   const path = normalise(url.pathname);
-  const route = SEO.routes[path];
+  let route = SEO.routes[path];
   const dynamic = /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
+  // جلسة مضافة من لوحة الإدارة: مالهاش سجل في ملف الـ SEO، فبنسأل قاعدة البيانات.
+  if (!route && dynamic) route = await sessionRouteMeta(path, env).catch(() => null);
   if (!route && !dynamic) return null;
 
   const canonical = (SEO.base || url.origin) + (path === "/" ? "/" : path);
@@ -164,5 +170,9 @@ export async function handleSeo(request, env, url, ctx) {
   const html = await assetResponse.text();
   if (request.method === "GET") recordView(env, request, path, ctx);
   const trimmed = trimForRoute(applyHead(html, head), path);
-  return htmlResponse(await withPrerendered(trimmed, path, env, url));
+  // الجلسات المضافة من اللوحة بتتحقن في الصفحات اللي بتعرض جلسات بس.
+  const showsSessions = path === "/" || /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
+  const added = showsSessions ? await loadPublishedSessions(env).catch(() => []) : [];
+  const withData = added.length ? trimmed.replace("</head>", sessionsScript(added) + "</head>") : trimmed;
+  return htmlResponse(await withPrerendered(withData, path, env, url));
 }

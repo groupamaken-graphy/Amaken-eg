@@ -398,6 +398,7 @@ async function checkSession() {
     if (response.ok) {
       showDashboard();
       await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions()]);
+      await loadSessions();
     }
   } catch {}
 }
@@ -1081,3 +1082,451 @@ async function saveHours(sessionId, payload) {
     hoursMessage.textContent = error.message;
   }
 }
+
+/* ─────────── الجلسات المضافة من اللوحة ─────────── */
+const sessionsList = document.querySelector("#sessionsList");
+const sessionsMessage = document.querySelector("#sessionsMessage");
+const sessionForm = document.querySelector("#sessionForm");
+const sessionEditor = document.querySelector("#sessionEditor");
+const sessionEditorMessage = document.querySelector("#sessionEditorMessage");
+const sessionChecklist = document.querySelector("#sessionChecklist");
+const sessionPhotosBox = document.querySelector("#sessionPhotos");
+const sessionPackagesBox = document.querySelector("#sessionPackages");
+const sessionPreview = document.querySelector("#sessionPreview");
+const publishSessionButton = document.querySelector("#publishSessionButton");
+
+const PHOTOGRAPHERS = ["إبراهيم مطر", "محمود عادل", "كريم أحمد", "فريق بورتو سيشن", "فريق فلامنجو"];
+const SESSION_KINDS = {
+  "جلسة تصوير": "PHOTOGRAPHY SESSION",
+  "جلسة فيلا": "VILLA SESSION",
+  "عمارة وأناقة": "ARCHITECTURE & ELEGANCE",
+  "عمارة": "ARCHITECTURE",
+  "مكان كلاسيكي": "CLASSIC LOCATION",
+  "مكان مناسبات": "EVENT VENUE",
+  "معلم تاريخي": "HISTORIC LANDMARK",
+  "فندق": "HOTEL LOCATION",
+  "فيلا": "VILLA LOCATION",
+  "فيلا فاخرة": "LUXURY VILLA",
+  "مكان مفتوح": "OPEN AIR LOCATION",
+  "قصر": "PALACE LOCATION",
+  "مكان بانورامي": "PANORAMIC VENUE",
+  "حديقة": "PARK LOCATION",
+  "مكان تصوير": "PHOTOGRAPHY LOCATION",
+  "على النيل": "RIVERSIDE LOCATION",
+  "مكان حضري": "URBAN LOCATION",
+  "منتجع": "RESORT LOCATION"
+};
+
+let siteSessions = [];
+let photoFolders = {};
+let sessionPhotos = [];
+let sessionHero = "";
+
+const placeName = id => places.find(place => place.id === id)?.name || "";
+
+async function loadPhotoFolders() {
+  if (Object.keys(photoFolders).length) return photoFolders;
+  try {
+    const response = await fetch("/assets/js/photo-folders.json", { cache: "no-store" });
+    if (response.ok) photoFolders = await response.json();
+  } catch {}
+  return photoFolders;
+}
+
+async function loadSessions() {
+  sessionsMessage.textContent = "جارٍ تحميل الجلسات…";
+  try {
+    const data = await api("/api/admin/sessions");
+    siteSessions = Array.isArray(data.sessions) ? data.sessions : [];
+    renderSessions();
+    sessionsMessage.textContent = siteSessions.length
+      ? "تم تحميل " + siteSessions.length + " جلسة مضافة من اللوحة."
+      : "لسه مفيش جلسات مضافة من اللوحة.";
+  } catch (error) {
+    sessionsMessage.textContent = error.message;
+  }
+}
+
+function renderSessions() {
+  sessionsList.replaceChildren();
+  if (!siteSessions.length) {
+    addText(sessionsList, "p", "muted", "لسه مفيش جلسات مضافة من اللوحة. اضغط «إضافة جلسة جديدة».");
+    return;
+  }
+  for (const item of siteSessions) {
+    const card = document.createElement("article");
+    card.className = "place-row";
+    const main = document.createElement("div");
+    main.className = "place-row-main";
+    addText(main, "h3", "", item.name);
+    addText(main, "p", "place-address", placeName(item.placeId) || item.area || "بدون مكان");
+    addText(main, "small", "place-meta",
+      (item.photographer || "بدون مصوّر") + " · " + (item.photoFiles.length ? item.photoFiles.length + " صورة" : "بدون صور") +
+      (item.bookingPhone ? " · فيه رقم حجز" : "") + (item.packages.length ? " · فيه باقات" : ""));
+    addText(main, "span", item.status === "published" ? "place-state published" : "place-state draft",
+      item.status === "published" ? "منشورة على الموقع" : "مسودة / غير منشورة");
+    const actions = document.createElement("div");
+    actions.className = "place-row-actions";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "small-button";
+    edit.textContent = "تعديل";
+    edit.addEventListener("click", () => openSessionEditor(item));
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "small-button secondary";
+    toggle.textContent = item.status === "published" ? "إخفاء من الموقع" : "نشر";
+    toggle.addEventListener("click", () => toggleSessionStatus(item));
+    const view = document.createElement("a");
+    view.className = "small-button secondary";
+    view.href = "/sessions/" + encodeURIComponent(item.id) + "/";
+    view.target = "_blank";
+    view.rel = "noopener";
+    view.textContent = "معاينة";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "small-button secondary";
+    remove.textContent = "حذف";
+    remove.addEventListener("click", () => deleteSession(item));
+    actions.append(edit, toggle, view, remove);
+    card.append(main, actions);
+    sessionsList.append(card);
+  }
+}
+
+function fillSessionSelects() {
+  const placeSelect = document.querySelector("#sessionPlace");
+  const current = placeSelect.value;
+  placeSelect.replaceChildren();
+  const blank = document.createElement("option");
+  blank.value = "";
+  blank.textContent = "اختار المكان…";
+  placeSelect.append(blank);
+  for (const place of places) {
+    const option = document.createElement("option");
+    option.value = place.id;
+    option.textContent = place.name + (place.published ? "" : " (غير منشور)");
+    option.disabled = !place.published;
+    placeSelect.append(option);
+  }
+  if (current) placeSelect.value = current;
+
+  const photographerSelect = document.querySelector("#sessionPhotographer");
+  const who = photographerSelect.value;
+  photographerSelect.replaceChildren();
+  for (const name of PHOTOGRAPHERS) {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    photographerSelect.append(option);
+  }
+  const other = document.createElement("option");
+  other.value = "__other";
+  other.textContent = "مصوّر آخر…";
+  photographerSelect.append(other);
+  if (who) photographerSelect.value = who;
+
+  const kindSelect = document.querySelector("#sessionKind");
+  const kind = kindSelect.value;
+  kindSelect.replaceChildren();
+  for (const [label, key] of Object.entries(SESSION_KINDS)) {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = label;
+    kindSelect.append(option);
+  }
+  kindSelect.value = kind || "PHOTOGRAPHY SESSION";
+}
+
+function fillFolderSelect(selected) {
+  const select = document.querySelector("#sessionFolder");
+  select.replaceChildren();
+  const blank = document.createElement("option");
+  blank.value = "";
+  blank.textContent = "لسه مفيش صور على الموقع";
+  select.append(blank);
+  for (const folder of Object.keys(photoFolders).sort()) {
+    const option = document.createElement("option");
+    option.value = folder;
+    option.textContent = folder + " (" + photoFolders[folder].length + " صورة)";
+    select.append(option);
+  }
+  select.value = selected && photoFolders[selected] ? selected : "";
+}
+
+function renderSessionPhotos() {
+  const folder = document.querySelector("#sessionFolder").value;
+  sessionPhotos = folder && photoFolders[folder] ? photoFolders[folder].slice() : [];
+  if (!sessionPhotos.includes(sessionHero)) sessionHero = sessionPhotos[0] || "";
+  sessionPhotosBox.replaceChildren();
+  if (!sessionPhotos.length) {
+    sessionPhotosBox.hidden = true;
+    return;
+  }
+  sessionPhotosBox.hidden = false;
+  addText(sessionPhotosBox, "p", "session-photos-hint", "اضغط على الصورة اللي تظهر كغلاف للجلسة والكارت:");
+  const strip = document.createElement("div");
+  strip.className = "photo-pick-row";
+  for (const file of sessionPhotos.slice(0, 14)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "photo-pick" + (file === sessionHero ? " is-hero" : "");
+    button.title = file;
+    const image = document.createElement("img");
+    image.loading = "lazy";
+    image.alt = "";
+    image.src = "/images/sessions/" + encodeURIComponent(folder) + "/" + encodeURIComponent(file);
+    button.append(image);
+    button.addEventListener("click", () => {
+      sessionHero = file;
+      renderSessionPhotos();
+      updateSessionChecklist();
+    });
+    strip.append(button);
+  }
+  sessionPhotosBox.append(strip);
+}
+
+function sessionFormState() {
+  const placeId = document.querySelector("#sessionPlace").value;
+  const place = places.find(item => item.id === placeId);
+  const photographerSelect = document.querySelector("#sessionPhotographer").value;
+  const photographer = photographerSelect === "__other"
+    ? document.querySelector("#sessionPhotographerOther").value.trim()
+    : photographerSelect;
+  const folder = document.querySelector("#sessionFolder").value;
+  const phone = document.querySelector("#sessionPhone").value.replace(/[^0-9]/g, "");
+  const showPackages = document.querySelector("#sessionPackagesToggle").checked;
+  const couple = document.querySelector("#sessionCouple").checked;
+  const packages = showPackages ? collectPackages() : [];
+  return { place, placeId, photographer, folder, phone, showPackages, couple, packages };
+}
+
+function collectPackages() {
+  return [...sessionPackagesBox.querySelectorAll(".package-edit-row")].map(row => ({
+    name: row.querySelector(".package-edit-name").value.trim(),
+    price: row.querySelector(".package-edit-price").value.replace(/[^0-9]/g, ""),
+    features: row.querySelector(".package-edit-features").value.split("\n").map(line => line.trim()).filter(Boolean),
+    note: row.querySelector(".package-edit-note").value.trim()
+  })).filter(item => item.name && item.price);
+}
+
+function addPackageRow(item = {}) {
+  const row = document.createElement("div");
+  row.className = "package-edit-row";
+  const name = document.createElement("input");
+  name.className = "package-edit-name";
+  name.placeholder = "اسم الباقة";
+  name.maxLength = 40;
+  name.value = item.name || "";
+  const price = document.createElement("input");
+  price.className = "package-edit-price";
+  price.placeholder = "السعر بالجنيه";
+  price.inputMode = "numeric";
+  price.maxLength = 7;
+  price.value = item.price || "";
+  const note = document.createElement("input");
+  note.className = "package-edit-note";
+  note.placeholder = "ملاحظة قصيرة (اختياري)";
+  note.maxLength = 80;
+  note.value = item.note || "";
+  const features = document.createElement("textarea");
+  features.className = "package-edit-features";
+  features.rows = 3;
+  features.placeholder = "كل ميزة في سطر";
+  features.value = (item.features || []).join("\n");
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "small-button secondary";
+  remove.textContent = "حذف الباقة";
+  remove.addEventListener("click", () => { row.remove(); updateSessionChecklist(); });
+  row.append(name, price, note, features, remove);
+  sessionPackagesBox.append(row);
+}
+
+function updateSessionChecklist() {
+  const state = sessionFormState();
+  const items = [
+    { ok: Boolean(state.place), text: state.place ? "المكان: " + state.place.name : "اختار المكان" },
+    { ok: Boolean(state.place && state.place.published), text: "المكان منشور على الموقع (لو مش منشور، انشره من إدارة الأماكن الأول)" },
+    { ok: Boolean(state.folder && sessionPhotos.length), text: state.folder ? "صور الجلسة مربوطة (" + sessionPhotos.length + " صورة)" : "اربط مجلد صور الجلسة" },
+    { ok: state.couple, text: "تأكيد إن كل الصور لعروسين واحد" }
+  ];
+  const phoneOk = !state.phone || /^(01[0-9]{9}|201[0-9]{9}|1[0-9]{9})$/.test(state.phone);
+  if (state.phone && !phoneOk) items.push({ ok: false, text: "رقم الواتساب مش مظبوط (مثال 01012345678)" });
+  sessionChecklist.replaceChildren();
+  for (const item of items) {
+    const li = document.createElement("li");
+    li.className = item.ok ? "is-ok" : "is-missing";
+    li.textContent = (item.ok ? "✓ " : "• ") + item.text;
+    sessionChecklist.append(li);
+  }
+  const ready = items.every(item => item.ok);
+  publishSessionButton.disabled = !ready;
+  publishSessionButton.textContent = ready ? "حفظ ونشر على الموقع" : "لسه ناقص: " + items.filter(item => !item.ok).length;
+  return ready;
+}
+
+function openSessionEditor(item = null) {
+  sessionForm.reset();
+  sessionEditorMessage.textContent = "";
+  sessionPreview.hidden = true;
+  sessionPreview.replaceChildren();
+  fillSessionSelects();
+  fillFolderSelect(item?.imageFolder || "");
+  sessionHero = item?.heroPhoto || "";
+  renderSessionPhotos();
+  document.querySelector("#sessionId").value = item?.id || "";
+  document.querySelector("#sessionStatus").value = item?.status || "draft";
+  document.querySelector("#sessionName").value = item?.name || "";
+  document.querySelector("#sessionPlace").value = item?.placeId || "";
+  const who = item?.photographer || PHOTOGRAPHERS[0];
+  const photographerSelect = document.querySelector("#sessionPhotographer");
+  photographerSelect.value = PHOTOGRAPHERS.includes(who) ? who : "__other";
+  document.querySelector("#sessionPhotographerOther").value = PHOTOGRAPHERS.includes(who) ? "" : who;
+  document.querySelector("#sessionPhotographerField").classList.toggle("hidden", photographerSelect.value !== "__other");
+  document.querySelector("#sessionKind").value = item?.kind || "PHOTOGRAPHY SESSION";
+  document.querySelector("#sessionPhone").value = item?.bookingPhone || "";
+  document.querySelector("#sessionDrive").value = item?.driveLink || "";
+  document.querySelector("#sessionCouple").checked = Boolean(item?.coupleConfirmed);
+  const packages = item?.packages || [];
+  document.querySelector("#sessionPackagesToggle").checked = packages.length > 0;
+  sessionPackagesBox.replaceChildren();
+  sessionPackagesBox.classList.toggle("hidden", !packages.length);
+  for (const packageItem of packages) addPackageRow(packageItem);
+  document.querySelector("#sessionEditorTitle").textContent = item ? "تعديل: " + item.name : "إضافة جلسة جديدة";
+  sessionEditor.classList.remove("hidden");
+  sessionEditor.scrollIntoView({ behavior: "smooth", block: "start" });
+  updateSessionChecklist();
+}
+
+function sessionPayload(status) {
+  const state = sessionFormState();
+  return {
+    id: document.querySelector("#sessionId").value || undefined,
+    name: document.querySelector("#sessionName").value.trim(),
+    placeId: state.placeId,
+    photographer: state.photographer,
+    kind: document.querySelector("#sessionKind").value,
+    imageFolder: state.folder,
+    photoFiles: state.folder ? sessionPhotos : [],
+    heroPhoto: sessionHero,
+    bookingPhone: state.phone,
+    showPackages: state.showPackages,
+    packages: state.packages,
+    driveLink: document.querySelector("#sessionDrive").value.trim(),
+    coupleConfirmed: state.couple,
+    status
+  };
+}
+
+async function saveSession(status) {
+  const id = document.querySelector("#sessionId").value;
+  sessionEditorMessage.className = "message";
+  sessionEditorMessage.textContent = status === "published" ? "جارٍ النشر…" : "جارٍ الحفظ…";
+  try {
+    const data = await api(id ? "/api/admin/sessions/" + encodeURIComponent(id) : "/api/admin/sessions", {
+      method: id ? "PUT" : "POST",
+      body: JSON.stringify(sessionPayload(status))
+    });
+    document.querySelector("#sessionId").value = data.session.id;
+    sessionEditorMessage.className = "message ok";
+    sessionEditorMessage.textContent = status === "published"
+      ? "اتنشرت. هتلاقيها على الموقع في خلال دقيقة."
+      : "اتحفظت كمسودة، ومش ظاهرة على الموقع.";
+    sessionPreview.hidden = false;
+    sessionPreview.replaceChildren();
+    const link = document.createElement("a");
+    link.href = "/sessions/" + encodeURIComponent(data.session.id) + "/";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "افتح صفحة الجلسة: /sessions/" + data.session.id + "/";
+    sessionPreview.append(link);
+    await loadSessions();
+  } catch (error) {
+    sessionEditorMessage.className = "message";
+    sessionEditorMessage.textContent = error.message;
+  }
+}
+
+async function toggleSessionStatus(item) {
+  sessionsMessage.textContent = "جارٍ تحديث حالة النشر…";
+  try {
+    await api("/api/admin/sessions/" + encodeURIComponent(item.id), {
+      method: "PUT",
+      body: JSON.stringify({
+        name: item.name,
+        placeId: item.placeId,
+        photographer: item.photographer,
+        kind: item.kind,
+        imageFolder: item.imageFolder,
+        photoFiles: item.photoFiles,
+        heroPhoto: item.heroPhoto,
+        bookingPhone: item.bookingPhone,
+        showPackages: item.packages.length > 0,
+        packages: item.packages,
+        driveLink: item.driveLink,
+        coupleConfirmed: item.coupleConfirmed,
+        status: item.status === "published" ? "draft" : "published"
+      })
+    });
+    await loadSessions();
+    sessionsMessage.className = "message ok";
+    sessionsMessage.textContent = item.status === "published" ? "اتخفت من الموقع." : "اتنشرت. هتلاقيها على الموقع في خلال دقيقة.";
+  } catch (error) {
+    sessionsMessage.className = "message";
+    sessionsMessage.textContent = error.message;
+  }
+}
+
+async function deleteSession(item) {
+  if (!confirm("تحذف جلسة «" + item.name + "»؟ الصور نفسها مش بتتحذف، بس الجلسة بتشيل من الموقع.")) return;
+  sessionsMessage.textContent = "جارٍ الحذف…";
+  try {
+    await api("/api/admin/sessions/" + encodeURIComponent(item.id), { method: "DELETE" });
+    await loadSessions();
+    sessionsMessage.textContent = "اتحذفت.";
+  } catch (error) {
+    sessionsMessage.textContent = error.message;
+  }
+}
+
+document.querySelector("#addSessionButton").addEventListener("click", async () => {
+  await loadPhotoFolders();
+  openSessionEditor();
+});
+document.querySelector("#cancelSessionButton").addEventListener("click", () => {
+  sessionEditor.classList.add("hidden");
+  sessionEditorMessage.textContent = "";
+});
+document.querySelector("#sessionPhotographer").addEventListener("change", event => {
+  document.querySelector("#sessionPhotographerField").classList.toggle("hidden", event.target.value !== "__other");
+  updateSessionChecklist();
+});
+document.querySelector("#sessionPlace").addEventListener("change", updateSessionChecklist);
+document.querySelector("#sessionCouple").addEventListener("change", updateSessionChecklist);
+document.querySelector("#sessionPhone").addEventListener("input", updateSessionChecklist);
+document.querySelector("#sessionFolder").addEventListener("change", () => {
+  sessionHero = "";
+  renderSessionPhotos();
+  updateSessionChecklist();
+});
+document.querySelector("#sessionPackagesToggle").addEventListener("change", event => {
+  sessionPackagesBox.classList.toggle("hidden", !event.target.checked);
+  if (event.target.checked && !sessionPackagesBox.querySelector(".package-edit-row")) addPackageRow();
+  updateSessionChecklist();
+});
+const addPackageButton = document.createElement("button");
+addPackageButton.type = "button";
+addPackageButton.className = "small-button secondary";
+addPackageButton.textContent = "+ باقة";
+addPackageButton.addEventListener("click", () => addPackageRow());
+sessionPackagesBox.append(addPackageButton);
+sessionPackagesBox.addEventListener("input", updateSessionChecklist);
+sessionForm.addEventListener("submit", event => {
+  event.preventDefault();
+  saveSession("draft");
+});
+publishSessionButton.addEventListener("click", () => {
+  if (updateSessionChecklist()) saveSession("published");
+});

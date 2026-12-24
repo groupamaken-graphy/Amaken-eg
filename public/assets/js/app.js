@@ -1,4 +1,11 @@
 const {sessions,heroFiles,V2,placeDirectory,placePhotoCount,placeSearchAliases,SESSION_OWN_FOLDER,FOLDER_PICKS,PHOTOGRAPHER_PAGES,FOLDER_FILES}=window.AMAKEN_DATA;
+/* الجلسات المضافة من لوحة الإدارة بتيجي من قاعدة البيانات قبل الملف ده، وبتتقرأ زي أي جلسة تانية. */
+if(Array.isArray(window.AMAKEN_DB_SESSIONS)&&window.AMAKEN_DB_SESSIONS.length){
+ for(const added of window.AMAKEN_DB_SESSIONS){
+  if(!added||!added.id||sessions.some(s=>s.id===added.id))continue;
+  sessions.push(added);
+ }
+}
 ;
 const base="/photographers/ibrahim-matar";
 // Places the owner asked to keep off the live site until their map pins are confirmed exactly.
@@ -316,6 +323,10 @@ function renderPlacePills(){
    placePills.innerHTML=hits.map(s=>{
     const place=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name));
     const who=publicCopy(sessionPhotographer(s));
+    if(s.addedFromPanel){
+     const photo=img(s);
+     return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+photo+'" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+V2PIN.replace('class="pin"','class="sc-pin"')+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
+    }
     return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="/images/cards/'+encodeURIComponent(s.id)+'.jpg" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
    }).join("");
    return;

@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=10">
-<script defer src="/admin/admin.js?v=10"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=11">
+<script defer src="/admin/admin.js?v=11"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -142,6 +142,49 @@
         <p class="form-note">لا تضف إحداثيات إلا إذا كانت مؤكدة. يجب إدخال خط العرض والطول معًا أو تركهما فارغين.</p>
         <div class="editor-actions"><button id="savePlaceButton" type="submit">حفظ التغييرات</button><button class="secondary" id="cancelEditButton" type="button">إلغاء</button></div>
         <p class="message" id="editorMessage" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel manager-panel" aria-labelledby="sessionsTitle" id="sessionsPanel">
+      <div class="section-head">
+        <div><p class="eyebrow">SESSIONS</p><h2 id="sessionsTitle">إدارة الجلسات</h2></div>
+        <button id="addSessionButton" type="button">إضافة جلسة جديدة +</button>
+      </div>
+      <p class="muted">أي جلسة بتضيفها هنا بتطلع على الموقع بنفس شكل الجلسات اللي اتعملت بالكود: ليها كارت، وصفحة، وبتظهر في صفحة المكان وصفحة المصوّر، وبتدخل في البحث. الجلسة مش بتظهر على الموقع غير لما تنشرها.</p>
+      <p class="message" id="sessionsMessage" role="status" aria-live="polite"></p>
+      <div class="places-list" id="sessionsList"><p class="muted">جارٍ تحميل الجلسات…</p></div>
+    </section>
+
+    <section class="panel editor-panel hidden" id="sessionEditor" aria-labelledby="sessionEditorTitle">
+      <div class="section-head"><div><p class="eyebrow">SESSION DETAILS</p><h2 id="sessionEditorTitle">بيانات الجلسة</h2></div></div>
+      <form id="sessionForm">
+        <input id="sessionId" type="hidden">
+        <input id="sessionStatus" type="hidden" value="draft">
+        <div class="form-grid">
+          <div class="field"><label for="sessionName">اسم الجلسة</label><input id="sessionName" maxlength="80" required placeholder="مثال: مسجد المشير — الصباح"></div>
+          <div class="field"><label for="sessionPlace">المكان</label><select id="sessionPlace" required></select></div>
+          <div class="field"><label for="sessionPhotographer">المصوّر</label><select id="sessionPhotographer"></select></div>
+          <div class="field hidden" id="sessionPhotographerField"><label for="sessionPhotographerOther">اسم المصوّر</label><input id="sessionPhotographerOther" maxlength="60" placeholder="اسم المصوّر زي ما يظهر على الصفحة"></div>
+          <div class="field"><label for="sessionKind">نوع الجلسة</label><select id="sessionKind"></select></div>
+          <div class="field"><label for="sessionPhone">رقم واتساب الحجز (اختياري)</label><input id="sessionPhone" inputmode="tel" maxlength="20" placeholder="01012345678"></div>
+          <div class="field field-wide"><label for="sessionFolder">مجلد صور الجلسة</label><select id="sessionFolder"><option value="">لسه مفيش صور على الموقع</option></select></div>
+          <div class="field field-wide"><label for="sessionDrive">أو رابط درايف لصور الجلسة (اختياري)</label><input id="sessionDrive" maxlength="300" inputmode="url" placeholder="https://drive.google.com/..."></div>
+        </div>
+        <p class="form-note">الصور لازم تكون مرفوعة على الموقع الأول. لو لسه، حط لينك الدرايف واحفظ الجلسة كمسودة، ولما الصور تترفع اختار المجلد وانشر.</p>
+        <div class="session-photos" id="sessionPhotos" hidden></div>
+        <label class="publish-toggle"><input id="sessionPackagesToggle" type="checkbox"> عرض الباقات والأسعار على الجلسة</label>
+        <div class="session-packages hidden" id="sessionPackages"></div>
+        <p class="form-note">سيب الباقات مقفولة إلا لو هو عايز يعرض أسعار على الجلسة دي تحديدًا.</p>
+        <label class="publish-toggle"><input id="sessionCouple" type="checkbox"> أؤكد إن كل صور الجلسة لعروسين واحد بس</label>
+        <p class="form-note">الرقم بيظهر على الموقع كزرار حجز وواتساب، مش كنص مكتوب. ومفيش أي رقم بيتطبع في الصفحة.</p>
+        <ul class="session-checklist" id="sessionChecklist"></ul>
+        <div class="editor-actions">
+          <button id="saveSessionDraftButton" type="submit">حفظ كمسودة</button>
+          <button id="publishSessionButton" class="secondary" type="button">حفظ ونشر على الموقع</button>
+          <button class="secondary" id="cancelSessionButton" type="button">إلغاء</button>
+        </div>
+        <p class="message" id="sessionEditorMessage" role="alert" aria-live="polite"></p>
+        <p class="session-preview hidden" id="sessionPreview"></p>
       </form>
     </section>
   </section>
