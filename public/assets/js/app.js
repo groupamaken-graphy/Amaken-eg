@@ -192,6 +192,28 @@ function renderPlacesSection(){
  if(resultsMode)renderPlaceDirectory();else renderPlaceRails();
 }
 searchInput?.addEventListener("input",()=>{showAllPlaces=false;renderPlacesSection();renderPlacePills();renderPlacesMap()});
+
+/* على الموبايل: لما الكيبورد يفتح، مربع البحث بيطلع لأول الشاشة
+   عشان نتايج البحث تبان تحته في المساحة اللي فوق الكيبورد. */
+(function(){
+ const box=document.querySelector(".place-search");
+ if(!box||!searchInput)return;
+ const narrow=()=>window.matchMedia("(max-width:720px)").matches;
+ const align=()=>{
+  if(!narrow()||document.activeElement!==searchInput)return;
+  const header=document.querySelector(".site-header");
+  const headerH=header&&getComputedStyle(header).position!=="static"?header.getBoundingClientRect().height:0;
+  const target=Math.max(0,box.getBoundingClientRect().top+window.scrollY-headerH-10);
+  if(Math.abs(window.scrollY-target)>6)window.scrollTo({top:target,behavior:"auto"});
+ };
+ let raf=0;
+ const alignSoon=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(align);};
+ searchInput.addEventListener("focus",()=>{alignSoon();setTimeout(alignSoon,90);setTimeout(alignSoon,260);});
+ if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",alignSoon);
+ }
+ searchInput.addEventListener("blur",()=>cancelAnimationFrame(raf));
+})();
 allPlacesToggle?.addEventListener("click",e=>{
  e.preventDefault();
  showAllPlaces=!showAllPlaces;
