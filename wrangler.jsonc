@@ -26,6 +26,9 @@
       "/api/places"
     ]
   },
+  "triggers": {
+    "crons": ["0 3 * * 1"]
+  },
   "d1_databases": [
     {
       "binding": "DB",
@@ -34,7 +37,7 @@
     }
   ],
   "previews": {
-    "d1_databases": [
+  "d1_databases": [
       {
         "binding": "DB",
         "database_name": "amaken-admin-preview",

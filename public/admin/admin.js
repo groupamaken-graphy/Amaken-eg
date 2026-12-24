@@ -12,6 +12,9 @@ const requestsMessage = document.querySelector("#requestsMessage");
 const requestsBadge = document.querySelector("#requestsBadge");
 const bookingsList = document.querySelector("#bookingsList");
 const bookingsMessage = document.querySelector("#bookingsMessage");
+const backupsMessage = document.querySelector("#backupsMessage");
+const backupsList = document.querySelector("#backupsList");
+const backupNowButton = document.querySelector("#backupNowButton");
 const bookingsBadge = document.querySelector("#bookingsBadge");
 let bookings = [];
 const hoursList = document.querySelector("#hoursList");
@@ -19,6 +22,7 @@ const hoursMessage = document.querySelector("#hoursMessage");
 let hours = [];
 let places = [];
 let submissions = [];
+let backups = [];
 let requestBusy = false;
 
 /* رسالة واضحة جوه اللوحة لما حاجة تفشل تتحمّل، بدل قائمة فاضية من غير سبب. */
@@ -417,6 +421,7 @@ const panelLoaders = [
   ["طلبات المشاركة", loadSubmissions],
   ["الإحصاءات", loadStats],
   ["الحجوزات", loadBookings],
+  ["النسخ الاحتياطية", loadBackups],
   ["المواعيد", loadHours],
   ["التقويم", loadCalendar]
 ];
@@ -978,6 +983,73 @@ function renderBookings() {
     bookingsList.append(card);
   }
 }
+
+async function loadBackups() {
+  if (!backupsList) return;
+  try {
+    const data = await api("/api/admin/backups");
+    backups = Array.isArray(data.backups) ? data.backups : [];
+    renderBackups();
+  } catch (error) {
+    noteLoadFailure("النسخ الاحتياطية", error);
+    if (backupsMessage) backupsMessage.textContent = error.message;
+  }
+}
+
+function renderBackups() {
+  backupsList.replaceChildren();
+  if (!backups.length) {
+    addText(backupsList, "p", "muted", "لسه مفيش نسخ. اضغط «خد نسخة دلوقتي».");
+    return;
+  }
+  for (const item of backups) {
+    const card = document.createElement("article");
+    card.className = "place-row";
+    const main = document.createElement("div");
+    main.className = "place-row-main";
+    addText(main, "h3", "", backupStamp(item.created_at));
+    const counts = item.counts || {};
+    const bits = [];
+    if (counts.site_sessions) bits.push(counts.site_sessions + " جلسة");
+    if (counts.bookings) bits.push(counts.bookings + " حجز");
+    if (counts.submissions) bits.push(counts.submissions + " طلب");
+    addText(main, "small", "place-meta", (item.kind === "manual" ? "نسخة يدوية" : "نسخة أسبوعية") + " · " + Math.round((item.bytes || 0) / 1024) + " كيلوبايت" + (bits.length ? " · " + bits.join(" · ") : ""));
+    const actions = document.createElement("div");
+    actions.className = "place-row-actions";
+    const link = document.createElement("a");
+    link.className = "small-button secondary";
+    link.href = "/api/admin/backups/" + encodeURIComponent(item.id);
+    link.textContent = "تنزيل";
+    actions.append(link);
+    card.append(main, actions);
+    backupsList.append(card);
+  }
+}
+
+function backupStamp(value) {
+  const text = String(value || "").replace("T", " ").replace("Z", "");
+  return text ? text.slice(0, 16) : "";
+}
+
+async function createBackupNow() {
+  if (!backupNowButton) return;
+  backupNowButton.disabled = true;
+  backupsMessage.className = "message";
+  backupsMessage.textContent = "باخد نسخة…";
+  try {
+    await api("/api/admin/backups", { method: "POST" });
+    await loadBackups();
+    backupsMessage.className = "message ok";
+    backupsMessage.textContent = "النسخة جاهزة، تقدر تنزّلها.";
+  } catch (error) {
+    backupsMessage.className = "message";
+    backupsMessage.textContent = error.message;
+  } finally {
+    backupNowButton.disabled = false;
+  }
+}
+
+if (backupNowButton) backupNowButton.addEventListener("click", createBackupNow);
 
 async function loadBookings() {
   bookingsMessage.textContent = "جارٍ تحميل الحجوزات…";

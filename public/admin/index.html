@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=16">
-<script defer src="/admin/admin.js?v=16"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=17">
+<script defer src="/admin/admin.js?v=17"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -79,6 +79,16 @@
       <div class="requests-list" id="bookingsList"><p class="muted">جارٍ تحميل الحجوزات…</p></div>
     </section>
 
+    </section>
+
+    <section class="panel requests-panel" aria-labelledby="backupsTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">BACKUPS</p><h2 id="backupsTitle">النسخ الاحتياطية</h2></div>
+      </div>
+      <p class="muted">الموقع بياخد نسخة من بيانات الجلسات والحجوزات والطلبات لوحده كل يوم اتنين الفجر، وبيحتفظ بآخر ٨ نسخ. تقدر تاخد نسخة في أي وقت وتنزّلها على جهازك.</p>
+      <p class="message" id="backupsMessage" role="status" aria-live="polite"></p>
+      <div class="place-row-actions" style="margin-bottom:12px"><button class="small-button" id="backupNowButton" type="button">خد نسخة دلوقتي</button></div>
+      <div class="places-list" id="backupsList"><p class="muted">جارٍ تحميل النسخ…</p></div>
     </section>
 
     <section class="panel requests-panel" aria-labelledby="calendarTitle">
