@@ -105,9 +105,12 @@ async function sitemapResponse(origin, env) {
   const base = SEO.base || origin;
   const lastmod = SEO.built;
   const priority = { home: "1.0", session: "0.9", place: "0.8", photographer: "0.7", page: "0.4" };
-  const extra = (await loadPublishedSessions(env))
+  const areaRoutes = ["/areas/", "/areas/maadi/", "/areas/nasr-city/", "/areas/giza/"]
+    .filter(path => !SEO.sitemap.includes(path))
+    .map(path => "  <url><loc>" + esc(base + path) + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>");
+  const extra = areaRoutes.concat((await loadPublishedSessions(env))
     .filter(session => !SEO.sitemap.includes("/sessions/" + session.id + "/"))
-    .map(session => "  <url><loc>" + esc(base + "/sessions/" + session.id + "/") + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>");
+    .map(session => "  <url><loc>" + esc(base + "/sessions/" + session.id + "/") + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>"));
   const urls = SEO.sitemap.map(path => {
     const route = SEO.routes[path];
     const loc = base + (path === "/" ? "/" : path);
