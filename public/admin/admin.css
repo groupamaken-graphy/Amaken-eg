@@ -184,3 +184,6 @@
 .session-preview{margin:10px 0 0;font-size:13px}
 .session-preview a{color:#8a6a2f;text-decoration:underline}
 #publishSessionButton[disabled]{opacity:.55;cursor:not-allowed}
+
+/* رسالة فشل تحميل قسم في اللوحة */
+.panel-notice{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#fdf1ee;border:1px solid #f0d3cc;color:#8a3a2a;font-size:13px;line-height:1.7}

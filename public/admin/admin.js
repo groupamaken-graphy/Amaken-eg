@@ -21,6 +21,14 @@ let places = [];
 let submissions = [];
 let requestBusy = false;
 
+/* رسالة واضحة جوه اللوحة لما حاجة تفشل تتحمّل، بدل قائمة فاضية من غير سبب. */
+function panelNotice(text) {
+  const box = document.querySelector("#panelNotice");
+  if (!box) return;
+  box.hidden = false;
+  box.textContent = text;
+}
+
 function showDashboard() {
   loginPanel.classList.add("hidden");
   dashboardPanel.classList.remove("hidden");
@@ -98,6 +106,7 @@ async function loadPlaces() {
     const data = await api("/api/admin/places");
     places = Array.isArray(data.places) ? data.places : [];
     renderPlaces();
+    refreshSessionPlaceOptions();
     placesMessage.textContent = "تم تحميل " + places.length + " مكانًا.";
   } catch (error) {
     placesMessage.textContent = error.message;
@@ -391,14 +400,26 @@ async function setRequestStatus(item, status, button) {
 
 async function checkSession() {
   try {
+    const notice = document.querySelector("#panelNotice");
+    if (notice) { notice.hidden = true; notice.textContent = ""; }
     const response = await fetch("/api/admin/me", {
       credentials: "same-origin",
       cache: "no-store"
     });
     if (response.ok) {
       showDashboard();
-      await Promise.all([loadSections(), loadNav(), loadPlaces(), loadSubmissions()]);
-      await loadSessions();
+      /* كل قسم بيتحمّل لوحده: لو قسم فشل، الباقي بيفضل شغال والقائمة مش بتختفي. */
+      const jobs = [
+        ["الأقسام", loadSections],
+        ["القائمة العلوية", loadNav],
+        ["الأماكن", loadPlaces],
+        ["طلبات المشاركة", loadSubmissions],
+        ["الجلسات", loadSessions]
+      ];
+      const results = await Promise.allSettled(jobs.map(job => job[1]()));
+      results.forEach((result, index) => {
+        if (result.status === "rejected") panelNotice("تعذر تحميل " + jobs[index][0] + ". حدّث الصفحة وحاول تاني.");
+      });
     }
   } catch {}
 }
@@ -1238,6 +1259,16 @@ function fillSessionSelects() {
   kindSelect.value = kind || "PHOTOGRAPHY SESSION";
 }
 
+function refreshSessionPlaceOptions() {
+  const editor = document.querySelector("#sessionEditor");
+  if (!editor || editor.classList.contains("hidden")) return;
+  const select = document.querySelector("#sessionPlace");
+  const current = select.value;
+  fillSessionSelects();
+  select.value = current;
+  updateSessionChecklist();
+}
+
 function fillFolderSelect(selected) {
   const select = document.querySelector("#sessionFolder");
   select.replaceChildren();
@@ -1367,7 +1398,9 @@ function updateSessionChecklist() {
   return ready;
 }
 
-function openSessionEditor(item = null) {
+async function openSessionEditor(item = null) {
+  /* مجلدات الصور لازم تكون متحمّلة قبل ما النموذج يتفتح، سواء بنضيف أو بنعدّل. */
+  await loadPhotoFolders();
   sessionForm.reset();
   sessionEditorMessage.textContent = "";
   sessionPreview.hidden = true;
