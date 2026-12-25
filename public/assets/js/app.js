@@ -826,7 +826,7 @@ if(placeMatch){
   const placeShareEsc=escapePlaceHtml(p.id);
   const placeFooterStrip=actionStrip([
    {photo:placeCover(p)||CATEGORY_COVERS.all,icon:TILE.pin,href:"/#places",label:"الأماكن"},
-   {photo:(linkedSessions.map(ls=>sessionPhotos(ls).find(src=>!/cover\.webp$/.test(src))).find(Boolean))||placeCover(p)||CATEGORY_COVERS.all,icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
+   {photo:(linkedSessions.map(ls=>sessionPhotos(ls).find(src=>!/cover\.webp$/.test(src)&&src!==placeCover(p))).find(Boolean))||placeCover(p)||CATEGORY_COVERS.all,icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
    {icon:TILE.people,href:"/photographers/",label:"المصورين"},
    {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
   ],"strip-footer");
