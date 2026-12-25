@@ -663,6 +663,44 @@ async function availabilityCalendar(request, env, ctx, url) {
   const today = bookingTodayCairo();
   await releaseExpiredBookings(env);
 
+  /* دفعة واحدة لصفحة كل الجلسات: أقرب ميعاد لكل جلسة، بقراءة واحدة لكل مصور. */
+  const batch = String(url.searchParams.get("sessions") || "");
+  if (batch) {
+    const ids = batch.split(",").map(item => item.trim()).filter(Boolean).slice(0, 12);
+    const rangeTo = addDays(today, 13);
+    const perPhotographer = new Map();
+    const resolved = [];
+    for (const id of ids) {
+      const item = await resolveSession(env, id);
+      const itemRow = item ? await hoursFor(env, item.placeId, id) : null;
+      if (!itemRow) continue;
+      resolved.push({ id, session: item, row: itemRow });
+      if (!perPhotographer.has(item.photographerKey)) perPhotographer.set(item.photographerKey, null);
+    }
+    for (const key of perPhotographer.keys()) {
+      const first = resolved.find(entry => entry.session.photographerKey === key);
+      if (first) perPhotographer.set(key, await loadRangeData(env, first.session, today, rangeTo));
+    }
+    const items = [];
+    for (const entry of resolved) {
+      const range = perPhotographer.get(entry.session.photographerKey) || { bookings: {}, blocks: {}, events: {} };
+      let found = null;
+      for (let offset = 0; offset < 14 && !found; offset++) {
+        const date = addDays(today, offset);
+        if (date > BOOKING_CONFIG.lastBookableDay) break;
+        const result = computeDaySlots(entry.row, entry.session, date, {
+          rows: range.bookings[date] || [],
+          blocks: range.blocks[date] || [],
+          events: range.events[date] || []
+        });
+        const slot = result && Array.isArray(result.slots) ? result.slots.find(item => item.available) : null;
+        if (slot) found = { date, time: slot.time };
+      }
+      items.push({ id: entry.id, date: found ? found.date : "", time: found ? found.time : "" });
+    }
+    return cachedJson(ctx, cacheKey, { items });
+  }
+
   /* الوضع اللي بيخدم صفحة الجلسة: أول أيام فيها ميعاد فاضي، من قراءة واحدة للرينج كله. */
   if (windowDays > 0) {
     const count = Math.min(Math.max(windowDays, 1), 21);

@@ -1957,6 +1957,30 @@ function renderAllPlacesPage(){
 
 /* صفحة كل الجلسات: كل جلسة منشورة في مكان واحد، بفلترة بالمصور والمحافظة.
    الفلتر بيتحفظ في عنوان الصفحة عشان اللينك يفضل شغال لو اتبعت لحد. */
+/* أقرب ميعاد فاضي على كارت الجلسة: طلب واحد لكل الكروت اللي على الشاشة،
+   والرد بيتكاش ٤٥ ثانية على السيرفر. */
+async function paintNextSlots(root,list){
+ const cards=[...root.querySelectorAll('.sessions-grid a[href^="/sessions/"]')].slice(0,12);
+ if(!cards.length)return;
+ const ids=cards.map(card=>decodeURIComponent((card.getAttribute("href")||"").replace(/^\/sessions\//,"").replace(/\/$/,""))).filter(Boolean);
+ if(!ids.length)return;
+ try{
+  const response=await fetch("/api/bookings/calendar?sessions="+encodeURIComponent(ids.join(",")));
+  const data=response.ok?await response.json().catch(()=>null):null;
+  if(!data||!Array.isArray(data.items))return;
+  data.items.forEach(item=>{
+   if(!item||!item.date)return;
+   const card=root.querySelector('.sessions-grid a[href="/sessions/'+encodeURIComponent(item.id)+'/"]');
+   if(!card||card.querySelector(".next-slot"))return;
+   const label=typeof cairoDayLabel==="function"?cairoDayLabel(item.date):item.date;
+   const line=document.createElement("small");
+   line.className="next-slot";
+   line.textContent="أقرب ميعاد: "+label;
+   const meta=card.querySelector(".card-meta")||card;
+   meta.appendChild(line);
+  });
+ }catch{}
+}
 (function allSessionsPage(){
  if(!/^\/sessions\/?$/.test(location.pathname))return;
  const main=document.querySelector("main");
@@ -2009,6 +2033,7 @@ function renderAllPlacesPage(){
    +(shown.length
      ?'<section class="section-wrap"><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
+  paintNextSlots(main,shown);
   main.querySelectorAll("[data-filter]").forEach(chip=>chip.addEventListener("click",()=>{
    state[chip.dataset.filter]=chip.dataset.value||"";
    paint();
