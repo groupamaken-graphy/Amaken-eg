@@ -1260,3 +1260,19 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .home #placeFilters .tile-lbl{font-size:13px;font-weight:600;white-space:nowrap}
 .home #placeFilters .occasion-row{border-top:0;margin-top:0;padding-top:8px}
 .home .places-section{display:none}
+
+/* صفحة المكان: هيرو أطول على الموبايل، وعنوان قسم الجلسات بحجم معقول */
+@media(max-width:720px){
+ .cover-v2{min-height:clamp(300px,52vh,430px)}
+ .cover-v2 .cv-copy{flex-direction:column;align-items:stretch;gap:10px}
+ .cover-v2 .cv-area-s{white-space:normal;overflow:visible;text-overflow:clip}
+ .cover-v2 .cv-cta{align-self:flex-start;padding:10px 16px;font-size:12.5px}
+ .place-linked-session .section-heading h2{font-size:21px;line-height:1.45}
+ .place-linked-session .section-heading{margin-bottom:14px}
+}
+
+/* الديسكتوب: الزرار يفضل جنب الاسم مش مرمي على طرف الهيرو */
+@media(min-width:721px){
+ main > .cover-v2 .cv-copy{justify-content:flex-start;gap:clamp(14px,2vw,26px)}
+ main > .cover-v2 .cv-text{flex:0 1 auto}
+}
