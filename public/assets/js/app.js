@@ -838,7 +838,14 @@ if(placeMatch){
     const bookPhone=(p.fees&&p.fees.book&&p.fees.book.phone)||(p.booking&&p.booking.phone)||"";
     let btn="";
     if(bookPhone)btn=actionTile({icon:TILE.calendar,label:"احجز في المكان",primary:true,attrs:' data-book-place="'+escapePlaceHtml(p.id)+'"'});
-    else if(linkedSessions.length)btn=actionTile({icon:TILE.calendar,label:"شوف الجلسات ("+linkedSessions.length+")",primary:true,href:"#sessions"});
+    else if(linkedSessions.length){
+      /* آخر الصفحة ميكررش الزرار اللي في أولها: الأول بيوديك على الجلسات اللي فوق،
+         وده بيوديك على باقي شغل المصور بره المكان ده. لو المكان فيه أكتر من مصور، يوديك على صفحة المصورين. */
+      const shooters=[...new Set(linkedSessions.map(x=>sessionPhotographer(x)).filter(Boolean))];
+      const onePage=shooters.length===1?photographerPageFor(shooters[0]):"";
+      if(onePage)btn=actionTile({icon:TILE.camera,label:"شوف باقي جلسات "+publicCopy(shooters[0]),primary:true,href:onePage});
+      else if(shooters.length>1)btn=actionTile({icon:TILE.people,label:"شوف المصورين",primary:true,href:"/photographers/"});
+    }
     return btn?'<div class="tile-row place-actions">'+btn+'</div>':"";
   })();
   const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+placeActionMarkup+mapMarkup+'</section>';
