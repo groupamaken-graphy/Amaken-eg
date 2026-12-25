@@ -2079,11 +2079,14 @@ async function paintNextSlots(root,list){
    const card=root.querySelector('.sessions-grid a[href="/sessions/'+encodeURIComponent(item.id)+'/"]');
    if(!card||card.querySelector(".next-slot"))return;
    const raw=typeof cairoDayLabel==="function"?cairoDayLabel(item.date):item.date;
-   const label=String(raw).replace(/،\s*/g," ");
+   /* الكارت ضيق: بنسيب اليوم من العنوان ونكتب التاريخ والميعاد في سطر تحته،
+      عشان السطر ميتقطعش في نص التاريخ على الموبايل. */
+   const parts=String(raw).split("،");
+   const label=(parts.length>1?parts.slice(1).join("،"):String(raw)).trim();
    const clock=item.time&&typeof bookingTimeLabel==="function"?" · "+bookingTimeLabel(item.time):"";
    const line=document.createElement("small");
    line.className="next-slot";
-   line.innerHTML="أقرب ميعاد: "+escapePlaceHtml(label)+(clock?'<span class="next-slot-time">'+escapePlaceHtml(clock)+'</span>':"");
+   line.innerHTML='<b>أقرب ميعاد</b><span class="next-slot-time">'+escapePlaceHtml(label+clock)+'</span>';
    const meta=card.querySelector(".card-meta")||card;
    meta.appendChild(line);
   });

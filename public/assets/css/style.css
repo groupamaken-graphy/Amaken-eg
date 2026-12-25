@@ -1188,8 +1188,9 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .action-strip.photo-tiles .tile-row{gap:8px}
  .action-strip.photo-tiles .tile-ico{width:62px;height:62px}
 }
-.next-slot{display:block;margin-top:6px;color:#8a6a3c;font-weight:600;font-size:12px}
-.next-slot-time{white-space:nowrap}
+.next-slot{display:block;margin-top:6px;color:#8a6a3c;font-size:12px;line-height:1.5}
+.next-slot b{display:block;font-weight:500;color:#a08a63;font-size:11px}
+.next-slot-time{display:block;white-space:nowrap;font-weight:600}
 .photographer-count{margin:4px 0 0;color:#6f6455;font-size:13.5px}
 
 /* ───────────── الصفحة الرئيسية — الشكل الجديد ───────────── */
