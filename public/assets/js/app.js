@@ -1135,6 +1135,7 @@ async function bookingCalendarLoad(modal,monthKey,selected){
   bookingState.calMonth=monthKey;
   box.hidden=false;
   modal.querySelector(".booking-date")?.classList.add("is-hidden");
+  box.closest(".booking-date-field")?.classList.add("has-calendar");
   bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||"",loading:true});
   try{
     const response=await fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+encodeURIComponent(monthKey));

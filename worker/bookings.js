@@ -605,6 +605,12 @@ async function availabilityCalendar(request, env, ctx, url) {
   const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
   if (!row) return json({ blocking: false, dates: [] });
 
+  // كاش قصير للشهر: نفس الطلب بيتكرر كتير (كل مرة يفتح الفورم أو يتنقل شهر)،
+  // والنتيجة عمرها 45 ثانية بس، والشبكة بتعيد التحقق من الميعاد قبل الحجز على أي حال.
+  const cacheKey = new Request(url.toString(), { method: "GET" });
+  const cached = await caches.default.match(cacheKey).catch(() => null);
+  if (cached) return cached;
+
   const [year, monthNumber] = month.split("-").map(Number);
   const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
   const today = bookingTodayCairo();
@@ -654,7 +660,15 @@ async function availabilityCalendar(request, env, ctx, url) {
     });
     if (result && Array.isArray(result.slots) && result.slots.some(slot => slot.available)) dates.push(date);
   }
-  return json({ blocking: true, month, dates, lastDay: BOOKING_CONFIG.lastBookableDay });
+  const response = json({ blocking: true, month, dates, lastDay: BOOKING_CONFIG.lastBookableDay });
+  const cacheable = new Response(response.body, {
+    status: response.status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=45" }
+  });
+  if (ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(caches.default.put(cacheKey, cacheable.clone()).catch(() => {}));
+  }
+  return cacheable;
 }
 
 function cleanText(value, max) {
