@@ -901,6 +901,8 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 .places-tiles{padding:6px 0 2px}
 .places-tiles .tile-row{padding-top:2px}
 .places-tiles .occasion-row{padding-top:8px;border-top:1px solid #efe7da;margin-top:8px}
+.near-note{display:block;color:#8a6a3c;font-weight:600;margin-top:4px}
+.near-notice{margin:8px 2px 0;font-size:12.5px;color:#7a6a55}
 .places-tiles .tile.active .tile-ico{background:#f2eadc;border-color:#A7834D;box-shadow:0 2px 8px rgba(167,131,77,.22)}
 .places-tiles .tile.active .tile-lbl{color:#8a6a3c;font-weight:600}
 @media(max-width:720px){.places-tiles .tile-lbl{font-size:10.5px}}

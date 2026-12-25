@@ -179,6 +179,26 @@ const CATEGORY_COVERS={
  "halls-architecture":"/images/sessions/qasr/cover.webp",
  "open-air":"/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp"
 };
+// «قريب مني»: المسافة بتتحسب في المتصفح من موقع الزائر، من غير أي خدمة مدفوعة.
+let nearMe=null;
+const arDigits=n=>String(Math.round(n)).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const placeCoords=place=>{
+ const c=place&&place.coordinates||{};
+ const lat=Number(c.lat!==undefined?c.lat:place.latitude);
+ const lng=Number(c.lng!==undefined?c.lng:place.longitude);
+ return Number.isFinite(lat)&&Number.isFinite(lng)?{lat,lng}:null;
+};
+const kmBetween=(a,b)=>{
+ const rad=x=>x*Math.PI/180;
+ const dLat=rad(b.lat-a.lat),dLng=rad(b.lng-a.lng);
+ const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
+ return 2*6371*Math.asin(Math.sqrt(h));
+};
+const distanceLabel=km=>km<1?"أقل من ١ كم منك":arDigits(km)+" كم منك";
+const placeDistance=place=>{
+ const c=placeCoords(place);
+ return nearMe&&c?kmBetween(nearMe,c):null;
+};
 // المناسبات اللي لها أماكن فعلية، بترتيب ثابت: فرح، خطوبة، عائلي، بورتريه، مواليد.
 const OCCASION_ORDER=["فرح","خطوبة","عقد قران","عائلي","بورتريه","مواليد"];
 const occasionList=()=>{
@@ -205,13 +225,26 @@ function renderPlaceFilters(){
   };
   return '<div class="tile-row occasion-row">'+chip("")+available.map(chip).join("")+'</div>';
  };
- placeFiltersBox.innerHTML='<div class="tile-row">'+tile("all","كل الأماكن")+placeSections.map(section=>tile(section.id,section.name)).join("")+'</div>'+occasionRow();
+ const nearTile='<button class="tile'+(nearMe?" active":"")+'" type="button" data-nearme aria-pressed="'+(!!nearMe)+'"><span class="tile-ico">'+TILE.pin+'<span class="tile-lbl">قريب مني</span></span></button>';
+ placeFiltersBox.innerHTML='<div class="tile-row">'+nearTile+tile("all","كل الأماكن")+placeSections.map(section=>tile(section.id,section.name)).join("")+'</div>'+occasionRow();
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
  placeFiltersBox?.querySelectorAll("[data-place-filter]").forEach(b=>{const on=b.dataset.placeFilter===value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
 }
 placeFiltersBox?.addEventListener("click",event=>{
+ const nearButton=event.target.closest("[data-nearme]");
+ if(nearButton){
+  if(nearMe){nearMe=null;renderPlaceFilters();renderPlacesSection();renderPlacePills();renderPlacesMap();return;}
+  if(!navigator.geolocation){nearNotice("المتصفح مش بيدعم تحديد الموقع.");return;}
+  nearNotice("بنجيب موقعك…");
+  navigator.geolocation.getCurrentPosition(
+   position=>{nearMe={lat:position.coords.latitude,lng:position.coords.longitude};showAllPlaces=true;nearNotice("");renderPlaceFilters();renderPlacesSection();renderPlacePills();renderPlacesMap();},
+   ()=>{nearNotice("محتاجين إذن الموقع عشان نرتب الأماكن بالأقرب.");},
+   {enableHighAccuracy:false,timeout:8000,maximumAge:600000}
+  );
+  return;
+ }
  const occasion=event.target.closest("[data-occasion]");
  if(occasion){
   activeOccasion=occasion.dataset.occasion||"";
@@ -351,6 +384,31 @@ function renderPlaceRails(){
  placeRails.innerHTML=rails||'<p class="places-empty">لا توجد أماكن متاحة في هذا القسم الآن.</p>';
  placeRails.setAttribute("aria-live","polite");
 }
+// رسالة قصيرة تحت الفلتر لو المتصفح سأل عن الإذن أو رفضه.
+function nearNotice(text){
+ const box=placeFiltersBox;
+ if(!box)return;
+ let note=box.querySelector(".near-notice");
+ if(!text){note&&note.remove();return;}
+ if(!note){note=document.createElement("p");note.className="near-notice";box.appendChild(note);}
+ note.textContent=text;
+}
+// بعد الرسم: المسافة بتتحط جنب كل مكان، والترتيب بيبقى من الأقرب.
+function annotateDistances(){
+ if(!nearMe||!placeGrid)return;
+ placeGrid.querySelectorAll('a[href^="/places/"]').forEach(card=>{
+  const id=decodeURIComponent((card.getAttribute("href")||"").replace(/^\/places\//,"").replace(/\/$/,""));
+  const place=placeDirectory.find(p=>p.id===id);
+  const km=place?placeDistance(place):null;
+  if(km===null)return;
+  const meta=card.querySelector(".card-meta");
+  if(!meta||meta.querySelector(".near-note"))return;
+  const note=document.createElement("small");
+  note.className="near-note";
+  note.textContent=distanceLabel(km);
+  meta.appendChild(note);
+ });
+}
 function renderPlaceDirectory(){
  if(!placeGrid)return;
  const q=searchInput?.value||"";
@@ -362,9 +420,14 @@ function renderPlaceDirectory(){
   const parent=isPublic?linkedPlace:null;
   return isPublic&&sessionInFilter(s,activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...(placeSearchAliases[parent?.id]||[])]);
  }):[];
+ if(nearMe)visiblePlaces.sort((a,b)=>{
+  const da=placeDistance(a),db=placeDistance(b);
+  return (da===null?Infinity:da)-(db===null?Infinity:db);
+ });
  const results=[...visiblePlaces.map(placeCard),...visibleSessions.map(s=>card(s,true))];
  placeGrid.innerHTML=results.length?results.join(""):'<p class="places-empty">لا توجد أماكن أو جلسات تطابق بحثك. جرّب كلمة أخرى.</p>';
  placeGrid.setAttribute("aria-live","polite");
+ annotateDistances();
 }
 let placesMap=null,placesMarkers=null;
 function visiblePlacesForChooser(){
