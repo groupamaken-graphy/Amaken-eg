@@ -655,7 +655,7 @@ async function availabilityCalendar(request, env, ctx, url) {
   await ensureSchema(env);
   const session = await resolveSession(env, sessionId);
   const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
-  if (!row) return json({ blocking: false, dates: [], days: [] });
+  if (!row && !batch) return json({ blocking: false, dates: [], days: [] });
 
   const cacheKey = new Request(url.toString(), { method: "GET" });
   const cached = await caches.default.match(cacheKey).catch(() => null);
