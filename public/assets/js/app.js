@@ -2078,8 +2078,9 @@ async function paintNextSlots(root,list){
    if(!item||!item.date)return;
    const card=root.querySelector('.sessions-grid a[href="/sessions/'+encodeURIComponent(item.id)+'/"]');
    if(!card||card.querySelector(".next-slot"))return;
-   const label=typeof cairoDayLabel==="function"?cairoDayLabel(item.date):item.date;
-   const clock=item.time&&typeof bookingTimeLabel==="function"?"، "+bookingTimeLabel(item.time):"";
+   const raw=typeof cairoDayLabel==="function"?cairoDayLabel(item.date):item.date;
+   const label=String(raw).replace(/،\s*/g," ");
+   const clock=item.time&&typeof bookingTimeLabel==="function"?" · "+bookingTimeLabel(item.time):"";
    const line=document.createElement("small");
    line.className="next-slot";
    line.textContent="أقرب ميعاد: "+label+clock;
