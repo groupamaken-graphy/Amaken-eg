@@ -1176,14 +1176,15 @@ function bookingCalendarStart(modal){
 }
 /* طلب واحد لصفحة الجلسة: أول المواعيد الفاضية + هل الحجز شغال أصلًا.
    الشريط والفورم بيشاركوا نفس الطلب، فالزائر بيدفع رحلة واحدة للسيرفر. */
-const sessionWindowCache={};
 function sessionWindow(id){
- if(!sessionWindowCache[id]){
-  sessionWindowCache[id]=fetch("/api/bookings/calendar?session="+encodeURIComponent(id)+"&window=14")
+ // الكاش جوه الدالة نفسها، عشان الدالة بتترفع قبل أي استخدام ومفيش اعتماد على ترتيب الملف.
+ sessionWindow.cache=sessionWindow.cache||{};
+ if(!sessionWindow.cache[id]){
+  sessionWindow.cache[id]=fetch("/api/bookings/calendar?session="+encodeURIComponent(id)+"&window=14")
    .then(res=>res.ok?res.json().catch(()=>null):null)
    .catch(()=>null);
  }
- return sessionWindowCache[id];
+ return sessionWindow.cache[id];
 }
 /* ─────────── مواعيد الحجز: الميعاد بيتقفل على السيرفر ─────────── */
 function bookingIsoDate(day,month,year){
