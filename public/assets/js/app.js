@@ -344,7 +344,7 @@ function renderPlaceRails(){
  if(!placeRails)return;
  const rails=placeSections.map(section=>{
   if(activePlaceFilter!=="all"&&activePlaceFilter!==section.id)return "";
-  const places=placeDirectory.filter(p=>isPublishedPlace(p)&&sectionNameFor(p)===section.name&&Boolean(placeCover(p)));
+  const places=placeDirectory.filter(p=>isPublishedPlace(p)&&sectionNameFor(p)===section.name&&Boolean(placeCover(p))&&(!activeOccasion||occasionsOf(p).includes(activeOccasion)));
   if(!places.length)return "";
   return '<div class="place-rail-block(section.id==="open-air"?" is-open-air":"")"><div class="rail-head"><h3>'+escapePlaceHtml(section.name)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(section.name)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
  }).join("");
