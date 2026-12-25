@@ -1317,6 +1317,8 @@ async function bookingDetectSlots(modal){
     bookingSetSlotsMode(modal,true);
     bookingCalendarStart(modal);
     bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),"");
+    // بنجهّز شهر النهارده في الخلفية أول ما الصفحة تفتح، عشان التقويم يظهر على طول.
+    fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+bookingMonthKey(new Date())).catch(()=>{});
     const hint=modal.querySelector(".booking-intro");
     if(hint)hint.textContent="اختار التاريخ والميعاد المتاح، وبعدها بياناتك. الميعاد بيتحجز باسمك ٢٤ ساعة لحد ما يتأكد العربون، ولو حد خده قبلك مش هتقدر تكمّل.";
     bookingLoadSlots(modal);
