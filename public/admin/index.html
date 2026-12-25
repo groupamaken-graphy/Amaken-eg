@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=19">
-<script defer src="/admin/admin.js?v=19"></script>
+<script defer src="/admin/admin.js?v=20"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -108,6 +108,7 @@
       </div>
       <p class="muted">كل حجز بيتكتب في تقويم «حجوزات Amaken» على groupamaken@gmail.com عن طريق جسر مجاني على Google Apps Script. الصق رابط الجسر والسر هنا ودوس «اختبار الاتصال». من غير الرابط ده الحجز بيتحفظ على الموقع والميعاد بيتقفل عادي، بس مش بيظهر في التقويم.</p>
       <p class="message" id="calendarMessage" role="status" aria-live="polite"></p>
+      <p class="muted" id="calendarBusy"></p>
       <form class="inline-add" id="calendarForm">
         <label for="calendarUrl">رابط الجسر (من Apps Script)</label>
         <div class="inline-add-row">
