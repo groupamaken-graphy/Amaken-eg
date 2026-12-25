@@ -1226,10 +1226,12 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .home .place-rail .card-v2 .c2-photo{aspect-ratio:1/1;border-radius:18px}
 .home .place-rail .card-v2 .c2-photo img{height:100%;width:100%;object-fit:cover}
 
-.home .action-strip.strip-footer{position:sticky;bottom:0;background:rgba(251,249,245,.95);backdrop-filter:blur(10px);border-top:1px solid #e7dfd2;padding:10px 0;z-index:20}
+.home .action-strip.strip-footer{background:#fbf9f5;border-top:1px solid #e7dfd2;padding:12px 0}
+.home .places-tiles .tile-row{flex-wrap:wrap;justify-content:center;gap:10px}
+.home .places-tiles .occasion-row{width:100%;justify-content:center;border-top:1px solid #efe7da;padding-top:10px;margin-top:6px}
 .home .action-strip.strip-footer .tile-ico{width:64px;height:64px;border-radius:14px}
 @media(max-width:720px){
- .home .hero-slider .hs-slides{height:62vh;min-height:400px}
+ .home .hero-slider .hs-slides{height:46vh;min-height:340px}
  .home .hero-slider{border-radius:0 0 20px 20px}
 }
 .home .place-cards{grid-template-columns:repeat(6,minmax(0,1fr))}
