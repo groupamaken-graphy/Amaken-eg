@@ -823,7 +823,8 @@ if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){doc
  const galleryFiles=stripFiles.length?availablePhotos.filter(f=>stripFiles.indexOf(f)<0):availablePhotos;
  const photoStripMarkup=stripFiles.length?'<section class="session-photo-strip" aria-label="احسن صور الجلسة"><div class="photo-strip">'+stripFiles.map(f=>{const u="/images/sessions/"+folder+"/"+f;return '<img src="'+u+'"'+respAttrs(u,60,100)+fullAttr(u)+' alt="'+escapePlaceHtml(publicCopy(s.name))+'" loading="eager" decoding="async">';}).join('')+'</div></section>':'';
  const v2s=(V2[s.id]&&V2[s.id].cover)||"";
- const sessionHeroMarkup=v2s?coverV2({img:v2s,pos:V2[s.id].pos,name:publicCopy(s.name),minimal:true,byLine:s.heroBy}):`<section class="detail-hero" style="--session-hero:url('${heroImg(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · جلسة تصوير</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>`;
+ const coverAltText=s.coverAlt?publicCopy(s.coverAlt):"";
+ const sessionHeroMarkup=v2s?coverV2({img:v2s,pos:V2[s.id].pos,name:publicCopy(s.name),minimal:true,byLine:s.heroBy,alt:coverAltText||undefined}):`<section class="detail-hero" style="--session-hero:url('${heroImg(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · جلسة تصوير</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>`;
  const relatedRows=(()=>{
  if(!v2s||s.hideRelatedRows)return "";
  const others=sessions.filter(x=>x.id!==s.id&&isLiveSession(x)&&(placePhotoCount[imageFolder(x)]||0)>0);
@@ -869,7 +870,7 @@ const sessionFooterStrip=(()=>{
  ]):"";
  const sessionSlotsMarkup='<section class="section-wrap session-slots" id="sessionSlots" data-session="'+escapePlaceHtml(s.id)+'" hidden><h2>أقرب مواعيد فاضية</h2><div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div><p class="slots-note">المواعيد دي فاضية دلوقتي. الميعاد بيتحجز باسمك لحد ما يتأكد، ولو حد خده قبلك مش هتقدر تكمّل.</p></section>';
  const heroBookMarkup=s.heroBookBar?'<div class="book-bar-wrap book-bar-hero"><button type="button" class="book-bar book-bar-session" data-book-session="'+escapePlaceHtml(s.id)+'">'+TILE.calendar+'<span>احجز جلستك الآن</span></button></div>':"";
- const photoFigure=(file,i)=>{const full="/images/sessions/"+folder+"/"+file;return `<figure><img src="${full}"${respAttrs(full,47,100)}${fullAttr(full)} alt="${s.name} — جلسة تصوير ${publicCopy(sessionPhotographer(s))} — صورة ${i+1}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`;};
+ const photoFigure=(file,i)=>{const full="/images/sessions/"+folder+"/"+file;return `<figure><img src="${full}"${respAttrs(full,47,100)}${fullAttr(full)} alt="${i===0&&coverAltText?coverAltText:s.name+' — جلسة تصوير '+publicCopy(sessionPhotographer(s))+' — صورة '+(i+1)}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`;};
  const galleryMarkup=(()=>{
   const groups=(s.galleryGroups||[]).map(g=>({label:g.label,files:(g.files||[]).filter(f=>availablePhotos.indexOf(f)>=0&&stripFiles.indexOf(f)<0)})).filter(g=>g.files.length);
   if(!groups.length)return `<section class="gallery" aria-label="معرض صور الجلسة">${galleryFiles.map(photoFigure).join("")}</section>`;
