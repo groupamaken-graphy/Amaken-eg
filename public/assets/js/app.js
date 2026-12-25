@@ -508,6 +508,20 @@ function renderPlacePills(){
    return;
   }
  }
+ /* الصفحة الرئيسية: كروت الأماكن المربعة بتظهر على طول تحت البحث، مش بس وقت البحث. */
+ if(!q&&document.body.classList.contains("home")&&placePills){
+  const homes=placeDirectory.filter(p=>isPublishedPlace(p)&&placeCover(p)).slice(0,12);
+  if(homes.length){
+   placePills.classList.remove("search-cards");
+   placePills.innerHTML=homes.map(p=>{
+    const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
+    const cover=escapePlaceHtml(placeCover(p));
+    const area=escapePlaceHtml(publicAddress(p.area)||"");
+    return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span></a>';
+   }).join("");
+   return;
+  }
+ }
  /* شريط أيقونات الأماكن فوق الخريطة اتشال: البحث بيعرض كروت جلسات بس،
     و«كل الأماكن» لسه متاحة من زرارها في الصفحة ومن القائمة. */
  placePills.classList.remove("search-cards");

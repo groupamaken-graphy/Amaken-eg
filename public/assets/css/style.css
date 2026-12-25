@@ -1232,3 +1232,14 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .home .hero-slider .hs-slides{height:62vh;min-height:400px}
  .home .hero-slider{border-radius:0 0 20px 20px}
 }
+.home .place-cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+.home .place-square{display:block;text-decoration:none;color:inherit}
+.home .place-square .ps-shot{display:block;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#efe9df}
+.home .place-square .ps-shot img{width:100%;height:100%;object-fit:cover}
+.home .place-square .ps-name{display:block;margin-top:8px;font-size:15px;font-weight:600}
+.home .place-square .ps-area{display:block;color:#6f6455;font-size:12.5px}
+@media(max-width:720px){
+ .home .place-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+/* اسم المكان جوه السلايد لازم يبقى فوق الحيطة اللي تحت الصورة */
+.home .hero-slider .c2-copy{bottom:56px}
