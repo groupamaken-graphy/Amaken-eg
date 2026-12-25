@@ -1891,6 +1891,8 @@ if(placeAddRoute==="/add-place"){
   x0=null;
  },{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearInterval(timer);timer=null;}else if(!document.hidden&&!timer)play();});
+ /* أول ما الصفحة تفتح بنجهّز الصورة الظاهرة واللي بعدها، عشان أول تبديل ميجيش وصورته لسه بتتحمّل */
+ show(0);
  play();
 })();
 
