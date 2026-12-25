@@ -535,6 +535,36 @@ async function availability(request, env, ctx, url) {
   return json(day);
 }
 
+/* القاعدة الواحدة اللي بتحدد مواعيد اليوم: نفس الدالة بتخدم يوم واحد
+   (الفورم) وشهر كامل (التقويم)، فأي ميعاد بيظهر في التقويم هو نفسه اللي بيتحجز. */
+function computeDaySlots(row, session, date, data) {
+  const rows = data.rows || [];
+  const blocks = data.blocks || [];
+  const events = data.events || [];
+  if (!openDays(row).includes(String(weekdayOf(date)))) {
+    return { ...slotsPayload(row, []), closed: true, message: closedMessage(row) };
+  }
+  const gap = slotGap(row);
+  if (bookedElsewhere(rows, session.placeId)) {
+    return { ...slotsPayload(row, []), dayBlocked: true, message: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني." };
+  }
+  const photographerBlocks = blocks.filter(block => block.photographer_key && block.photographer_key === session.photographerKey);
+  const placeBlocks = blocks.filter(block => block.place_id && block.place_id === session.placeId && (!block.photographer_key || block.photographer_key === session.photographerKey));
+  const unassigned = blocks.filter(block => !block.photographer_key && !block.place_id);
+  if (photographerBlocks.length && photographerBlocks.every(block => block.place_id && block.place_id !== session.placeId)) {
+    return { ...slotsPayload(row, []), dayBlocked: true, message: "المصور مشغول في مكان تاني اليوم ده حسب التقويم. اختار يوم تاني." };
+  }
+  const blockRows = photographerBlocks.concat(placeBlocks, unassigned);
+  const slots = buildSlots(row).map(slot => ({
+    time: slot.time,
+    endTime: slot.endTime,
+    available: !overlaps(slot, rows, gap)
+      && !overlaps(slot, blockRows, gap)
+      && !busyEventsBlock(events, slot, gap, session.placeId, session.photographerName)
+  }));
+  return slotsPayload(row, slots);
+}
+
 /* كل حسابات اليوم في مكان واحد: الحجز المفتوح، تقويم المصور، وحجوزات الموقع.
    الفانكشن دي هي المصدر الوحيد لمعنى «اليوم ده فيه ميعاد فاضي ولا لأ»،
    فالزرار في التقويم والشبكة في الفورم مش ممكن يختلفوا. */
@@ -553,15 +583,6 @@ async function availabilityForDate(env, ctx, session, row, date) {
 
   await releaseExpiredBookings(env);
   const rows = await loadActiveBookings(env, session.photographerKey, date);
-  const gap = slotGap(row);
-  // المصور اتحجز في مكان تاني اليوم ده: كل مواعيده مقفولة في المكان ده لحد اليوم اللي بعده.
-  if (bookedElsewhere(rows, session.placeId)) {
-    return {
-      ...slotsPayload(row, []),
-      dayBlocked: true,
-      message: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني."
-    };
-  }
   // مواعيد جاية من التقويم (حجوزات الواتساب): بنستخدم الكاش، ولو بايت بنجدده في الخلفية.
   const cache = await readBusyCache(env, date);
   if (!cache.fresh && ctx && typeof ctx.waitUntil === "function") {
@@ -569,25 +590,7 @@ async function availabilityForDate(env, ctx, session, row, date) {
   }
   /* الفواصل الجاية من التقويم (حجوزات الواتساب): بنخصمها زي حجوزات الموقع. */
   const blocks = await loadBlocks(env, date).catch(() => []);
-  const photographerBlocks = blocks.filter(block => block.photographer_key && block.photographer_key === session.photographerKey);
-  const placeBlocks = blocks.filter(block => block.place_id && block.place_id === session.placeId && (!block.photographer_key || block.photographer_key === session.photographerKey));
-  const unassigned = blocks.filter(block => !block.photographer_key && !block.place_id);
-  if (photographerBlocks.length && photographerBlocks.every(block => block.place_id && block.place_id !== session.placeId)) {
-    return {
-      ...slotsPayload(row, []),
-      dayBlocked: true,
-      message: "المصور مشغول في مكان تاني اليوم ده حسب التقويم. اختار يوم تاني."
-    };
-  }
-  const blockRows = photographerBlocks.concat(placeBlocks, unassigned);
-  const slots = buildSlots(row).map(slot => ({
-    time: slot.time,
-    endTime: slot.endTime,
-    available: !overlaps(slot, rows, gap)
-      && !overlaps(slot, blockRows, gap)
-      && !busyEventsBlock(cache.events, slot, gap, session.placeId, session.photographerName)
-  }));
-  return slotsPayload(row, slots);
+  return computeDaySlots(row, session, date, { rows, blocks, events: cache.events });
 }
 
 /* الأيام اللي فيها ميعاد فاضي في شهر كامل: التقويم بيبني نفسه من الرد ده،
@@ -605,12 +608,50 @@ async function availabilityCalendar(request, env, ctx, url) {
   const [year, monthNumber] = month.split("-").map(Number);
   const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
   const today = bookingTodayCairo();
+  const from = month + "-01";
+  const to = month + "-" + String(lastDay).padStart(2, "0");
+  await releaseExpiredBookings(env);
+  // الشهر كله في ثلاث قراءات: الحجوزات، الفواصل الجاية من التقويم، والكاش.
+  const [bookingsResult, blocksResult, cacheResult] = await Promise.all([
+    env.DB.prepare(
+      `SELECT start_min, end_min, session_id, place, date FROM bookings
+       WHERE photographer_key = ? AND date BETWEEN ? AND ?
+         AND (status = 'confirmed' OR (status = 'pending' AND expires_at > datetime('now')))`
+    ).bind(session.photographerKey, from, to).all().catch(() => ({ results: [] })),
+    env.DB.prepare(
+      "SELECT photographer_key, place_id, date, start_min, end_min, source, event_id, summary FROM calendar_blocks WHERE date BETWEEN ? AND ?"
+    ).bind(from, to).all().catch(() => ({ results: [] })),
+    env.DB.prepare(
+      "SELECT date, payload FROM booking_calendar_cache WHERE date BETWEEN ? AND ?"
+    ).bind(from, to).all().catch(() => ({ results: [] }))
+  ]);
+  const byDate = (rows, key) => {
+    const map = {};
+    (rows || []).forEach(item => {
+      const date = item.date;
+      if (!date) return;
+      (map[date] = map[date] || []).push(key ? item[key] : item);
+    });
+    return map;
+  };
+  const bookingsByDate = byDate(bookingsResult.results);
+  const blocksByDate = byDate(blocksResult.results);
+  const eventsByDate = {};
+  (cacheResult.results || []).forEach(item => {
+    let events = [];
+    try { events = JSON.parse(item.payload || "[]"); } catch {}
+    eventsByDate[item.date] = Array.isArray(events) ? events : [];
+  });
   const dates = [];
   for (let day = 1; day <= lastDay; day++) {
     const date = month + "-" + String(day).padStart(2, "0");
     if (date > BOOKING_CONFIG.lastBookableDay) break;
     if (date < today) continue;
-    const result = await availabilityForDate(env, ctx, session, row, date);
+    const result = computeDaySlots(row, session, date, {
+      rows: bookingsByDate[date] || [],
+      blocks: blocksByDate[date] || [],
+      events: eventsByDate[date] || []
+    });
     if (result && Array.isArray(result.slots) && result.slots.some(slot => slot.available)) dates.push(date);
   }
   return json({ blocking: true, month, dates, lastDay: BOOKING_CONFIG.lastBookableDay });
