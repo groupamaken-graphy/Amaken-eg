@@ -538,7 +538,7 @@ function renderPlacePills(){
     const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
     const cover=escapePlaceHtml(placeCover(p));
     const area=escapePlaceHtml(String(publicAddress(p.area)||"").split("،")[0].slice(0,26));
-    return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'"'+respAttrs(cover,46,15)+fullAttr(cover)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span></a>';
+    return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'"'+respAttrs(cover,46,15)+fullAttr(cover)+' alt="'+name+'" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span></a>';
    }).join("");
    return;
   }
