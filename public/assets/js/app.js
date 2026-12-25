@@ -2083,7 +2083,7 @@ async function paintNextSlots(root,list){
    const clock=item.time&&typeof bookingTimeLabel==="function"?" · "+bookingTimeLabel(item.time):"";
    const line=document.createElement("small");
    line.className="next-slot";
-   line.textContent="أقرب ميعاد: "+label+clock;
+   line.innerHTML="أقرب ميعاد: "+escapePlaceHtml(label)+(clock?'<span class="next-slot-time">'+escapePlaceHtml(clock)+'</span>':"");
    const meta=card.querySelector(".card-meta")||card;
    meta.appendChild(line);
   });
