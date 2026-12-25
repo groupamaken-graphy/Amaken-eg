@@ -142,7 +142,14 @@ const placeGrid=document.querySelector("#placesGrid");
 const placeRails=document.querySelector("#placeRails");
 const placePills=document.querySelector("#placePills");
 const searchInput=document.querySelector("#placeSearch");
-const placeFiltersBox=document.querySelector("#placeFilters");
+const placeFiltersBox=document.querySelector("#placeFilters")||(()=>{
+ const host=document.querySelector("#places");
+ if(!host)return null;
+ const box=document.createElement("div");
+ box.id="placeFilters";
+ host.insertBefore(box,host.querySelector("#placeRails")||host.firstChild);
+ return box;
+})();
 const allPlacesToggle=document.querySelector("#allPlacesToggle");
 // الأقسام بقت بيانات: بتتجاب من /api/sections وبترتيبها وأسمائها. الافتراضي هنا هو أقسام الموقع
 // الحالية بنفس الترتيب، فمفيش أي حركة على الصفحة قبل ما الـ API يرد أو لو وقع.
