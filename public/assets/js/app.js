@@ -850,11 +850,11 @@ if(placeMatch){
    const placeId=session.placeId||"";
    if(!placeId||seen.has(placeId))return;
    seen.add(placeId);
-   list.push({name:placeNameOf(session),href:sessionHref(session),img:heroImg(session)});
+   list.push({name:placeNameOf(session),href:sessionHref(session),img:heroImg(session),session});
   });
   if(!list.length)return "";
   return '<section class="section-wrap photographer-places" id="photographer-places"><div class="section-heading"><div><h2>أماكن بيصور فيها</h2></div></div>'
-   +'<div class="row-v2">'+list.slice(0,8).map(place=>'<a class="vertical-card place-profile-card" href="'+place.href+'"><div class="card-photo"><img src="'+escapePlaceHtml(place.img)+'" alt="'+escapePlaceHtml(place.name)+'" loading="lazy" decoding="async"></div><div class="card-meta"><h3>'+escapePlaceHtml(place.name)+'</h3></div></a>').join("")+'</div></section>';
+   +'<div class="row-v2">'+list.slice(0,8).map(place=>v2Card(place.session,false)).join("")+'</div></section>';
  })();
  const shooterCount=items.length?('<section class="section-wrap"><p class="photographer-count">'+items.length+' جلسة منشورة في '+new Set(items.map(session=>session.placeId||session.id)).size+' مكان على أماكن.</p></section>'):"";
  const topTiles=pg.slider?"":actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"كل المصورين"}]);
