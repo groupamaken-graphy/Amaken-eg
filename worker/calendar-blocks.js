@@ -1,0 +1,145 @@
+// الفواصل الجاية من التقويم (حجوزات الواتساب وغيرها) بتتخزن هنا، والموقع بيخصمها
+// من المواعيد المتاحة زي حجوزات الموقع بالظبط. المزامنة هي اللي بتكتبها.
+import { json } from "./http.js";
+
+let ready = false;
+
+export async function ensureBlocksSchema(env) {
+  if (ready) return;
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS calendar_blocks (
+      id TEXT PRIMARY KEY,
+      photographer_key TEXT NOT NULL DEFAULT '',
+      place_id TEXT NOT NULL DEFAULT '',
+      date TEXT NOT NULL,
+      start_min INTEGER NOT NULL,
+      end_min INTEGER NOT NULL,
+      source TEXT NOT NULL DEFAULT 'calendar',
+      event_id TEXT NOT NULL DEFAULT '',
+      summary TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_calendar_blocks_date ON calendar_blocks (date)").run();
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS calendar_sync (
+      id TEXT PRIMARY KEY,
+      at TEXT NOT NULL DEFAULT (datetime('now')),
+      blocks INTEGER NOT NULL DEFAULT 0,
+      from_date TEXT NOT NULL DEFAULT '',
+      to_date TEXT NOT NULL DEFAULT '',
+      note TEXT NOT NULL DEFAULT ''
+    )
+  `).run();
+  ready = true;
+}
+
+export async function loadBlocks(env, date) {
+  await ensureBlocksSchema(env);
+  const { results } = await env.DB.prepare(
+    "SELECT photographer_key, place_id, date, start_min, end_min, source, event_id, summary FROM calendar_blocks WHERE date = ?"
+  ).bind(date).all();
+  return results || [];
+}
+
+export async function syncState(env) {
+  await ensureBlocksSchema(env);
+  const row = await env.DB.prepare("SELECT at, blocks, from_date, to_date, note FROM calendar_sync ORDER BY at DESC LIMIT 1").first();
+  const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM calendar_blocks").first();
+  return {
+    at: row ? row.at : "",
+    blocks: count ? Number(count.n) || 0 : 0,
+    from: row ? row.from_date : "",
+    to: row ? row.to_date : "",
+    note: row ? row.note : ""
+  };
+}
+
+const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ""));
+const minutes = value => {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 0 && n <= 24 * 60 ? n : null;
+};
+
+export async function handleBlocksApi(request, env, { validSession, sameOrigin }) {
+  const session = await validSession(request, env);
+  if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+  if (!env.DB) return json({ error: "قاعدة البيانات غير متاحة." }, 503);
+  await ensureBlocksSchema(env);
+
+  const url = new URL(request.url);
+
+  if (url.pathname === "/api/admin/calendar-blocks/state") {
+    if (request.method === "GET") return json({ state: await syncState(env) });
+    if (request.method !== "POST") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const at = typeof body.at === "string" && body.at.trim() ? body.at.trim().slice(0, 40) : new Date().toISOString();
+    const id = "csy-" + crypto.randomUUID().replace(/-/g, "").slice(0, 20);
+    await env.DB.prepare(
+      "INSERT INTO calendar_sync (id, at, blocks, from_date, to_date, note) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(id, at, Number(body.blocks) || 0, String(body.from || "").slice(0, 10), String(body.to || "").slice(0, 10), String(body.note || "").slice(0, 200)).run();
+    return json({ ok: true, state: await syncState(env) });
+  }
+
+  if (url.pathname === "/api/admin/calendar-blocks/replace") {
+    if (request.method !== "POST") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    let body = {};
+    try { body = await request.json(); } catch { return json({ error: "بيانات الطلب غير صحيحة." }, 400); }
+    const from = String(body.from || "");
+    const to = String(body.to || "");
+    if (!validDate(from) || !validDate(to) || to < from) return json({ error: "المدى غير صحيح." }, 400);
+    const list = Array.isArray(body.blocks) ? body.blocks : [];
+    if (list.length > 2000) return json({ error: "عدد الفواصل كبير." }, 400);
+    const rows = [];
+    for (const item of list) {
+      const date = String(item.date || "");
+      const start = minutes(item.start);
+      const end = minutes(item.end);
+      if (!validDate(date) || date < from || date > to || start === null || end === null || end <= start) continue;
+      rows.push({
+        date,
+        start,
+        end,
+        photographer: String(item.photographer || "").slice(0, 60),
+        place: String(item.place || "").slice(0, 60),
+        source: String(item.source || "calendar").slice(0, 30),
+        event_id: String(item.eventId || "").slice(0, 120),
+        summary: String(item.summary || "").slice(0, 160)
+      });
+    }
+    await env.DB.prepare("DELETE FROM calendar_blocks WHERE date >= ? AND date <= ?").bind(from, to).run();
+    for (const row of rows) {
+      const id = "blk-" + crypto.randomUUID().replace(/-/g, "").slice(0, 22);
+      await env.DB.prepare(
+        "INSERT INTO calendar_blocks (id, photographer_key, place_id, date, start_min, end_min, source, event_id, summary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(id, row.photographer, row.place, row.date, row.start, row.end, row.source, row.event_id, row.summary).run();
+    }
+    return json({ ok: true, from, to, written: rows.length, skipped: list.length - rows.length, state: await syncState(env) });
+  }
+
+  if (url.pathname === "/api/admin/calendar-blocks") {
+    if (request.method === "GET") {
+      const date = String(url.searchParams.get("date") || "");
+      const state = await syncState(env);
+      if (!validDate(date)) return json({ state });
+      const { results } = await env.DB.prepare(
+        "SELECT photographer_key, place_id, date, start_min, end_min, source, event_id, summary FROM calendar_blocks WHERE date = ? ORDER BY start_min"
+      ).bind(date).all();
+      return json({ state, date, blocks: results || [] });
+    }
+    if (request.method === "DELETE") {
+      if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+      const from = String(url.searchParams.get("from") || "");
+      const to = String(url.searchParams.get("to") || "");
+      if (!validDate(from) || !validDate(to) || to < from) return json({ error: "المدى غير صحيح." }, 400);
+      const result = await env.DB.prepare("DELETE FROM calendar_blocks WHERE date >= ? AND date <= ?").bind(from, to).run();
+      return json({ ok: true, from, to, deleted: result.meta ? result.meta.changes || 0 : 0, state: await syncState(env) });
+    }
+    return json({ error: "الطريقة غير مدعومة." }, 405);
+  }
+
+  return json({ error: "غير موجود." }, 404);
+}

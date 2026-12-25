@@ -1,3 +1,4 @@
+import { loadBlocks } from "./calendar-blocks.js";
 import { json, sameOrigin, hashIp, validSession } from "./http.js";
 import { PLACES, SESSION_BOOKING, PHOTOGRAPHER_KEYS } from "./booking-map.js";
 import {
@@ -552,10 +553,25 @@ async function availability(request, env, ctx, url) {
   if (!cache.fresh && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(refreshBusyWindow(env, date).catch(() => {}));
   }
+  /* الفواصل الجاية من التقويم (حجوزات الواتساب): بنخصمها زي حجوزات الموقع. */
+  const blocks = await loadBlocks(env, date).catch(() => []);
+  const photographerBlocks = blocks.filter(block => block.photographer_key && block.photographer_key === session.photographerKey);
+  const placeBlocks = blocks.filter(block => block.place_id && block.place_id === session.placeId && (!block.photographer_key || block.photographer_key === session.photographerKey));
+  const unassigned = blocks.filter(block => !block.photographer_key && !block.place_id);
+  if (photographerBlocks.length && photographerBlocks.every(block => block.place_id && block.place_id !== session.placeId)) {
+    return json({
+      ...slotsPayload(row, []),
+      dayBlocked: true,
+      message: "المصور مشغول في مكان تاني اليوم ده حسب التقويم. اختار يوم تاني."
+    });
+  }
+  const blockRows = photographerBlocks.concat(placeBlocks, unassigned);
   const slots = buildSlots(row).map(slot => ({
     time: slot.time,
     endTime: slot.endTime,
-    available: !overlaps(slot, rows, gap) && !busyEventsBlock(cache.events, slot, gap, session.placeId, session.photographerName)
+    available: !overlaps(slot, rows, gap)
+      && !overlaps(slot, blockRows, gap)
+      && !busyEventsBlock(cache.events, slot, gap, session.placeId, session.photographerName)
   }));
   return json(slotsPayload(row, slots));
 }

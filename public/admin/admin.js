@@ -22,6 +22,7 @@ const bookingsBadge = document.querySelector("#bookingsBadge");
 let bookings = [];
 const hoursList = document.querySelector("#hoursList");
 const calendarBusy = document.querySelector("#calendarBusy");
+const calendarSync = document.querySelector("#calendarSync");
 const hoursMessage = document.querySelector("#hoursMessage");
 let hours = [];
 let sessionHours = [];
@@ -429,6 +430,7 @@ const panelLoaders = [
   ["النسخ الاحتياطية", loadBackups],
   ["فحص الموقع", loadLiveCheck],
   ["المواعيد", loadHours],
+  ["مزامنة التقويم", loadCalendarSync],
   ["التقويم", loadCalendar]
 ];
 
@@ -990,6 +992,22 @@ function renderBookings() {
   }
 }
 
+async function loadCalendarSync() {
+  if (!calendarSync) return;
+  try {
+    const data = await api("/api/admin/calendar-blocks/state");
+    const state = data.state || {};
+    if (!state.at && !state.blocks) {
+      calendarSync.textContent = "مزامنة التقويم لسه ما اشتغلتش. أول ما تبدأ، الفواصل اللي جاية من التقويم هتتقفل في المواعيد المتاحة.";
+      return;
+    }
+    const when = String(state.at || "").replace("T", " ").replace("Z", "").slice(0, 16);
+    calendarSync.textContent = "مزامنة التقويم شغالة: آخر مزامنة " + (when || "—") + " · " + (state.blocks || 0) + " فاصل مسجل" + (state.from && state.to ? " من " + state.from + " لـ " + state.to : "") + ".";
+  } catch (error) {
+    calendarSync.textContent = "تعذر قراءة حالة مزامنة التقويم.";
+  }
+}
+
 async function loadLiveCheck() {
   if (!liveCheckList) return;
   try {
@@ -1422,7 +1440,8 @@ function renderCalendar(state) {
     } else if (busy.ok === true) {
       calendarBusy.textContent = "قراءة مواعيد التقويم شغالة (آخر قراءة " + (busy.at || "—") + ").";
     } else if (busy.ok === false) {
-      calendarBusy.textContent = "قراءة مواعيد التقويم مش شغالة: " + (busy.error || "سبب غير معروف") + " — الحجز بيمنع التعارض من حجوزات الموقع بس.";
+      /* الجسر مش بيدعم قراءة التقويم، وده مش عطل: المزامنة هي اللي بتقفل الفواصل. */
+      calendarBusy.textContent = "قراءة التقويم عن طريق الجسر مش مستخدمة. الفواصل بتتقرا من المزامنة (تحت).";
     } else {
       calendarBusy.textContent = "قراءة مواعيد التقويم لسه ما اتجربتش.";
     }

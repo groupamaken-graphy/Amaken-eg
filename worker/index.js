@@ -3,6 +3,7 @@ import { handleBookingApi } from "./bookings.js";
 import { handleSiteSessionsApi } from "./site-sessions.js";
 import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
+import { handleBlocksApi } from "./calendar-blocks.js";
 import { recordEvent, statsSummary } from "./stats.js";
 
 import { COOKIE, SESSION_SECONDS, encoder, json, bytesToBase64Url, base64UrlToBytes, hmac, safeEqual, cookieValue, readSessionToken, validSession, cookieHeader, sameOrigin, hashIp } from "./http.js";
@@ -903,6 +904,13 @@ export default {
     if (url.pathname === "/api/admin/sessions" || url.pathname.startsWith("/api/admin/sessions/")) {
       try {
         return await handleSiteSessionsApi(request, env, { validSession, sameOrigin });
+      } catch {
+        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/admin/calendar-blocks" || url.pathname.startsWith("/api/admin/calendar-blocks/")) {
+      try {
+        return await handleBlocksApi(request, env, { validSession, sameOrigin });
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
