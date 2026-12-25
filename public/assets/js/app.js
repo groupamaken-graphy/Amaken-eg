@@ -66,6 +66,7 @@ const TILE={
  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4c0 9-5.5 14-11 14H5c0-8 5-13 11-13 1.5 0 3-.3 4-1Z"/><path d="M4 21c1.5-6 4.5-9.5 9-12"/></svg>',
  arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 8 5.5V21"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>'
 };
+TILE.heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5-7.5 9.6-7.5 9.6Z"/></svg>';
 TILE.copy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>';
 TILE.share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>';
 TILE.fb='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7h2.6l.4-3h-3V9.3c0-.9.3-1.3 1.4-1.3h1.7V5.2C16.2 5.1 15.3 5 14.3 5c-2.3 0-3.8 1.4-3.8 3.9V11H8v3h2.5v7h3Z"/></svg>';
@@ -157,15 +158,28 @@ const sectionNameFor=place=>{
  if(legacy){const name=sectionNameById(legacy.id);if(name)return name;}
  return place?.category||"";
 };
-const placeInFilter=(place,filter)=>filter==="all"||sectionNameFor(place)===sectionNameById(filter);
-const sessionInFilter=(session,filter)=>filter==="all"||sectionNameFor(getSessionPlace(session)||{category:session?.category})===sectionNameById(filter);
+const placeInFilter=(place,filter)=>(filter==="all"||sectionNameFor(place)===sectionNameById(filter))&&(!activeOccasion||occasionsOf(place).includes(activeOccasion));
+const sessionInFilter=(session,filter)=>(filter==="all"||sectionNameFor(getSessionPlace(session)||{category:session?.category})===sectionNameById(filter))&&(!activeOccasion||occasionsOf(getSessionPlace(session)||{}).includes(activeOccasion));
 let activePlaceFilter="all";
+let activeOccasion="";
 let showAllPlaces=false;
+// المناسبة: التصنيف بيتقرا من بيانات ثابتة لكل مكان، والفلاتر بتظهر بس اللي لها أماكن فعلية.
+const placeOccasions=window.AMAKEN_DATA&&window.AMAKEN_DATA.placeOccasions||{};
+const occasionsOf=place=>place&&Array.isArray(placeOccasions[place.id])?placeOccasions[place.id]:[];
 const CATEGORY_COVERS={
  all:"/images/hero/flamingo-hero.webp",
  "villas-gardens":"/images/sessions/flamingo/45.webp",
  "halls-architecture":"/images/sessions/qasr/cover.webp",
  "open-air":"/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp"
+};
+// المناسبات اللي لها أماكن فعلية، بترتيب ثابت: فرح، خطوبة، عائلي، بورتريه، مواليد.
+const OCCASION_ORDER=["فرح","خطوبة","عقد قران","عائلي","بورتريه","مواليد"];
+const occasionList=()=>{
+ const live=placeDirectory.filter(p=>isPublishedPlace(p)&&occasionsOf(p).length);
+ const present=new Set(live.flatMap(p=>occasionsOf(p)));
+ const known=OCCASION_ORDER.filter(name=>present.has(name));
+ const extra=[...present].filter(name=>!OCCASION_ORDER.includes(name));
+ return known.concat(extra);
 };
 function renderPlaceFilters(){
  if(!placeFiltersBox)return;
@@ -173,13 +187,29 @@ function renderPlaceFilters(){
  const iconFor=value=>value==="open-air"?TILE.pin:value==="villas-gardens"?TILE.leaf:value==="halls-architecture"?TILE.arch:TILE.grid;
  const tile=(value,label)=>'<button class="tile'+(activePlaceFilter===value?" active":"")+'" type="button" data-place-filter="'+escapePlaceHtml(value)+'" aria-pressed="'+(activePlaceFilter===value)+'"><span class="tile-ico">'+iconFor(value)+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
  placeFiltersBox.className="action-strip home-tiles places-tiles";
- placeFiltersBox.innerHTML='<div class="tile-row">'+tile("all","كل الأماكن")+placeSections.map(section=>tile(section.id,section.name)).join("")+'</div>';
+ const occasionRow=()=>{
+  const available=occasionList();
+  if(!available.length)return "";
+  if(activeOccasion&&!available.includes(activeOccasion))activeOccasion="";
+  const chip=value=>{
+   const on=activeOccasion===value;
+   return '<button class="tile'+(on?" active":"")+'" type="button" data-occasion="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">'+escapePlaceHtml(value)+'</span></span></button>';
+  };
+  return '<div class="tile-row occasion-row">'+chip("")+available.map(chip).join("")+'</div>';
+ };
+ placeFiltersBox.innerHTML='<div class="tile-row">'+tile("all","كل الأماكن")+placeSections.map(section=>tile(section.id,section.name)).join("")+'</div>'+occasionRow();
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
  placeFiltersBox?.querySelectorAll("[data-place-filter]").forEach(b=>{const on=b.dataset.placeFilter===value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
 }
 placeFiltersBox?.addEventListener("click",event=>{
+ const occasion=event.target.closest("[data-occasion]");
+ if(occasion){
+  activeOccasion=occasion.dataset.occasion||"";
+  renderPlaceFilters();renderPlacesSection();renderPlacePills();renderPlacesMap();
+  return;
+ }
  const button=event.target.closest("[data-place-filter]");
  if(!button)return;
  setActivePlaceFilter(button.dataset.placeFilter);

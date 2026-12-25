@@ -900,6 +900,7 @@ footer{padding-left:var(--gutter-l);padding-right:var(--gutter)}
 /* Category row under the map: the same square icon tiles as the hero row. */
 .places-tiles{padding:6px 0 2px}
 .places-tiles .tile-row{padding-top:2px}
+.places-tiles .occasion-row{padding-top:8px;border-top:1px solid #efe7da;margin-top:8px}
 .places-tiles .tile.active .tile-ico{background:#f2eadc;border-color:#A7834D;box-shadow:0 2px 8px rgba(167,131,77,.22)}
 .places-tiles .tile.active .tile-lbl{color:#8a6a3c;font-weight:600}
 @media(max-width:720px){.places-tiles .tile-lbl{font-size:10.5px}}
