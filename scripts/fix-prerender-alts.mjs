@@ -55,7 +55,9 @@ for (const name of fs.readdirSync(path.join(root, 'public/prerender'))) {
     if (/class="cv-img"/.test(attrs) || !/alt="/.test(attrs)) return match;
     if (!/\/images\/sessions\//.test(attrs)) return match;
     if (/class="(hs-img|sc-|card-|c2-|thumb)/.test(attrs)) return match;
-    const alt = index === 0 && coverAlt ? coverAlt : session.name + ' — جلسة تصوير ' + photographer + ' — صورة ' + (index + 1);
+    const file = (String(attrs).match(/\/images\/sessions\/[^/]+\/([^"?]+)/) || [])[1] || '';
+    const own = session.photoAlts && file ? session.photoAlts[decodeURIComponent(file)] : '';
+    const alt = own || (index === 0 && coverAlt ? coverAlt : session.name + ' — جلسة تصوير ' + photographer + ' — صورة ' + (index + 1));
     index++;
     gallery++;
     return '<img' + attrs.replace(/alt="[^"]*"/, 'alt="' + esc(alt) + '"') + '>';
