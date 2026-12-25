@@ -200,7 +200,8 @@ function renderPlaceFilters(){
   if(activeOccasion&&!available.includes(activeOccasion))activeOccasion="";
   const chip=value=>{
    const on=activeOccasion===value;
-   return '<button class="tile'+(on?" active":"")+'" type="button" data-occasion="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">'+escapePlaceHtml(value)+'</span></span></button>';
+   const label=value||"كل المناسبات";
+   return '<button class="tile'+(on?" active":"")+'" type="button" data-occasion="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
   };
   return '<div class="tile-row occasion-row">'+chip("")+available.map(chip).join("")+'</div>';
  };
