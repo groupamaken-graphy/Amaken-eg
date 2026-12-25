@@ -1096,8 +1096,12 @@ async function runLiveCheckNow() {
 
 /* بعد كل نشر: أول ما اللوحة تتفتح على إصدار جديد، الفحص بيتعمل لوحده. */
 async function autoCheckAfterPublish(last) {
-  const current = ((document.querySelector('script[src*="image-sizes"]') || {}).getAttribute || (() => null)) && document.querySelector('script[src*="image-sizes"]').getAttribute("src");
-  const tag = (String(current || "").match(/site\d+-\d+/) || [""])[0];
+  let tag = "";
+  try {
+    const response = await fetch("/?livechecktag=" + Date.now(), { credentials: "same-origin", cache: "no-store" });
+    const html = await response.text();
+    tag = (html.match(/site\d+-\d+/) || [""])[0];
+  } catch {}
   if (!tag) return;
   if (last && last.tag === tag) return;
   if (liveCheckMessage) liveCheckMessage.textContent = "الإصدار جديد، بافحص الموقع لوحدي…";
