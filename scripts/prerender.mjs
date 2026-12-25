@@ -25,6 +25,7 @@ const routes = Object.keys(SEO.routes)
   .filter(p => /^\/sessions\/[^/]+\/$/.test(p)
     || /^\/places\/[^/]+\/$/.test(p)
     || p === "/places/"
+    || p === "/photographers/"
     || /^\/photographers\/[^/]+\/$/.test(p))
   .filter(p => !ONLY.length || ONLY.includes(p))
   .sort();

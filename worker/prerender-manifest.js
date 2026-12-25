@@ -223,5 +223,11 @@ export const PRERENDER = {
   "bytes": 8046,
   "dir": "",
   "heading": "كل الأماكن"
+ },
+ "/photographers/": {
+  "file": "/prerender/photographers.html",
+  "bytes": 20634,
+  "dir": "",
+  "heading": "المصورون"
  }
 };
