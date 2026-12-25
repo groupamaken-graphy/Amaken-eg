@@ -984,8 +984,9 @@ const sessionFooterStrip=(()=>{
  const photographerLabel=publicCopy(sessionPhotographer(s));
  const shareText=sessionShareMessage(placeLabel,photographerLabel,shareUrl);
  const items=[];
- if(s.placeId)items.push({icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
- if(photographerPageFor(sessionPhotographer(s)))items.push({icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:photographerLabel});
+ if(s.placeId)items.push({photo:heroImg(s)||placeCover(footerPlace)||null,icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
+ const shooterPage=photographerPageFor(sessionPhotographer(s));
+ if(shooterPage)items.push({photo:(PHOTOGRAPHER_PAGES[String(shooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.camera,href:shooterPage,label:photographerLabel});
  items.push({photo:heroImg(s)||null,icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
  const sessionShooterPage=photographerPageFor(sessionPhotographer(s));
  items.push({photo:(sessionShooterPage&&PHOTOGRAPHER_PAGES[String(sessionShooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.people,href:"/photographers/",label:"المصورين"});
