@@ -663,7 +663,25 @@ if(placeMatch){
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'"'+respAttrs(hero,100,100)+fullAttr(hero)+' alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,minimal:true}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
-  const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
+  /* حقائق المكان: حاجات من بياناتنا نفسها، مش كلام تسويقي. */
+  const placeFactsMarkup=(()=>{
+    const facts=[];
+    const kindLabel=kindAr(p.kind||"");
+    if(kindLabel)facts.push(["نوع المكان",kindLabel]);
+    const parts=String(p.area||"").split("،").map(x=>x.replace(/\s*\d{5,7}\s*$/,"").trim()).filter(Boolean);
+    const district=parts.filter(x=>!/^محافظة/.test(x)).pop()||"";
+    const region=district.replace(/^قسم\s+/,"");
+    if(region)facts.push(["المنطقة",region]);
+    const linked=placeDirectory.length?sessions.filter(x=>x.placeId===p.id&&!x.hidden):[];
+    const bookable=linked.some(x=>sessionBooking(x));
+    facts.push(["الحجز",bookable?"متاح من الموقع":"بالاتفاق مع المصور"]);
+    if(linked.length)facts.push(["جلسات مصورة هنا",linked.length+(linked.length===1?" جلسة":" جلسات")]);
+    const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
+    if(who.length)facts.push(["المصورون",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
+    if(!facts.length)return "";
+    return '<div class="place-facts" aria-label="حقائق المكان">'+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+'</div>';
+  })();
+  const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
   const placeTiles="";
   const placeShareUrl=location.origin+"/places/"+encodeURIComponent(p.id)+"/";
   const placeShareText=publicCopy(rawPlaceName)+" — مكان تصوير على أماكن";
