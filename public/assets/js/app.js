@@ -832,7 +832,16 @@ if(placeMatch){
     if(!facts.length)return "";
     return '<div class="place-facts" aria-label="حقائق المكان">'+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+'</div>';
   })();
-  const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+(v2Cover?'<p class="place-address-line"><span class="pin-inline">'+V2PIN+'</span>'+safePlaceArea+'</p>':'')+mapMarkup+'</section>';
+  /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
+  const placeActionMarkup=(()=>{
+    if(packagesMarkup||feesMarkup)return "";
+    const bookPhone=(p.fees&&p.fees.book&&p.fees.book.phone)||(p.booking&&p.booking.phone)||"";
+    let btn="";
+    if(bookPhone)btn=actionTile({icon:TILE.calendar,label:"احجز في المكان",primary:true,attrs:' data-book-place="'+escapePlaceHtml(p.id)+'"'});
+    else if(linkedSessions.length)btn=actionTile({icon:TILE.calendar,label:"شوف الجلسات ("+linkedSessions.length+")",primary:true,href:"#sessions"});
+    return btn?'<div class="tile-row place-actions">'+btn+'</div>':"";
+  })();
+  const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+placeActionMarkup+mapMarkup+'</section>';
   const placeTiles="";
   const placeShareUrl=location.origin+"/places/"+encodeURIComponent(p.id)+"/";
   const placeShareText=publicCopy(rawPlaceName)+" — مكان تصوير على أماكن";

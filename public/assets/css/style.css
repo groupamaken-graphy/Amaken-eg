@@ -1287,3 +1287,16 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .place-fact-k{font-size:12.5px}
  .place-fact-v{font-size:13.5px;text-align:left}
 }
+
+/* زرار المكان الأساسي: صف واحد واضح قبل الخريطة */
+.place-about .place-actions{margin:14px 0 18px}
+.place-about .place-actions .tile-row{display:flex;flex-direction:column;gap:8px;padding:0;overflow:visible}
+.place-about .place-actions .tile{width:100%;display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:14px;border:1px solid #e2d9c8;background:#fffdf8;color:#2a2620;text-decoration:none}
+.place-about .place-actions .tile-primary{background:linear-gradient(180deg,#b08a4e,#9a7740);border-color:#8f6d38;color:#fff}
+.place-about .place-actions .tile-ico{width:auto;height:auto;background:none;border:0;box-shadow:none;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;color:inherit}
+.place-about .place-actions .tile-ico svg{width:20px;height:20px;flex:none}
+.place-about .place-actions .tile-lbl{font-size:14px;font-weight:600;white-space:nowrap;color:inherit}
+@media(min-width:721px){
+ .place-about .place-actions .tile-row{flex-direction:row;gap:10px}
+ .place-about .place-actions .tile{width:auto;min-width:190px}
+}
