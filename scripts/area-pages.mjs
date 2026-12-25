@@ -59,20 +59,44 @@ function sessionsOfPlace(placeId) {
   return publishedSessions.filter(s => s.placeId === placeId);
 }
 
+const exists = rel => rel && fs.existsSync(path.join(root, 'public', rel));
+
 const coverOf = place => {
   const own = sessionsOfPlace(place.id);
-  if (own.length) {
-    const s = own[0];
-    const folder = s.imageFolder || s.id;
-    const file = (s.photoFiles || [])[0] || 'cover.webp';
-    return `/images/sessions/${folder}/${file}`;
+  const folders = [];
+  for (const s of own) folders.push(s.imageFolder || s.id);
+  if (place.folder) folders.push(place.folder);
+  for (const folder of folders) {
+    const candidates = [];
+    const s = own.find(x => (x.imageFolder || x.id) === folder);
+    if (s && Array.isArray(s.photoFiles)) for (const f of s.photoFiles) candidates.push('/images/sessions/' + folder + '/' + f);
+    candidates.push('/images/sessions/' + folder + '/cover.webp');
+    candidates.push('/images/sessions/' + folder + '/01.webp');
+    for (const rel of candidates) if (exists(rel)) return rel;
   }
-  return place.folder ? `/images/sessions/${place.folder}/cover.webp` : '';
+  return '';
 };
 
 const shortArea = value => {
   const first = String(value || '').split('،')[0].replace(/\s*\d{5,7}\s*$/, '').trim();
   return first.length > 34 ? first.slice(0, 33).trim() + '…' : first;
+};
+
+const LEAFLET_HEAD = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><style>.area-map{height:260px;border-radius:14px;margin:20px 0 0;border:1px solid #e7e1d5}</style>';
+const LEAFLET_SCRIPT = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>';
+
+const mapScript = list => {
+  const points = list
+    .filter(p => Array.isArray(p.coordinates) && p.coordinates.length === 2)
+    .map(p => ({ n: p.name, lat: p.coordinates[0], lng: p.coordinates[1], h: '/places/' + encodeURIComponent(p.id) + '/' }));
+  if (!points.length) return '';
+  const popup = 'm.bindPopup(\'<a href="\'+p.h+\'">\'+p.n+\'</a>\');';
+  return '<script>(function(){try{var pts=' + JSON.stringify(points) + ';'
+    + 'var map=L.map("areaMap",{scrollWheelZoom:false});'
+    + 'L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);'
+    + 'var b=[];pts.forEach(function(p){var m=L.marker([p.lat,p.lng]).addTo(map);' + popup + 'b.push([p.lat,p.lng]);});'
+    + 'if(b.length>1)map.fitBounds(b,{padding:[30,30]});else map.setView(b[0],14);'
+    + '}catch(e){var el=document.getElementById("areaMap");if(el)el.style.display="none";}})();</script>';
 };
 
 const esc = value => String(value == null ? '' : value)
@@ -88,7 +112,8 @@ const extraStyle = `<style>
 .area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:22px 0 0}
 @media (max-width:560px){.area-grid{grid-template-columns:repeat(2,1fr);gap:12px}.area-card img{aspect-ratio:1/1}.area-card h3{font-size:14px}.area-card p{font-size:12px}.area-card .area-body{padding:9px 10px}}
 .area-card{display:block;border-radius:14px;overflow:hidden;background:#fffdf8;border:1px solid #e7e1d5;text-decoration:none;color:inherit}
-.area-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.area-card img,.area-card .area-noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.area-card .area-noimg{display:flex;align-items:center;justify-content:center;background:#efe9dc;color:#b9ad93;font-size:34px;font-weight:700}
 .area-card .area-body{padding:12px 14px}
 .area-card h3{margin:0 0 4px;font-size:16px}
 .area-card p{margin:0;font-size:13px;color:#6b6459}
@@ -104,19 +129,20 @@ for (const area of AREAS) {
     const cover = coverOf(p);
     const count = sessionsOfPlace(p.id).length;
     return '<a class="area-card" href="/places/' + encodeURIComponent(p.id) + '/">'
-      + (cover ? '<img src="' + esc(cover) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' : '')
+      + (cover ? '<img src="' + esc(cover) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' : '<span class="area-noimg" aria-hidden="true">A</span>')
       + '<div class="area-body"><h3>' + esc(p.name) + '</h3><p>' + esc(shortArea(p.area)) + (count ? ' · ' + count + (count === 1 ? ' جلسة' : ' جلسات') : '') + '</p></div></a>';
   }).join('');
   const page = head
     .replace(/<title>[\s\S]*?<\/title>/, '<title>أماكن تصوير في ' + esc(area.name) + ' | Amaken</title>')
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(area.lead) + '">')
     .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://ph.groupamaken.workers.dev/areas/' + area.slug + '/">')
-    .replace('</head>', style + extraStyle + '\n</head>')
+    .replace('</head>', style + extraStyle + LEAFLET_HEAD + '\n</head>')
     + '\n' + header
     + '\n<main class="about-page">\n<h1>أماكن تصوير في ' + esc(area.name) + '</h1>\n<p class="about-lead">' + esc(area.lead) + '</p>\n'
+    + '<div id="areaMap" class="area-map" role="application" aria-label="خريطة أماكن ' + esc(area.name) + '"></div>\n'
     + '<div class="area-grid">' + cards + '</div>\n'
     + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/areas/">كل المناطق</a><a class="ghost" href="/about/">عن المشروع</a></div>\n</main>\n'
-    + footer + '\n</body>\n</html>\n';
+    + footer + '\n' + LEAFLET_SCRIPT + mapScript(inArea) + '\n</body>\n</html>\n';
   const dir = path.join(root, 'public', 'areas', area.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page);

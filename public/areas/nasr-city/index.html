@@ -36,13 +36,14 @@
 .area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:22px 0 0}
 @media (max-width:560px){.area-grid{grid-template-columns:repeat(2,1fr);gap:12px}.area-card img{aspect-ratio:1/1}.area-card h3{font-size:14px}.area-card p{font-size:12px}.area-card .area-body{padding:9px 10px}}
 .area-card{display:block;border-radius:14px;overflow:hidden;background:#fffdf8;border:1px solid #e7e1d5;text-decoration:none;color:inherit}
-.area-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.area-card img,.area-card .area-noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.area-card .area-noimg{display:flex;align-items:center;justify-content:center;background:#efe9dc;color:#b9ad93;font-size:34px;font-weight:700}
 .area-card .area-body{padding:12px 14px}
 .area-card h3{margin:0 0 4px;font-size:16px}
 .area-card p{margin:0;font-size:13px;color:#6b6459}
 .area-list{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 .area-list a{padding:9px 16px;border-radius:999px;border:1px solid #d9cfb8;color:#8a6a2f;text-decoration:none;font-size:14px}
-</style>
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><style>.area-map{height:260px;border-radius:14px;margin:20px 0 0;border:1px solid #e7e1d5}</style>
 </head>
 <body>
 <header class="site-header">
@@ -53,9 +54,11 @@
 <main class="about-page">
 <h1>أماكن تصوير في مدينة نصر</h1>
 <p class="about-lead">أماكن تصوير في مدينة نصر، مسجد وقاعة وبلازا في نفس المنطقة.</p>
+<div id="areaMap" class="area-map" role="application" aria-label="خريطة أماكن مدينة نصر"></div>
 <div class="area-grid"><a class="area-card" href="/places/mosheer-place/"><img src="/images/sessions/moshir-tantawy/EMP_3383 copy.webp" alt="مسجد المشير" loading="lazy" decoding="async"><div class="area-body"><h3>مسجد المشير</h3><p>محور المشير طنطاوي · 4 جلسات</p></div></a><a class="area-card" href="/places/plaza-place/"><img src="/images/sessions/plaza/cover.webp" alt="بلازا لوكيشن" loading="lazy" decoding="async"><div class="area-body"><h3>بلازا لوكيشن</h3><p>داخل حديقة · 1 جلسة</p></div></a></div>
 <div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/areas/">كل المناطق</a><a class="ghost" href="/about/">عن المشروع</a></div>
 </main>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><div class="footer-links"><a href="/share/">شارك بجلساتك</a><span aria-hidden="true">·</span><a href="/add-place/">اضافة مكان</a></div><span class="footer-legal">© AMAKEN</span></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script>(function(){try{var pts=[{"n":"مسجد المشير","lat":30.0175171,"lng":31.3825366,"h":"/places/mosheer-place/"},{"n":"بلازا لوكيشن","lat":30.0520596,"lng":31.3270784,"h":"/places/plaza-place/"}];var map=L.map("areaMap",{scrollWheelZoom:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);var b=[];pts.forEach(function(p){var m=L.marker([p.lat,p.lng]).addTo(map);m.bindPopup('<a href="'+p.h+'">'+p.n+'</a>');b.push([p.lat,p.lng]);});if(b.length>1)map.fitBounds(b,{padding:[30,30]});else map.setView(b[0],14);}catch(e){var el=document.getElementById("areaMap");if(el)el.style.display="none";}})();</script>
 </body>
 </html>

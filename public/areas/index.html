@@ -36,7 +36,8 @@
 .area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:22px 0 0}
 @media (max-width:560px){.area-grid{grid-template-columns:repeat(2,1fr);gap:12px}.area-card img{aspect-ratio:1/1}.area-card h3{font-size:14px}.area-card p{font-size:12px}.area-card .area-body{padding:9px 10px}}
 .area-card{display:block;border-radius:14px;overflow:hidden;background:#fffdf8;border:1px solid #e7e1d5;text-decoration:none;color:inherit}
-.area-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.area-card img,.area-card .area-noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.area-card .area-noimg{display:flex;align-items:center;justify-content:center;background:#efe9dc;color:#b9ad93;font-size:34px;font-weight:700}
 .area-card .area-body{padding:12px 14px}
 .area-card h3{margin:0 0 4px;font-size:16px}
 .area-card p{margin:0;font-size:13px;color:#6b6459}
