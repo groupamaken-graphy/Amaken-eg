@@ -1178,3 +1178,12 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .cal-nav{width:38px;height:38px}
  .cal-title{font-size:15.5px}
 }
+/* كروت الأيقونات بصورة: نفس المربع، أصغر شوية، والوش صورة المكان */
+.action-strip.photo-tiles .tile-ico{overflow:hidden}
+.action-strip.photo-tiles .tile-photo{position:relative;padding:0}
+.action-strip.photo-tiles .tile-photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.action-strip.photo-tiles .tile-photo .tile-lbl{position:absolute;inset:auto 0 0 0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));color:#fff;font-size:10.5px;padding:12px 4px 4px;line-height:1.15}
+@media(max-width:720px){
+ .action-strip.photo-tiles .tile-row{gap:8px}
+ .action-strip.photo-tiles .tile-ico{width:62px;height:62px}
+}

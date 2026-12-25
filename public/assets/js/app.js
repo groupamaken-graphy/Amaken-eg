@@ -91,7 +91,10 @@ const packagesSection=(entity,opts)=>{
 };
 
 const actionStrip=(items,extra)=>items&&items.length?'<section class="action-strip'+(extra?" "+extra:"")+'" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
- const inner='<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>';
+ // زرار بصورة صغيرة بدل الأيقونة: نفس المربع، بس الوش صورة من المكان أو الجلسة.
+ const inner=it.photo
+  ?'<span class="tile-ico tile-photo"><img src="'+escapePlaceHtml(it.photo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>'
+  :'<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>';
  if(it.nativeShare)return '<button type="button" class="tile" data-native-share="'+escapePlaceHtml(it.nativeShare.url)+'" data-share-title="'+escapePlaceHtml(it.nativeShare.title)+'">'+inner+'</button>';
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';
  return '<a class="tile" href="'+it.href+'"'+(it.blank?' target="_blank" rel="noopener"':'')+(it.share?' data-share="'+escapePlaceHtml(it.share)+'"':'')+'>'+inner+'</a>';
@@ -793,8 +796,8 @@ if(placeMatch){
   const placeShareText=publicCopy(rawPlaceName)+" — مكان تصوير على أماكن";
   const placeShareEsc=escapePlaceHtml(p.id);
   const placeFooterStrip=actionStrip([
-   {icon:TILE.pin,href:"/#places",label:"الأماكن"},
-   {icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
+   {photo:placeCover(p)||CATEGORY_COVERS.all,icon:TILE.pin,href:"/#places",label:"الأماكن"},
+   {photo:CATEGORY_COVERS[sectionIdByName(sectionNameFor(p))]||CATEGORY_COVERS.all,icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
    {icon:TILE.people,href:"/photographers/",label:"المصورين"},
    {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
   ],"strip-footer");
@@ -983,10 +986,11 @@ const sessionFooterStrip=(()=>{
  const items=[];
  if(s.placeId)items.push({icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
  if(photographerPageFor(sessionPhotographer(s)))items.push({icon:TILE.camera,href:photographerPageFor(sessionPhotographer(s)),label:photographerLabel});
- items.push({icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
- items.push({icon:TILE.people,href:"/photographers/",label:"المصورين"});
+ items.push({photo:heroImg(s)||null,icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
+ const sessionShooterPage=photographerPageFor(sessionPhotographer(s));
+ items.push({photo:(sessionShooterPage&&PHOTOGRAPHER_PAGES[String(sessionShooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.people,href:"/photographers/",label:"المصورين"});
  items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
- return actionStrip(items,"strip-footer");
+ return actionStrip(items,"strip-footer photo-tiles");
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=(v2s&&s.heroBook!==false)?actionStrip([
   ...((sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
