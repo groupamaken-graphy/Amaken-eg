@@ -19,8 +19,13 @@ const PORT = Number(process.env.PORT || 8901);
 
 const { SEO } = await import(path.join(ROOT, 'worker/seo-data.js'));
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
+// صفحات الجلسات والمكان زي الأول، وكمان صفحة كل الأماكن وصفحات المصورين:
+// كانت بتوصل فاضية وتترسم بالسكربت، وبقت توصل ومعاها محتواها.
 const routes = Object.keys(SEO.routes)
-  .filter(p => /^\/sessions\/[^/]+\/$/.test(p) || /^\/places\/[^/]+\/$/.test(p))
+  .filter(p => /^\/sessions\/[^/]+\/$/.test(p)
+    || /^\/places\/[^/]+\/$/.test(p)
+    || p === "/places/"
+    || /^\/photographers\/[^/]+\/$/.test(p))
   .filter(p => !ONLY.length || ONLY.includes(p))
   .sort();
 

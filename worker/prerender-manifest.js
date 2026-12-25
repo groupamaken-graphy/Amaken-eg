@@ -193,5 +193,35 @@ export const PRERENDER = {
   "bytes": 42601,
   "dir": "",
   "heading": "فيلا الوزير"
+ },
+ "/photographers/flamingo-team/": {
+  "file": "/prerender/photographers__flamingo-team.html",
+  "bytes": 4009,
+  "dir": "",
+  "heading": "فريق فلامنجو"
+ },
+ "/photographers/ibrahim-matar/": {
+  "file": "/prerender/photographers__ibrahim-matar.html",
+  "bytes": 22254,
+  "dir": "",
+  "heading": "إبراهيم مطر"
+ },
+ "/photographers/mahmoud-adel/": {
+  "file": "/prerender/photographers__mahmoud-adel.html",
+  "bytes": 7479,
+  "dir": "",
+  "heading": "محمود عادل"
+ },
+ "/photographers/porto-session/": {
+  "file": "/prerender/photographers__porto-session.html",
+  "bytes": 3886,
+  "dir": "",
+  "heading": "فريق بورتو سيشن"
+ },
+ "/places/": {
+  "file": "/prerender/places.html",
+  "bytes": 8046,
+  "dir": "",
+  "heading": "كل الأماكن"
  }
 };
