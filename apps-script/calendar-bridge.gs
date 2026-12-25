@@ -33,6 +33,41 @@ function doPost(e) {
       return reply({ ok: true, calendar: calendar.getName() });
     }
 
+    // قراءة المواعيد في مدى أيام من تقويم «حجوزات Amaken» ومن التقويم الأساسي،
+    // عشان حجوزات تطبيق الواتساب (اللي بتتكتب بره الموقع) تمنع تعارض المواعيد.
+    if (action === 'busy') {
+      var from = parseDay(body.from);
+      var to = parseDay(body.to);
+      if (!from || !to || to < from) return reply({ ok: false, error: 'المدة غير صحيحة' });
+      if ((to - from) / 86400000 > 31) return reply({ ok: false, error: 'المدة أطول من المسموح' });
+      var out = [];
+      var seen = {};
+      var calendars = [calendar, CalendarApp.getDefaultCalendar()];
+      for (var c = 0; c < calendars.length; c++) {
+        var cal = calendars[c];
+        if (!cal) continue;
+        var list = cal.getEvents(from, new Date(to.getTime() + 86400000));
+        for (var i = 0; i < list.length; i++) {
+          var ev = list[i];
+          if (ev.isAllDayEvent()) continue;
+          var id = String(ev.getId());
+          if (seen[id]) continue;
+          seen[id] = true;
+          var start = ev.getStartTime();
+          out.push({
+            id: id,
+            calendar: cal.getName(),
+            title: String(ev.getTitle() || ''),
+            location: String(ev.getLocation() || ''),
+            date: Utilities.formatDate(start, TIME_ZONE, 'yyyy-MM-dd'),
+            startMin: minuteOfDay(start),
+            endMin: minuteOfDay(ev.getEndTime())
+          });
+        }
+      }
+      return reply({ ok: true, events: out });
+    }
+
     var booking = body.booking || {};
     if (!booking.id) return reply({ ok: false, error: 'مفيش رقم حجز' });
 
@@ -86,6 +121,19 @@ function amakenCalendar() {
   var list = CalendarApp.getCalendarsByName(CALENDAR_NAME);
   if (list && list.length) return list[0];
   return CalendarApp.createCalendar(CALENDAR_NAME, { timeZone: TIME_ZONE });
+}
+
+// يوم من نص yyyy-mm-dd بتوقيت المشروع (Africa/Cairo).
+function parseDay(value) {
+  var text = String(value || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+  var p = text.split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2], 0, 0, 0);
+}
+
+function minuteOfDay(date) {
+  var hm = Utilities.formatDate(date, TIME_ZONE, 'HH:mm').split(':');
+  return Number(hm[0]) * 60 + Number(hm[1]);
 }
 
 function eventFor(calendar, eventId, bookingId) {
