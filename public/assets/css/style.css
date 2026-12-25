@@ -1308,3 +1308,13 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .session-meta-dot{color:#c3bba9}
 .session-meta-who,.session-meta-count{color:#6f6858}
 @media(min-width:721px){.session-meta{padding-left:var(--gutter-l);max-width:1180px;margin:0 auto;font-size:13.5px}}
+
+/* ختام صفحة الجلسة: كارت واحد وزرار ذهبي */
+.session-close{padding-top:6px;padding-bottom:10px}
+.session-close-card{background:#fffdf8;border:1px solid #e7e1d5;border-radius:16px;padding:18px 16px;text-align:center}
+.session-close-eyebrow{font-size:13px;color:#8a8271;margin:0 0 12px}
+.session-close .tile-row{display:flex;justify-content:center;padding:0;overflow:visible}
+.session-close .tile{width:100%;max-width:360px;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:14px;background:linear-gradient(180deg,#b08a4e,#9a7740);color:#fff;text-decoration:none}
+.session-close .tile-ico{width:auto;height:auto;background:none;border:0;box-shadow:none;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;color:inherit}
+.session-close .tile-ico svg{width:20px;height:20px;flex:none}
+.session-close .tile-lbl{font-size:14px;font-weight:600;color:#fff;white-space:nowrap}

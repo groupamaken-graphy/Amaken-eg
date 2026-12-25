@@ -1044,6 +1044,22 @@ function sessionShareMessage(placeLabel,photographerLabel,url){
 
 /* مشاركة الجلسة: واتساب وفيسبوك ونسخ الرابط. المعاينة بتطلع بصورة المكان واسمه
    لأن كل صفحة ليها وسوم مشاركة خاصة بيها. */
+/* ختام صفحة الجلسة: زرار واحد واضح بدل ما الصفحة تخلص على الخريطة.
+   الجلسات اللي ليها حجز أو باقة أو شريط حجز عندها زرايرها، فمبتاخدش الزرار ده. */
+const sessionCloseMarkup=(()=>{
+ if(s.heroBookBar||s.offer||sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))return "";
+ const here=getSessionPlace(s)||{};
+ const placeName=publicCopy(placeDisplayName(here.name||s.name));
+ const who=publicCopy(sessionPhotographer(s));
+ const placeHasBooking=Boolean((here.fees&&here.fees.book&&here.fees.book.phone)||(here.booking&&here.booking.phone));
+ const shooterPage=photographerPageFor(sessionPhotographer(s));
+ let href="",label="";
+ if(here.id&&placeHasBooking){href="/places/"+encodeURIComponent(here.id)+"/";label="احجز في "+placeName;}
+ else if(shooterPage){href=shooterPage;label="شوف باقي جلسات "+who;}
+ else if(here.id){href="/places/"+encodeURIComponent(here.id)+"/";label="شوف "+placeName;}
+ if(!href||!label)return "";
+ return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label,primary:true,href})+'</div></div></section>';
+})();
 const sessionFooterStrip=(()=>{
  const shareUrl=location.origin+"/sessions/"+s.id+"/";
  const footerPlace=getSessionPlace(s);
@@ -1087,7 +1103,7 @@ const sessionFooterStrip=(()=>{
   if(photoCount)bits.push('<span class="session-meta-count">'+photoCount+' صورة</span>');
   return bits.length?'<div class="session-meta">'+bits.join('<span class="session-meta-dot" aria-hidden="true">·</span>')+'</div>':"";
  })();
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}${s.heroBookBar?"":sessionSlotsMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}${s.heroBookBar?"":sessionSlotsMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionCloseMarkup}${sessionFooterStrip}`;
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  initInlineMaps();
 
