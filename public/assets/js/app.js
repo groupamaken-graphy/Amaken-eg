@@ -141,6 +141,8 @@ function setMenu(open){siteHeader?.classList.toggle("menu-open",open);menuToggle
 menuToggle?.addEventListener("click",()=>setMenu(!siteHeader.classList.contains("menu-open")));
 siteNav?.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&siteHeader?.classList.contains("menu-open")){setMenu(false);menuToggle.focus();}});
+// الصفحة الرئيسية ليها شكلها الخاص، والكلاس ده بيخلي الستايل يخصها لوحدها.
+if(/^\/?$/.test(location.pathname))document.body.classList.add("home");
 const placeGrid=document.querySelector("#placesGrid");
 const placeRails=document.querySelector("#placeRails");
 const placePills=document.querySelector("#placePills");

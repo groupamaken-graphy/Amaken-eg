@@ -1189,3 +1189,46 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 }
 .next-slot{display:block;margin-top:6px;color:#8a6a3c;font-weight:600;font-size:12px}
 .photographer-count{margin:4px 0 0;color:#6f6455;font-size:13.5px}
+
+/* ───────────── الصفحة الرئيسية — الشكل الجديد ───────────── */
+.home{background:#fbf9f5}
+.home .hero-slider{position:relative;border-radius:0 0 26px 26px;overflow:hidden}
+.home .hero-slider .hs-slides{height:min(72vh,640px)}
+.home .hero-slider .hs-slide img,.home .hero-slider .hs-img{height:100%;width:100%;object-fit:cover}
+.home .hero-slider::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(12,10,8,.74) 0%,rgba(12,10,8,.18) 44%,rgba(12,10,8,0) 70%)}
+.home .hero-slider .hs-dots{position:absolute;inset-inline-end:18px;bottom:16px;z-index:3}
+.home .hero-slider .hs-dots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
+.home .hero-slider .hs-dots button.is-on{background:#fff}
+
+.home .place-chooser{margin-top:-34px;position:relative;z-index:4}
+.home .place-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e7dfd2;border-radius:999px;padding:13px 18px;box-shadow:0 14px 34px rgba(36,31,25,.12);margin:0 auto;max-width:720px}
+.home .place-search input{border:0;outline:0;background:transparent;font:inherit;font-size:15.5px;width:100%}
+.home .place-search span{color:#A7834D;font-size:17px}
+
+.home .place-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:1000px){.home .place-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.home .place-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}}
+.home .place-cards .card-v2{display:block;border-radius:18px;overflow:hidden;background:#efe9df}
+.home .place-cards .card-v2 .c2-photo{aspect-ratio:1/1;border-radius:18px}
+.home .place-cards .card-v2 .c2-photo img{height:100%;width:100%;object-fit:cover}
+.home .place-cards .card-v2 .c2-by{font-size:12.5px;opacity:.82}
+
+.home .places-map{border-radius:22px;overflow:hidden;border:1px solid #e7dfd2;margin-top:26px;height:320px}
+@media(max-width:720px){.home .places-map{height:260px;border-radius:18px}}
+
+.home .places-tiles{margin-top:30px}
+.home .places-section{padding-bottom:8px}
+.home .place-rail-block{margin-top:26px}
+.home .place-rail-block .rail-head h3{font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.01em}
+.home .place-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.home .place-rail::-webkit-scrollbar{display:none}
+.home .place-rail>*{flex:0 0 auto;width:min(240px,44vw);scroll-snap-align:start}
+.home .place-rail .card-v2 .c2-photo{aspect-ratio:1/1;border-radius:18px}
+.home .place-rail .card-v2 .c2-photo img{height:100%;width:100%;object-fit:cover}
+
+.home .action-strip.strip-footer{position:sticky;bottom:0;background:rgba(251,249,245,.95);backdrop-filter:blur(10px);border-top:1px solid #e7dfd2;padding:10px 0;z-index:20}
+.home .action-strip.strip-footer .tile-ico{width:64px;height:64px;border-radius:14px}
+@media(max-width:720px){
+ .home .hero-slider .hs-slides{height:62vh;min-height:400px}
+ .home .hero-slider{border-radius:0 0 20px 20px}
+}
