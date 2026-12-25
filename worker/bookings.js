@@ -1,4 +1,4 @@
-import { loadBlocks } from "./calendar-blocks.js";
+import { loadBlocks, syncState } from "./calendar-blocks.js";
 import { json, sameOrigin, hashIp, validSession } from "./http.js";
 import { PLACES, SESSION_BOOKING, PHOTOGRAPHER_KEYS } from "./booking-map.js";
 import {
@@ -535,6 +535,22 @@ async function availability(request, env, ctx, url) {
   return json(day);
 }
 
+/* مزامنة التقويم لو بايتة، المواعيد بقت مجهولة — مش فاضية.
+   في الحالة دي بنسكّر الشبكة ونقول للزائر يكلّمنا، بدل ما نعرض كل حاجة فاضية
+   ويحصل حجزين في نفس الميعاد. */
+const CALENDAR_STALE_MINUTES = 90;
+const CALENDAR_STALE_MESSAGE = "المواعيد مش ظاهرة عندنا دلوقتي. كلّمنا على واتساب ونحدد لك الميعاد بنفسنا.";
+function syncAgeMinutes(at) {
+  const stamp = Date.parse(String(at || "").replace(" ", "T"));
+  if (Number.isNaN(stamp)) return Infinity;
+  return Math.round((Date.now() - stamp) / 60000);
+}
+async function calendarIsStale(env) {
+  const state = await syncState(env).catch(() => null);
+  if (!state || !state.at) return true;
+  return syncAgeMinutes(state.at) > CALENDAR_STALE_MINUTES;
+}
+
 /* القاعدة الواحدة اللي بتحدد مواعيد اليوم: نفس الدالة بتخدم يوم واحد
    (الفورم) وشهر كامل (التقويم)، فأي ميعاد بيظهر في التقويم هو نفسه اللي بيتحجز. */
 function computeDaySlots(row, session, date, data) {
@@ -582,6 +598,9 @@ async function availabilityForDate(env, ctx, session, row, date) {
   }
 
   await releaseExpiredBookings(env);
+  if (await calendarIsStale(env)) {
+    return { ...slotsPayload(row, []), stale: true, message: CALENDAR_STALE_MESSAGE };
+  }
   const rows = await loadActiveBookings(env, session.photographerKey, date);
   // مواعيد جاية من التقويم (حجوزات الواتساب): بنستخدم الكاش، ولو بايت بنجدده في الخلفية.
   const cache = await readBusyCache(env, date);
@@ -666,6 +685,7 @@ async function availabilityCalendar(request, env, ctx, url) {
 
   /* دفعة واحدة لصفحة كل الجلسات: أقرب ميعاد لكل جلسة، بقراءة واحدة لكل مصور. */
   if (batch) {
+    if (await calendarIsStale(env)) return cachedJson(ctx, cacheKey, { items: [], stale: true, message: CALENDAR_STALE_MESSAGE });
     const ids = batch.split(",").map(item => item.trim()).filter(Boolean).slice(0, 12);
     const rangeTo = addDays(today, 13);
     const perPhotographer = new Map();
@@ -703,6 +723,7 @@ async function availabilityCalendar(request, env, ctx, url) {
 
   /* الوضع اللي بيخدم صفحة الجلسة: أول أيام فيها ميعاد فاضي، من قراءة واحدة للرينج كله. */
   if (windowDays > 0) {
+    if (await calendarIsStale(env)) return cachedJson(ctx, cacheKey, { blocking: true, days: [], stale: true, message: CALENDAR_STALE_MESSAGE, lastDay: BOOKING_CONFIG.lastBookableDay });
     const count = Math.min(Math.max(windowDays, 1), 21);
     const range = await loadRangeData(env, session, today, addDays(today, count - 1));
     const days = [];
@@ -720,6 +741,7 @@ async function availabilityCalendar(request, env, ctx, url) {
     return cachedJson(ctx, cacheKey, { blocking: true, days, lastDay: BOOKING_CONFIG.lastBookableDay });
   }
 
+  if (await calendarIsStale(env)) return cachedJson(ctx, cacheKey, { blocking: true, month, dates: [], stale: true, message: CALENDAR_STALE_MESSAGE, lastDay: BOOKING_CONFIG.lastBookableDay });
   const [year, monthNumber] = month.split("-").map(Number);
   const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
   const range = await loadRangeData(env, session, month + "-01", month + "-" + String(lastDay).padStart(2, "0"));
