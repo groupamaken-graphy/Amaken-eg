@@ -33,15 +33,23 @@ const kindAr=value=>KIND_AR[String(value||"").trim().toUpperCase()]||publicCopy(
 /* مقاسات الصور: الأصل بيفضل زي ما هو، وجنبه نسختين أصغر (480 و960) بيتولّدوا
    بـ scripts/sizes.mjs. الموبايل بينزّل الأصغر، والديسكتوب بيفضل على 960 أو الأصل. */
 const IMG_SIZES=window.IMAGE_SIZES||{};
+/* مفاتيح المقاسات متخزنة بالشكل المشفّر (%20)، والمسارات بتيجي أحيانًا بمسافة عادية،
+   فبنقفل الاتنين على نفس الصورة عشان الصور اللي في اسمها مسافة متضيعش نسختها الصغيرة. */
+const imgSize=src=>{
+ if(!src)return 0;
+ let hit=IMG_SIZES[src]||IMG_SIZES[src.replace(/ /g,"%20")]||IMG_SIZES[encodeURI(src)];
+ if(!hit){try{hit=IMG_SIZES[decodeURIComponent(src)]||0;}catch{hit=0;}}
+ return hit||0;
+};
 const respAttrs=(src,phoneVw,deskVw)=>{
- const w=IMG_SIZES[src];
+ const w=imgSize(src);
  if(!w)return "";
  const base=src.replace(/\.webp$/i,"");
  /* المسافة في اسم الملف بتقطع الـ srcset، فلازم تتحول %20 */
  const enc=u=>encodeURI(u).replace(/#/g,"%23");
  return ' srcset="'+enc(base)+'.480.webp 480w, '+enc(base)+'.960.webp 960w, '+enc(src)+' '+w+'w" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
 };
-const fullAttr=src=>IMG_SIZES[src]?' data-full="'+src+'"':"";
+const fullAttr=src=>imgSize(src)?' data-full="'+src+'"':"";
 const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}"${respAttrs(cardImg(s),50,100)}${fullAttr(cardImg(s))} alt="${s.name} — جلسة تصوير ${s.photographer||"إبراهيم مطر"}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${escapePlaceHtml(s.name)}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${escapePlaceHtml(s.kind)}</small><h3>${escapePlaceHtml(s.name)}</h3><p>${escapePlaceHtml(s.area)}</p><div class="card-open"><span>View session</span><span>→</span></div></div></a>`;
 /* ===== v2 design (approved 21 Dec 2026): photo-first card + full-width cover ===== */
