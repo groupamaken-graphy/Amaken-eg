@@ -26,7 +26,9 @@ const BOOKING_CONFIG = {
   stepMin: 30, // كل قد إيه يظهر ميعاد جديد (افتراضي، وكل مكان بيقدر يغيّره)
   holdHours: 24, // الحجز اللي ماتأكدش بيتفك لوحده
   maxPerIpPerHour: 8,
-  maxDaysAhead: 180
+  maxDaysAhead: 180,
+  // آخر يوم ممكن الحجز فيه. السنة اللي بعدها مش بتظهر في التقويم خالص.
+  lastBookableDay: "2027-12-31"
 };
 
 // بذرة أول مرة بس. بعد كده المصدر الوحيد للمواعيد هو جدول booking_place_hours
@@ -528,13 +530,25 @@ async function availability(request, env, ctx, url) {
   if (!date) return json(slotsPayload(row, []));
 
   if (!validDate(date)) return json({ error: "التاريخ غير صحيح." }, 400);
+  const day = await availabilityForDate(env, ctx, session, row, date);
+  if (day.error) return json({ error: day.error }, 400);
+  return json(day);
+}
+
+/* كل حسابات اليوم في مكان واحد: الحجز المفتوح، تقويم المصور، وحجوزات الموقع.
+   الفانكشن دي هي المصدر الوحيد لمعنى «اليوم ده فيه ميعاد فاضي ولا لأ»،
+   فالزرار في التقويم والشبكة في الفورم مش ممكن يختلفوا. */
+async function availabilityForDate(env, ctx, session, row, date) {
   const today = bookingTodayCairo();
   const ahead = daysBetween(today, date);
-  if (ahead < 0) return json({ error: "التاريخ فات." }, 400);
-  if (ahead > BOOKING_CONFIG.maxDaysAhead) return json({ error: "التاريخ بعيد جدًا." }, 400);
+  if (ahead < 0) return { error: "التاريخ فات." };
+  if (daysBetween(today, BOOKING_CONFIG.lastBookableDay) < 0) return { error: "الحجز مقفول دلوقتي." };
+  if (daysBetween(today, date) > daysBetween(today, BOOKING_CONFIG.lastBookableDay)) {
+    return { error: "التاريخ بعيد جدًا." };
+  }
 
   if (!openDays(row).includes(String(weekdayOf(date)))) {
-    return json({ ...slotsPayload(row, []), closed: true, message: closedMessage(row) });
+    return { ...slotsPayload(row, []), closed: true, message: closedMessage(row) };
   }
 
   await releaseExpiredBookings(env);
@@ -542,11 +556,11 @@ async function availability(request, env, ctx, url) {
   const gap = slotGap(row);
   // المصور اتحجز في مكان تاني اليوم ده: كل مواعيده مقفولة في المكان ده لحد اليوم اللي بعده.
   if (bookedElsewhere(rows, session.placeId)) {
-    return json({
+    return {
       ...slotsPayload(row, []),
       dayBlocked: true,
       message: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني."
-    });
+    };
   }
   // مواعيد جاية من التقويم (حجوزات الواتساب): بنستخدم الكاش، ولو بايت بنجدده في الخلفية.
   const cache = await readBusyCache(env, date);
@@ -559,11 +573,11 @@ async function availability(request, env, ctx, url) {
   const placeBlocks = blocks.filter(block => block.place_id && block.place_id === session.placeId && (!block.photographer_key || block.photographer_key === session.photographerKey));
   const unassigned = blocks.filter(block => !block.photographer_key && !block.place_id);
   if (photographerBlocks.length && photographerBlocks.every(block => block.place_id && block.place_id !== session.placeId)) {
-    return json({
+    return {
       ...slotsPayload(row, []),
       dayBlocked: true,
       message: "المصور مشغول في مكان تاني اليوم ده حسب التقويم. اختار يوم تاني."
-    });
+    };
   }
   const blockRows = photographerBlocks.concat(placeBlocks, unassigned);
   const slots = buildSlots(row).map(slot => ({
@@ -573,7 +587,33 @@ async function availability(request, env, ctx, url) {
       && !overlaps(slot, blockRows, gap)
       && !busyEventsBlock(cache.events, slot, gap, session.placeId, session.photographerName)
   }));
-  return json(slotsPayload(row, slots));
+  return slotsPayload(row, slots);
+}
+
+/* الأيام اللي فيها ميعاد فاضي في شهر كامل: التقويم بيبني نفسه من الرد ده،
+   فمفيش يوم بيظهر للزائر ومفيش فيه حجز. */
+async function availabilityCalendar(request, env, ctx, url) {
+  const sessionId = String(url.searchParams.get("session") || "");
+  const month = String(url.searchParams.get("month") || "");
+  if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
+  if (!/^[0-9]{4}-[0-9]{2}$/.test(month)) return json({ error: "الشهر غير صحيح." }, 400);
+  await ensureSchema(env);
+  const session = await resolveSession(env, sessionId);
+  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
+  if (!row) return json({ blocking: false, dates: [] });
+
+  const [year, monthNumber] = month.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
+  const today = bookingTodayCairo();
+  const dates = [];
+  for (let day = 1; day <= lastDay; day++) {
+    const date = month + "-" + String(day).padStart(2, "0");
+    if (date > BOOKING_CONFIG.lastBookableDay) break;
+    if (date < today) continue;
+    const result = await availabilityForDate(env, ctx, session, row, date);
+    if (result && Array.isArray(result.slots) && result.slots.some(slot => slot.available)) dates.push(date);
+  }
+  return json({ blocking: true, month, dates, lastDay: BOOKING_CONFIG.lastBookableDay });
 }
 
 function cleanText(value, max) {
@@ -616,7 +656,7 @@ async function createBooking(request, env, ctx) {
   const today = bookingTodayCairo();
   const ahead = daysBetween(today, date);
   if (ahead < 0) return json({ error: "التاريخ فات، اختار يوم جاي." }, 400);
-  if (ahead > BOOKING_CONFIG.maxDaysAhead) return json({ error: "التاريخ بعيد جدًا." }, 400);
+  if (daysBetween(today, date) > daysBetween(today, BOOKING_CONFIG.lastBookableDay)) return json({ error: "التاريخ بعيد جدًا." }, 400);
   if (name.length < 3) return json({ error: "اكتب اسمك بالكامل." }, 400);
   if (!/^01[0-9]{9}$/.test(phone)) return json({ error: "رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم." }, 400);
   if (!openDays(row).includes(String(weekdayOf(date)))) {
@@ -808,6 +848,9 @@ async function handleBookingApi(request, env, ctx) {
 
   if (url.pathname === "/api/bookings/availability" && request.method === "GET") {
     return availability(request, env, ctx, url);
+  }
+  if (url.pathname === "/api/bookings/calendar" && request.method === "GET") {
+    return availabilityCalendar(request, env, ctx, url);
   }
   if (url.pathname === "/api/bookings" && request.method === "POST") {
     return createBooking(request, env, ctx);
