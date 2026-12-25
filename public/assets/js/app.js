@@ -1252,9 +1252,6 @@ async function loadSessionSlots(section){
  const id=section.dataset.session;
  if(!id)return;
  try{
-  const probe=await fetch("/api/bookings/availability?session="+encodeURIComponent(id));
-  const info=await probe.json().catch(()=>null);
-  if(!probe.ok||!info||!info.blocking)return;
   const chips=[];
   // طلب واحد بيرجّع أول المواعيد الفاضية في الأسبوعين، وبيخدم الفورم كمان.
   try{
