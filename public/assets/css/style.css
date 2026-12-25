@@ -1253,7 +1253,8 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 
 /* فلتر الرئيسية: صف شرائح صغير فوق كروت الأماكن، مش بلوك أيقونات كبير. */
 .home #placeFilters{margin-top:16px;padding:0}
-.home #placeFilters .tile-row{justify-content:center;gap:8px;flex-wrap:wrap;margin:0;padding:0}
+.home #placeFilters .tile-row{justify-content:center;gap:8px;flex-wrap:wrap;margin:0;padding:0;overflow:visible}
+.home #placeFilters .tile{width:auto;flex:0 0 auto}
 .home #placeFilters .tile-ico{width:auto;height:auto;flex-direction:row;gap:7px;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(41,40,32,.06)}
 .home #placeFilters .tile-ico svg{width:16px;height:16px}
 .home #placeFilters .tile-lbl{font-size:13px;font-weight:600;white-space:nowrap}
