@@ -1243,3 +1243,7 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 }
 /* اسم المكان جوه السلايد لازم يبقى فوق الحيطة اللي تحت الصورة */
 .home .hero-slider .c2-copy{bottom:56px}
+/* اسم المكان والمصور جوه السلايد: مرفوعين فوق الحيطة اللي تحت الصورة */
+.home .hero-slider .hs-copy{bottom:58px;inset-inline-start:18px;text-align:start}
+.home .hero-slider .hs-place{font-size:clamp(17px,2vw,22px)}
+@media(max-width:720px){.home .hero-slider .hs-copy{bottom:52px;inset-inline-start:14px}}
