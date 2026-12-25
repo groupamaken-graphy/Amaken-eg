@@ -1096,6 +1096,83 @@ function bookingFillDateSelects(modal){
   year.innerHTML='<option value="">سنة</option>'+[0,1,2,3].map(offset=>'<option value="'+(thisYear+offset)+'">'+(thisYear+offset)+'</option>').join("");
   day.dataset.ready="1";
 }
+/* تقويم الحجز: شهر بشهر، وفيه بس الأيام اللي فيها ميعاد فاضي.
+   الأيام المقفولة مش بتظهر خالص، والشهر الفاضي بيقول كلام صريح بدل شبكة فاضية. */
+const bookingMonthNames=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const bookingCalWeekdays=["س","ح","ن","ث","ر","خ","ج"];
+const BOOKING_LAST_MONTH="2027-12";
+const bookingMonthKey=(date)=>date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+function bookingCalendarRender(modal,monthKey,state){
+  const box=modal.querySelector("#bookingCalendar");
+  if(!box)return;
+  const [year,month]=monthKey.split("-").map(Number);
+  const first=new Date(year,month-1,1);
+  const startPad=(first.getDay()+1)%7; // الأسبوع عندنا يبدأ بالسبت
+  const daysInMonth=new Date(year,month,0).getDate();
+  const available=new Set(state.dates||[]);
+  const canPrev=monthKey>bookingMonthKey(new Date());
+  const canNext=monthKey<BOOKING_LAST_MONTH;
+  let cells="";
+  for(let i=0;i<startPad;i++)cells+='<span class="cal-blank" aria-hidden="true"></span>';
+  for(let day=1;day<=daysInMonth;day++){
+    const iso=monthKey+"-"+String(day).padStart(2,"0");
+    if(!available.has(iso))continue;
+    const on=state.selected===iso;
+    cells+='<button type="button" class="cal-day'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'"><span class="cal-day-num">'+day+'</span></button>';
+  }
+  const empty=!available.size;
+  box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="الشهر السابق">‹</button>'
+   +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
+   +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="الشهر التالي">›</button></div>'
+   +(empty
+     ?'<p class="cal-empty">مفيش مواعيد فاضية في '+bookingMonthNames[month-1]+' '+year+'. جرّب الشهر اللي بعده.</p>'
+     :'<div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div>')
+   +(state.loading?'<p class="cal-loading">بنجيب الأيام المتاحة…</p>':"");
+}
+async function bookingCalendarLoad(modal,monthKey,selected){
+  const box=modal.querySelector("#bookingCalendar");
+  if(!box||!bookingState.sessionId)return;
+  bookingState.calMonth=monthKey;
+  box.hidden=false;
+  modal.querySelector(".booking-date")?.classList.add("is-hidden");
+  bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||"",loading:true});
+  try{
+    const response=await fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+encodeURIComponent(monthKey));
+    const data=await response.json().catch(()=>null);
+    if(!response.ok||!data){bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||""});return;}
+    if(data.blocking===false){box.hidden=true;modal.querySelector(".booking-date")?.classList.remove("is-hidden");return;}
+    bookingCalendarRender(modal,monthKey,{dates:data.dates||[],selected:selected||""});
+  }catch{
+    bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||""});
+  }
+}
+function bookingCalendarStart(modal){
+  const box=modal.querySelector("#bookingCalendar");
+  if(!box||box.dataset.wired)return;
+  box.dataset.wired="1";
+  box.addEventListener("click",event=>{
+    const step=event.target.closest("[data-cal-step]");
+    if(step&&!step.disabled){
+      const [y,m]=bookingState.calMonth.split("-").map(Number);
+      const next=new Date(y,m-1+Number(step.dataset.calStep),1);
+      const key=bookingMonthKey(next);
+      if(key<bookingMonthKey(new Date())||key>BOOKING_LAST_MONTH)return;
+      bookingCalendarLoad(modal,key,"");
+      return;
+    }
+    const dayButton=event.target.closest("[data-cal-date]");
+    if(!dayButton)return;
+    const iso=dayButton.dataset.calDate;
+    const [y,m,d]=iso.split("-").map(Number);
+    const dayField=modal.querySelector("#bkDay"),monthField=modal.querySelector("#bkMonth"),yearField=modal.querySelector("#bkYear");
+    if(!dayField||!monthField||!yearField)return;
+    bookingFillDateSelects(modal);
+    dayField.value=String(d);monthField.value=String(m);yearField.value=String(y);
+    ["#bkDay","#bkMonth","#bkYear"].forEach(sel=>{const el=modal.querySelector(sel);if(el)el.dispatchEvent(new Event("change",{bubbles:true}));});
+    bookingCalendarRender(modal,bookingState.calMonth,{dates:[...modal.querySelectorAll("[data-cal-date]")].map(b=>b.dataset.calDate),selected:iso});
+    bookingLoadSlots(modal);
+  });
+}
 /* ─────────── مواعيد الحجز: الميعاد بيتقفل على السيرفر ─────────── */
 function bookingIsoDate(day,month,year){
   return String(year).padStart(4,"0")+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
@@ -1237,6 +1314,8 @@ async function bookingDetectSlots(modal){
     if(!response.ok||!data||!data.blocking)return;
     bookingState.slotsMode=true;
     bookingSetSlotsMode(modal,true);
+    bookingCalendarStart(modal);
+    bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),"");
     const hint=modal.querySelector(".booking-intro");
     if(hint)hint.textContent="اختار التاريخ والميعاد المتاح، وبعدها بياناتك. الميعاد بيتحجز باسمك ٢٤ ساعة لحد ما يتأكد العربون، ولو حد خده قبلك مش هتقدر تكمّل.";
     bookingLoadSlots(modal);
@@ -1259,7 +1338,7 @@ function bookingModalEl(){
 <div class="booking-grid">
 <label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
 <label>رقم الموبايل<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="رقم للتواصل"></label>
-<label>تاريخ المناسبة<span class="booking-date"><select id="bkDay" name="day" required aria-label="اليوم"></select><select id="bkMonth" name="month" required aria-label="الشهر"></select><select id="bkYear" name="year" required aria-label="السنة"></select></span></label>
+<label class="booking-date-field">تاريخ المناسبة<span class="booking-date"><select id="bkDay" name="day" required aria-label="اليوم"></select><select id="bkMonth" name="month" required aria-label="الشهر"></select><select id="bkYear" name="year" required aria-label="السنة"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
 <label class="booking-time wide">الوقت<span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
 <label>عدد الأفراد الإضافيين<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
 <label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
