@@ -530,7 +530,7 @@ function renderPlacePills(){
     const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
     const cover=escapePlaceHtml(placeCover(p));
     const area=escapePlaceHtml(String(publicAddress(p.area)||"").split("،")[0].slice(0,26));
-    return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'" alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span></a>';
+    return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'"'+respAttrs(cover,46,15)+fullAttr(cover)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span></a>';
    }).join("");
    return;
   }
@@ -555,7 +555,7 @@ function openPlaceSheet(p){
  const cover=placeCardCover(p)||placeCover(p);
  const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
  const area=escapePlaceHtml(publicAddress(p.areaShort||p.area||""));
- sheet.innerHTML='<div class="map-sheet-backdrop" data-sheet-close></div><div class="map-sheet-card"><button type="button" class="map-sheet-close" data-sheet-close aria-label="إغلاق">×</button>'+(cover?'<img class="map-sheet-img" src="'+cover+'" alt="'+name+'" loading="eager" decoding="async" onerror="this.remove()">':'')+'<div class="map-sheet-body"><h2>'+name+'</h2>'+(area?'<p class="map-sheet-area">'+area+'</p>':'')+'<a class="map-sheet-btn" href="/places/'+encodeURIComponent(p.id)+'/">افتح المكان</a></div></div>';
+ sheet.innerHTML='<div class="map-sheet-backdrop" data-sheet-close></div><div class="map-sheet-card"><button type="button" class="map-sheet-close" data-sheet-close aria-label="إغلاق">×</button>'+(cover?'<img class="map-sheet-img" src="'+cover+'"'+respAttrs(cover,90,40)+' alt="'+name+'" loading="eager" decoding="async" onerror="this.remove()">':'')+'<div class="map-sheet-body"><h2>'+name+'</h2>'+(area?'<p class="map-sheet-area">'+area+'</p>':'')+'<a class="map-sheet-btn" href="/places/'+encodeURIComponent(p.id)+'/">افتح المكان</a></div></div>';
  sheet.classList.add("is-open");
  document.body.classList.add("map-sheet-open");
 }
