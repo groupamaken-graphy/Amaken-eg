@@ -649,8 +649,9 @@ async function availabilityCalendar(request, env, ctx, url) {
   const sessionId = String(url.searchParams.get("session") || "");
   const month = String(url.searchParams.get("month") || "");
   const windowDays = Number(url.searchParams.get("window") || 0);
+  const batch = String(url.searchParams.get("sessions") || "");
   if (!env.DB) return json({ error: "الحجز غير متاح حالياً." }, 503);
-  if (!windowDays && !/^[0-9]{4}-[0-9]{2}$/.test(month)) return json({ error: "الشهر غير صحيح." }, 400);
+  if (!windowDays && !batch && !/^[0-9]{4}-[0-9]{2}$/.test(month)) return json({ error: "الشهر غير صحيح." }, 400);
   await ensureSchema(env);
   const session = await resolveSession(env, sessionId);
   const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
@@ -664,7 +665,6 @@ async function availabilityCalendar(request, env, ctx, url) {
   await releaseExpiredBookings(env);
 
   /* دفعة واحدة لصفحة كل الجلسات: أقرب ميعاد لكل جلسة، بقراءة واحدة لكل مصور. */
-  const batch = String(url.searchParams.get("sessions") || "");
   if (batch) {
     const ids = batch.split(",").map(item => item.trim()).filter(Boolean).slice(0, 12);
     const rangeTo = addDays(today, 13);
