@@ -1174,6 +1174,17 @@ function bookingCalendarStart(modal){
     bookingLoadSlots(modal);
   });
 }
+/* طلب واحد لصفحة الجلسة: أول المواعيد الفاضية + هل الحجز شغال أصلًا.
+   الشريط والفورم بيشاركوا نفس الطلب، فالزائر بيدفع رحلة واحدة للسيرفر. */
+const sessionWindowCache={};
+function sessionWindow(id){
+ if(!sessionWindowCache[id]){
+  sessionWindowCache[id]=fetch("/api/bookings/calendar?session="+encodeURIComponent(id)+"&window=14")
+   .then(res=>res.ok?res.json().catch(()=>null):null)
+   .catch(()=>null);
+ }
+ return sessionWindowCache[id];
+}
 /* ─────────── مواعيد الحجز: الميعاد بيتقفل على السيرفر ─────────── */
 function bookingIsoDate(day,month,year){
   return String(year).padStart(4,"0")+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
@@ -1245,10 +1256,10 @@ async function loadSessionSlots(section){
   const info=await probe.json().catch(()=>null);
   if(!probe.ok||!info||!info.blocking)return;
   const chips=[];
-  // طلب واحد بيرجّع أول المواعيد الفاضية في الأسبوعين، بدل ١٤ طلب ورا بعض.
+  // طلب واحد بيرجّع أول المواعيد الفاضية في الأسبوعين، وبيخدم الفورم كمان.
   try{
-   const res=await fetch("/api/bookings/calendar?session="+encodeURIComponent(id)+"&window=14");
-   const data=res.ok?await res.json().catch(()=>null):null;
+   const data=await sessionWindow(id);
+   if(data&&data.blocking===false)return;
    if(data&&Array.isArray(data.days)){
     for(const day of data.days){
      if(chips.length>=3)break;
@@ -1312,9 +1323,8 @@ async function bookingLoadSlots(modal){
 async function bookingDetectSlots(modal){
   if(!bookingState.sessionId)return;
   try{
-    const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(bookingState.sessionId));
-    const data=await response.json().catch(()=>null);
-    if(!response.ok||!data||!data.blocking)return;
+    const data=await sessionWindow(bookingState.sessionId);
+    if(!data||!data.blocking)return;
     bookingState.slotsMode=true;
     bookingSetSlotsMode(modal,true);
     bookingCalendarStart(modal);
