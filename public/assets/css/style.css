@@ -1300,3 +1300,11 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .place-about .place-actions .tile-row{flex-direction:row;gap:10px}
  .place-about .place-actions .tile{width:auto;min-width:190px}
 }
+
+/* سطر بيانات الجلسة تحت الهيرو */
+.session-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px var(--gutter) 0;margin:0 0 14px;font-size:13px;color:#6f6858}
+.session-meta-place{display:inline-flex;align-items:center;gap:6px;color:#8a6a3c;font-weight:600;text-decoration:none}
+.session-meta-place svg{width:15px;height:15px}
+.session-meta-dot{color:#c3bba9}
+.session-meta-who,.session-meta-count{color:#6f6858}
+@media(min-width:721px){.session-meta{padding-left:var(--gutter-l);max-width:1180px;margin:0 auto;font-size:13.5px}}
