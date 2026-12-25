@@ -4,6 +4,7 @@ import {
   calendarSettings,
   saveCalendarSettings,
   callCalendar,
+  fetchBusyRange,
   pushBookingToCalendar,
   syncBookingStatusToCalendar
 } from "./calendar.js";
@@ -59,6 +60,32 @@ const PLACE_HOURS_SEED = [
     gapMin: 30,
     stepMin: 90,
     note: "جلسة ساعة، وبعدها نص ساعة راحة. من 12 الضهر لـ 5 العصر."
+  }
+];
+
+// مواعيد خاصة بجلسة معينة: بتغلب مواعيد المكان لما تكون مفعّلة.
+// جلسة إبراهيم مطر في فلامنجو وفي فيلا ريحانة: الخميس والجمعة والاثنين بس،
+// ميعادين في اليوم (1:30 و3:30 العصر)، كل واحد ساعة ونص وبعده نص ساعة راحة.
+const SESSION_HOURS_SEED = [
+  {
+    sessionId: "flamingo",
+    days: "1,4,5",
+    openMin: 13 * 60 + 30,
+    closeMin: 17 * 60,
+    durationMin: 90,
+    gapMin: 30,
+    stepMin: 120,
+    note: "الخميس والجمعة والاثنين بس. ميعادين: 1:30 و3:30 العصر."
+  },
+  {
+    sessionId: "rehana",
+    days: "1,4,5",
+    openMin: 13 * 60 + 30,
+    closeMin: 17 * 60,
+    durationMin: 90,
+    gapMin: 30,
+    stepMin: 120,
+    note: "الخميس والجمعة والاثنين بس. ميعادين: 1:30 و3:30 العصر."
   }
 ];
 
@@ -123,6 +150,38 @@ async function ensureSchema(env) {
       await env.DB.prepare(column).run();
     } catch {}
   }
+  // مواعيد جلسة بعينها بتغلب مواعيد المكان (زي جلسة إبراهيم في فلامنجو وريحانة).
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS booking_session_hours (
+      session_id TEXT PRIMARY KEY,
+      days TEXT NOT NULL DEFAULT '0,1,2,3,4,5,6',
+      open_min INTEGER NOT NULL,
+      close_min INTEGER NOT NULL,
+      duration_min INTEGER NOT NULL DEFAULT 90,
+      gap_min INTEGER NOT NULL DEFAULT 30,
+      step_min INTEGER NOT NULL DEFAULT 90,
+      enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+      note TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+  for (const row of SESSION_HOURS_SEED) {
+    try {
+      await env.DB.prepare(
+        `INSERT OR IGNORE INTO booking_session_hours (session_id, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)`
+      ).bind(row.sessionId, row.days, row.openMin, row.closeMin, row.durationMin, row.gapMin, row.stepMin, row.note).run();
+    } catch {}
+  }
+  // كاش مواعيد التقويم: الحجوزات اللي بتيجي من بره الموقع (تطبيق الواتساب) بتتقري من التقويم
+  // وبتتحفظ هنا لثواني، والحجز نفسه بيتأكد من التقويم لحظيًا قبل ما يقفل الميعاد.
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS booking_calendar_cache (
+      date TEXT PRIMARY KEY,
+      fetched_at TEXT NOT NULL DEFAULT (datetime('now')),
+      payload TEXT NOT NULL DEFAULT '[]'
+    )
+  `).run();
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS booking_settings (
       key TEXT PRIMARY KEY,
@@ -270,11 +329,103 @@ function overlaps(slot, rows, gapMin) {
 
 async function loadActiveBookings(env, photographerKey, date) {
   const { results } = await env.DB.prepare(
-    `SELECT start_min, end_min FROM bookings
+    `SELECT start_min, end_min, session_id, place FROM bookings
      WHERE photographer_key = ? AND date = ?
        AND (status = 'confirmed' OR (status = 'pending' AND expires_at > datetime('now')))`
   ).bind(photographerKey, date).all();
   return results || [];
+}
+
+// المكان اللي الحجز اتعمل فيه: بنجيبه من خريطة الجلسات، ولو الجلسة مش معروفة بنقارن الاسم.
+function bookingPlaceId(row, placeId) {
+  const mapped = SESSION_BOOKING[row.session_id];
+  if (mapped && mapped.place) return mapped.place;
+  return row.place === placeName(placeId) ? placeId : "";
+}
+
+// قاعدة المصور: لو اتحجز في مكان يوم، باقي أماكنه مقفولة اليوم كله.
+// المكان اللي بيصور فيه بيفضل مفتوح وياخد حجوزات ورا بعض.
+function bookedElsewhere(rows, placeId) {
+  return (rows || []).some(row => bookingPlaceId(row, placeId) !== placeId);
+}
+
+// قراءة التقويم: بنشوف حجوزات الواتساب اللي ماجاتش من الموقع.
+// الحدث بيمنع الميعاد لو نصه (العنوان/المكان) فيه اسم المكان أو اسم المصور.
+const BUSY_WINDOW_DAYS = 7;
+const BUSY_TTL_SECONDS = 180;
+const MATCH_STOPWORDS = new Set([
+  "فيلا", "قاعة", "فندق", "لوكيشن", "سيشن", "مكان", "قصر", "حديقة", "جزيرة", "بلازا", "بانوراما",
+  "المعادي", "مدينة", "نصر", "شبرا", "القاهرة", "الجيزة", "حلوان", "مصر", "session", "location", "hotel", "villa"
+]);
+
+function matchTokens(placeId) {
+  return placeName(placeId)
+    .split(/[\s–—\-.,()]+/)
+    .map(token => token.replace(/[^\u0600-\u06FFA-Za-z0-9]/g, ""))
+    .filter(token => token.length >= 3 && !MATCH_STOPWORDS.has(token) && !MATCH_STOPWORDS.has(token.toLowerCase()));
+}
+
+function busyEventsBlock(events, slot, gapMin, placeId, photographerName) {
+  const tokens = matchTokens(placeId);
+  const name = String(photographerName || "").trim();
+  const gap = gapMin === undefined ? BOOKING_CONFIG.gapMin : gapMin;
+  for (const event of events || []) {
+    const start = Number(event && event.startMin);
+    const end = Number(event && event.endMin);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+    if (!(start < slot.end + gap && end + gap > slot.start)) continue;
+    const text = [event.title, event.location].filter(Boolean).join(" ");
+    if (name && text.includes(name)) return true;
+    if (tokens.some(token => text.includes(token))) return true;
+  }
+  return false;
+}
+
+function addDays(date, days) {
+  const stamp = Date.parse(date + "T00:00:00Z");
+  if (Number.isNaN(stamp)) return date;
+  return new Date(stamp + days * 86400000).toISOString().slice(0, 10);
+}
+
+function busyAgeSeconds(fetchedAt) {
+  const stamp = Date.parse(String(fetchedAt || "").replace(" ", "T") + "Z");
+  if (Number.isNaN(stamp)) return Infinity;
+  return Math.round((Date.now() - stamp) / 1000);
+}
+
+async function readBusyCache(env, date) {
+  try {
+    const row = await env.DB.prepare(
+      "SELECT fetched_at, payload FROM booking_calendar_cache WHERE date = ? LIMIT 1"
+    ).bind(date).first();
+    if (!row) return { events: [], fresh: false };
+    let events = [];
+    try { events = JSON.parse(row.payload || "[]"); } catch {}
+    return { events: Array.isArray(events) ? events : [], fresh: busyAgeSeconds(row.fetched_at) < BUSY_TTL_SECONDS };
+  } catch {
+    return { events: [], fresh: false };
+  }
+}
+
+// بنقرا أسبوع كامل من التقويم في نداء واحد، وبنحفظ كل يوم لوحده.
+async function refreshBusyWindow(env, fromDate) {
+  const days = [];
+  for (let i = 0; i < BUSY_WINDOW_DAYS; i++) days.push(addDays(fromDate, i));
+  const result = await fetchBusyRange(env, days[0], days[days.length - 1]);
+  await saveBusyCheck(env, result);
+  if (!result.ok) return { ok: false, error: result.error || "", events: [] };
+  const byDate = new Map(days.map(day => [day, []]));
+  for (const event of result.events || []) {
+    const day = String((event && event.date) || "");
+    if (byDate.has(day)) byDate.get(day).push(event);
+  }
+  try {
+    await env.DB.batch(days.map(day => env.DB.prepare(
+      "INSERT INTO booking_calendar_cache (date, fetched_at, payload) VALUES (?, datetime('now'), ?) " +
+      "ON CONFLICT(date) DO UPDATE SET fetched_at = datetime('now'), payload = excluded.payload"
+    ).bind(day, JSON.stringify(byDate.get(day)))));
+  } catch {}
+  return { ok: true, events: byDate.get(fromDate) || [] };
 }
 
 // الجلسة -> المكان اللي فيه المواعيد + المصور اللي الميعاد بيتقفل باسمه.
@@ -317,12 +468,36 @@ async function resolveSession(env, sessionId) {
   return null;
 }
 
-async function hoursFor(env, placeId) {
+async function sessionHoursFor(env, sessionId) {
+  if (!sessionId) return null;
+  try {
+    const row = await env.DB.prepare(
+      "SELECT session_id, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note FROM booking_session_hours WHERE session_id = ? LIMIT 1"
+    ).bind(sessionId).first();
+    if (!row || Number(row.enabled) !== 1) return null;
+    return row;
+  } catch {
+    return null;
+  }
+}
+
+async function hoursFor(env, placeId, sessionId) {
   if (!placeId) return null;
+  const override = await sessionHoursFor(env, sessionId);
+  if (override) {
+    return { ...override, place_id: placeId, place: placeName(placeId) };
+  }
   const row = await env.DB.prepare(
     "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours WHERE place_id = ? AND enabled = 1 LIMIT 1"
   ).bind(placeId).first();
   return row || null;
+}
+
+// رسالة اليوم المقفول: لو القاعدة على الجلسة نفسها (زي جلسة إبراهيم في فلامنجو وريحانة)
+// بنقول إن الجلسة مش متاحة، ولو القاعدة على المكان بنقول إن المكان مقفول.
+function closedMessage(row) {
+  if (row && row.session_id) return "الجلسة مش متاحة في اليوم ده. اختار يوم تاني.";
+  return "المكان مقفول في اليوم ده. اختار يوم تاني.";
 }
 
 function slotsPayload(row, slots) {
@@ -340,13 +515,13 @@ function slotsPayload(row, slots) {
   };
 }
 
-async function availability(request, env, url) {
+async function availability(request, env, ctx, url) {
   const sessionId = String(url.searchParams.get("session") || "");
   const date = String(url.searchParams.get("date") || "");
   if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
   await ensureSchema(env);
   const session = await resolveSession(env, sessionId);
-  const row = session ? await hoursFor(env, session.placeId) : null;
+  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
   // البوابة: مفيش مواعيد متأكدة للمكان ده = مفيش شبكة، والفورم القديم زي ما هو.
   if (!row) return json({ blocking: false, slots: [] });
   if (!date) return json(slotsPayload(row, []));
@@ -358,16 +533,29 @@ async function availability(request, env, url) {
   if (ahead > BOOKING_CONFIG.maxDaysAhead) return json({ error: "التاريخ بعيد جدًا." }, 400);
 
   if (!openDays(row).includes(String(weekdayOf(date)))) {
-    return json({ ...slotsPayload(row, []), closed: true, message: "المكان مقفول في اليوم ده. اختار يوم تاني." });
+    return json({ ...slotsPayload(row, []), closed: true, message: closedMessage(row) });
   }
 
   await releaseExpiredBookings(env);
   const rows = await loadActiveBookings(env, session.photographerKey, date);
   const gap = slotGap(row);
+  // المصور اتحجز في مكان تاني اليوم ده: كل مواعيده مقفولة في المكان ده لحد اليوم اللي بعده.
+  if (bookedElsewhere(rows, session.placeId)) {
+    return json({
+      ...slotsPayload(row, []),
+      dayBlocked: true,
+      message: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني."
+    });
+  }
+  // مواعيد جاية من التقويم (حجوزات الواتساب): بنستخدم الكاش، ولو بايت بنجدده في الخلفية.
+  const cache = await readBusyCache(env, date);
+  if (!cache.fresh && ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(refreshBusyWindow(env, date).catch(() => {}));
+  }
   const slots = buildSlots(row).map(slot => ({
     time: slot.time,
     endTime: slot.endTime,
-    available: !overlaps(slot, rows, gap)
+    available: !overlaps(slot, rows, gap) && !busyEventsBlock(cache.events, slot, gap, session.placeId, session.photographerName)
   }));
   return json(slotsPayload(row, slots));
 }
@@ -396,7 +584,7 @@ async function createBooking(request, env, ctx) {
   await ensureSchema(env);
   const sessionId = cleanText(body?.session, 40);
   const session = await resolveSession(env, sessionId);
-  const row = session ? await hoursFor(env, session.placeId) : null;
+  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
   if (!row) return json({ error: "الحجز غير متاح هنا حاليًا." }, 400);
 
   const date = cleanText(body?.date, 10);
@@ -416,7 +604,7 @@ async function createBooking(request, env, ctx) {
   if (name.length < 3) return json({ error: "اكتب اسمك بالكامل." }, 400);
   if (!/^01[0-9]{9}$/.test(phone)) return json({ error: "رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم." }, 400);
   if (!openDays(row).includes(String(weekdayOf(date)))) {
-    return json({ error: "المكان مقفول في اليوم ده. اختار يوم تاني." }, 400);
+    return json({ error: closedMessage(row) }, 400);
   }
 
   await releaseExpiredBookings(env);
@@ -432,6 +620,18 @@ async function createBooking(request, env, ctx) {
   }
   slot.end = slot.start + holdMinutes;
   slot.endTime = timeLabel(slot.end);
+
+  // قاعدة المصور: لو محجوز في مكان تاني في اليوم ده، مفيش حجز هنا خالص.
+  const dayRows = await loadActiveBookings(env, session.photographerKey, date);
+  if (bookedElsewhere(dayRows, session.placeId)) {
+    return json({ error: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني.", code: "photographer_elsewhere" }, 409);
+  }
+  // حجوزات الواتساب والتقويم: بنتأكد لحظيًا قبل ما الميعاد يتقفل.
+  const busyNow = await refreshBusyWindow(env, date);
+  const busyEvents = busyNow.ok ? busyNow.events : (await readBusyCache(env, date)).events;
+  if (busyEventsBlock(busyEvents, slot, slotGap(row), session.placeId, session.photographerName)) {
+    return json({ error: "الميعاد ده محجوز في التقويم. اختار ميعاد تاني.", code: "slot_taken" }, 409);
+  }
 
   const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "bookings");
   const random = crypto.getRandomValues(new Uint8Array(12));
@@ -512,13 +712,47 @@ function cleanDays(value) {
   return days.sort().join(",");
 }
 
-function calendarSummary(settings, check) {
+function calendarSummary(settings, check, busy) {
   return {
     enabled: Boolean(settings.enabled),
     url: settings.url,
     secretSet: Boolean(settings.secret),
-    lastCheck: check || { at: "", ok: null, error: "" }
+    lastCheck: check || { at: "", ok: null, error: "" },
+    busyCheck: busy || { at: "", ok: null, error: "" }
   };
+}
+
+// نتيجة آخر قراءة لمواعيد التقويم. لو الجسر لسه مش بيفهم أمر القراءة،
+// اللوحة بتقول ده بصراحة بدل ما تخلّي الشكل يوحي إن التعارض بيتقرا.
+async function saveBusyCheck(env, result) {
+  const rows = [
+    ["calendar_busy_at", bookingNowCairo()],
+    ["calendar_busy_ok", result.ok ? "1" : "0"],
+    ["calendar_busy_error", result.ok ? "" : String(result.error || "").slice(0, 200)]
+  ];
+  for (const [key, value] of rows) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO booking_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) " +
+        "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')"
+      ).bind(key, value).run();
+    } catch {}
+  }
+}
+
+async function busyCheck(env) {
+  const out = { at: "", ok: null, error: "" };
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT key, value FROM booking_settings WHERE key IN ('calendar_busy_at', 'calendar_busy_ok', 'calendar_busy_error')"
+    ).all();
+    for (const row of results || []) {
+      if (row.key === "calendar_busy_at") out.at = String(row.value || "");
+      if (row.key === "calendar_busy_ok") out.ok = String(row.value || "") === "1";
+      if (row.key === "calendar_busy_error") out.error = String(row.value || "");
+    }
+  } catch {}
+  return out;
 }
 
 // نتيجة آخر «اختبار اتصال» بتتحفظ، عشان اللوحة ماتقولش «شغال» وهي مش متأكدة.
@@ -557,7 +791,7 @@ async function handleBookingApi(request, env, ctx) {
   const url = new URL(request.url);
 
   if (url.pathname === "/api/bookings/availability" && request.method === "GET") {
-    return availability(request, env, url);
+    return availability(request, env, ctx, url);
   }
   if (url.pathname === "/api/bookings" && request.method === "POST") {
     return createBooking(request, env, ctx);
@@ -577,7 +811,7 @@ async function handleBookingApi(request, env, ctx) {
     return json({
       bookings: results || [],
       config: BOOKING_CONFIG,
-      calendar: calendarSummary(await calendarSettings(env), await calendarCheck(env))
+      calendar: calendarSummary(await calendarSettings(env), await calendarCheck(env), await busyCheck(env))
     });
   }
 
@@ -585,12 +819,26 @@ async function handleBookingApi(request, env, ctx) {
     const { results } = await env.DB.prepare(
       "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours ORDER BY place ASC"
     ).all();
-    return json({ hours: results || [] });
+    let sessionHours = [];
+    try {
+      const list = await env.DB.prepare(
+        "SELECT session_id, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note FROM booking_session_hours ORDER BY session_id ASC"
+      ).all();
+      sessionHours = (list.results || []).map(row => {
+        const mapped = SESSION_BOOKING[row.session_id] || {};
+        return {
+          ...row,
+          placeId: mapped.place || "",
+          photographerName: mapped.photographerName || ""
+        };
+      });
+    } catch {}
+    return json({ hours: results || [], sessionHours });
   }
 
   if (url.pathname === "/api/admin/calendar") {
     if (request.method === "GET") {
-      return json(calendarSummary(await calendarSettings(env), await calendarCheck(env)));
+      return json(calendarSummary(await calendarSettings(env), await calendarCheck(env), await busyCheck(env)));
     }
     if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
     if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
@@ -607,7 +855,7 @@ async function handleBookingApi(request, env, ctx) {
     const values = { url: target, enabled: Boolean(body?.enabled) };
     if (typeof body?.secret === "string" && body.secret.trim()) values.secret = cleanText(body.secret, 80);
     await saveCalendarSettings(env, values);
-    return json({ ok: true, calendar: calendarSummary(await calendarSettings(env), await calendarCheck(env)) });
+    return json({ ok: true, calendar: calendarSummary(await calendarSettings(env), await calendarCheck(env), await busyCheck(env)) });
   }
 
   if (url.pathname === "/api/admin/calendar/test" && request.method === "POST") {

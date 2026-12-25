@@ -18,8 +18,10 @@ const backupNowButton = document.querySelector("#backupNowButton");
 const bookingsBadge = document.querySelector("#bookingsBadge");
 let bookings = [];
 const hoursList = document.querySelector("#hoursList");
+const calendarBusy = document.querySelector("#calendarBusy");
 const hoursMessage = document.querySelector("#hoursMessage");
 let hours = [];
+let sessionHours = [];
 let places = [];
 let submissions = [];
 let backups = [];
@@ -1111,6 +1113,11 @@ function clockOptions(selected) {
   return html;
 }
 
+function minutesLabel(minutes) {
+  const value = Number(minutes) || 0;
+  return String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
+}
+
 function renderHours() {
   hoursList.replaceChildren();
   if (!hours.length) {
@@ -1129,6 +1136,17 @@ function renderHours() {
     addText(top, "span", "request-kind", item.place_id);
     addText(top, "span", "request-state " + (item.enabled ? "approved" : "pending"), item.enabled ? "شغال" : "مقفول");
     main.append(top);
+
+    // مواعيد جلسة بعينها بغلب مواعيد المكان (زي جلسة إبراهيم مطر في فلامنجو وريحانة).
+    const overrides = sessionHours.filter(row => row.placeId === item.place_id && Number(row.enabled) === 1);
+    for (const override of overrides) {
+      const overrideDays = String(override.days || "").split(",").map(v => v.trim()).filter(Boolean)
+        .map(day => WEEKDAY_LABELS[Number(day)] || day).join(" و ");
+      addText(main, "p", "muted",
+        "مواعيد جلسة " + (override.photographerName || "") + " هنا: " + overrideDays + " بس، الساعة " +
+        minutesLabel(override.open_min) + " والساعة " + minutesLabel(Number(override.open_min) + Number(override.step_min)) +
+        " — الجلسة " + Number(override.duration_min) + " دقيقة، وبعدها راحة " + Number(override.gap_min) + " دقيقة.");
+    }
 
     const daysRow = document.createElement("div");
     daysRow.className = "hours-days";
@@ -1220,6 +1238,7 @@ async function loadHours() {
   try {
     const data = await api("/api/admin/hours");
     hours = Array.isArray(data.hours) ? data.hours : [];
+    sessionHours = Array.isArray(data.sessionHours) ? data.sessionHours : [];
     renderHours();
     hoursMessage.className = "message ok";
     hoursMessage.textContent = "تم تحميل مواعيد " + hours.length + " مكانًا.";
@@ -1270,6 +1289,19 @@ function renderCalendar(state) {
     calendarBadge.hidden = false;
     calendarBadge.textContent = label;
     calendarBadge.className = "pending-badge" + (label === "شغال" ? "" : " muted");
+  }
+  // قراءة مواعيد التقويم (حجوزات الواتساب): لازم تبقى شغالة عشان التعارض يتقفل.
+  if (calendarBusy) {
+    const busy = state.busyCheck || {};
+    if (!state.enabled || !state.url) {
+      calendarBusy.textContent = "";
+    } else if (busy.ok === true) {
+      calendarBusy.textContent = "قراءة مواعيد التقويم شغالة (آخر قراءة " + (busy.at || "—") + ").";
+    } else if (busy.ok === false) {
+      calendarBusy.textContent = "قراءة مواعيد التقويم مش شغالة: " + (busy.error || "سبب غير معروف") + " — الحجز بيمنع التعارض من حجوزات الموقع بس.";
+    } else {
+      calendarBusy.textContent = "قراءة مواعيد التقويم لسه ما اتجربتش.";
+    }
   }
 }
 

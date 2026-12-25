@@ -73,7 +73,21 @@ export async function callCalendar(env, payload) {
     const message = data && data.error ? String(data.error) : "رد غير متوقع من الجسر (" + response.status + ")";
     return { ok: false, error: message };
   }
-  return { ok: true, eventId: data.eventId ? String(data.eventId) : "", calendar: data.calendar ? String(data.calendar) : "" };
+  return {
+    ok: true,
+    eventId: data.eventId ? String(data.eventId) : "",
+    calendar: data.calendar ? String(data.calendar) : "",
+    events: Array.isArray(data.events) ? data.events : []
+  };
+}
+
+// قراءة مواعيد التقويم في مدى أيام: بترجع الأحداث في «حجوزات Amaken» وفي التقويم الأساسي،
+// عشان حجوزات الواتساب (اللي بتتكتب بره الموقع) تمنع تعارض المواعيد.
+// لو النسخة المتسطّبة من الجسر لسه مش فاهمة الأمر ده، بترجع ok=false والموقع بيكمل من قاعدة البيانات.
+export async function fetchBusyRange(env, from, to) {
+  const settings = await calendarSettings(env);
+  if (!settings.enabled || !settings.url) return { ok: false, error: "جسر التقويم مش متظبط.", events: [] };
+  return callCalendar(env, { action: "busy", from, to });
 }
 
 function isoDateTime(date, minutes) {
