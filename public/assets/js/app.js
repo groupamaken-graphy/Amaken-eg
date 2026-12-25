@@ -183,9 +183,14 @@ const CATEGORY_COVERS={
 let nearMe=null;
 const arDigits=n=>String(Math.round(n)).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const placeCoords=place=>{
- const c=place&&place.coordinates||{};
- const lat=Number(c.lat!==undefined?c.lat:place.latitude);
- const lng=Number(c.lng!==undefined?c.lng:place.longitude);
+ const c=place&&place.coordinates;
+ if(Array.isArray(c)&&c.length>=2){
+  const lat=Number(c[0]),lng=Number(c[1]);
+  return Number.isFinite(lat)&&Number.isFinite(lng)?{lat,lng}:null;
+ }
+ const o=c||{};
+ const lat=Number(o.lat!==undefined?o.lat:place.latitude);
+ const lng=Number(o.lng!==undefined?o.lng:place.longitude);
  return Number.isFinite(lat)&&Number.isFinite(lng)?{lat,lng}:null;
 };
 const kmBetween=(a,b)=>{
