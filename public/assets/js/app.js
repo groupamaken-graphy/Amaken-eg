@@ -278,6 +278,13 @@ function renderPlacesSection(){
   allPlacesToggle.classList.toggle("tile-primary",showAllPlaces);
   allPlacesToggle.setAttribute("aria-expanded",String(showAllPlaces));
  }
+ if(document.body.classList.contains("home")){
+  /* الرئيسية فيها قائمة واحدة بس: كروت الأماكن تحت البحث، والريلز القديمة اتشالت. */
+  if(placeRails){placeRails.innerHTML="";placeRails.hidden=true;}
+  if(placeGrid)placeGrid.hidden=true;
+  renderPlacePills();
+  return;
+ }
  if(resultsMode)renderPlaceDirectory();else renderPlaceRails();
 }
 searchInput?.addEventListener("input",()=>{showAllPlaces=false;renderPlacesSection();renderPlacePills();renderPlacesMap()});
@@ -389,7 +396,7 @@ function renderPlaceRails(){
   if(activePlaceFilter!=="all"&&activePlaceFilter!==section.id)return "";
   const places=placeDirectory.filter(p=>isPublishedPlace(p)&&sectionNameFor(p)===section.name&&Boolean(placeCover(p))&&(!activeOccasion||occasionsOf(p).includes(activeOccasion)));
   if(!places.length)return "";
-  return '<div class="place-rail-block(section.id==="open-air"?" is-open-air":"")"><div class="rail-head"><h3>'+escapePlaceHtml(section.name)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(section.name)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
+  return '<div class="place-rail-block'+(section.id==="open-air"?" is-open-air":"")+'"><div class="rail-head"><h3>'+escapePlaceHtml(section.name)+'</h3></div><div class="place-rail" aria-label="'+escapePlaceHtml(section.name)+'">'+places.map(p=>railPlaceCard(p)).join("")+'</div></div>';
  }).join("");
  placeRails.innerHTML=rails||'<p class="places-empty">لا توجد أماكن متاحة في هذا القسم الآن.</p>';
  placeRails.setAttribute("aria-live","polite");
@@ -510,7 +517,13 @@ function renderPlacePills(){
  }
  /* الصفحة الرئيسية: كروت الأماكن المربعة بتظهر على طول تحت البحث، مش بس وقت البحث. */
  if(!q&&document.body.classList.contains("home")&&placePills){
-  const homes=placeDirectory.filter(p=>isPublishedPlace(p)&&placeCover(p)).slice(0,12);
+  let homes=placeDirectory.filter(p=>isPublishedPlace(p)&&placeCover(p)&&placeInFilter(p,activePlaceFilter));
+  if(nearMe)homes=homes.slice().sort((a,b)=>{const da=placeDistance(a),db=placeDistance(b);return (da===null?Infinity:da)-(db===null?Infinity:db);});
+  if(!homes.length){
+   placePills.classList.remove("search-cards");
+   placePills.innerHTML='<p class="places-empty">لا توجد أماكن في هذا القسم الآن.</p>';
+   return;
+  }
   if(homes.length){
    placePills.classList.remove("search-cards");
    placePills.innerHTML=homes.map(p=>{
@@ -813,7 +826,7 @@ if(placeMatch){
   const placeShareEsc=escapePlaceHtml(p.id);
   const placeFooterStrip=actionStrip([
    {photo:placeCover(p)||CATEGORY_COVERS.all,icon:TILE.pin,href:"/#places",label:"الأماكن"},
-   {photo:CATEGORY_COVERS[sectionIdByName(sectionNameFor(p))]||CATEGORY_COVERS.all,icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
+   {photo:(linkedSessions.map(ls=>sessionPhotos(ls).find(src=>!/cover\.webp$/.test(src))).find(Boolean))||placeCover(p)||CATEGORY_COVERS.all,icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
    {icon:TILE.people,href:"/photographers/",label:"المصورين"},
    {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
   ],"strip-footer");

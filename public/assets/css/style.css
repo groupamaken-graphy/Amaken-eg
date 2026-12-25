@@ -1249,3 +1249,12 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .home .hero-slider .hs-copy{bottom:58px;inset-inline-start:18px;text-align:start}
 .home .hero-slider .hs-place{font-size:clamp(17px,2vw,22px)}
 @media(max-width:720px){.home .hero-slider .hs-copy{bottom:52px;inset-inline-start:14px}}
+
+/* فلتر الرئيسية: صف شرائح صغير فوق كروت الأماكن، مش بلوك أيقونات كبير. */
+.home #placeFilters{margin-top:16px;padding:0}
+.home #placeFilters .tile-row{justify-content:center;gap:8px;flex-wrap:wrap;margin:0;padding:0}
+.home #placeFilters .tile-ico{width:auto;height:auto;flex-direction:row;gap:7px;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(41,40,32,.06)}
+.home #placeFilters .tile-ico svg{width:16px;height:16px}
+.home #placeFilters .tile-lbl{font-size:13px;font-weight:600;white-space:nowrap}
+.home #placeFilters .occasion-row{border-top:0;margin-top:0;padding-top:8px}
+.home .places-section{display:none}
