@@ -1245,15 +1245,19 @@ async function loadSessionSlots(section){
   const info=await probe.json().catch(()=>null);
   if(!probe.ok||!info||!info.blocking)return;
   const chips=[];
-  for(let offset=0;offset<14&&chips.length<3;offset++){
-   const date=cairoIsoDate(offset);
-   const res=await fetch("/api/bookings/availability?session="+encodeURIComponent(id)+"&date="+encodeURIComponent(date));
-   const data=await res.json().catch(()=>null);
-   if(!res.ok||!data||!Array.isArray(data.slots))continue;
+  // الأسبوعين كله بالتوازي في نفس اللحظة بدل ما نسأل يوم ورا يوم.
+  const probeDates=Array.from({length:14},(_,offset)=>cairoIsoDate(offset));
+  const probeResults=await Promise.all(probeDates.map(date=>
+   fetch("/api/bookings/availability?session="+encodeURIComponent(id)+"&date="+encodeURIComponent(date))
+    .then(res=>res.ok?res.json().catch(()=>null):null)
+    .catch(()=>null)
+  ));
+  probeResults.forEach((data,index)=>{
+   if(!data||!Array.isArray(data.slots))return;
    for(const slot of data.slots){
-    if(slot.available&&chips.length<3)chips.push({date,time:slot.time});
+    if(slot.available&&chips.length<3)chips.push({date:probeDates[index],time:slot.time});
    }
-  }
+  });
   const box=section.querySelector("#sessionSlotChips");
   if(!box)return;
   if(!chips.length){
@@ -1317,8 +1321,6 @@ async function bookingDetectSlots(modal){
     bookingSetSlotsMode(modal,true);
     bookingCalendarStart(modal);
     bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),"");
-    // بنجهّز شهر النهارده في الخلفية أول ما الصفحة تفتح، عشان التقويم يظهر على طول.
-    fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+bookingMonthKey(new Date())).catch(()=>{});
     const hint=modal.querySelector(".booking-intro");
     if(hint)hint.textContent="اختار التاريخ والميعاد المتاح، وبعدها بياناتك. الميعاد بيتحجز باسمك ٢٤ ساعة لحد ما يتأكد العربون، ولو حد خده قبلك مش هتقدر تكمّل.";
     bookingLoadSlots(modal);
