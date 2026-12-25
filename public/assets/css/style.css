@@ -1170,3 +1170,11 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .cal-empty,.cal-loading{margin:6px 2px;font-size:12.5px;color:#7a6a55}
 /* التقويم بياخد عرض الصف كله، عشان على الديسكتوب ما يبقاش محشور في عمود */
 .booking-grid label.has-calendar{grid-column:1/-1}
+/* على الموبايل: خانات اليوم بحجم الإصبع، من غير ضغط أفقي */
+@media(max-width:720px){
+ .booking-calendar{margin-top:10px}
+ .cal-week,.cal-grid{gap:8px}
+ .cal-day{min-height:46px;aspect-ratio:auto;border-radius:12px;font-size:15.5px}
+ .cal-nav{width:38px;height:38px}
+ .cal-title{font-size:15.5px}
+}
