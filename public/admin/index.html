@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=17">
+<link rel="stylesheet" href="/admin/admin.css?v=18">
 <script defer src="/admin/admin.js?v=18"></script>
 </head>
 <body>
@@ -81,6 +81,16 @@
 
     </section>
 
+    <section class="panel requests-panel" aria-labelledby="liveCheckTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">SITE CHECK</p><h2 id="liveCheckTitle">فحص الموقع</h2></div>
+      </div>
+      <p class="muted">بعد كل نشر الموقع بيفحص نفسه: الصفحات بتفتح، وزرار الحجز في صفحاته بس، ورقم الإصدار الجديد ظاهر، واللينك الغلط بيرجّع 404. النتيجة بتظهر هنا.</p>
+      <p class="message" id="liveCheckMessage" role="status" aria-live="polite"></p>
+      <div class="place-row-actions" style="margin-bottom:12px"><button class="small-button" id="liveCheckNowButton" type="button">افحص دلوقتي</button></div>
+      <div class="places-list" id="liveCheckList"></div>
+    </section>
+
     <section class="panel requests-panel" aria-labelledby="backupsTitle">
       <div class="section-head">
         <div><p class="eyebrow">BACKUPS</p><h2 id="backupsTitle">النسخ الاحتياطية</h2></div>
@@ -98,7 +108,6 @@
       </div>
       <p class="muted">كل حجز بيتكتب في تقويم «حجوزات Amaken» على groupamaken@gmail.com عن طريق جسر مجاني على Google Apps Script. الصق رابط الجسر والسر هنا ودوس «اختبار الاتصال». من غير الرابط ده الحجز بيتحفظ على الموقع والميعاد بيتقفل عادي، بس مش بيظهر في التقويم.</p>
       <p class="message" id="calendarMessage" role="status" aria-live="polite"></p>
-      <p class="muted" id="calendarBusy"></p>
       <form class="inline-add" id="calendarForm">
         <label for="calendarUrl">رابط الجسر (من Apps Script)</label>
         <div class="inline-add-row">

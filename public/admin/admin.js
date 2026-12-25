@@ -15,6 +15,9 @@ const bookingsMessage = document.querySelector("#bookingsMessage");
 const backupsMessage = document.querySelector("#backupsMessage");
 const backupsList = document.querySelector("#backupsList");
 const backupNowButton = document.querySelector("#backupNowButton");
+const liveCheckMessage = document.querySelector("#liveCheckMessage");
+const liveCheckList = document.querySelector("#liveCheckList");
+const liveCheckNowButton = document.querySelector("#liveCheckNowButton");
 const bookingsBadge = document.querySelector("#bookingsBadge");
 let bookings = [];
 const hoursList = document.querySelector("#hoursList");
@@ -424,6 +427,7 @@ const panelLoaders = [
   ["الإحصاءات", loadStats],
   ["الحجوزات", loadBookings],
   ["النسخ الاحتياطية", loadBackups],
+  ["فحص الموقع", loadLiveCheck],
   ["المواعيد", loadHours],
   ["التقويم", loadCalendar]
 ];
@@ -985,6 +989,64 @@ function renderBookings() {
     bookingsList.append(card);
   }
 }
+
+async function loadLiveCheck() {
+  if (!liveCheckList) return;
+  try {
+    const data = await api("/api/admin/live-check");
+    renderLiveCheck(data.check);
+  } catch (error) {
+    noteLoadFailure("فحص الموقع", error);
+    if (liveCheckMessage) liveCheckMessage.textContent = error.message;
+  }
+}
+
+function renderLiveCheck(check) {
+  liveCheckList.replaceChildren();
+  if (!check) {
+    addText(liveCheckList, "p", "muted", "لسه مفيش فحص مسجل. اضغط «افحص دلوقتي».");
+    return;
+  }
+  const card = document.createElement("article");
+  card.className = "place-row";
+  const main = document.createElement("div");
+  main.className = "place-row-main";
+  addText(main, "h3", "", check.ok ? "الفحص تمام" : "الفحص لقى مشاكل");
+  addText(main, "span", check.ok ? "place-state published" : "place-state draft", check.ok ? "سليم" : check.problems.length + " مشكلة");
+  addText(main, "small", "place-meta", backupStamp(check.ran_at) + " · " + check.pages + " صفحة · إصدار " + (check.tag || "غير معروف"));
+  if (!check.ok && Array.isArray(check.problems) && check.problems.length) {
+    const list = document.createElement("ul");
+    list.className = "place-description";
+    for (const problem of check.problems.slice(0, 8)) {
+      const item = document.createElement("li");
+      item.textContent = problem;
+      list.append(item);
+    }
+    main.append(list);
+  }
+  card.append(main);
+  liveCheckList.append(card);
+}
+
+async function runLiveCheckNow() {
+  if (!liveCheckNowButton) return;
+  liveCheckNowButton.disabled = true;
+  liveCheckMessage.className = "message";
+  liveCheckMessage.textContent = "بافحص الموقع…";
+  try {
+    const data = await api("/api/admin/live-check", { method: "POST" });
+    renderLiveCheck(data.check);
+    liveCheckMessage.className = "message ok";
+    liveCheckMessage.textContent = data.check && data.check.ok ? "الفحص تمام." : "الفحص لقى مشاكل، شوف اللي تحت.";
+  } catch (error) {
+    liveCheckMessage.className = "message";
+    liveCheckMessage.textContent = error.message;
+  } finally {
+    liveCheckNowButton.disabled = false;
+  }
+}
+
+if (liveCheckNowButton) liveCheckNowButton.addEventListener("click", runLiveCheckNow);
 
 async function loadBackups() {
   if (!backupsList) return;
