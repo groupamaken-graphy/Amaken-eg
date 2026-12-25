@@ -1245,19 +1245,17 @@ async function loadSessionSlots(section){
   const info=await probe.json().catch(()=>null);
   if(!probe.ok||!info||!info.blocking)return;
   const chips=[];
-  // الأسبوعين كله بالتوازي في نفس اللحظة بدل ما نسأل يوم ورا يوم.
-  const probeDates=Array.from({length:14},(_,offset)=>cairoIsoDate(offset));
-  const probeResults=await Promise.all(probeDates.map(date=>
-   fetch("/api/bookings/availability?session="+encodeURIComponent(id)+"&date="+encodeURIComponent(date))
-    .then(res=>res.ok?res.json().catch(()=>null):null)
-    .catch(()=>null)
-  ));
-  probeResults.forEach((data,index)=>{
-   if(!data||!Array.isArray(data.slots))return;
-   for(const slot of data.slots){
-    if(slot.available&&chips.length<3)chips.push({date:probeDates[index],time:slot.time});
+  // طلب واحد بيرجّع أول المواعيد الفاضية في الأسبوعين، بدل ١٤ طلب ورا بعض.
+  try{
+   const res=await fetch("/api/bookings/calendar?session="+encodeURIComponent(id)+"&window=14");
+   const data=res.ok?await res.json().catch(()=>null):null;
+   if(data&&Array.isArray(data.days)){
+    for(const day of data.days){
+     if(chips.length>=3)break;
+     if(day&&day.date&&day.time)chips.push({date:day.date,time:day.time});
+    }
    }
-  });
+  }catch{}
   const box=section.querySelector("#sessionSlotChips");
   if(!box)return;
   if(!chips.length){

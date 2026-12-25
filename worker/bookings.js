@@ -595,29 +595,7 @@ async function availabilityForDate(env, ctx, session, row, date) {
 
 /* الأيام اللي فيها ميعاد فاضي في شهر كامل: التقويم بيبني نفسه من الرد ده،
    فمفيش يوم بيظهر للزائر ومفيش فيه حجز. */
-async function availabilityCalendar(request, env, ctx, url) {
-  const sessionId = String(url.searchParams.get("session") || "");
-  const month = String(url.searchParams.get("month") || "");
-  if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
-  if (!/^[0-9]{4}-[0-9]{2}$/.test(month)) return json({ error: "الشهر غير صحيح." }, 400);
-  await ensureSchema(env);
-  const session = await resolveSession(env, sessionId);
-  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
-  if (!row) return json({ blocking: false, dates: [] });
-
-  // كاش قصير للشهر: نفس الطلب بيتكرر كتير (كل مرة يفتح الفورم أو يتنقل شهر)،
-  // والنتيجة عمرها 45 ثانية بس، والشبكة بتعيد التحقق من الميعاد قبل الحجز على أي حال.
-  const cacheKey = new Request(url.toString(), { method: "GET" });
-  const cached = await caches.default.match(cacheKey).catch(() => null);
-  if (cached) return cached;
-
-  const [year, monthNumber] = month.split("-").map(Number);
-  const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
-  const today = bookingTodayCairo();
-  const from = month + "-01";
-  const to = month + "-" + String(lastDay).padStart(2, "0");
-  await releaseExpiredBookings(env);
-  // الشهر كله في ثلاث قراءات: الحجوزات، الفواصل الجاية من التقويم، والكاش.
+async function loadRangeData(env, session, from, to) {
   const [bookingsResult, blocksResult, cacheResult] = await Promise.all([
     env.DB.prepare(
       `SELECT start_min, end_min, session_id, place, date FROM bookings
@@ -640,27 +618,23 @@ async function availabilityCalendar(request, env, ctx, url) {
     });
     return map;
   };
-  const bookingsByDate = byDate(bookingsResult.results);
-  const blocksByDate = byDate(blocksResult.results);
-  const eventsByDate = {};
+  const events = {};
   (cacheResult.results || []).forEach(item => {
-    let events = [];
-    try { events = JSON.parse(item.payload || "[]"); } catch {}
-    eventsByDate[item.date] = Array.isArray(events) ? events : [];
+    let list = [];
+    try { list = JSON.parse(item.payload || "[]"); } catch {}
+    events[item.date] = Array.isArray(list) ? list : [];
   });
-  const dates = [];
-  for (let day = 1; day <= lastDay; day++) {
-    const date = month + "-" + String(day).padStart(2, "0");
-    if (date > BOOKING_CONFIG.lastBookableDay) break;
-    if (date < today) continue;
-    const result = computeDaySlots(row, session, date, {
-      rows: bookingsByDate[date] || [],
-      blocks: blocksByDate[date] || [],
-      events: eventsByDate[date] || []
-    });
-    if (result && Array.isArray(result.slots) && result.slots.some(slot => slot.available)) dates.push(date);
-  }
-  const response = json({ blocking: true, month, dates, lastDay: BOOKING_CONFIG.lastBookableDay });
+  return {
+    bookings: byDate(bookingsResult.results),
+    blocks: byDate(blocksResult.results),
+    events
+  };
+}
+
+/* رد قصير العمر: نفس الطلب بيتكرر كتير (كل مرة يفتح الفورم أو يتنقل شهر)،
+   والعمر ٤٥ ثانية بس، والشبكة بتعيد التحقق من الميعاد قبل الحجز على أي حال. */
+function cachedJson(ctx, cacheKey, payload) {
+  const response = json(payload);
   const cacheable = new Response(response.body, {
     status: response.status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=45" }
@@ -669,6 +643,61 @@ async function availabilityCalendar(request, env, ctx, url) {
     ctx.waitUntil(caches.default.put(cacheKey, cacheable.clone()).catch(() => {}));
   }
   return cacheable;
+}
+
+async function availabilityCalendar(request, env, ctx, url) {
+  const sessionId = String(url.searchParams.get("session") || "");
+  const month = String(url.searchParams.get("month") || "");
+  const windowDays = Number(url.searchParams.get("window") || 0);
+  if (!env.DB) return json({ error: "الحجز غير متاح حالياً." }, 503);
+  if (!windowDays && !/^[0-9]{4}-[0-9]{2}$/.test(month)) return json({ error: "الشهر غير صحيح." }, 400);
+  await ensureSchema(env);
+  const session = await resolveSession(env, sessionId);
+  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
+  if (!row) return json({ blocking: false, dates: [], days: [] });
+
+  const cacheKey = new Request(url.toString(), { method: "GET" });
+  const cached = await caches.default.match(cacheKey).catch(() => null);
+  if (cached) return cached;
+
+  const today = bookingTodayCairo();
+  await releaseExpiredBookings(env);
+
+  /* الوضع اللي بيخدم صفحة الجلسة: أول أيام فيها ميعاد فاضي، من قراءة واحدة للرينج كله. */
+  if (windowDays > 0) {
+    const count = Math.min(Math.max(windowDays, 1), 21);
+    const range = await loadRangeData(env, session, today, addDays(today, count - 1));
+    const days = [];
+    for (let offset = 0; offset < count; offset++) {
+      const date = addDays(today, offset);
+      if (date > BOOKING_CONFIG.lastBookableDay) break;
+      const result = computeDaySlots(row, session, date, {
+        rows: range.bookings[date] || [],
+        blocks: range.blocks[date] || [],
+        events: range.events[date] || []
+      });
+      const slot = result && Array.isArray(result.slots) ? result.slots.find(item => item.available) : null;
+      if (slot) days.push({ date, time: slot.time });
+    }
+    return cachedJson(ctx, cacheKey, { blocking: true, days, lastDay: BOOKING_CONFIG.lastBookableDay });
+  }
+
+  const [year, monthNumber] = month.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
+  const range = await loadRangeData(env, session, month + "-01", month + "-" + String(lastDay).padStart(2, "0"));
+  const dates = [];
+  for (let day = 1; day <= lastDay; day++) {
+    const date = month + "-" + String(day).padStart(2, "0");
+    if (date > BOOKING_CONFIG.lastBookableDay) break;
+    if (date < today) continue;
+    const result = computeDaySlots(row, session, date, {
+      rows: range.bookings[date] || [],
+      blocks: range.blocks[date] || [],
+      events: range.events[date] || []
+    });
+    if (result && Array.isArray(result.slots) && result.slots.some(slot => slot.available)) dates.push(date);
+  }
+  return cachedJson(ctx, cacheKey, { blocking: true, month, dates, lastDay: BOOKING_CONFIG.lastBookableDay });
 }
 
 function cleanText(value, max) {
