@@ -995,6 +995,7 @@ async function loadLiveCheck() {
   try {
     const data = await api("/api/admin/live-check");
     renderLiveCheck(data.check);
+    autoCheckAfterPublish(data.check).catch(() => {});
   } catch (error) {
     noteLoadFailure("فحص الموقع", error);
     if (liveCheckMessage) liveCheckMessage.textContent = error.message;
@@ -1028,13 +1029,60 @@ function renderLiveCheck(check) {
   liveCheckList.append(card);
 }
 
+const LIVE_CHECK_ROUTES = ["/", "/places/", "/sessions/", "/sessions/rehana/", "/sessions/flamingo/", "/sessions/mosheer/", "/photographers/ibrahim-matar/", "/about/", "/faq/", "/areas/"];
+const LIVE_CHECK_BOOKING_ON = ["/sessions/rehana/", "/sessions/flamingo/", "/sessions/porto/"];
+const LIVE_CHECK_BOOKING_OFF = ["/sessions/villa/", "/sessions/qasr/", "/sessions/plaza/"];
+
+async function liveCheckFetch(path) {
+  const response = await fetch(path + (path.includes("?") ? "&" : "?") + "livecheck=" + Date.now(), { credentials: "same-origin", cache: "no-store" });
+  const text = response.status === 200 ? await response.text() : "";
+  return { status: response.status, text };
+}
+
+/* الفحص بيتم من المتصفح على نفس الموقع اللي الزائر بيشوفه، والنتيجة بتتسجل على السيرفر. */
+async function performLiveCheck() {
+  const problems = [];
+  let tag = "";
+  let pages = 0;
+  for (const route of LIVE_CHECK_ROUTES) {
+    try {
+      const { status, text } = await liveCheckFetch(route);
+      pages++;
+      if (status !== 200) { problems.push(route + " رجّع " + status + " مش 200."); continue; }
+      const found = (text.match(/site\d+-\d+/) || [""])[0];
+      if (found) tag = found;
+      if (!/<h1|<section|<main/.test(text)) problems.push(route + " صفحة فاضية.");
+    } catch (error) {
+      problems.push(route + " مش بيفتح.");
+    }
+  }
+  for (const route of LIVE_CHECK_BOOKING_ON) {
+    try {
+      const { text } = await liveCheckFetch(route);
+      if (!/data-book-session/.test(text)) problems.push(route + " المفروض فيه زرار حجز ومفيش.");
+    } catch {}
+  }
+  for (const route of LIVE_CHECK_BOOKING_OFF) {
+    try {
+      const { text } = await liveCheckFetch(route);
+      if (/data-book-session/.test(text)) problems.push(route + " فيه زرار حجز ومش المفروض.");
+    } catch {}
+  }
+  try {
+    const bogus = await fetch("/livecheck-not-a-page-" + Date.now(), { credentials: "same-origin", cache: "no-store" });
+    if (bogus.status !== 404) problems.push("اللينك الغلط رجّع " + bogus.status + " بدل 404.");
+  } catch {}
+  return { tag, pages, problems };
+}
+
 async function runLiveCheckNow() {
   if (!liveCheckNowButton) return;
   liveCheckNowButton.disabled = true;
   liveCheckMessage.className = "message";
   liveCheckMessage.textContent = "بافحص الموقع…";
   try {
-    const data = await api("/api/admin/live-check", { method: "POST" });
+    const result = await performLiveCheck();
+    const data = await api("/api/admin/live-check", { method: "POST", body: JSON.stringify(result) });
     renderLiveCheck(data.check);
     liveCheckMessage.className = "message ok";
     liveCheckMessage.textContent = data.check && data.check.ok ? "الفحص تمام." : "الفحص لقى مشاكل، شوف اللي تحت.";
@@ -1044,6 +1092,16 @@ async function runLiveCheckNow() {
   } finally {
     liveCheckNowButton.disabled = false;
   }
+}
+
+/* بعد كل نشر: أول ما اللوحة تتفتح على إصدار جديد، الفحص بيتعمل لوحده. */
+async function autoCheckAfterPublish(last) {
+  const current = ((document.querySelector('script[src*="image-sizes"]') || {}).getAttribute || (() => null)) && document.querySelector('script[src*="image-sizes"]').getAttribute("src");
+  const tag = (String(current || "").match(/site\d+-\d+/) || [""])[0];
+  if (!tag) return;
+  if (last && last.tag === tag) return;
+  if (liveCheckMessage) liveCheckMessage.textContent = "الإصدار جديد، بافحص الموقع لوحدي…";
+  await runLiveCheckNow();
 }
 
 if (liveCheckNowButton) liveCheckNowButton.addEventListener("click", runLiveCheckNow);

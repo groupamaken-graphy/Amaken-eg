@@ -2,7 +2,7 @@ import { handleSeo } from "./seo.js";
 import { handleBookingApi } from "./bookings.js";
 import { handleSiteSessionsApi } from "./site-sessions.js";
 import { handleBackupApi, createBackup } from "./backup.js";
-import { handleLiveCheckApi, checkAfterDeploy } from "./live-check.js";
+import { handleLiveCheckApi } from "./live-check.js";
 import { recordEvent, statsSummary } from "./stats.js";
 
 import { COOKIE, SESSION_SECONDS, encoder, json, bytesToBase64Url, base64UrlToBytes, hmac, safeEqual, cookieValue, readSessionToken, validSession, cookieHeader, sameOrigin, hashIp } from "./http.js";
@@ -851,8 +851,6 @@ export default {
   async scheduled(event, env, ctx) {
     /* نسخة احتياطية أسبوعية من بيانات الموقع، من غير أي خدمة مدفوعة. */
     ctx.waitUntil(createBackup(env, "weekly").catch(() => {}));
-    /* وفحص الموقع مرة كل يوم كمان، مش بس بعد النشر. */
-    ctx.waitUntil(checkAfterDeploy(env, "https://" + (env.SITE_ORIGIN || "ph.groupamaken.workers.dev"), ctx).catch(() => {}));
   },
 
   async fetch(request, env, ctx) {
@@ -911,7 +909,7 @@ export default {
     }
     if (url.pathname === "/api/admin/live-check") {
       try {
-        return await handleLiveCheckApi(request, env, { validSession, sameOrigin }, url.origin);
+        return await handleLiveCheckApi(request, env, { validSession, sameOrigin });
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
@@ -939,9 +937,6 @@ export default {
       } catch {
         return json({ error: "حدث خطأ داخلي. حاول لاحقًا." }, 500);
       }
-    }
-    if (request.method === "GET" && env.DB) {
-      try { ctx.waitUntil(checkAfterDeploy(env, url.origin, ctx).catch(() => {})); } catch {}
     }
     try {
       const page = await handleSeo(request, env, url, ctx);
