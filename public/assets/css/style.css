@@ -1276,3 +1276,14 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  main > .cover-v2 .cv-copy{justify-content:flex-start;gap:clamp(14px,2vw,26px)}
  main > .cover-v2 .cv-text{flex:0 1 auto}
 }
+
+/* الموبايل: حقائق المكان في كارت واحد بصفوف، بدل مربعات سايبة فراغ */
+@media(max-width:720px){
+ .place-about{padding-top:26px}
+ .place-about h2{font-size:24px;margin-bottom:8px}
+ .place-facts{grid-template-columns:1fr;gap:0;margin:12px 0 16px;background:#fffdf8;border:1px solid #e7e1d5;border-radius:14px;overflow:hidden}
+ .place-fact{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 14px;border:0;border-top:1px solid #efe9dd;border-radius:0;background:transparent}
+ .place-fact:first-child{border-top:0}
+ .place-fact-k{font-size:12.5px}
+ .place-fact-v{font-size:13.5px;text-align:left}
+}
