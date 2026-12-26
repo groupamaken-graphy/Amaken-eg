@@ -1234,15 +1234,17 @@ async function handleBookingApi(request, env, ctx) {
     if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
     if (request.method !== "GET" && request.method !== "POST") return json({ error: "الطريقة غير مدعومة." }, 405);
     if (request.method === "POST" && !sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    /* العلامة بتتحفظ بتوقيت UTC زي created_at بالظبط، عشان المقارنة تبقى في نفس الفضاء. */
     const now = bookingNowCairo();
     const markRow = await env.DB.prepare("SELECT value FROM booking_settings WHERE key = 'booking_notify_at'").bind().first().catch(() => null);
     const mark = String((markRow && markRow.value) || "");
     if (request.method === "POST") {
       await env.DB.prepare(
-        "INSERT INTO booking_settings (key, value, updated_at) VALUES ('booking_notify_at', ?, datetime('now')) " +
-        "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')"
-      ).bind(now).run();
-      return json({ ok: true, mark: now });
+        "INSERT INTO booking_settings (key, value, updated_at) VALUES ('booking_notify_at', datetime('now'), datetime('now')) " +
+        "ON CONFLICT(key) DO UPDATE SET value = datetime('now'), updated_at = datetime('now')"
+      ).run();
+      const saved = await env.DB.prepare("SELECT value FROM booking_settings WHERE key = 'booking_notify_at'").bind().first().catch(() => null);
+      return json({ ok: true, mark: String((saved && saved.value) || ""), now });
     }
     if (!mark) return json({ ok: true, mark: "", fresh: true, bookings: [], sync: await notifySyncState(env, now) });
     const { results } = await env.DB.prepare(
