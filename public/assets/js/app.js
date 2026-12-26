@@ -197,7 +197,7 @@ const CATEGORY_COVERS={
 };
 // «قريب مني»: المسافة بتتحسب في المتصفح من موقع الزائر، من غير أي خدمة مدفوعة.
 let nearMe=null;
-/* «محفوظاتي»: الكروت اللي الزائر داس عليها قلب على الجهاز ده. مفيش حسابات، فالجهاز هو الهوية. */
+/* «المفضلة»: الكروت اللي الزائر داس عليها قلب على الجهاز ده. مفيش حسابات، فالجهاز هو الهوية. */
 let savedOnly=false;
 const arDigits=n=>String(Math.round(n)).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const placeCoords=place=>{
@@ -259,7 +259,7 @@ function renderPlaceFilters(){
    return '<button class="tile'+(on?" active":"")+'" type="button" data-occasion="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
   };
   const occasionChips=available.length?available.map(occasionChip).join(""):"";
-  const savedTile='<button class="tile'+(savedOnly?" active":"")+'" type="button" data-saved aria-pressed="'+(!!savedOnly)+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">محفوظاتي</span></span></button>';
+  const savedTile='<button class="tile'+(savedOnly?" active":"")+'" type="button" data-saved aria-pressed="'+(!!savedOnly)+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">المفضلة</span></span></button>';
   placeFiltersBox.innerHTML='<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+occasionChips+'</div>';
 }
 function setActivePlaceFilter(value){
@@ -566,7 +566,7 @@ function renderPlacePills(){
   }
   if(!homes.length){
    placePills.classList.remove("search-cards");
-   placePills.innerHTML='<p class="places-empty">'+(savedOnly?"لسه محفظتش حاجة. دوس القلب على أي كارت، وهتلاقيه هنا.":"لا توجد أماكن في هذا القسم الآن.")+'</p>';
+   placePills.innerHTML='<p class="places-empty">'+(savedOnly?"لسه مفيش حاجة في المفضلة. دوس القلب على أي كارت، وهتلاقيه هنا.":"لا توجد أماكن في هذا القسم الآن.")+'</p>';
    return;
   }
   if(homes.length){
@@ -2398,15 +2398,9 @@ async function applyDayFilter(root,date){
    const slots=[];
    kids.forEach((el,i)=>{if(cards.indexOf(el)>=0)slots.push(i);});
    if(slots.length<2)return;
-   /* الرئيسية: الأربعة المثبتين في مكانهم مهما كانت القلوب، والباقي بيتظبط بالقلوب. */
-   const PINNED=["p:rehana-place","p:mosheer-place","p:villa-wazir-place","p:maadi-island-place"];
-   const lockPinned=parent.id==="placePills";
-   const locked=new Set();
-   if(lockPinned){cards.slice(0,4).forEach(el=>{if(PINNED.indexOf(keyOf(el))>=0)locked.add(el);});}
-   const free=cards.filter(el=>!locked.has(el));
-   const sortedFree=free.map((el,i)=>({el,i,h:heartsOf(keyOf(el))})).sort((a,b)=>b.h-a.h||a.i-b.i).map(x=>x.el);
-   let next=0;
-   const order=cards.map(el=>locked.has(el)?el:sortedFree[next++]);
+   /* مفيش كروت مثبتة (قراره ٢٦ ديسمبر ٦:٠٧): القلب هو اللي بيرتب في كل الصفحات،
+      والأربعة اللي كانوا مثبتين بقوا زي أي كارت. ترتيب الصفحة الأصلي بيفضل الفاصل. */
+   const order=cards.map((el,i)=>({el,i,h:heartsOf(keyOf(el))})).sort((a,b)=>b.h-a.h||a.i-b.i).map(x=>x.el);
    let same=true;
    for(let i=0;i<order.length;i++){if(order[i]!==cards[i]){same=false;break;}}
    if(same)return;
@@ -2422,10 +2416,10 @@ async function applyDayFilter(root,date){
  function refresh(){
   document.querySelectorAll(".rate-heart").forEach(paintBox);
   sortAll();
-  /* لو الزائر واقف على «محفوظاتي»، الكروت لازم تتغير مع كل قلب جديد أو متشال. */
+  /* لو الزائر واقف على «المفضلة»، الكروت لازم تتغير مع كل قلب جديد أو متشال. */
   if(typeof savedOnly!=="undefined"&&savedOnly&&typeof renderPlacePills==="function")renderPlacePills();
  }
- /* الواجهة بتسأل هنا: إيه المحفوظ على الجهاز ده، عشان فلتر «محفوظاتي». */
+ /* الواجهة بتسأل هنا: إيه المحفوظ على الجهاز ده، عشان فلتر «المفضلة». */
  window.amakenHearts={
   isSaved:key=>!!(mine[key]&&mine[key].heart),
   keys:()=>Object.keys(mine).filter(key=>mine[key]&&mine[key].heart),
