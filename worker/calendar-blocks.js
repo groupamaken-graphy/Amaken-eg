@@ -130,11 +130,12 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
         for (const row of results || []) if (row.google_event_id) ownEvents.add(row.google_event_id);
       } catch {}
     }
+    // المعيار الوحيد: رقم الحدث. هو اللي الحجز بيسجّله وهو اللي المُزامِن بيبعته،
+    // ومش بيتغيّر لو العنوان أو الوصف اتعدّلوا.
     const kept = [];
     let skippedBookings = 0;
     for (const row of rows) {
-      const text = row.summary + " " + row.event_id;
-      if (ownEvents.has(row.event_id) || /bk-[a-f0-9]{24}/.test(text) || text.includes("Amaken #")) {
+      if (row.event_id && ownEvents.has(row.event_id)) {
         skippedBookings++;
         continue;
       }
