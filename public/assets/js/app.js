@@ -2202,16 +2202,15 @@ async function paintNextSlots(root,list){
  };
  paint();
 })();
-/* ===== تقييم الكروت: نجمة وقلب، محفوظين على السيرفر، صوت واحد للجهاز =====
-   كل كارت جلسة أو مكان بياخد زر نجمة (١-٥) وزر قلب. الترتيب في كل صفحة بيمشي
-   على المتوسط، وكارت من غير أصوات بياخد متوسط ٤ نجوم بوزن ٣ أصوات - يعني الكروت
-   اللي محدش قيّمها بتفضل بترتيبها الحالي، وكارت عليه صوت واحد مبيسرقش الأول من
-   كارت عليه خمسين صوت. */
-(function cardRatings(){
+/* ===== القلب: الزائر بيدوس قلب على الكارت، والعداد بيعرض كام واحد دسه =====
+   القلب بيتحفظ في قاعدة الموقع (D1) مش في المتصفح، فالأرقام واحدة لكل الزوار.
+   مفيش حسابات على الموقع، فالصوت مربوط بجهاز: المتصفح بيولّد معرّف عشوائي بيقعد في
+   localStorage، والسيرفر بيحفظ صف واحد لكل (كارت + جهاز) - يعني نفس الموبايل يقدر
+   يشيل قلبه ويرجّعه ومش يقدر يزوّد أكتر من صوت. الترتيب في كل صفحة بيطلع الكروت
+   اللي عليها قلوب الأول، والباقي بيفضل بترتيبه الحالي. */
+(function cardHearts(){
  const DEVICE_KEY="amk-device";
- const PRIOR_VOTES=3,PRIOR_MEAN=4;
  const CARD_SELECTOR="main .card-v2,main .place-square,main .vertical-card,main .session-card";
- const STAR_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.4 4.2 1.1 6L12 17.1l-5.4 2.9 1.1-6L3.3 9.8l6-.9z" fill="currentColor"/></svg>';
  const HEART_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.7-7.6-9.8A4.5 4.5 0 0 1 12 7.5a4.5 4.5 0 0 1 7.6 3c0 5.1-7.6 9.8-7.6 9.8Z" fill="currentColor"/></svg>';
  let items={},mine={},device="",loaded=false,busy={},observer=null;
 
@@ -2238,47 +2237,38 @@ async function paintNextSlots(root,list){
   if(!id)return "";
   return (m[1]==="sessions"?"s:":"p:")+id;
  }
- function stats(key){return items[key]||{s:0,n:0,h:0};}
- function score(key){
-  const st=stats(key);
-  return (st.s+5*st.h+PRIOR_MEAN*PRIOR_VOTES)/(st.n+st.h+PRIOR_VOTES);
- }
+ function heartsOf(key){const st=items[key];return st?Number(st.h||0):0;}
  function cardHost(el){
   return el.querySelector(".ps-shot")||el.querySelector(".c2-photo")||el.querySelector(".card-photo")||el;
  }
  function paintBox(box){
   const key=box.getAttribute("data-rate-key")||"";
-  const st=stats(key),my=mine[key]||{};
-  const starChip=box.querySelector(".rate-stars");
-  const heartChip=box.querySelector(".rate-heart");
-  if(starChip){
-   starChip.classList.toggle("is-mine",!!my.stars);
-   starChip.innerHTML=STAR_ICO+(st.n?'<b>'+((st.s/st.n)||0).toFixed(1)+'</b><i class="rate-n">('+st.n+')</i>':'<i class="rate-lbl">قيّم</i>');
-   starChip.setAttribute("aria-label",st.n?('تقييم '+((st.s/st.n)||0).toFixed(1)+' من ٥، '+st.n+' تقييم. اضغط عشان تقيّم'):'قيّم بـ١ لـ٥ نجوم');
-  }
-  if(heartChip){
-   heartChip.classList.toggle("is-mine",!!my.heart);
-   heartChip.innerHTML=HEART_ICO+(st.h?'<b>'+st.h+'</b>':'');
-   heartChip.setAttribute("aria-label",my.heart?'شيل من المفضلة':'ضيف للمفضلة');
-  }
+  const n=heartsOf(key);
+  const isMine=!!(mine[key]&&mine[key].heart);
+  box.classList.toggle("is-mine",isMine);
+  box.innerHTML=HEART_ICO+'<b class="rate-count">'+n+'</b>';
+  box.setAttribute("aria-label",(isMine?"شيل القلب من ":"ضيف قلب لـ")+(box.getAttribute("data-name")||"الكارت")+(n?"، "+n+" واحد دسه":""));
+  box.setAttribute("aria-pressed",isMine?"true":"false");
  }
- function makeBox(key){
+ function makeBox(key,name){
   const box=document.createElement("span");
-  box.className="rate-box";
+  box.className="rate-heart";
+  box.setAttribute("role","button");
+  box.setAttribute("tabindex","0");
   box.setAttribute("data-rate-key",key);
-  box.innerHTML='<span class="rate-chip rate-stars" role="button" tabindex="0"></span><span class="rate-chip rate-heart" role="button" tabindex="0"></span>';
+  box.setAttribute("data-name",name||"");
   return box;
  }
  function decorate(){
   if(!loaded)return;
-  const cards=document.querySelectorAll(CARD_SELECTOR);
-  cards.forEach(el=>{
+  document.querySelectorAll(CARD_SELECTOR).forEach(el=>{
    const key=keyOf(el);
    if(!key)return;
    const host=cardHost(el);
-   let box=el.querySelector(".rate-box");
+   let box=el.querySelector(".rate-heart");
    if(!box){
-    box=makeBox(key);
+    const name=((el.querySelector(".ps-name")||el.querySelector("h3")||{}).textContent||"").trim();
+    box=makeBox(key,name);
     host.appendChild(box);
    }
    paintBox(box);
@@ -2301,12 +2291,12 @@ async function paintNextSlots(root,list){
    const slots=[];
    kids.forEach((el,i)=>{if(cards.indexOf(el)>=0)slots.push(i);});
    if(slots.length<2)return;
-   const order=cards.map((el,i)=>({el,i,sc:score(keyOf(el))})).sort((a,b)=>b.sc-a.sc||a.i-b.i);
+   const order=cards.map((el,i)=>({el,i,h:heartsOf(keyOf(el))})).sort((a,b)=>b.h-a.h||a.i-b.i);
    let same=true;
    for(let i=0;i<order.length;i++){if(order[i].el!==cards[i]){same=false;break;}}
    if(same)return;
    const scroll=parent.scrollLeft;
-   const marker=document.createComment("rate-order");
+   const marker=document.createComment("heart-order");
    parent.insertBefore(marker,kids[slots[0]]);
    order.forEach(x=>parent.insertBefore(x.el,marker));
    marker.remove();
@@ -2314,15 +2304,12 @@ async function paintNextSlots(root,list){
    if(typeof scroll==="number")parent.scrollLeft=scroll;
   });
  }
- function refresh(){
-  document.querySelectorAll(".rate-box").forEach(paintBox);
-  sortAll();
- }
- async function send(key,payload){
+ function refresh(){document.querySelectorAll(".rate-heart").forEach(paintBox);sortAll();}
+ async function send(key,heart){
   if(!ensureDevice()||busy[key])return false;
   busy[key]=true;
   try{
-   const res=await fetch("/api/ratings",{method:"POST",headers:{"content-type":"application/json","x-amk-device":device},body:JSON.stringify(Object.assign({key},payload))});
+   const res=await fetch("/api/ratings",{method:"POST",headers:{"content-type":"application/json","x-amk-device":device},body:JSON.stringify({key,heart})});
    const out=await res.json().catch(()=>null);
    if(!out||!out.ok)return false;
    items[key]=out.item;
@@ -2332,67 +2319,28 @@ async function paintNextSlots(root,list){
   }catch(e){return false;}
   finally{busy[key]=false;}
  }
- function closePicker(box){
-  const pick=box.querySelector(".rate-pick");
-  if(pick)pick.remove();
- }
- function openPicker(box,key){
-  if(box.querySelector(".rate-pick")){closePicker(box);return;}
-  document.querySelectorAll(".rate-pick").forEach(p=>p.remove());
-  const pick=document.createElement("span");
-  pick.className="rate-pick";
-  pick.innerHTML=[1,2,3,4,5].map(n=>'<span class="rate-pick-star" role="button" tabindex="0" data-n="'+n+'" aria-label="'+n+' نجوم">★</span>').join("");
-  box.appendChild(pick);
-  const my=mine[key]||{};
-  if(my.stars){
-   pick.querySelectorAll(".rate-pick-star").forEach(s=>{
-    if(Number(s.getAttribute("data-n"))<=Number(my.stars))s.classList.add("is-on");
-   });
-  }
- }
- function boxOf(node){
-  let el=node;
-  while(el&&el!==document.body){
-   if(el.classList&&el.classList.contains("rate-box"))return el;
-   el=el.parentElement;
-  }
-  return null;
- }
- document.addEventListener("click",event=>{
-  const star=event.target.closest?event.target.closest(".rate-pick-star"):null;
-  const chip=event.target.closest?event.target.closest(".rate-chip"):null;
-  if(!star&&!chip)return;
-  event.preventDefault();
-  event.stopPropagation();
-  const box=boxOf(star||chip);
+ function tap(node){
+  const box=node&&node.closest?node.closest(".rate-heart"):null;
   if(!box)return;
   const key=box.getAttribute("data-rate-key")||"";
   if(!key)return;
-  if(star){
-   const n=Number(star.getAttribute("data-n"))||0;
-   if(n<1||n>5)return;
-   closePicker(box);
-   send(key,{stars:n});
-   return;
-  }
-  if(chip.classList.contains("rate-stars")){openPicker(box,key);return;}
-  if(chip.classList.contains("rate-heart")){
-   const my=mine[key]||{};
-   send(key,{heart:my.heart?0:1});
-  }
+  const isMine=!!(mine[key]&&mine[key].heart);
+  send(key,isMine?0:1);
+ }
+ document.addEventListener("click",event=>{
+  const box=event.target.closest?event.target.closest(".rate-heart"):null;
+  if(!box)return;
+  event.preventDefault();
+  event.stopPropagation();
+  tap(box);
  },true);
  document.addEventListener("keydown",event=>{
   if(event.key!=="Enter"&&event.key!==" "&&event.key!=="Spacebar")return;
-  const target=event.target;
-  if(!target||!target.classList)return;
-  if(!target.classList.contains("rate-chip")&&!target.classList.contains("rate-pick-star"))return;
+  const box=event.target.closest?event.target.closest(".rate-heart"):null;
+  if(!box)return;
   event.preventDefault();
-  target.click();
+  tap(box);
  });
- document.addEventListener("click",event=>{
-  if(event.target.closest&&event.target.closest(".rate-box"))return;
-  document.querySelectorAll(".rate-pick").forEach(p=>p.remove());
- },false);
  function watch(){
   if(observer||!document.body)return;
   let timer=null;

@@ -1427,23 +1427,17 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .profile-stats{font-size:12.5px}
 }
 
-/* ===== تقييم الكروت: نجمة وقلب فوق صورة الكارت ===== */
-.rate-box{position:absolute;z-index:3;display:flex;gap:5px;align-items:center;direction:rtl}
-.card-v2 .rate-box,.vertical-card .rate-box,.card-v2>.rate-box{top:8px;left:8px;z-index:4}
+/* ===== القلب وعداد الضغطات على كارت الجلسة أو المكان ===== */
+.rate-heart{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:4px;height:26px;min-width:26px;padding:0 8px;border-radius:999px;background:rgba(18,15,11,.58);color:#f8f3e9;font:700 11.5px/1 "Cairo",sans-serif;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,color .2s,transform .12s}
+.rate-heart svg{width:13px;height:13px;display:block;flex:0 0 auto}
+.rate-heart .rate-count{font-weight:700;letter-spacing:0}
+.rate-heart:hover{background:rgba(18,15,11,.76)}
+.rate-heart:active{transform:scale(.94)}
+.rate-heart.is-mine{background:#b0434a;color:#fff}
+.card-v2 .rate-heart,.vertical-card .rate-heart{top:8px;left:8px}
 .home .place-square .ps-shot{position:relative}
-.home .place-square .rate-box{bottom:8px;left:8px}
-.rate-chip{display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 9px;border-radius:999px;background:rgba(18,15,11,.62);color:#f8f3e9;font:600 11.5px/1 "Cairo",sans-serif;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,color .2s}
-.rate-chip svg{width:12px;height:12px;display:block;flex:0 0 auto}
-.rate-chip b{font-weight:700}
-.rate-chip .rate-n{font-style:normal;font-weight:500;opacity:.78;font-size:11px}
-.rate-chip .rate-lbl{font-style:normal;font-weight:600}
-.rate-chip:hover{background:rgba(18,15,11,.78)}
-.rate-chip.is-mine{background:#b08a4a;color:#fff}
-.rate-heart.is-mine{background:#a9484d}
-.rate-pick{position:absolute;top:31px;left:0;display:flex;gap:1px;padding:4px 7px;border-radius:999px;background:rgba(18,15,11,.9);z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.rate-pick-star{width:23px;text-align:center;font-size:15px;line-height:1.4;color:#6c6355;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rate-pick-star.is-on,.rate-pick-star:hover{color:#ecc27a}
+.home .place-square .rate-heart{bottom:8px;left:8px}
 @media(max-width:720px){
- .rate-chip{height:23px;padding:0 8px;font-size:11px}
- .rate-chip svg{width:11px;height:11px}
+ .rate-heart{height:24px;min-width:24px;padding:0 7px;font-size:11px}
+ .rate-heart svg{width:12px;height:12px}
 }
