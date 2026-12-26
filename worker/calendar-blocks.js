@@ -119,16 +119,31 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
        الموقع بيقفل الميعاد من جدول الحجوزات وبالمصور صاحبه؛ لو الحدث ده دخل هنا
        بقى بلوك عام من غير مكان ومن غير مصور، وبيقفل الميعاد على كل المصورين.
        فبنسقط أي حدث شايل تاج الحجز أو رقم حدثه مسجّل في جدول الحجوزات. */
-    const eventIds = [...new Set(rows.map(row => row.event_id).filter(Boolean))].slice(0, 200);
+    const eventIds = [...new Set(rows.map(row => row.event_id).filter(Boolean))];
     const ownEvents = new Set();
     if (eventIds.length) {
+      /* كل الأرقام بتتفحص، مش أول ٢٠٠ بس: لو الفحص اتقطع عند رقم، الحدث اللي بعده
+         بيتحسب مش حجز ويتكتب بلوك عام — وده بالظبط العيب اللي بنصلحه.
+         وبنقسّم لمجموعات ٩٠ لأن الاستعلام الواحد في D1 بياخد عدد باراميترات محدود.
+         ولو الفحص نفسه وقع، بنرفض الطلب كله من غير ما نكتب أو نمسح حاجة:
+         فشل مقفول، لأن بلوك غلط بيقفل الميعاد على كل المصورين في صمت. */
       try {
-        const marks = eventIds.map(() => "?").join(",");
-        const { results } = await env.DB.prepare(
-          "SELECT google_event_id FROM bookings WHERE google_event_id IN (" + marks + ")"
-        ).bind(...eventIds).all();
-        for (const row of results || []) if (row.google_event_id) ownEvents.add(row.google_event_id);
-      } catch {}
+        for (let i = 0; i < eventIds.length; i += 90) {
+          const chunk = eventIds.slice(i, i + 90);
+          const marks = chunk.map(() => "?").join(",");
+          const { results } = await env.DB.prepare(
+            "SELECT google_event_id FROM bookings WHERE google_event_id IN (" + marks + ")"
+          ).bind(...chunk).all();
+          for (const row of results || []) if (row.google_event_id) ownEvents.add(row.google_event_id);
+        }
+      } catch (error) {
+        return json({
+          ok: false,
+          error: "تعذّر التحقق من الحجوزات، فما اتكتبش ولا اتمسح أي فاصل.",
+          checked: 0,
+          failed: "bookings_lookup"
+        }, 503);
+      }
     }
     // المعيار الوحيد: رقم الحدث. هو اللي الحجز بيسجّله وهو اللي المُزامِن بيبعته،
     // ومش بيتغيّر لو العنوان أو الوصف اتعدّلوا.
@@ -149,7 +164,7 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
         "INSERT INTO calendar_blocks (id, photographer_key, place_id, date, start_min, end_min, source, event_id, summary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
       ).bind(id, row.photographer, row.place, row.date, row.start, row.end, row.source, row.event_id, row.summary).run();
     }
-    return json({ ok: true, from, to, written: kept.length, skipped: list.length - rows.length, skippedBookings, state: await syncState(env) });
+    return json({ ok: true, from, to, written: kept.length, skipped: list.length - rows.length, skippedBookings, checked: eventIds.length, state: await syncState(env) });
   }
 
   if (url.pathname === "/api/admin/calendar-blocks") {
