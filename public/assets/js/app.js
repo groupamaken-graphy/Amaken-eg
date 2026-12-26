@@ -828,7 +828,7 @@ if(placeMatch){
     facts.push(["الحجز",bookable?"متاح من الموقع":"بالاتفاق مع المصور"]);
     if(linked.length)facts.push(["جلسات مصورة هنا",linked.length+(linked.length===1?" جلسة":" جلسات")]);
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
-    if(who.length)facts.push(["المصورون",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
+    if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
     if(!facts.length)return "";
     return '<div class="place-facts" aria-label="حقائق المكان">'+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+'</div>';
   })();
