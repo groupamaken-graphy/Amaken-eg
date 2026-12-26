@@ -1334,7 +1334,7 @@ loadSiteNav();
 initializePlaceViews();
 
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */
-const bookingState={place:null,session:null,sessionId:null,packages:[],phone:null,preselected:null,offer:null,payNote:null,slot:null,slotsMode:false,duration:0};
+const bookingState={place:null,session:null,sessionId:null,packages:[],phone:null,preselected:null,offer:null,payNote:null,slot:null,slotsMode:false,duration:0,coords:null};
 const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
 /* الأرقام بتتكتب بأشكال مختلفة على الموبايل: 0106 029 4444 أو +20 106 029 4444 أو 0020… */
 function bookingPhone(value){
@@ -1354,6 +1354,45 @@ function bookingTimeLabel(value){
   // ١٢ و١ ظهرًا، ٢ ل٤ العصر، من ٥ مساءً. «٣:٣٠ ظهرًا» غلط في الكلام العادي.
   const suffix=hours<12?"صباحًا":(hours<14?"ظهرًا":(hours<17?"عصرًا":"مساءً"));
   return (hours%12||12)+":"+String(minutes).padStart(2,"0")+" "+suffix;
+}
+/* وقت الغروب: بيتحسب من إحداثيات المكان محليًا (معادلة NOAA)، مفيش خدمة مدفوعة ولا طلب سيرفر.
+   بيقول للزائر آخر ضوء طبيعي في اليوم اللي اختاره، لأن التصوير بعد الغروب بيحتاج إضاءة. */
+function sunsetUtc(date,lat,lon){
+  const rad=Math.PI/180;
+  const startOfYear=Date.UTC(date.getFullYear(),0,1);
+  const doy=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-startOfYear)/86400000)+1;
+  const g=2*Math.PI/365*(doy-1+0.5);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const cosHa=Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(decl))-Math.tan(lat*rad)*Math.tan(decl);
+  if(!(cosHa>=-1&&cosHa<=1))return null;
+  const ha=Math.acos(cosHa)/rad;
+  const minutes=720-4*(lon-ha)-eq;
+  const t=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())+minutes*60000);
+  return isNaN(t.getTime())?null:t;
+}
+function bookingSunsetTime(value){
+  try{
+    return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"}).format(value);
+  }catch{return "";}
+}
+function renderBookingSunset(modal){
+  const box=modal&&modal.querySelector("#bookingSunset");
+  if(!box)return;
+  const coords=bookingState.coords;
+  if(!Array.isArray(coords)||coords.length!==2||!coords.every(Number.isFinite)){box.hidden=true;box.innerHTML="";return;}
+  const iso=bookingChosenIsoDate(modal);
+  let date=bookingToday(),label="النهاردة";
+  if(iso){
+    const [y,m,d]=iso.split("-").map(Number);
+    const picked=new Date(y,m-1,d);
+    if(!isNaN(picked.getTime())&&picked.getDate()===d&&picked.getMonth()===m-1){date=picked;label="يوم "+d+" "+bookingMonths[m-1];}
+  }
+  const sun=sunsetUtc(date,Number(coords[0]),Number(coords[1]));
+  const time=sun?bookingSunsetTime(sun):"";
+  if(!time){box.hidden=true;box.innerHTML="";return;}
+  box.innerHTML='<b>الغروب '+escapePlaceHtml(label)+': '+escapePlaceHtml(time)+'</b><span>آخر ضوء طبيعي في المكان ده، وده اللي بعده بيحتاج إضاءة.</span>';
+  box.hidden=false;
 }
 function bookingFillDateSelects(modal){
   const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
@@ -1658,6 +1697,7 @@ function bookingModalEl(){
 <h2>حجز موعد</h2>
 <p class="booking-intro">اختار الباقة واكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.</p>
 <p class="booking-summary" id="bookingSummary" hidden></p>
+<p class="booking-sunset" id="bookingSunset" hidden></p>
 <div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="الباقة"></div>
 <div class="booking-grid">
 <label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
@@ -1708,6 +1748,10 @@ function bookingModalEl(){
       if(input)input.value="";
       bookingLoadSlots(modal);
     });
+  });
+  ["#bkDay","#bkMonth","#bkYear"].forEach(selector=>{
+    const field=modal.querySelector(selector);
+    if(field)field.addEventListener("change",()=>renderBookingSunset(modal));
   });
   modal.querySelector("#bookingForm").addEventListener("submit",async e=>{
     e.preventDefault();
@@ -1866,6 +1910,7 @@ function openBooking(config){
   bookingState.phone=bookingDigits(config&&config.phone);
   bookingState.offer=(config&&config.offer)||null;
   bookingState.payNote=(config&&config.payNote)||null;
+  bookingState.coords=(config&&config.coords)||null;
   /* عدد الأفراد الإضافيين مالوش لازمة غير في الأماكن اللي بتزوّد سعر للفرد (بورتو) */
   const extraField=modal.querySelector("#bkExtra");
   if(extraField){
@@ -1878,6 +1923,7 @@ function openBooking(config){
   renderBookingPackages();
   renderBookingSummary(modal);
   bookingFillDateSelects(modal);
+  renderBookingSunset(modal);
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
@@ -1900,10 +1946,17 @@ function openBooking(config){
   if(slotsBox)slotsBox.innerHTML="";
   bookingDetectSlots(modal);
 }
+/* إحداثيات المكان اللي بيتحجز فيه، وبعدها إحداثيات الجلسة لو المكان مالوش إحداثيات. */
+function bookingCoordsFor(place,session){
+  const ok=value=>Array.isArray(value)&&value.length===2&&value.every(Number.isFinite);
+  if(place&&ok(place.coordinates))return place.coordinates;
+  if(session&&ok(session.coordinates))return session.coordinates;
+  return null;
+}
 function bookingConfigForPlace(id){
  const place=placeDirectory.find(p=>p.id===id);
  if(!place||!isPublishedPlace(place))return null;
- if(place.id==="porto-session")return {place:place.name,phone:place.phone||(place.booking&&place.booking.phone),packages:place.packages||[],perPersonExtra:true};
+ if(place.id==="porto-session")return {place:place.name,phone:place.phone||(place.booking&&place.booking.phone),packages:place.packages||[],perPersonExtra:true,coords:Array.isArray(place.coordinates)?place.coordinates:null};
  const bookable=sessions.filter(s=>s.placeId===place.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
  if(bookable.length!==1)return null;
  return bookingConfigForSession(bookable[0].id);
@@ -1917,7 +1970,7 @@ function bookingConfigForSessionAgree(id){
   const place=placeDirectory.find(p=>p.id===session.placeId);
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone)||(place&&place.booking&&place.booking.phone)||"201065234640";
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:null,payNote:session.packagesNote||null,perPersonExtra:false};
+  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:null,payNote:session.packagesNote||null,perPersonExtra:false,coords:bookingCoordsFor(place,session)};
 }
 function bookingConfigForSession(id){
   const session=sessions.find(x=>x.id===id);
@@ -1927,7 +1980,7 @@ function bookingConfigForSession(id){
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone);
   if(!phone)return null;
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,payNote:(session.packagesNote)||(place&&place.payNote)||null,perPersonExtra:session.id==="porto"};
+  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,payNote:(session.packagesNote)||(place&&place.payNote)||null,perPersonExtra:session.id==="porto",coords:bookingCoordsFor(place,session)};
 }
 document.addEventListener("click",e=>{
   const sticky=e.target.closest("[data-sticky-book]");
