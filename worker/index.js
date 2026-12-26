@@ -1,5 +1,5 @@
 import { handleSeo } from "./seo.js";
-import { handleBookingApi } from "./bookings.js";
+import { handleBookingApi, releaseExpiredBookings } from "./bookings.js";
 import { handleSiteSessionsApi } from "./site-sessions.js";
 import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
@@ -850,7 +850,13 @@ async function handleHit(request, env, ctx) {
 
 export default {
   async scheduled(event, env, ctx) {
-    /* نسخة احتياطية أسبوعية من بيانات الموقع، من غير أي خدمة مدفوعة. */
+    /* نفس المعالج بيتنادى لكل الكرونات، فبنفرّق بالميعاد:
+       كل خمس دقايق الإفراج عن الحجوزات اللي خلص وقتها، والاثنين ٣:٣٠ النسخة الاحتياطية. */
+    const cron = String((event && event.cron) || "");
+    if (cron === "*/5 * * * *") {
+      ctx.waitUntil(releaseExpiredBookings(env).catch(() => {}));
+      return;
+    }
     ctx.waitUntil(createBackup(env, "weekly").catch(() => {}));
   },
 

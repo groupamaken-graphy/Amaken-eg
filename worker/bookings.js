@@ -251,7 +251,7 @@ async function ensureSchema(env) {
    بتقفل مواعيد حقيقية. بنمسح الحدث بنفس رقمه (google_event_id). */
 const EXPIRE_CALENDAR_BATCH = 5;
 
-async function releaseExpiredBookings(env) {
+export async function releaseExpiredBookings(env) {
   let expired = [];
   try {
     const { results } = await env.DB.prepare(
@@ -1088,7 +1088,8 @@ async function handleBookingApi(request, env, ctx) {
   await ensureSchema(env);
 
   if (url.pathname === "/api/admin/bookings" && request.method === "GET") {
-    await releaseExpiredBookings(env);
+    /* قراءة الأدمن للقراءة بس: مينفعش تفضّي حجز حد بيتشاف دلوقتي.
+       الإفراج بقى على مؤقّت الكرون وعلى مسار إنشاء الحجز. */
     const { results } = await env.DB.prepare(
       "SELECT " + BOOKING_COLUMNS + " FROM bookings ORDER BY date ASC, start_min ASC LIMIT 300"
     ).all();
