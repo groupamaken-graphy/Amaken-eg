@@ -1617,3 +1617,17 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
  .place-days-cta{width:100%;justify-content:center}
 }
 .place-days-sentinel{display:block;width:100%;height:1px;margin:0;padding:0}
+
+/* ── أماكن قريبة في آخر صفحة المكان ─────────────────────────────────────── */
+.nearby-places h2{font-size:clamp(18px,2.2vw,24px);margin:0 0 12px}
+.nearby-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nearby-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border-radius:16px;overflow:hidden;background:#fffdf8;border:1px solid #ece7db}
+.nearby-card .nc-shot{display:block;position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#f2ede3}
+.nearby-card .nc-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.nearby-card .nc-name{padding:8px 8px 0;font-size:13px;font-weight:600;color:#241f17;line-height:1.3}
+.nearby-card .nc-km{padding:0 8px 10px;font-size:11.5px;color:#8a6a3c;font-weight:600}
+@media(max-width:720px){
+ .nearby-grid{gap:8px}
+ .nearby-card .nc-name{font-size:11.5px;padding:6px 6px 0}
+ .nearby-card .nc-km{font-size:10.5px;padding:0 6px 8px}
+}

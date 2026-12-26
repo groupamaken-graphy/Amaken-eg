@@ -1024,8 +1024,25 @@ if(placeMatch){
   const placeFooterStrip="";
   /* شريط أقرب ميعاد فاضي: بيتحمّل مع نزول الزاير ليه بس (مش مع فتح الصفحة). */
   const placeDaysMarkup='<div class="place-days-sentinel" id="placeDaysSentinel" aria-hidden="true"></div><section class="section-wrap place-days" id="placeDays" hidden><h2>أقرب ميعاد فاضي</h2><div class="day-strip" id="placeDayStrip" aria-label="أيام فيها مواعيد فاضية"></div><a class="place-days-cta" id="placeDaysCta" href="/sessions/"><span class="pdc-label">أقرب ميعاد فاضي</span><span class="pdc-value"></span></a></section>';
+  /* «أماكن قريبة»: ٣ أماكن مرتبة بالمسافة من إحداثيات المكان نفسه — مفيش موقع
+     زاير ولا خدمة مدفوعة، ولو المكان مالوش إحداثيات القسم ما يظهرش خالص. */
+  const nearbyMarkup=(()=>{
+    const here=placeCoords(p);
+    if(!here)return "";
+    const near=placeDirectory
+      .filter(x=>x.id!==p.id&&isPublishedPlace(x)&&placeCover(x))
+      .map(x=>{const c=placeCoords(x);return c?{x,km:kmBetween(here,c)}:null;})
+      .filter(Boolean)
+      .sort((a,b)=>a.km-b.km)
+      .slice(0,3);
+    if(!near.length)return "";
+    const kmLabel=km=>km<1?"أقل من ١ كم من هنا":arDigits(km)+" كم من هنا";
+    return '<section class="section-wrap nearby-places"><h2>أماكن قريبة</h2><div class="nearby-grid">'
+      +near.map(o=>'<a class="nearby-card" href="/places/'+escapePlaceHtml(o.x.id)+'/"><span class="nc-shot"><img src="'+escapePlaceHtml(placeCover(o.x))+'" alt="'+escapePlaceHtml(publicCopy(placeDisplayName(o.x.name)))+'" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="nc-name">'+escapePlaceHtml(publicCopy(placeDisplayName(o.x.name)))+'</span><span class="nc-km">'+kmLabel(o.km)+'</span></a>').join("")
+      +'</div></section>';
+  })();
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
+  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+nearbyMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
   initPlaceDays(p);
  }else{
