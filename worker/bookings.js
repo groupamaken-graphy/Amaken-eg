@@ -623,6 +623,11 @@ async function availability(request, env, ctx, url) {
   const sessionId = String(url.searchParams.get("session") || "");
   const date = String(url.searchParams.get("date") || "");
   if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
+  /* الكاش قبل أي شغل على قاعدة البيانات: نفس اليوم بيتسأل عنه كذا مرة
+     (الفورم والتقويم)، والرد صالح ٤٥ ثانية بس والتحقق النهائي بيحصل وقت الحجز. */
+  const cacheKey = new Request(url.toString(), { method: "GET" });
+  const cached = await caches.default.match(cacheKey).catch(() => null);
+  if (cached) return cached;
   await ensureSchema(env);
   const session = await resolveSession(env, sessionId);
   const row = session ? await hoursFor(env, session.placeId, sessionId, session) : null;
@@ -633,7 +638,7 @@ async function availability(request, env, ctx, url) {
   if (!validDate(date)) return json({ error: "التاريخ غير صحيح." }, 400);
   const day = await availabilityForDate(env, ctx, session, row, date);
   if (day.error) return json({ error: day.error }, 400);
-  return json(day);
+  return cachedJson(ctx, cacheKey, day);
 }
 
 /* مزامنة التقويم لو بايتة، المواعيد بقت مجهولة — مش فاضية.
@@ -781,14 +786,15 @@ async function availabilityCalendar(request, env, ctx, url) {
   const batch = String(url.searchParams.get("sessions") || "");
   if (!env.DB) return json({ error: "الحجز غير متاح حالياً." }, 503);
   if (!windowDays && !batch && !/^[0-9]{4}-[0-9]{2}$/.test(month)) return json({ error: "الشهر غير صحيح." }, 400);
+  /* الكاش قبل قراءة الجلسة والمواعيد: الكشف كان بيحصل بعدهم، فكل ضغطة كانت
+     بتدفع تكلفة قاعدة البيانات كاملة حتى لو الرد متخزن. */
+  const cacheKey = new Request(url.toString(), { method: "GET" });
+  const cached = await caches.default.match(cacheKey).catch(() => null);
+  if (cached) return cached;
   await ensureSchema(env);
   const session = await resolveSession(env, sessionId);
   const row = session ? await hoursFor(env, session.placeId, sessionId, session) : null;
   if (!row && !batch) return json({ blocking: false, dates: [], days: [] });
-
-  const cacheKey = new Request(url.toString(), { method: "GET" });
-  const cached = await caches.default.match(cacheKey).catch(() => null);
-  if (cached) return cached;
 
   const today = bookingTodayCairo();
   await releaseExpiredBookings(env);

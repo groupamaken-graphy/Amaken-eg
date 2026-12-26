@@ -1277,6 +1277,7 @@ function bookingCalendarRender(modal,monthKey,state){
    +(empty
      ?'<p class="cal-empty">مفيش مواعيد فاضية في '+bookingMonthNames[month-1]+' '+year+'. جرّب الشهر اللي بعده.</p>'
      :'<div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div>')
+   +(!state.loading&&available.size?'<p class="cal-count">'+(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيه مواعيد فاضية'))+' في '+bookingMonthNames[month-1]+'</p>':'')
    +(state.loading?'<p class="cal-loading">بنجيب الأيام المتاحة…</p>':"");
 }
 async function bookingCalendarLoad(modal,monthKey,selected){
@@ -1286,12 +1287,31 @@ async function bookingCalendarLoad(modal,monthKey,selected){
   box.hidden=false;
   modal.querySelector(".booking-date")?.classList.add("is-hidden");
   box.closest(".booking-date-field")?.classList.add("has-calendar");
+  bookingState.monthCache=bookingState.monthCache||{};
+  bookingState.monthInFlight=bookingState.monthInFlight||{};
+  const cacheKey=bookingState.sessionId+"|"+monthKey;
+  const hit=bookingState.monthCache[cacheKey];
+  if(hit&&Date.now()-hit.at<60000){
+    if(hit.blocking===false){box.hidden=true;modal.querySelector(".booking-date")?.classList.remove("is-hidden");return;}
+    bookingCalendarRender(modal,monthKey,{dates:hit.dates,selected:selected||""});
+    return;
+  }
   bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||"",loading:true});
   try{
-    const response=await fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+encodeURIComponent(monthKey));
-    const data=await response.json().catch(()=>null);
-    if(!response.ok||!data){bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||""});return;}
-    if(data.blocking===false){box.hidden=true;modal.querySelector(".booking-date")?.classList.remove("is-hidden");return;}
+    if(!bookingState.monthInFlight[cacheKey]){
+      bookingState.monthInFlight[cacheKey]=fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+encodeURIComponent(monthKey))
+        .then(async response=>{const data=await response.json().catch(()=>null);return response.ok&&data?data:null;})
+        .catch(()=>null)
+        .finally(()=>{delete bookingState.monthInFlight[cacheKey];});
+    }
+    const data=await bookingState.monthInFlight[cacheKey];
+    if(!data){bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||""});return;}
+    if(data.blocking===false){
+      bookingState.monthCache[cacheKey]={at:Date.now(),dates:[],blocking:false};
+      box.hidden=true;modal.querySelector(".booking-date")?.classList.remove("is-hidden");return;
+    }
+    bookingState.monthCache[cacheKey]={at:Date.now(),dates:data.dates||[]};
+    if(bookingState.calMonth!==monthKey)return;
     bookingCalendarRender(modal,monthKey,{dates:data.dates||[],selected:selected||""});
   }catch{
     bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||""});
@@ -1319,7 +1339,9 @@ function bookingCalendarStart(modal){
     if(!dayField||!monthField||!yearField)return;
     bookingFillDateSelects(modal);
     dayField.value=String(d);monthField.value=String(m);yearField.value=String(y);
+    bookingState.suppressSlots=true;
     ["#bkDay","#bkMonth","#bkYear"].forEach(sel=>{const el=modal.querySelector(sel);if(el)el.dispatchEvent(new Event("change",{bubbles:true}));});
+    bookingState.suppressSlots=false;
     bookingCalendarRender(modal,bookingState.calMonth,{dates:[...modal.querySelectorAll("[data-cal-date]")].map(b=>b.dataset.calDate),selected:iso});
     bookingLoadSlots(modal);
   });
@@ -1444,7 +1466,10 @@ function bookingPreselectSlot(date,time){
   day.value=String(Number(d));
   modal.querySelector("#bkMonth").value=String(Number(m));
   modal.querySelector("#bkYear").value=String(y);
+  bookingState.suppressSlots=true;
   ["#bkDay","#bkMonth","#bkYear"].forEach(sel=>{const el=modal.querySelector(sel);if(el)el.dispatchEvent(new Event("change",{bubbles:true}));});
+  bookingState.suppressSlots=false;
+  bookingLoadSlots(modal);
   const pick=()=>{
    const chip=modal.querySelector('.booking-slot[data-slot="'+time+'"]');
    if(chip&&!chip.disabled){chip.click();return;}
@@ -1460,6 +1485,10 @@ async function bookingLoadSlots(modal){
   if(!box||!bookingState.slotsMode||!bookingState.sessionId)return;
   const date=bookingChosenIsoDate(modal);
   if(!date){box.innerHTML='<p class="booking-slots-hint">اختار التاريخ الأول عشان نشوف المواعيد المتاحة.</p>';return;}
+  /* طلب واحد لليوم: لو نفس اليوم بيتطلب وهو في الطريق، بنستنى نفس الطلب بدل ما نكرره. */
+  const reqKey=bookingState.sessionId+"|"+date;
+  if(bookingState.slotsInFlight===reqKey)return;
+  bookingState.slotsInFlight=reqKey;
   box.innerHTML='<p class="booking-slots-hint">بنجيب المواعيد المتاحة…</p>';
   try{
     const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(bookingState.sessionId)+"&date="+encodeURIComponent(date));
@@ -1473,6 +1502,8 @@ async function bookingLoadSlots(modal){
     bookingApplySlots(modal,data.slots);
   }catch{
     box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد المتاحة. جرّب تاني.</p>';
+  }finally{
+    if(bookingState.slotsInFlight===reqKey)bookingState.slotsInFlight=null;
   }
 }
 async function bookingDetectSlots(modal){
@@ -1546,6 +1577,7 @@ function bookingModalEl(){
     const field=modal.querySelector(selector);
     if(!field)return;
     field.addEventListener("change",()=>{
+      if(bookingState.suppressSlots)return;
       bookingState.slot=null;
       const input=modal.querySelector("#bkTime");
       if(input)input.value="";

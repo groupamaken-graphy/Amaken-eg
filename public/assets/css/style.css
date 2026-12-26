@@ -1459,3 +1459,12 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .team-body b{font-size:16px}
  .team-body i{font-size:13px}
 }
+
+/* تقويم الحجز على الكمبيوتر: الخانات كانت بتتمدد لعرض البانل فاليوم يبقى مربع ضخم
+   والشهر يبان فاضي. بنثبّت ارتفاع الخانة ونعرض عدد الأيام المتاحة تحتها. */
+@media(min-width:721px){
+ .cal-day{aspect-ratio:auto;height:46px;font-size:14px;border-radius:9px}
+ .cal-grid{grid-auto-rows:46px}
+ .cal-count{margin:10px 2px 0;font-size:12.5px;color:#7a6a55}
+}
+.cal-count{margin:8px 2px 0;font-size:12px;color:#7a6a55}
