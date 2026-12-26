@@ -1295,7 +1295,7 @@ const sessionFooterStrip=(()=>{
    .then(r=>r.json()).then(data=>{
      const count=Number(data&&data.count)||0;
      if(!count)return;
-     el.textContent=count===1?"آخر حجز: "+relative(data.lastAt):count+" حجوزات في آخر ٣٠ يوم";
+     el.textContent=count===1?"آخر حجز: "+relative(data.lastAt):arDigits(count)+" حجوزات في آخر ٣٠ يوم";
      el.hidden=false;
    }).catch(()=>{});
  })();
