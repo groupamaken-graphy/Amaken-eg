@@ -1258,7 +1258,7 @@ loadSiteNav();
 initializePlaceViews();
 
 /* ─────────── حجز موعد: one booking form for the whole site ─────────── */
-const bookingState={place:null,session:null,sessionId:null,packages:[],phone:null,preselected:null,offer:null,payNote:null,slot:null,slotsMode:false};
+const bookingState={place:null,session:null,sessionId:null,packages:[],phone:null,preselected:null,offer:null,payNote:null,slot:null,slotsMode:false,duration:0};
 const bookingDigits=v=>String(v||"").replace(/[^0-9]/g,"");
 /* الأرقام بتتكتب بأشكال مختلفة على الموبايل: 0106 029 4444 أو +20 106 029 4444 أو 0020… */
 function bookingPhone(value){
@@ -1541,6 +1541,8 @@ async function bookingLoadSlots(modal){
     if(!response.ok||!data){box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد. جرّب تاني.</p>';return;}
     bookingState.dayBlockedMessage=(data&&data.dayBlocked&&data.message)||"";
     if(data.message&&(!data.slots||!data.slots.length)){box.innerHTML='<p class="booking-slots-hint">'+escapePlaceHtml(data.message)+'</p>';return;}
+    if(data&&data.duration)bookingState.duration=Number(data.duration)||0;
+    renderBookingSummary(modal);
     bookingState.preferred=(data&&data.preferred)||"";
     bookingState.discouraged=(data&&data.discouraged)||"";
     bookingApplySlots(modal,data.slots);
@@ -1555,6 +1557,8 @@ async function bookingDetectSlots(modal){
   try{
     const data=await sessionWindow(bookingState.sessionId);
     if(!data||!data.blocking)return;
+    if(data.duration)bookingState.duration=Number(data.duration)||0;
+    renderBookingSummary(modal);
     bookingState.slotsMode=true;
     bookingSetSlotsMode(modal,true);
     bookingCalendarStart(modal);
@@ -1577,6 +1581,7 @@ function bookingModalEl(){
 <p class="eyebrow">احجز جلستك</p>
 <h2>حجز موعد</h2>
 <p class="booking-intro">اختار الباقة واكتب بياناتك، وهنفتح واتساب برسالة فيها طلبك. ابعت الرسالة عشان الطلب يوصل ويتأكد.</p>
+<p class="booking-summary" id="bookingSummary" hidden></p>
 <div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="الباقة"></div>
 <div class="booking-grid">
 <label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
@@ -1725,6 +1730,33 @@ function bookingModalEl(){
   });
   return modal;
 }
+/* ملخص الجلسة فوق الفورم: المدة والسعر وإيه اللي جواها، كله من بيانات الجلسة نفسها. */
+function bookingDurationLabel(minutes){
+ const m=Number(minutes)||0;
+ if(!m)return "";
+ if(m===30)return "نص ساعة";
+ if(m===90)return "ساعة ونص";
+ if(m%60===0){const h=m/60;return h===1?"ساعة":h===2?"ساعتين":h+" ساعات";}
+ const h=Math.floor(m/60),rest=m%60;
+ return (h?h+" ساعة و":"")+rest+" دقيقة";
+}
+function renderBookingSummary(modal){
+ const box=modal&&modal.querySelector("#bookingSummary");
+ if(!box)return;
+ const packages=bookingState.packages||[];
+ const chosen=packages.find(pk=>String(pk.price)===String(bookingState.preselected))||packages[0]||null;
+ const offer=bookingState.offer||null;
+ const price=chosen?chosen.price:(offer?offer.price:"");
+ const includes=((chosen&&chosen.features)||(offer&&offer.includes)||[]).slice(0,2);
+ const parts=[];
+ const duration=bookingDurationLabel(bookingState.duration);
+ if(duration)parts.push("جلسة "+duration);
+ if(price)parts.push(escapePlaceHtml(String(price))+" جنيه");
+ if(includes.length)parts.push("جواها: "+includes.map(item=>escapePlaceHtml(item)).join(" · "));
+ if(!parts.length){box.hidden=true;box.innerHTML="";return;}
+ box.innerHTML='<b>ملخص الجلسة</b><span>'+parts.join(" · ")+'</span>';
+ box.hidden=false;
+}
 function renderBookingPackages(){
   const box=document.querySelector("#bookingPackages");
   if(!box)return;
@@ -1738,6 +1770,8 @@ function renderBookingPackages(){
   box.querySelectorAll('input[name="package"]').forEach(radio=>{
     radio.addEventListener("change",()=>{
       box.querySelectorAll(".booking-package").forEach(label=>label.classList.toggle("selected",label.querySelector("input").checked));
+      if(radio.checked)bookingState.preselected=radio.value;
+      renderBookingSummary(document.querySelector("#bookingModal"));
     });
   });
 }
@@ -1747,6 +1781,7 @@ function openBooking(config){
   bookingState.place=(config&&config.place)||null;
   bookingState.session=(config&&config.session)||null;
   bookingState.sessionId=(config&&config.sessionId)||null;
+  bookingState.duration=0;
   bookingState.slot=null;
   bookingState.slotsMode=false;
   bookingState.packages=packages;
@@ -1763,6 +1798,7 @@ function openBooking(config){
   const highlight=packages.find(pk=>pk.highlight);
   bookingState.preselected=(config&&config.packagePrice)||(highlight?highlight.price:(packages[0]?packages[0].price:null));
   renderBookingPackages();
+  renderBookingSummary(modal);
   bookingFillDateSelects(modal);
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;

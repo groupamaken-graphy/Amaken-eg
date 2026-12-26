@@ -898,7 +898,8 @@ async function availabilityCalendar(request, env, ctx, url) {
       const slot = result && Array.isArray(result.slots) ? result.slots.find(item => item.available) : null;
       if (slot) days.push({ date, time: slot.time });
     }
-    return cachedJson(ctx, cacheKey, { blocking: true, days, lastDay: BOOKING_CONFIG.lastBookableDay });
+    /* المدة بتروح مع الرد عشان صفحة الجلسة تقدر تكتب «جلسة ساعة ونص» في ملخص الفورم. */
+    return cachedJson(ctx, cacheKey, { blocking: true, days, duration: Math.round(Number(row && row.durationMin) || 0), lastDay: BOOKING_CONFIG.lastBookableDay });
   }
 
   if (await calendarIsStale(env)) return cachedJson(ctx, cacheKey, { blocking: true, month, dates: [], stale: true, message: CALENDAR_STALE_MESSAGE, lastDay: BOOKING_CONFIG.lastBookableDay });
