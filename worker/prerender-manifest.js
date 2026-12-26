@@ -160,7 +160,7 @@ export const PRERENDER = {
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 13189,
+  "bytes": 12754,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
