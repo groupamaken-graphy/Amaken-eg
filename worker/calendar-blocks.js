@@ -60,6 +60,10 @@ export async function syncState(env) {
   };
 }
 
+/* رقم الحدث في جوجل بييجي مرتين: مرة كامل بـ@google.com ومرة من غير اللاحقة.
+   اللي بيبعته المُزامِن هو الأساس من غير اللاحقة، واللي في جدول الحجوزات فيه اللاحقة،
+   فالمقارنة الحرفية بتفشل والصورة تبان زي بعض. بنقارن بالأساس في الحالتين. */
+const blockEventKey = value => String(value || "").trim().split("@")[0];
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ""));
 const minutes = value => {
   const n = Number(value);
@@ -134,7 +138,7 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
           const { results } = await env.DB.prepare(
             "SELECT google_event_id FROM bookings WHERE google_event_id IN (" + marks + ")"
           ).bind(...chunk).all();
-          for (const row of results || []) if (row.google_event_id) ownEvents.add(row.google_event_id);
+          for (const row of results || []) if (row.google_event_id) ownEvents.add(blockEventKey(row.google_event_id));
         }
       } catch (error) {
         return json({
@@ -150,7 +154,7 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
     const kept = [];
     let skippedBookings = 0;
     for (const row of rows) {
-      if (row.event_id && ownEvents.has(row.event_id)) {
+      if (row.event_id && ownEvents.has(blockEventKey(row.event_id))) {
         skippedBookings++;
         continue;
       }

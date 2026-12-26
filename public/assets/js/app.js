@@ -1321,11 +1321,12 @@ function bookingApplySlots(root,slots){
   if(!box)return;
   const list=Array.isArray(slots)?slots:[];
   if(!list.length){box.innerHTML='<p class="booking-slots-hint">مفيش مواعيد متاحة في اليوم ده. جرّب يوم تاني.</p>';return;}
-  box.innerHTML=list.map(slot=>{
+  const reason=bookingState.dayBlockedMessage?'<p class="booking-slots-hint">'+escapePlaceHtml(bookingState.dayBlockedMessage)+'</p>':"";
+  box.innerHTML=reason+list.map(slot=>{
     const time=escapePlaceHtml(slot.time);
     const best=slot.available&&bookingState.preferred&&slot.time===bookingState.preferred;
     const warn=slot.available&&!best&&bookingState.discouraged&&slot.time===bookingState.discouraged;
-    const mark=slot.available?(best?'<small class="slot-best">أفضل وقت</small>':(warn?'<small class="slot-warn">غير منصوح به</small>':"")):'<small>محجوز</small>';
+    const mark=slot.available?(best?'<small class="slot-best">أفضل وقت</small>':(warn?'<small class="slot-warn">غير منصوح به</small>':"")):'<small class="slot-taken-label">تم حجز المصور</small>';
     return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+mark+'</button>';
   }).join("");
   box.querySelectorAll(".booking-slot").forEach(button=>{
@@ -1430,6 +1431,7 @@ async function bookingLoadSlots(modal){
     const data=await response.json().catch(()=>null);
     if(data&&data.blocking===false){bookingState.slotsMode=false;bookingSetSlotsMode(modal,false);return;}
     if(!response.ok||!data){box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد. جرّب تاني.</p>';return;}
+    bookingState.dayBlockedMessage=(data&&data.dayBlocked&&data.message)||"";
     if(data.message&&(!data.slots||!data.slots.length)){box.innerHTML='<p class="booking-slots-hint">'+escapePlaceHtml(data.message)+'</p>';return;}
     bookingState.preferred=(data&&data.preferred)||"";
     bookingState.discouraged=(data&&data.discouraged)||"";

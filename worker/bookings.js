@@ -633,19 +633,27 @@ function computeDaySlots(row, session, date, data) {
     return { ...slotsPayload(row, []), closed: true, message: closedMessage(row) };
   }
   const gap = slotGap(row);
+  /* المصور محجوز في مكان تاني النهارده: المواعيد بتفضل ظاهرة ومكتوب عليها
+     «تم حجز المصور» بدل ما اليوم كله يختفي من غير سبب ظاهر للعميل. */
+  const busyDay = message => ({
+    ...slotsPayload(row, buildSlots(row).map(slot => ({ ...slot, available: false, taken: true }))),
+    dayBlocked: true,
+    message
+  });
   if (bookedElsewhere(rows, session.placeId)) {
-    return { ...slotsPayload(row, []), dayBlocked: true, message: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني." };
+    return busyDay("المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني.");
   }
   const photographerBlocks = blocks.filter(block => block.photographer_key && block.photographer_key === session.photographerKey);
   const placeBlocks = blocks.filter(block => block.place_id && block.place_id === session.placeId && (!block.photographer_key || block.photographer_key === session.photographerKey));
   const unassigned = blocks.filter(block => !block.photographer_key && !block.place_id);
   if (photographerBlocks.length && photographerBlocks.every(block => block.place_id && block.place_id !== session.placeId)) {
-    return { ...slotsPayload(row, []), dayBlocked: true, message: "المصور مشغول في مكان تاني اليوم ده حسب التقويم. اختار يوم تاني." };
+    return busyDay("المصور مشغول في مكان تاني اليوم ده حسب التقويم. اختار يوم تاني.");
   }
   const blockRows = photographerBlocks.concat(placeBlocks, unassigned);
   const slots = buildSlots(row).map(slot => ({
     time: slot.time,
     endTime: slot.endTime,
+    taken: overlaps(slot, rows, gap) || overlaps(slot, blockRows, gap) || busyEventsBlock(events, slot, gap, session.placeId, session.photographerName),
     available: !overlaps(slot, rows, gap)
       && !overlaps(slot, blockRows, gap)
       && !busyEventsBlock(events, slot, gap, session.placeId, session.photographerName)
