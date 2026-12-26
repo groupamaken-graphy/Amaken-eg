@@ -1681,10 +1681,11 @@ function bookingModalEl(){
         if(popup)popup.close();
         return fail(null,data.error||"تعذر تأكيد الميعاد. جرّب تاني.");
       }
-      lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون");
+      const mineUrl=location.origin+"/booking/?id="+data.booking.id;
+      lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون","متابعة الحجز أو إلغائه من هنا: "+mineUrl);
       const waUrl="https://wa.me/"+target+"?text="+encodeURIComponent(lines.join("\n"));
       if(popup){popup.location.href=waUrl;}else{openWa(waUrl);}
-      if(note)note.innerHTML=(bookingState.payNote?escapePlaceHtml(bookingState.payNote):'الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي). ابعت الرسالة على واتساب واتفق على العربون، والتأكيد بييجي من المصور')+' — ولو واتساب مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.';
+      if(note)note.innerHTML=(bookingState.payNote?escapePlaceHtml(bookingState.payNote):'الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي). ابعت الرسالة على واتساب واتفق على العربون، والتأكيد بييجي من المصور')+' — ولو واتساب مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.'+' <a href="'+mineUrl+'" target="_blank" rel="noopener">صفحة حجزي</a>';
       bookingMarkMine(form,data.booking.time);
       bookingState.slot=null;
       const input=form.querySelector("#bkTime");

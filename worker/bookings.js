@@ -303,6 +303,36 @@ export async function releaseExpiredBookings(env) {
   }
 }
 
+/* اللي بيتعرض في صفحة «حجزي»: بيانات الحجز من غير التليفون، وزرار الإلغاء بيتفعّل
+   لو الحجز لسه قدامه وقت ولسه مش ملغي. */
+function publicBooking(row) {
+  const status = String(row.status || "pending");
+  const ahead = bookingIsAhead(row);
+  return {
+    id: row.id,
+    place: row.place || "",
+    photographer: row.photographer_name || "",
+    date: row.date || "",
+    time: timeLabel(Number(row.start_min || 0)),
+    endTime: timeLabel(Number(row.end_min || 0)),
+    name: row.client_name || "",
+    package: row.package || "",
+    status,
+    canCancel: ahead && (status === "pending" || status === "confirmed")
+  };
+}
+
+/* مقارنة بوقت القاهرة، مش UTC: الحجز اللي فات ميعاده ما بيتلغيش من الصفحة. */
+function bookingIsAhead(row) {
+  const now = bookingNowCairo();
+  const today = now.slice(0, 10);
+  const date = String(row.date || "");
+  if (date > today) return true;
+  if (date < today) return false;
+  const minutes = Number(now.slice(11, 13)) * 60 + Number(now.slice(14, 16));
+  return Number(row.start_min || 0) > minutes;
+}
+
 function bookingNowCairo() {
   try {
     const parts = new Intl.DateTimeFormat("en-GB", {
@@ -1112,6 +1142,39 @@ async function calendarCheck(env) {
 
 async function handleBookingApi(request, env, ctx) {
   const url = new URL(request.url);
+
+  /* صفحة «حجزي»: رقم الحجز نفسه هو المفتاح (٩٦ بت عشوائي)، فمينفعش حد يوصل لحجز
+     مش بتاعه إلا لو الرقم وصل له. مفيش تليفون ولا بيانات زيادة بتظهر. */
+  if (url.pathname === "/api/bookings/mine" && request.method === "GET") {
+    await ensureSchema(env);
+    const id = String(url.searchParams.get("id") || "").trim().toLowerCase();
+    if (!/^bk-[a-f0-9]{24}$/.test(id)) return json({ error: "رقم الحجز مش مظبوط. راجع الرقم اللي في رسالة الواتساب." }, 400);
+    const row = await env.DB.prepare(
+      "SELECT id, photographer_name, place, date, start_min, end_min, client_name, package, status FROM bookings WHERE id = ?"
+    ).bind(id).first();
+    if (!row) return json({ error: "مفيش حجز بالرقم ده. راجع الرقم اللي في رسالة الواتساب." }, 404);
+    return json({ ok: true, booking: publicBooking(row) });
+  }
+
+  if (url.pathname === "/api/bookings/mine/cancel" && request.method === "POST") {
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    await ensureSchema(env);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "بيانات الطلب غير صحيحة." }, 400); }
+    const id = String(body?.id || "").trim().toLowerCase();
+    if (!/^bk-[a-f0-9]{24}$/.test(id)) return json({ error: "رقم الحجز مش مظبوط." }, 400);
+    const row = await env.DB.prepare("SELECT " + BOOKING_COLUMNS + " FROM bookings WHERE id = ?").bind(id).first();
+    if (!row) return json({ error: "مفيش حجز بالرقم ده." }, 404);
+    if (row.status === "cancelled") return json({ ok: true, status: "cancelled", already: true });
+    if (row.status === "expired") return json({ error: "الحجز ده خلص وقته خلاص. ينفع تحجز ميعاد تاني من الموقع." }, 400);
+    if (!bookingIsAhead(row)) {
+      return json({ error: "الميعاد ده فات، فمش ينفع يتلغي من هنا. كلّم المصور على واتساب." }, 400);
+    }
+    await env.DB.prepare("UPDATE bookings SET status = 'cancelled', updated_at = datetime('now') WHERE id = ? AND status IN ('pending', 'confirmed')").bind(id).run();
+    const sync = syncBookingStatusToCalendar(env, { ...row, status: "cancelled" }).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(sync);
+    return json({ ok: true, status: "cancelled" });
+  }
 
   if (url.pathname === "/api/bookings/availability" && request.method === "GET") {
     return availability(request, env, ctx, url);

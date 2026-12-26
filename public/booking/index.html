@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f5f0">
+<title>حجزي — Amaken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/booking/booking.css?v=site282-20261226">
+<script defer src="/booking/booking.js?v=site282-20261226"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">AMAKEN <span>أماكن</span></a>
+  <a class="home" href="/">الموقع</a>
+</header>
+
+<main class="shell">
+  <p class="eyebrow">MY BOOKING</p>
+  <h1>حجزي</h1>
+  <p class="lede">اكتب رقم الحجز اللي جالك في رسالة الواتساب، وتشوف حجزك وتلغيه لو احتجت.</p>
+
+  <form class="lookup" id="lookupForm">
+    <label for="bookingId">رقم الحجز</label>
+    <input id="bookingId" name="id" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="bk-000000000000000000000000" required>
+    <button type="submit">اعرض الحجز</button>
+  </form>
+
+  <p class="message" id="message" role="status" aria-live="polite"></p>
+
+  <section class="card" id="card" hidden>
+    <div class="card-head">
+      <div>
+        <p class="eyebrow">BOOKING</p>
+        <h2 id="cardTitle">—</h2>
+      </div>
+      <span class="chip" id="cardStatus">—</span>
+    </div>
+    <dl class="facts">
+      <div><dt>المكان</dt><dd id="factPlace">—</dd></div>
+      <div><dt>المصور</dt><dd id="factPhotographer">—</dd></div>
+      <div><dt>اليوم</dt><dd id="factDate">—</dd></div>
+      <div><dt>الميعاد</dt><dd id="factTime">—</dd></div>
+      <div id="factPackageRow" hidden><dt>الباقة</dt><dd id="factPackage">—</dd></div>
+      <div><dt>باسم</dt><dd id="factName">—</dd></div>
+    </dl>
+    <p class="note" id="cardNote"></p>
+    <div class="actions" id="cardActions" hidden>
+      <button class="danger" id="cancelButton" type="button">إلغاء الحجز</button>
+      <span class="hint">الإلغاء بيرجّع الميعاد للمكان تاني.</span>
+    </div>
+  </section>
+
+  <p class="foot">محتاج تغيّر الميعاد بدل ما تلغي؟ كلّم المصور على واتساب من صفحته على الموقع.</p>
+</main>
+</body>
+</html>
