@@ -584,6 +584,10 @@ const SESSION_PLAN = {
   discouraged: "17:30"
 };
 
+/* مدة الجلسة: جلسات فرق الأماكن (بورتو وفلامنجو) ساعة واحدة، وكل الباقي ساعة ونص.
+   مواعيد اليوم نفسها ما بتتغيّرش، لأن المسافة بين المواعيد (step_min) هي اللي بتحددها. */
+const SESSION_DURATION_MIN = { porto: 60, "flamingo-team": 60, "flamingo-team-2": 60 };
+
 /* لو المكان مالوش ساعة قفل مسجّلة، بنفترض ٧:٠٠ م — يعني الميعاد التالت بيتعرض.
    أول ما تتحط ساعة قفل حقيقية للمكان، الميعاد بيزيد أو يختفي لوحده. */
 const PLACE_CLOSE_FALLBACK = 1140;
@@ -617,7 +621,8 @@ async function hoursFor(env, placeId, sessionId, session) {
     // الخطة بتعرض تلات مواعيد بالكتير: القفل بيتقفل عند ٧:٠٠ مهما كان المكان فاتح،
     // عشان مايطلعش ميعاد رابع بعد ٥:٣٠ في الأماكن اللي بتقفل متأخر.
     const close = Math.min(await placeCloseMinutes(env, placeId), PLACE_CLOSE_FALLBACK);
-    return { ...SESSION_PLAN, close_min: close, place_id: placeId, place: placeName(placeId) };
+    const duration = SESSION_DURATION_MIN[sessionId] || SESSION_PLAN.duration_min;
+    return { ...SESSION_PLAN, duration_min: duration, close_min: close, place_id: placeId, place: placeName(placeId) };
   }
   const row = await env.DB.prepare(
     "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours WHERE place_id = ? AND enabled = 1 LIMIT 1"
