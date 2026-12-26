@@ -1549,3 +1549,8 @@ body.show-mobile-book{padding-bottom:78px}
 .mobile-book-bar .book-bar{width:100%;justify-content:center}
 body.booking-open .mobile-book-bar{transform:translateY(120%)}
 }
+
+/* أهداف اللمس في باند اللينكات فوق الفوتر: ٤٤ بكسل على الموبايل بدل ٣٦ */
+@media(max-width:720px){
+.audience-band a,.audience-band button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:4px 2px}
+}
