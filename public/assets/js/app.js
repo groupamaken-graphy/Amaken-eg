@@ -1235,7 +1235,9 @@ function bookingCalendarRender(modal,monthKey,state){
     const on=state.selected===iso;
     cells+='<button type="button" class="cal-day'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'"><span class="cal-day-num">'+day+'</span></button>';
   }
-  const empty=!available.size;
+  /* وأحنا بنجيب الأيام من السيرفر مفيش رسالة «مفيش مواعيد»: الأيام مش ناقصة،
+     هي بس لسه واصلة. الرسالة كانت بتظهر ثانية أو اتنين وتقلق العميل بلا سبب. */
+  const empty=!available.size&&!state.loading;
   box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="الشهر السابق">‹</button>'
    +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
    +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="الشهر التالي">›</button></div>'
