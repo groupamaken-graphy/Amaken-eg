@@ -1125,25 +1125,28 @@ async function saveCalendarCheck(env, result) {
   }
 }
 
-/* حالة المزامنة للتنبيه: آخر قراءة للتقويم، وهل بقت بايتة (أكتر من ساعة) أو فشلت. */
+/* حالة المزامنة للتنبيه: آخر قراءة لمواعيد التقويم (اللي بيتحسب عليها التعارض)
+   وآخر فحص للجسر. القراءة اللي فشلت أو بقالها أكتر من ٣ ساعات = المزامنة واقفة. */
 async function notifySyncState(env, now) {
-  const check = await calendarCheck(env);
   const busy = await busyCheck(env);
+  const check = await calendarCheck(env);
   const minutesSince = at => {
     const stamp = Date.parse(String(at || "").replace(" ", "T"));
     const current = Date.parse(String(now || "").replace(" ", "T"));
     if (!stamp || !current) return null;
     return Math.round((current - stamp) / 60000);
   };
-  const age = minutesSince(check.at);
+  const busyAge = minutesSince(busy.at);
+  const stale = busy.ok !== true || busyAge === null || busyAge > 180;
   return {
+    stale,
+    reason: busy.ok === true ? "" : String(busy.error || "قراءة مواعيد التقويم مش شغالة"),
+    lastBusy: busy.at,
+    busyAge,
+    busyOk: busy.ok,
     lastCheck: check.at,
-    ok: check.ok,
-    error: check.error,
-    minutes: age,
-    stale: check.ok === false || age === null || age > 60,
-    busyAt: busy.at,
-    busyOk: busy.ok
+    checkOk: check.ok,
+    checkError: check.error
   };
 }
 
