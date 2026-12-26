@@ -2094,7 +2094,7 @@ function renderAllPlacesPage(){
 /* أقرب ميعاد فاضي على كارت الجلسة: طلب واحد لكل الكروت اللي على الشاشة،
    والرد بيتكاش ٤٥ ثانية على السيرفر. */
 async function paintNextSlots(root,list){
- const cards=[...root.querySelectorAll('.sessions-grid a[href^="/sessions/"]')].slice(0,12);
+ const cards=[...root.querySelectorAll('.sessions-grid a[href^="/sessions/"]')];
  if(!cards.length)return;
  const ids=cards.map(card=>decodeURIComponent((card.getAttribute("href")||"").replace(/^\/sessions\//,"").replace(/\/$/,""))).filter(Boolean);
  if(!ids.length)return;

@@ -796,7 +796,7 @@ async function availabilityCalendar(request, env, ctx, url) {
   /* دفعة واحدة لصفحة كل الجلسات: أقرب ميعاد لكل جلسة، بقراءة واحدة لكل مصور. */
   if (batch) {
     if (await calendarIsStale(env)) return cachedJson(ctx, cacheKey, { items: [], stale: true, message: CALENDAR_STALE_MESSAGE });
-    const ids = batch.split(",").map(item => item.trim()).filter(Boolean).slice(0, 12);
+    const ids = batch.split(",").map(item => item.trim()).filter(Boolean).slice(0, 40);
     const rangeTo = addDays(today, 13);
     const perPhotographer = new Map();
     const resolved = [];
