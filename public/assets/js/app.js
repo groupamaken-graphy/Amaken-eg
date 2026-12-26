@@ -1008,7 +1008,12 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
  document.querySelector("main").innerHTML=
   coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"فريق تصوير اماكن",minimal:true})
   +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
-  +`<section class="section-wrap photographers-block" id="photographers"><div class="photographer-cards">${groups.map(g=>`<a class="place-filter" style="--pf:url('${phCover(g.page.split("/")[2])}')" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span>${g.title}</span></a>`).join("")}</div></section>`
+  +`<section class="section-wrap team-block" id="photographers"><div class="section-heading"><div><h2>المصورون</h2><p class="team-lede">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div><div class="team-grid">${groups.map(g=>{
+  const cover=phCover(g.page.split("/")[2]);
+  const places=new Set(g.items.map(x=>x.placeId||x.id)).size;
+  const count=g.items.length?(g.items.length+" "+(g.items.length>=3&&g.items.length<=10?"جلسات":"جلسة")+" · "+places+" "+(places>=3&&places<=10?"أماكن":"مكان")):(g.slug==="karem"?"بورتفوليو على ديزرت روز":"لسه مفيش جلسات منشورة");
+  return `<a class="team-card" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span class="team-photo"><img src="${cover}" alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i>${count}</i></span></a>`;
+ }).join("")}</div></section>`
   +`<section class="section-wrap photographers-block" id="karem-sessions"><div class="section-heading"><h2>Karem Ahmed</h2><a class="text-link" href="/photographers/karem-ahmed/">Photographer page <span>→</span></a></div>${karemShowcaseCard()}</section>`
   +groups.filter(g=>g.items.length).map(photographerRail).join("")
   ;
@@ -1118,7 +1123,7 @@ const sessionFooterStrip=(()=>{
  return actionStrip(items,"strip-footer photo-tiles");
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=(v2s&&s.heroBook!==false)?actionStrip([
-  ...((s.id==="porto"||((sessionBooking(s)||legacyBookingPhone(s))&&Array.isArray(s.packages)&&s.packages.length))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
+  ...((s.id==="porto"||((sessionBooking(s)||legacyBookingPhone(s))&&Array.isArray(s.packages)&&s.packages.length))?[{icon:TILE.calendar,tag:"button",data:s.id,label:(/^\s*فريق/.test(String(sessionPhotographer(s)||""))?"احجز مع المكان":"احجز الجلسة"),primary:true}]:[]),
 
  ]):"";
  const sessionSlotsMarkup='<section class="section-wrap session-slots" id="sessionSlots" data-session="'+escapePlaceHtml(s.id)+'" hidden><h2>أقرب مواعيد فاضية</h2><div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div><p class="slots-note">المواعيد دي فاضية دلوقتي. الميعاد بيتحجز باسمك لحد ما يتأكد، ولو حد خده قبلك مش هتقدر تكمّل.</p></section>';
