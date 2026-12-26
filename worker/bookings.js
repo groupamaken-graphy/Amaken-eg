@@ -1246,15 +1246,24 @@ async function handleBookingApi(request, env, ctx) {
       const saved = await env.DB.prepare("SELECT value FROM booking_settings WHERE key = 'booking_notify_at'").bind().first().catch(() => null);
       return json({ ok: true, mark: String((saved && saved.value) || ""), now });
     }
-    if (!mark) return json({ ok: true, mark: "", fresh: true, bookings: [], sync: await notifySyncState(env, now) });
+    if (!mark) return json({ ok: true, mark: "", fresh: true, bookings: [], submissions: [], sync: await notifySyncState(env, now) });
     const { results } = await env.DB.prepare(
       "SELECT id, session_id, photographer_name, place, date, start_min, end_min, client_name, client_phone, package, notes, status, created_at FROM bookings WHERE created_at > ? ORDER BY created_at ASC LIMIT 50"
     ).bind(mark).all();
+    /* طلبات المشاركة كمان (شارك بجلساتك / أضف مكان) عشان تنبيه واحد يغطي كل حاجة جديدة. */
+    let submissions = [];
+    try {
+      const list = await env.DB.prepare(
+        "SELECT id, kind, place_name, address, location, person_name, whatsapp, drive_link, details, status, created_at FROM submissions WHERE created_at > ? ORDER BY created_at ASC LIMIT 50"
+      ).bind(mark).all();
+      submissions = list.results || [];
+    } catch {}
     return json({
       ok: true,
       mark,
       now,
       bookings: (results || []).map(row => ({ ...row, time: timeLabel(Number(row.start_min || 0)), endTime: timeLabel(Number(row.end_min || 0)) })),
+      submissions,
       sync: await notifySyncState(env, now)
     });
   }
