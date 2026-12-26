@@ -535,7 +535,9 @@ async function hoursFor(env, placeId, sessionId, session) {
   // أي طلب جاي من جلسة بيمشي على خطة الموقع الموحّدة، ومواعيد المكان المضبوطة
   // بقت متجاوَزة بقرار صاحب الموقع. قراءة الدفعة في صفحة الجلسات لسه على الجدول.
   if (session) {
-    const close = await placeCloseMinutes(env, placeId);
+    // الخطة بتعرض تلات مواعيد بالكتير: القفل بيتقفل عند ٧:٠٠ مهما كان المكان فاتح،
+    // عشان مايطلعش ميعاد رابع بعد ٥:٣٠ في الأماكن اللي بتقفل متأخر.
+    const close = Math.min(await placeCloseMinutes(env, placeId), PLACE_CLOSE_FALLBACK);
     return { ...SESSION_PLAN, close_min: close, place_id: placeId, place: placeName(placeId) };
   }
   const row = await env.DB.prepare(
