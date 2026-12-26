@@ -2292,11 +2292,12 @@ async function applyDayFilter(root,date){
    +(shown.length
      ?'<section class="section-wrap"><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
-  paintNextSlots(main,shown);
+  /* يوم مختار: بنسأل عن اليوم ده بس (طلب واحد) بدل ما نجيب أقرب ميعاد لكل جلسة. */
+  if(state.day)applyDayFilter(main,state.day);
+  else paintNextSlots(main,shown);
   main.querySelectorAll("[data-day]").forEach(chip=>chip.addEventListener("click",()=>{
    state.day=chip.dataset.day||"";
    paint();
-   if(state.day)applyDayFilter(main,state.day);
   }));
   main.querySelectorAll("[data-filter]").forEach(chip=>chip.addEventListener("click",()=>{
    state[chip.dataset.filter]=chip.dataset.value||"";
