@@ -1539,3 +1539,13 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .place-search input[type="search"]::-webkit-search-cancel-button,
 .place-search input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .places-map[hidden]{display:none!important}
+
+/* شريط الحجز الثابت على الموبايل (صفحة الجلسة) */
+.mobile-book-bar{display:none}
+@media(max-width:720px){
+.mobile-book-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fffdf8;border-top:1px solid #e6e0d1;box-shadow:0 -8px 24px rgba(36,31,23,.10);transform:translateY(120%);transition:transform .24s ease}
+body.show-mobile-book .mobile-book-bar{transform:none}
+body.show-mobile-book{padding-bottom:78px}
+.mobile-book-bar .book-bar{width:100%;justify-content:center}
+body.booking-open .mobile-book-bar{transform:translateY(120%)}
+}

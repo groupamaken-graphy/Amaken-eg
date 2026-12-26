@@ -1253,6 +1253,24 @@ const sessionFooterStrip=(()=>{
  })();
  document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${bookStepsMarkup(s)}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionCloseMarkup}`;
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
+ /* شريط حجز ثابت على الموبايل: بيظهر لما زرار الحجز اللي في أول الصفحة يغيب عن الشاشة،
+    وبيختفي تاني أول ما يرجع — فمفيش زرارين لنفس الغرض في نفس الوقت. */
+ (function mobileBookBar(){
+  document.querySelectorAll(".mobile-book-bar").forEach(el=>el.remove());
+  document.body.classList.remove("show-mobile-book");
+  const heroButton=document.querySelector(".book-bar-hero [data-book-session]");
+  if(!heroButton)return;
+  const label=((heroButton.querySelector("span")||{}).textContent||"احجز جلستك").trim();
+  const bar=document.createElement("div");
+  bar.className="mobile-book-bar";
+  bar.innerHTML='<button type="button" class="book-bar book-bar-session" data-book-session="'+escapePlaceHtml(heroButton.dataset.bookSession||"")+'">'+TILE.calendar+'<span>'+escapePlaceHtml(label)+'</span></button>';
+  document.body.appendChild(bar);
+  if(typeof IntersectionObserver!=="function")return;
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{document.body.classList.toggle("show-mobile-book",!entry.isIntersecting);});
+  },{rootMargin:"-56px 0px 0px 0px"});
+  observer.observe(heroButton);
+ })();
  initInlineMaps();
 
 const lightbox=document.querySelector("#photoLightbox");
