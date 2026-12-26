@@ -2192,7 +2192,10 @@ function placeRegionOf(place){
 function renderAllPlacesPage(){
  const main=document.querySelector("main");
  if(!main)return;
- const items=placeDirectory.filter(p=>isPublishedPlace(p));
+ /* ترتيب «كل الأماكن» بالأكثر تفاعل الأول، زي كروت الجلسات: بنرتّب قبل ما الخطة
+    تتوزّع على الشبكة، لأن مواضع الكروت مثبتة بـ grid-column، فالترتيب بعد الرسم مابيبانش. */
+ const heartCount=id=>{const api=window.amakenHearts;return api&&api.count?api.count("p:"+id):0;};
+ const items=placeDirectory.filter(p=>isPublishedPlace(p)).slice().sort((a,b)=>heartCount(b.id)-heartCount(a.id));
  if(!items.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
  const regionCount={};
  items.forEach(p=>{const r=placeRegionOf(p);regionCount[r]=(regionCount[r]||0)+1;});
@@ -2436,7 +2439,7 @@ async function applyWeekFilter(root){
    اللي عليها قلوب الأول، والباقي بيفضل بترتيبه الحالي. */
 (function cardHearts(){
  const DEVICE_KEY="amk-device";
- const CARD_SELECTOR="main .card-v2,main .place-square,main .vertical-card,main .session-card";
+ const CARD_SELECTOR="main .card-v2,main .place-square,main .vertical-card,main .session-card,main .pg-card";
  const HEART_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.7-7.6-9.8A4.5 4.5 0 0 1 12 7.5a4.5 4.5 0 0 1 7.6 3c0 5.1-7.6 9.8-7.6 9.8Z" fill="currentColor"/></svg>';
  let items={},mine={},device="",loaded=false,busy={},observer=null;
 
@@ -2535,7 +2538,10 @@ async function applyWeekFilter(root){
   });
  }
  function refresh(){
+  /* «كل الأماكن»: إعادة رسم عشان الترتيب يتبع القلوب بعد أي قلب جديد. */
+  if(location.pathname.replace(/\/$/,"")==="/places"&&typeof renderAllPlacesPage==="function")renderAllPlacesPage();
   document.querySelectorAll(".rate-heart").forEach(paintBox);
+  decorate();
   sortAll();
   /* لو الزائر واقف على «المفضلة»، الكروت لازم تتغير مع كل قلب جديد أو متشال. */
   if(typeof savedOnly!=="undefined"&&savedOnly&&typeof renderPlacePills==="function")renderPlacePills();
@@ -2543,6 +2549,7 @@ async function applyWeekFilter(root){
  /* الواجهة بتسأل هنا: إيه المحفوظ على الجهاز ده، عشان فلتر «المفضلة». */
  window.amakenHearts={
   isSaved:key=>!!(mine[key]&&mine[key].heart),
+  count:key=>heartsOf(key),
   keys:()=>Object.keys(mine).filter(key=>mine[key]&&mine[key].heart),
   refresh:()=>refresh()
  };
@@ -2603,6 +2610,8 @@ async function applyWeekFilter(root){
    }
   }catch(e){}
   if(!loaded)return;
+  /* «كل الأماكن»: الرسم الأول بيحصل قبل وصول القلوب، فبنعيد رسمه بالترتيب الصح. */
+  if(location.pathname.replace(/\/$/,"")==="/places"&&typeof renderAllPlacesPage==="function")renderAllPlacesPage();
   decorate();
   sortAll();
   watch();
