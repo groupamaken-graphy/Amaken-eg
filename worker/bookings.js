@@ -286,6 +286,21 @@ export async function releaseExpiredBookings(env) {
       await syncBookingStatusToCalendar(env, { ...row, status: "cancelled" });
     } catch {}
   }
+  // إعادة محاولة للصفوف اللي اتقفلت قبل كده وحدثها لسه ما اتشالش (الجسر كان واقع).
+  // النجاح بيفضّي google_event_id، فالصف بيخرج من الطابور لوحده.
+  let stuck = [];
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT " + BOOKING_COLUMNS + " FROM bookings WHERE status = 'expired' AND google_event_id IS NOT NULL AND google_event_id <> '' LIMIT " + EXPIRE_CALENDAR_BATCH
+    ).all();
+    stuck = results || [];
+  } catch {}
+  for (const row of stuck) {
+    if (!row || !row.google_event_id) continue;
+    try {
+      await syncBookingStatusToCalendar(env, { ...row, status: "cancelled" });
+    } catch {}
+  }
 }
 
 function bookingNowCairo() {

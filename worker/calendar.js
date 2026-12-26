@@ -146,6 +146,16 @@ export async function syncBookingStatusToCalendar(env, booking) {
   if (!booking.google_event_id) return;
   const action = booking.status === "cancelled" ? "cancel" : "update";
   const result = await callCalendar(env, { action, eventId: booking.google_event_id, booking: bookingPayload(booking) });
+  if (result.ok && action === "cancel") {
+    /* الحدث اتشال خلاص: بنفضّي معرّفه والخطأ، عشان صف الإلغاء ما يفضلش
+       في طابور إعادة المحاولة كل خمس دقايق. */
+    try {
+      await env.DB.prepare(
+        "UPDATE bookings SET google_event_id = '', calendar_error = '', updated_at = datetime('now') WHERE id = ?"
+      ).bind(booking.id).run();
+    } catch {}
+    return;
+  }
   if (!result.ok) {
     try {
       await env.DB.prepare(
