@@ -1391,3 +1391,8 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .action-strip:not(.photo-tiles) .tile-ico,.tile-row:not(.photo-tiles) .tile-ico{min-height:40px;padding:0 13px;border-radius:11px}
  .action-strip:not(.photo-tiles) .tile-lbl,.tile-row:not(.photo-tiles) .tile-lbl{font-size:13px}
 }
+
+/* الأزرار اللي ليها شكلها الكامل من الأصل (زر الجلسة العريض، وأزرار صفحة المكان)
+   بتفضل زي ما هي: بنشيل الحدود اللي الشكل الجديد حطها جوه الزرار نفسه. */
+.session-close .tile-row .tile-ico,.place-about .place-actions .tile-ico{background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:0}
+.session-close .tile-row .tile-lbl,.place-about .place-actions .tile-lbl{color:inherit}
