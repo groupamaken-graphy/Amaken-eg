@@ -1350,3 +1350,28 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;font-size:20px!important}
 .hs-dot,.home .hero-slider .hs-dots button{position:relative}
 .hs-dot::after,.home .hero-slider .hs-dots button::after{content:"";position:absolute;inset:-18px -6px}
+
+/* شريط الأبواب اللي فوق الفوتر: تلات أبواب مكتوبة بلغة كل واحد (المصور، صاحب المكان،
+   العميل) وبعدهم تلات لينكات نصّية. مفيش أيقونات ولا مربعات - ده اللي المواقع المرجعية
+   (Peerspace "List your space"، Flytographer "Join us") بتعمله: باب لكل جمهور. */
+.audience-band{padding:34px 0 26px;border-top:1px solid #ece7db;margin-top:10px}
+.audience-band .ab-inner{max-width:1120px;margin:0 auto;padding:0 var(--gutter,5%)}
+.audience-band .ab-kicker{margin:0 0 18px;color:#8a8577;font-size:13px;text-align:center}
+.audience-band .ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.audience-band .ab-card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid #e6e0d1;border-radius:16px;background:#fffdf8;text-decoration:none;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.audience-band .ab-card:hover,.audience-band .ab-card:focus-visible{border-color:#c9a227;transform:translateY(-2px);box-shadow:0 8px 22px #0000000f;outline:none}
+.audience-band .ab-title{font-size:19px;font-weight:700;color:#241f17}
+.audience-band .ab-line{font-size:13px;line-height:1.6;color:#6f6a5d}
+.audience-band .ab-links{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:20px}
+.audience-band .ab-links a,.audience-band .ab-links button{font:inherit;font-size:14px;color:#241f17;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:none;border-bottom:1px solid #d8d1bf}
+.audience-band .ab-links a:hover,.audience-band .ab-links button:hover{border-bottom-color:#c9a227;color:#8a6d1f}
+@media(max-width:720px){
+ .audience-band{padding:24px 0 18px}
+ .audience-band .ab-inner{padding:0 14px}
+ .audience-band .ab-kicker{font-size:12px;margin-bottom:14px}
+ .audience-band .ab-grid{grid-template-columns:1fr;gap:10px}
+ .audience-band .ab-card{padding:15px 16px;border-radius:14px}
+ .audience-band .ab-title{font-size:17px}
+ .audience-band .ab-line{font-size:12.5px}
+ .audience-band .ab-links{gap:8px 18px;margin-top:16px;font-size:13px}
+}

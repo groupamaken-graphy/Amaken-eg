@@ -354,14 +354,14 @@ const photographersIndex = Object.entries(PHOTOGRAPHER_PAGES).map(([slug, pg]) =
 addRoute({
   path: '/photographers/',
   type: 'photographer',
-  title: 'المصورون | Amaken',
-  description: clip(`مصورو أماكن: ${photographersIndex.map(p => p.name).join('، ')} — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.`, 165),
+  title: 'فريق تصوير اماكن | Amaken',
+  description: clip(`فريق تصوير اماكن: ${photographersIndex.map(p => p.name).join('، ')} — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.`, 165),
   image: abs(photographersIndex.find(p => p.cover)?.cover || ''),
   jsonld: [
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'المصورون',
+      name: 'فريق تصوير اماكن',
       url: BASE + '/photographers/',
       inLanguage: 'ar',
       mainEntity: {

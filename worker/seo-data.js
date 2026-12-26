@@ -3042,14 +3042,14 @@ export const SEO = {
   "/photographers/": {
    "path": "/photographers/",
    "type": "photographer",
-   "title": "المصورون | Amaken",
-   "description": "مصورو أماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
+   "title": "فريق تصوير اماكن | Amaken",
+   "description": "فريق تصوير اماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
    "jsonld": [
     {
      "@context": "https://schema.org",
      "@type": "CollectionPage",
-     "name": "المصورون",
+     "name": "فريق تصوير اماكن",
      "url": "https://ph.groupamaken.workers.dev/photographers/",
      "inLanguage": "ar",
      "mainEntity": {

@@ -851,7 +851,7 @@ if(placeMatch){
       const shooters=[...new Set(linkedSessions.map(x=>sessionPhotographer(x)).filter(Boolean))];
       const onePage=shooters.length===1?photographerPageFor(shooters[0]):"";
       if(onePage)btn=actionTile({icon:TILE.camera,label:"شوف باقي جلسات "+publicCopy(shooters[0]),primary:true,href:onePage});
-      else if(shooters.length>1)btn=actionTile({icon:TILE.people,label:"شوف المصورين",primary:true,href:"/photographers/"});
+      else if(shooters.length>1)btn=actionTile({icon:TILE.people,label:"شوف فريق تصوير اماكن",primary:true,href:"/photographers/"});
     }
     return btn?'<div class="tile-row place-actions">'+btn+'</div>':"";
   })();
@@ -863,11 +863,11 @@ if(placeMatch){
   const placeFooterStrip=actionStrip([
    {photo:placeCover(p)||CATEGORY_COVERS.all,icon:TILE.pin,href:"/#places",label:"الأماكن"},
    {photo:(linkedSessions.map(ls=>sessionPhotos(ls).find(src=>!/cover\.webp$/.test(src)&&src!==placeCover(p))).find(Boolean))||placeCover(p)||CATEGORY_COVERS.all,icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
-   {icon:TILE.people,href:"/photographers/",label:"المصورين"},
+   {icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"},
    {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
   ],"strip-footer");
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack+placeFooterStrip;
+  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
  }else{
   document.title="المكان غير متاح | Amaken";
@@ -922,7 +922,7 @@ if(placeMatch){
    +'<div class="row-v2">'+list.slice(0,8).map(place=>v2Card(place.session,false)).join("")+'</div></section>';
  })();
  const shooterCount=items.length?('<section class="section-wrap"><p class="photographer-count">'+items.length+' جلسة منشورة في '+new Set(items.map(session=>session.placeId||session.id)).size+' مكان على أماكن.</p></section>'):"";
- const topTiles=pg.slider?"":actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"كل المصورين"}]);
+ const topTiles=pg.slider?"":actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"فريق تصوير اماكن"}]);
  /* صفحة المصور بالسلايدر: شريط الأيقونات اللي تحت الفوتر فيه نفس اللينكات، فمفيش شريط تاني هنا */
  const bottomTiles="";
  document.querySelector("main").innerHTML=head+topTiles+body+bottomTiles
@@ -988,10 +988,10 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   const railId=slug+"-sessions-rail";
   return `<section class="section-wrap photographers-block" id="${slug}-sessions"><div class="section-heading"><h2>${title}</h2><a class="text-link" href="${page}">صفحة المصور <span>←</span></a></div>${items.length>1?`<div class="horizontal-controls"><span>اسحب الشريط لاستكشاف بقية الجلسات</span><div><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="prev" aria-label="الجلسات السابقة">‹</button><button class="round-control" type="button" data-rail-scroll="${railId}" data-rail-dir="next" aria-label="الجلسات التالية">›</button></div></div>`:""}<div class="row-v2" id="${railId}" aria-label="${title}">${items.map((s,i)=>v2Card(s,i<3)).join("")}</div></section>`;
  };
- document.title="المصورون | Amaken";
+ document.title="فريق تصوير اماكن | Amaken";
  const phCover=id=>PHOTOGRAPHER_PAGES[id]?.cover||"/images/sessions/qasr/01.webp";
  document.querySelector("main").innerHTML=
-  coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"المصورون",minimal:true})
+  coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"فريق تصوير اماكن",minimal:true})
   +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
   +`<section class="section-wrap photographers-block" id="photographers"><div class="photographer-cards">${groups.map(g=>`<a class="place-filter" style="--pf:url('${phCover(g.page.split("/")[2])}')" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span>${g.title}</span></a>`).join("")}</div></section>`
   +`<section class="section-wrap photographers-block" id="karem-sessions"><div class="section-heading"><h2>Karem Ahmed</h2><a class="text-link" href="/photographers/karem-ahmed/">Photographer page <span>→</span></a></div>${karemShowcaseCard()}</section>`
@@ -1092,7 +1092,7 @@ const sessionFooterStrip=(()=>{
  if(shooterPage)items.push({photo:(PHOTOGRAPHER_PAGES[String(shooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.camera,href:shooterPage,label:photographerLabel});
  items.push({photo:heroImg(s)||null,icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
  const sessionShooterPage=photographerPageFor(sessionPhotographer(s));
- items.push({photo:(sessionShooterPage&&PHOTOGRAPHER_PAGES[String(sessionShooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.people,href:"/photographers/",label:"المصورين"});
+ items.push({photo:(sessionShooterPage&&PHOTOGRAPHER_PAGES[String(sessionShooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"});
  items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
  return actionStrip(items,"strip-footer photo-tiles");
 })();const sessionPlace=getSessionPlace(s);
@@ -1123,7 +1123,7 @@ const sessionFooterStrip=(()=>{
   if(photoCount)bits.push('<span class="session-meta-count">'+photoCount+' صورة</span>');
   return bits.length?'<div class="session-meta">'+bits.join('<span class="session-meta-dot" aria-hidden="true">·</span>')+'</div>':"";
  })();
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionCloseMarkup}${sessionFooterStrip}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionCloseMarkup}`;
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  initInlineMaps();
 
