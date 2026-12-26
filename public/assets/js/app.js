@@ -224,6 +224,10 @@ const CATEGORY_COVERS={
 };
 // «قريب مني»: المسافة بتتحسب في المتصفح من موقع الزائر، من غير أي خدمة مدفوعة.
 let nearMe=null;
+/* «قريب مني» بتفضل شغالة بين صفحات نفس الزيارة: لو الزاير داسها في الرئيسية،
+   صفحة المكان بتعرض المسافة على طول من غير ما تطلب منه إذن تاني. مفيش طلب موقع
+   عند التحميل — بس نتيجة اختيار هو عمله بنفسه. */
+try{const kept=JSON.parse(sessionStorage.getItem("amakenNear")||"null");if(kept&&Number.isFinite(kept.lat)&&Number.isFinite(kept.lng))nearMe=kept;}catch(e){}
 /* «المفضلة»: الكروت اللي الزائر داس عليها قلب على الجهاز ده. مفيش حسابات، فالجهاز هو الهوية. */
 let savedOnly=false;
 const arDigits=n=>String(Math.round(n)).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
@@ -245,6 +249,40 @@ const kmBetween=(a,b)=>{
  return 2*6371*Math.asin(Math.sqrt(h));
 };
 const distanceLabel=km=>km<1?"أقل من ١ كم منك":arDigits(km)+" كم منك";
+/* شارة المسافة على الكارت: مبتظهرش خالص غير لما «قريب مني» تكون شغالة والمسافة معروفة. */
+const distanceChip=p=>{
+ const km=placeDistance(p);
+ return km===null?"":'<span class="place-dist" data-dist-place="'+escapePlaceHtml(p.id)+'">'+distanceLabel(km)+'</span>';
+};
+const refreshDistanceChips=()=>{
+ const paint=(el,id)=>{
+  const place=placeDirectory.find(x=>x.id===id)||{};
+  const km=placeDistance(place);
+  if(el.classList.contains("place-fact-dist")){
+   const v=el.querySelector(".place-fact-v");
+   if(v)v.textContent=km===null?"":distanceLabel(km);
+   el.hidden=km===null;
+   return;
+  }
+  if(km===null){el.hidden=true;el.textContent="";return;}
+  el.hidden=false;el.textContent=distanceLabel(km);
+ };
+ document.querySelectorAll("[data-dist-place]").forEach(el=>paint(el,el.dataset.distPlace));
+ document.querySelectorAll("[data-dist-fact]").forEach(el=>paint(el,el.dataset.distFact));
+};
+/* زرار «قريب مني» في صفحة المكان: نفس إذن الرئيسية، ومفيش طلب موقع غير لما يدوس. */
+document.addEventListener("click",event=>{
+ const btn=event.target.closest("[data-near-place]");
+ if(!btn)return;
+ if(!navigator.geolocation){btn.remove();return;}
+ btn.disabled=true;
+ navigator.geolocation.getCurrentPosition(position=>{
+  nearMe={lat:position.coords.latitude,lng:position.coords.longitude};
+  try{sessionStorage.setItem("amakenNear",JSON.stringify(nearMe));}catch(e){}
+  document.querySelectorAll("[data-near-place]").forEach(b=>b.remove());
+  refreshDistanceChips();
+ },()=>{btn.remove();},{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
+});
 const placeDistance=place=>{
  const c=placeCoords(place);
  return nearMe&&c?kmBetween(nearMe,c):null;
@@ -434,7 +472,7 @@ function placeCard(p){
  const photoStatus=photoCount?'<small class="place-photo-count">صور متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
  const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name))),kind=escapePlaceHtml(kindAr(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
- return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p><div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3><p>'+area+'</p>'+distanceChip(p)+'<div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 // Home rails: one swipeable rail per category, only places that have a cover photo.
 function railPlaceCard(p){
@@ -660,7 +698,7 @@ function renderPlacePills(){
     const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
     const cover=escapePlaceHtml(placeCover(p));
     const area=escapePlaceHtml(String(publicAddress(p.area)||"").split("،")[0].slice(0,26));
-    return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'"'+respAttrs(cover,46,15)+fullAttr(cover)+' alt="'+name+'" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span></a>';
+    return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'"'+respAttrs(cover,46,15)+fullAttr(cover)+' alt="'+name+'" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span>'+distanceChip(p)+'</a>';
    }).join("");
    fillLastRow(placePills);
    return;
@@ -950,7 +988,12 @@ if(placeMatch){
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
     if(!facts.length)return "";
-    return '<div class="place-facts" aria-label="حقائق المكان">'+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+'</div>';
+    /* المسافة منك: سطر بيظهر بس بعد ما الزاير يدوس «قريب مني». لو رفض الإذن
+       مفيش أي سطر ومفيش أي بديل فاضي. */
+    const km=placeDistance(p);
+    const distRow='<div class="place-fact place-fact-dist" data-dist-fact="'+escapePlaceHtml(p.id)+'"'+(km===null?" hidden":"")+'><span class="place-fact-k">المسافة منك</span><span class="place-fact-v">'+(km===null?"":distanceLabel(km))+'</span></div>';
+    const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
+    return '<div class="place-facts" aria-label="حقائق المكان">'+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{
@@ -979,9 +1022,12 @@ if(placeMatch){
   window.__amakenShare={url:location.origin+"/p/"+encodeURIComponent(p.id),title:placeShareText,
    links:[{href:"/places/"+encodeURIComponent(p.id)+"/",label:publicCopy(rawPlaceName)}]};
   const placeFooterStrip="";
+  /* شريط أقرب ميعاد فاضي: بيتحمّل مع نزول الزاير ليه بس (مش مع فتح الصفحة). */
+  const placeDaysMarkup='<section class="section-wrap place-days" id="placeDays" hidden><h2>أقرب ميعاد فاضي</h2><div class="day-strip" id="placeDayStrip" aria-label="أيام فيها مواعيد فاضية"></div><a class="place-days-cta" id="placeDaysCta" href="/sessions/"><span class="pdc-label">أقرب ميعاد فاضي</span><span class="pdc-value"></span></a></section>';
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
+  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
+  initPlaceDays(p);
  }else{
   document.title="المكان غير متاح | Amaken";
   document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
@@ -2339,6 +2385,78 @@ document.addEventListener("click",async event=>{
 })();
 
 /* كارت «شارك» في آخر الصفحة الرئيسية: اللينك بيتبني من عنوان الموقع نفسه. */
+/* ── أقرب ميعاد فاضي في صفحة المكان ────────────────────────────────────────
+   لكل جلسة في المكان، بنسأل واجهة المواعيد الحقيقية عن الشهور اللي في المدى
+   (١٤ يوم). مفيش ولا رقم بيتألف: اللي مش راجع من السيرفر مش بيتعرض. الطلبات
+   مبتتبعتش غير لما الشريط يبان في الشاشة أو الزاير يدوس، عشان الصفحة تفضل سريعة. */
+const WEEKDAY_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function cairoDayIso(offset){
+ const stamp=Date.now()+offset*86400000;
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(stamp));
+ return parts;
+}
+function dayLabelAr(iso,firstIso,secondIso){
+ if(iso===firstIso)return "النهاردة";
+ if(iso===secondIso)return "بكرة";
+ const d=new Date(iso+"T12:00:00");
+ return WEEKDAY_AR[d.getDay()]||"";
+}
+function initPlaceDays(p){
+ const box=document.getElementById("placeDays");
+ if(!box||box.dataset.ready==="1")return;
+ const list=sessions.filter(x=>x.placeId===p.id&&!x.hidden&&sessionBooking(x));
+ if(!list.length)return;
+ const days=[];for(let i=0;i<14;i++)days.push(cairoDayIso(i));
+ const months=[...new Set(days.map(d=>d.slice(0,7)))];
+ let started=false;
+ const load=async()=>{
+  if(started)return;started=true;box.dataset.ready="1";
+  const map=new Map();
+  await Promise.all(list.map(async item=>{
+   for(const month of months){
+    try{
+     const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(item.id)+"&month="+month);
+     if(!response.ok)continue;
+     const data=await response.json().catch(()=>null);
+     (data&&Array.isArray(data.dates)?data.dates:[]).forEach(date=>{
+      if(days.indexOf(date)>=0&&!map.has(date))map.set(date,item);
+     });
+    }catch(e){}
+   }
+  }));
+  const free=days.filter(d=>map.has(d));
+  if(!free.length){box.hidden=true;return;}
+  const strip=box.querySelector("#placeDayStrip");
+  if(strip)strip.innerHTML=free.map(d=>{
+   const dt=new Date(d+"T12:00:00");
+   return '<span class="day-chip is-free"><span class="day-name">'+dayLabelAr(d,days[0],days[1])+'</span><span class="day-num">'+dt.getDate()+'</span></span>';
+  }).join("");
+  const first=free[0], chosen=map.get(first);
+  let time="";
+  try{
+   const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(chosen.id)+"&date="+encodeURIComponent(first));
+   const data=await response.json().catch(()=>null);
+   const slot=(data&&Array.isArray(data.slots)?data.slots:[]).find(x=>x.available);
+   if(slot)time=typeof bookingTimeLabel==="function"?bookingTimeLabel(slot.time):String(slot.time||"");
+  }catch(e){}
+  const cta=box.querySelector("#placeDaysCta");
+  if(cta){
+   cta.href="/sessions/"+encodeURIComponent(chosen.id)+"/";
+   const value=cta.querySelector(".pdc-value");
+   if(value)value.textContent=dayLabelAr(first,days[0],days[1])+(time?" · "+time:"");
+  }
+  box.hidden=false;
+ };
+ if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){io.disconnect();load();}});
+  },{rootMargin:"250px"});
+  io.observe(box);
+ }else{
+  load();
+ }
+}
+
 /* لينك «مشاركة الصفحة» في شريط اللينكات فوق الفوتر — مشاركة واحدة بس في الصفحة.
    بيشارك الصفحة اللي الزائر واقف عليها: اللينك القصير /s/<id> أو /p/<id> لو موجود،
    وإلا اللينك القانوني (canonical)، والعنوان بيسمّي الجلسة أو المكان. الرئيسية بس
