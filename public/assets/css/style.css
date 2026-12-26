@@ -1379,15 +1379,15 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 /* الأزرار القديمة (مربع أيقونة والاسم تحته) بقت من نفس عائلة شريط الأبواب الجديد:
    زرار نصّي بحواف مستديرة وأيقونة صغيرة جواه، بدل مربع ٧٨px. بيغطي ده أزرار الصفحات
    (اكتشف الأماكن، الاتجاهات، المكان، المصور) وفلاتر الأقسام، وكروت الصور (photo-tiles) زي ما هي. */
-.action-strip:not(.photo-tiles) .tile{width:auto;flex-direction:row}
-.action-strip:not(.photo-tiles) .tile-ico{width:auto;height:auto;min-height:42px;padding:0 15px;border-radius:12px;flex-direction:row;gap:8px;background:#fffdf8;border:1px solid #e6e0d1;box-shadow:none}
-.action-strip:not(.photo-tiles) .tile:hover .tile-ico{transform:none;border-color:#c9a227;box-shadow:0 4px 14px #0000000d}
-.action-strip:not(.photo-tiles) .tile-ico svg{width:17px;height:17px}
-.action-strip:not(.photo-tiles) .tile-lbl{font-size:13.5px;font-weight:600;white-space:nowrap;color:#241f17;letter-spacing:0}
-.action-strip:not(.photo-tiles) .tile.active .tile-ico{background:#f6efdf;border-color:#c9a227}
-.action-strip:not(.photo-tiles) .tile-primary .tile-ico{background:#A7834D;border-color:#A7834D;color:#fff;box-shadow:0 2px 10px rgba(167,131,77,.28)}
-.action-strip:not(.photo-tiles) .tile-primary .tile-lbl{color:#fff}
+.action-strip:not(.photo-tiles) .tile,.tile-row:not(.photo-tiles) .tile{width:auto;flex-direction:row}
+.action-strip:not(.photo-tiles) .tile-ico,.tile-row:not(.photo-tiles) .tile-ico{width:auto;height:auto;min-height:42px;padding:0 15px;border-radius:12px;flex-direction:row;gap:8px;background:#fffdf8;border:1px solid #e6e0d1;box-shadow:none}
+.action-strip:not(.photo-tiles) .tile:hover .tile-ico,.tile-row:not(.photo-tiles) .tile:hover .tile-ico{transform:none;border-color:#c9a227;box-shadow:0 4px 14px #0000000d}
+.action-strip:not(.photo-tiles) .tile-ico svg,.tile-row:not(.photo-tiles) .tile-ico svg{width:17px;height:17px}
+.action-strip:not(.photo-tiles) .tile-lbl,.tile-row:not(.photo-tiles) .tile-lbl{font-size:13.5px;font-weight:600;white-space:nowrap;color:#241f17;letter-spacing:0}
+.action-strip:not(.photo-tiles) .tile.active .tile-ico,.tile-row:not(.photo-tiles) .tile.active .tile-ico{background:#f6efdf;border-color:#c9a227}
+.action-strip:not(.photo-tiles) .tile-primary .tile-ico,.tile-row:not(.photo-tiles) .tile-primary .tile-ico{background:#A7834D;border-color:#A7834D;color:#fff;box-shadow:0 2px 10px rgba(167,131,77,.28)}
+.action-strip:not(.photo-tiles) .tile-primary .tile-lbl,.tile-row:not(.photo-tiles) .tile-primary .tile-lbl{color:#fff}
 @media(max-width:720px){
- .action-strip:not(.photo-tiles) .tile-ico{min-height:40px;padding:0 13px;border-radius:11px}
- .action-strip:not(.photo-tiles) .tile-lbl{font-size:13px}
+ .action-strip:not(.photo-tiles) .tile-ico,.tile-row:not(.photo-tiles) .tile-ico{min-height:40px;padding:0 13px;border-radius:11px}
+ .action-strip:not(.photo-tiles) .tile-lbl,.tile-row:not(.photo-tiles) .tile-lbl{font-size:13px}
 }
