@@ -447,6 +447,8 @@ function headTags(route, canonical) {
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
     `<link rel="canonical" href="${esc(canonical)}">`,
+    `<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
     '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Amaken">',
