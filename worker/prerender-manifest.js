@@ -4,7 +4,7 @@
 export const PRERENDER = {
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 18253,
+  "bytes": 26744,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  },
@@ -244,7 +244,7 @@ export const PRERENDER = {
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 8951,
+  "bytes": 8956,
   "dir": "",
   "heading": "بورتو سيشن"
  },

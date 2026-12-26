@@ -1011,8 +1011,8 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   +`<section class="section-wrap team-block" id="photographers"><div class="section-heading"><div><h2>المصورون</h2><p class="team-lede">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div><div class="team-grid">${groups.map(g=>{
   const cover=phCover(g.page.split("/")[2]);
   const places=new Set(g.items.map(x=>x.placeId||x.id)).size;
-  const count=g.items.length?(g.items.length+" "+(g.items.length>=3&&g.items.length<=10?"جلسات":"جلسة")+" · "+places+" "+(places>=3&&places<=10?"أماكن":"مكان")):(g.slug==="karem"?"بورتفوليو على ديزرت روز":"لسه مفيش جلسات منشورة");
-  return `<a class="team-card" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span class="team-photo"><img src="${cover}" alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i>${count}</i></span></a>`;
+  const count=g.items.length?(g.items.length+" "+(g.items.length>=3&&g.items.length<=10?"جلسات":"جلسة")+" · "+places+" "+(places>=3&&places<=10?"أماكن":"مكان")):(g.slug==="karem"?(karemPhotoCount+" photographs · Desert Rose"):"لسه مفيش جلسات منشورة");
+  return `<a class="team-card" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span class="team-photo"><img src="${cover}" alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span></a>`;
  }).join("")}</div></section>`
   +`<section class="section-wrap photographers-block" id="karem-sessions"><div class="section-heading"><h2>Karem Ahmed</h2><a class="text-link" href="/photographers/karem-ahmed/">Photographer page <span>→</span></a></div>${karemShowcaseCard()}</section>`
   +groups.filter(g=>g.items.length).map(photographerRail).join("")
