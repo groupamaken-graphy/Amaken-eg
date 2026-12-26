@@ -1057,7 +1057,7 @@ const sessionCloseMarkup=(()=>{
  if(s.heroBookBar||s.offer||sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))return "";
  // جلسة من غير باقة: زرار واحد «اتفق مع المصور» بيفتح فورم الحجز بمواعيد المسار الافتراضي.
  if(!(Array.isArray(s.packages)&&s.packages.length)){
-  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row"><button type="button" class="tile tile-primary" data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree">'+TILE.calendar+'<span>اتفق مع المصور</span></button></div><p class="session-close-note">اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد.</p></div></section>';
+  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"اتفق مع المصور",primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree"'})+'</div><p class="session-close-note">اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد.</p></div></section>';
  }
  const here=getSessionPlace(s)||{};
  const placeName=publicCopy(placeDisplayName(here.name||s.name));
@@ -1321,7 +1321,9 @@ function bookingApplySlots(root,slots){
   box.innerHTML=list.map(slot=>{
     const time=escapePlaceHtml(slot.time);
     const best=slot.available&&bookingState.preferred&&slot.time===bookingState.preferred;
-    return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+(slot.available?(best?'<small class="slot-best">أفضل وقت</small>':""):'<small>محجوز</small>')+'</button>';
+    const warn=slot.available&&!best&&bookingState.discouraged&&slot.time===bookingState.discouraged;
+    const mark=slot.available?(best?'<small class="slot-best">أفضل وقت</small>':(warn?'<small class="slot-warn">غير منصوح به</small>':"")):'<small>محجوز</small>';
+    return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+mark+'</button>';
   }).join("");
   box.querySelectorAll(".booking-slot").forEach(button=>{
     if(button.disabled)return;
@@ -1427,6 +1429,7 @@ async function bookingLoadSlots(modal){
     if(!response.ok||!data){box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد. جرّب تاني.</p>';return;}
     if(data.message&&(!data.slots||!data.slots.length)){box.innerHTML='<p class="booking-slots-hint">'+escapePlaceHtml(data.message)+'</p>';return;}
     bookingState.preferred=(data&&data.preferred)||"";
+    bookingState.discouraged=(data&&data.discouraged)||"";
     bookingApplySlots(modal,data.slots);
   }catch{
     box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد المتاحة. جرّب تاني.</p>';

@@ -68,7 +68,8 @@ export const PLACES = [
   },
   {
     "id": "rehana-place",
-    "name": "فيلا ريحانة"
+    "name": "فيلا ريحانة",
+    "closeMin": 1080
   },
   {
     "id": "salahdin-citadel",
@@ -76,7 +77,8 @@ export const PLACES = [
   },
   {
     "id": "villa-location",
-    "name": "لوكيشن الفيلا"
+    "name": "لوكيشن الفيلا",
+    "closeMin": 1080
   },
   {
     "id": "villa-wazir-place",
@@ -203,6 +205,18 @@ export const SESSION_BOOKING = {
     "packages": {}
   },
   "flamingo-team": {
+    "place": "flamingo-location",
+    "photographerKey": "flamingo-team",
+    "photographerName": "فريق فلامنجو",
+    "packages": {}
+  },
+  "villa-wazir-2": {
+    "place": "villa-wazir-place",
+    "photographerKey": "ibrahim-matar",
+    "photographerName": "إبراهيم مطر",
+    "packages": {}
+  },
+  "flamingo-team-2": {
     "place": "flamingo-location",
     "photographerKey": "flamingo-team",
     "photographerName": "فريق فلامنجو",

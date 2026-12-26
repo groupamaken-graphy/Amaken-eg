@@ -491,37 +491,57 @@ async function sessionHoursFor(env, sessionId) {
   }
 }
 
-/* مسار «اتفق مع المصور»: الجلسات اللي ملهاش باقة ومكانها من غير مواعيد مضبوطة.
-   كل يوم ميعادين بس، ١:٣٠ و٣:٣٠، و٣:٣٠ هو الأفضل. مش بيغيّر مواعيد أي مكان
-   متظبّط في booking_place_hours، ففلامنجو وريحانة زي ما هما. */
-const DEFAULT_PLAN = {
+/* خطة الحجز الموحّدة لكل جلسات الموقع: تلات مواعيد كل يوم.
+   الميعاد التالت (٥:٣٠) بيتعرض بس لو ساعة قفل المكان بتسمح بجلسة كاملة.
+   مفيش قايمة استثناءات: القيمة جاية من ساعة قفل المكان نفسه. */
+const SESSION_PLAN = {
   days: "0,1,2,3,4,5,6",
   open_min: 810,
-  close_min: 1020,
   duration_min: 90,
   gap_min: 15,
   step_min: 120,
-  enabled: 1,
   note: "",
-  preferred: "15:30"
+  preferred: "15:30",
+  discouraged: "17:30"
 };
+
+/* لو المكان مالوش ساعة قفل مسجّلة، بنفترض ٧:٠٠ م — يعني الميعاد التالت بيتعرض.
+   أول ما تتحط ساعة قفل حقيقية للمكان، الميعاد بيزيد أو يختفي لوحده. */
+const PLACE_CLOSE_FALLBACK = 1140;
+
+function placeCloseFromData(placeId) {
+  const place = PLACES.find(item => item && item.id === placeId);
+  const value = Number(place && place.closeMin);
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+async function placeCloseMinutes(env, placeId) {
+  const fromData = placeCloseFromData(placeId);
+  if (fromData) return fromData;
+  try {
+    // ساعة القفل بتتقرا حتى لو شبكة مواعيد المكان مقفولة: القيمة دي حقيقة عن المكان،
+    // مش إعداد للحجز. enabled بيتحكم في الجدول القديم بس.
+    const row = await env.DB.prepare(
+      "SELECT close_min FROM booking_place_hours WHERE place_id = ? ORDER BY enabled DESC LIMIT 1"
+    ).bind(placeId).first();
+    const value = Number(row && row.close_min);
+    if (Number.isFinite(value) && value > 0) return value;
+  } catch {}
+  return PLACE_CLOSE_FALLBACK;
+}
 
 async function hoursFor(env, placeId, sessionId, session) {
   if (!placeId) return null;
-  const override = await sessionHoursFor(env, sessionId);
-  if (override) {
-    return { ...override, place_id: placeId, place: placeName(placeId) };
+  // أي طلب جاي من جلسة بيمشي على خطة الموقع الموحّدة، ومواعيد المكان المضبوطة
+  // بقت متجاوَزة بقرار صاحب الموقع. قراءة الدفعة في صفحة الجلسات لسه على الجدول.
+  if (session) {
+    const close = await placeCloseMinutes(env, placeId);
+    return { ...SESSION_PLAN, close_min: close, place_id: placeId, place: placeName(placeId) };
   }
   const row = await env.DB.prepare(
     "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours WHERE place_id = ? AND enabled = 1 LIMIT 1"
   ).bind(placeId).first();
-  if (row) return row;
-  // جلسة من غير باقة ومكانها من غير مواعيد: بنفتح لها المسار الافتراضي.
-  // قراءة الدفعة في صفحة الجلسات مش بتاخد الصف ده، فسلوك الصفحة زي ما هو.
-  if (session && !Object.keys(session.packages || {}).length) {
-    return { ...DEFAULT_PLAN, place_id: placeId, place: placeName(placeId) };
-  }
-  return null;
+  return row || null;
 }
 
 // رسالة اليوم المقفول: لو القاعدة على الجلسة نفسها (زي جلسة إبراهيم في فلامنجو وريحانة)
@@ -543,6 +563,7 @@ function slotsPayload(row, slots) {
     days: openDays(row),
     note: row.note || "",
     preferred: row.preferred || "",
+    discouraged: row.discouraged || "",
     slots
   };
 }
