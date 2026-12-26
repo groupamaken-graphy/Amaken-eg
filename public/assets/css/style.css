@@ -1406,3 +1406,8 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .door-line a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
 .door-line span{color:#b9b2a2}
 @media(max-width:720px){.door-line{font-size:13px;margin:8px 0 0;gap:7px}}
+
+/* الصف الواحد بيتزحلق: القاعدة القديمة كانت بتلف الكروت بتلات صفوف (id + wrap)،
+   ودي بتغلبها بنفس القوة وبعدها في الترتيب. */
+.home #placeFilters .tile-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;margin:0;padding:2px 0 6px}
+.home #placeFilters .tile-row::-webkit-scrollbar{display:none}
