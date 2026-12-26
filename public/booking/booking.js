@@ -70,8 +70,8 @@
     card.hidden = false;
   }
 
-  async function load(id) {
-    say('');
+  async function load(id, quiet) {
+    if (!quiet) say('');
     card.hidden = true;
     actions.hidden = true;
     try {
@@ -105,8 +105,8 @@
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) { say(data.error || 'تعذر إلغاء الحجز. جرّب تاني.'); return; }
+      await load(current, true);
       say('اتلغى الحجز. لو كنت دفعت عربون، كلّم المصور على واتساب.', true);
-      load(current);
     } catch {
       say('تعذر الاتصال. جرّب تاني.');
     } finally {

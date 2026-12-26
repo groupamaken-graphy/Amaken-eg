@@ -35,6 +35,7 @@ button:disabled{opacity:.55;cursor:default}
 .facts dd{margin:0;font-size:14px;text-align:left}
 .note{font-size:12px;color:var(--muted);margin:14px 0 0}
 .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.card[hidden],.actions[hidden],.facts>div[hidden]{display:none}
 .actions .danger{background:#fff;color:var(--danger);border-color:#d9b6aa}
 .actions .danger:hover{background:var(--danger);border-color:var(--danger);color:#fff}
 .actions .hint{font-size:11px;color:var(--muted)}
