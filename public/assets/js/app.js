@@ -197,6 +197,8 @@ const CATEGORY_COVERS={
 };
 // «قريب مني»: المسافة بتتحسب في المتصفح من موقع الزائر، من غير أي خدمة مدفوعة.
 let nearMe=null;
+/* «محفوظاتي»: الكروت اللي الزائر داس عليها قلب على الجهاز ده. مفيش حسابات، فالجهاز هو الهوية. */
+let savedOnly=false;
 const arDigits=n=>String(Math.round(n)).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const placeCoords=place=>{
  const c=place&&place.coordinates;
@@ -257,13 +259,20 @@ function renderPlaceFilters(){
    return '<button class="tile'+(on?" active":"")+'" type="button" data-occasion="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
   };
   const occasionChips=available.length?available.map(occasionChip).join(""):"";
-  placeFiltersBox.innerHTML='<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+occasionChips+'</div>';
+  const savedTile='<button class="tile'+(savedOnly?" active":"")+'" type="button" data-saved aria-pressed="'+(!!savedOnly)+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">محفوظاتي</span></span></button>';
+  placeFiltersBox.innerHTML='<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+occasionChips+'</div>';
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
  placeFiltersBox?.querySelectorAll("[data-place-filter]").forEach(b=>{const on=b.dataset.placeFilter===value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
 }
 placeFiltersBox?.addEventListener("click",event=>{
+ const savedButton=event.target.closest("[data-saved]");
+ if(savedButton){
+  savedOnly=!savedOnly;
+  renderPlaceFilters();renderPlacePills();
+  return;
+ }
  const nearButton=event.target.closest("[data-nearme]");
  if(nearButton){
   if(nearMe){nearMe=null;renderPlaceFilters();renderPlacesSection();renderPlacePills();renderPlacesMap();return;}
@@ -543,6 +552,10 @@ function renderPlacePills(){
  /* الصفحة الرئيسية: كروت الأماكن المربعة بتظهر على طول تحت البحث، مش بس وقت البحث. */
  if(!q&&document.body.classList.contains("home")&&placePills){
   let homes=placeDirectory.filter(p=>isPublishedPlace(p)&&placeCover(p)&&placeInFilter(p,activePlaceFilter));
+  if(savedOnly){
+   const saved=new Set(window.amakenHearts?window.amakenHearts.keys():[]);
+   homes=homes.filter(p=>saved.has("p:"+p.id));
+  }
   if(nearMe)homes=homes.slice().sort((a,b)=>{const da=placeDistance(a),db=placeDistance(b);return (da===null?Infinity:da)-(db===null?Infinity:db);});
   /* ترتيب الرئيسية الافتراضي: فيلا ريحانة، مسجد المشير، فيلا الوزير، جزيرة المعادي
      في أول صفين. ده ترتيب مبدئي بس - أي فلتر أو «قريب مني» بيرتّب براحته. */
@@ -553,7 +566,7 @@ function renderPlacePills(){
   }
   if(!homes.length){
    placePills.classList.remove("search-cards");
-   placePills.innerHTML='<p class="places-empty">لا توجد أماكن في هذا القسم الآن.</p>';
+   placePills.innerHTML='<p class="places-empty">'+(savedOnly?"لسه محفظتش حاجة. دوس القلب على أي كارت، وهتلاقيه هنا.":"لا توجد أماكن في هذا القسم الآن.")+'</p>';
    return;
   }
   if(homes.length){
@@ -2337,20 +2350,39 @@ async function paintNextSlots(root,list){
    const slots=[];
    kids.forEach((el,i)=>{if(cards.indexOf(el)>=0)slots.push(i);});
    if(slots.length<2)return;
-   const order=cards.map((el,i)=>({el,i,h:heartsOf(keyOf(el))})).sort((a,b)=>b.h-a.h||a.i-b.i);
+   /* الرئيسية: الأربعة المثبتين في مكانهم مهما كانت القلوب، والباقي بيتظبط بالقلوب. */
+   const PINNED=["p:rehana-place","p:mosheer-place","p:villa-wazir-place","p:maadi-island-place"];
+   const lockPinned=parent.id==="placePills";
+   const locked=new Set();
+   if(lockPinned){cards.slice(0,4).forEach(el=>{if(PINNED.indexOf(keyOf(el))>=0)locked.add(el);});}
+   const free=cards.filter(el=>!locked.has(el));
+   const sortedFree=free.map((el,i)=>({el,i,h:heartsOf(keyOf(el))})).sort((a,b)=>b.h-a.h||a.i-b.i).map(x=>x.el);
+   let next=0;
+   const order=cards.map(el=>locked.has(el)?el:sortedFree[next++]);
    let same=true;
-   for(let i=0;i<order.length;i++){if(order[i].el!==cards[i]){same=false;break;}}
+   for(let i=0;i<order.length;i++){if(order[i]!==cards[i]){same=false;break;}}
    if(same)return;
    const scroll=parent.scrollLeft;
    const marker=document.createComment("heart-order");
    parent.insertBefore(marker,kids[slots[0]]);
-   order.forEach(x=>parent.insertBefore(x.el,marker));
+   order.forEach(el=>parent.insertBefore(el,marker));
    marker.remove();
    /* إعادة الترتيب بتخلي المتصفح يزحّق الشريط (scroll anchoring) فبنرجّعه مكانه */
    if(typeof scroll==="number")parent.scrollLeft=scroll;
   });
  }
- function refresh(){document.querySelectorAll(".rate-heart").forEach(paintBox);sortAll();}
+ function refresh(){
+  document.querySelectorAll(".rate-heart").forEach(paintBox);
+  sortAll();
+  /* لو الزائر واقف على «محفوظاتي»، الكروت لازم تتغير مع كل قلب جديد أو متشال. */
+  if(typeof savedOnly!=="undefined"&&savedOnly&&typeof renderPlacePills==="function")renderPlacePills();
+ }
+ /* الواجهة بتسأل هنا: إيه المحفوظ على الجهاز ده، عشان فلتر «محفوظاتي». */
+ window.amakenHearts={
+  isSaved:key=>!!(mine[key]&&mine[key].heart),
+  keys:()=>Object.keys(mine).filter(key=>mine[key]&&mine[key].heart),
+  refresh:()=>refresh()
+ };
  async function send(key,heart){
   if(!ensureDevice()||busy[key])return false;
   busy[key]=true;
