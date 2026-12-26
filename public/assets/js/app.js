@@ -2283,7 +2283,7 @@ async function applyDayFilter(root,date){
  const photographers=[...new Set(items.map(i=>i.photographer))].sort((a,b)=>a.localeCompare(b,"ar"));
  const regions=[...new Set(items.map(i=>i.region))].sort((a,b)=>a.localeCompare(b,"ar"));
  const params=new URLSearchParams(location.search);
- const state=ALL_SESSIONS_FILTERS?{photographer:params.get("photographer")||"",region:params.get("region")||"",day:""}:{photographer:"",region:"",day:""};
+ const state=ALL_SESSIONS_FILTERS?{photographer:params.get("photographer")||"",region:params.get("region")||"",day:"",week:false}:{photographer:"",region:"",day:"",week:false};
  const tile=(key,value,label,icon)=>{
   const on=state[key]===value;
   return '<button class="tile'+(on?" tile-primary":"")+'" type="button" data-filter="'+key+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'
@@ -2296,6 +2296,12 @@ async function applyDayFilter(root,date){
   +'</div></div></section>';
  /* شريط الأيام: الزائر يختار يوم، والصفحة تعرض الجلسات اللي ليها ميعاد فاضي فيه بس. */
  const WEEKDAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ /* فلتر سريع: النهاردة / بكرة / الأسبوع ده — قبل ما الزائر يدوّر في شريط الأيام. */
+ const quickMarkup=()=>'<div class="quick-days" aria-label="فلتر بالميعاد">'
+  +'<button type="button" class="quick-day'+(state.day===cairoIsoDate(0)?" is-on":"")+'" data-quick="today" aria-pressed="'+(state.day===cairoIsoDate(0))+'">النهاردة</button>'
+  +'<button type="button" class="quick-day'+(state.day===cairoIsoDate(1)?" is-on":"")+'" data-quick="tomorrow" aria-pressed="'+(state.day===cairoIsoDate(1))+'">بكرة</button>'
+  +'<button type="button" class="quick-day'+(state.week?" is-on":"")+'" data-quick="week" aria-pressed="'+!!state.week+'">الأسبوع ده</button>'
+  +'</div>';
  const dayStripMarkup=()=>{
   const days=[];
   for(let offset=0;offset<14;offset++){
@@ -2318,6 +2324,7 @@ async function applyDayFilter(root,date){
   }
   main.innerHTML='<section class="section-wrap all-sessions-head"><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
+   +quickMarkup()
    +dayStripMarkup()
    +'</section>'
    +(ALL_SESSIONS_FILTERS?strip("المصورين",photographers,"photographer","كل المصورين",TILE.camera)
@@ -2327,9 +2334,17 @@ async function applyDayFilter(root,date){
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
   /* يوم مختار: بنسأل عن اليوم ده بس (طلب واحد) بدل ما نجيب أقرب ميعاد لكل جلسة. */
   if(state.day)applyDayFilter(main,state.day);
+  else if(state.week)applyWeekFilter(main);
   else paintNextSlots(main,shown);
   main.querySelectorAll("[data-day]").forEach(chip=>chip.addEventListener("click",()=>{
    state.day=chip.dataset.day||"";
+   state.week=false;
+   paint();
+  }));
+  main.querySelectorAll("[data-quick]").forEach(button=>button.addEventListener("click",()=>{
+   const mode=button.dataset.quick||"";
+   state.week=mode==="week";
+   state.day=mode==="today"?cairoIsoDate(0):mode==="tomorrow"?cairoIsoDate(1):"";
    paint();
   }));
   main.querySelectorAll("[data-filter]").forEach(chip=>chip.addEventListener("click",()=>{
@@ -2340,6 +2355,41 @@ async function applyDayFilter(root,date){
  };
  paint();
 })();
+/* «الأسبوع ده»: أقرب ميعاد لكل جلسة، ونعرض اللي ليه ميعاد في السبع أيام الجاية بس. */
+async function applyWeekFilter(root){
+ const cards=[...root.querySelectorAll('.sessions-grid a[href^="/sessions/"]')];
+ if(!cards.length)return;
+ const idOf=card=>decodeURIComponent((card.getAttribute("href")||"").replace(/^\/sessions\//,"").replace(/\/$/,""));
+ const ids=cards.map(idOf).filter(Boolean);
+ if(!ids.length)return;
+ try{
+  const response=await fetch("/api/bookings/calendar?sessions="+encodeURIComponent(ids.join(",")));
+  const data=response.ok?await response.json().catch(()=>null):null;
+  if(!data||!Array.isArray(data.items))return;
+  const limit=(()=>{const d=new Date(cairoIsoDate(0)+"T12:00:00");d.setDate(d.getDate()+6);return d.toISOString().slice(0,10);})();
+  const today=cairoIsoDate(0);
+  const found=new Map(data.items.filter(item=>item&&item.date&&item.time&&item.date>=today&&item.date<=limit).map(item=>[item.id,item]));
+  let shown=0;
+  cards.forEach(card=>{
+   const item=found.get(idOf(card));
+   if(!item){card.hidden=true;return;}
+   card.hidden=false;shown++;
+   const meta=card.querySelector(".card-meta")||card;
+   let line=meta.querySelector(".next-slot");
+   if(!line){line=document.createElement("small");line.className="next-slot";meta.appendChild(line);}
+   const raw=typeof cairoDayLabel==="function"?cairoDayLabel(item.date):item.date;
+   const parts=String(raw).split("،");
+   const day=(parts.length>1?parts.slice(1).join("،"):String(raw)).trim();
+   const clock=typeof bookingTimeLabel==="function"?bookingTimeLabel(item.time):item.time;
+   line.innerHTML='<b>ميعاد الأسبوع</b><span class="next-slot-time">'+escapePlaceHtml(day+" · "+clock)+'</span>';
+  });
+  const old=root.querySelector(".day-empty");
+  if(!shown){
+   if(!old){const p=document.createElement("p");p.className="places-empty day-empty";p.textContent="مفيش جلسات فيها ميعاد فاضي الأسبوع ده. جرّب يوم تاني من الشريط.";const grid=root.querySelector(".sessions-grid");if(grid)grid.after(p);}
+  }else if(old){old.remove();}
+ }catch{}
+}
+
 /* ===== القلب: الزائر بيدوس قلب على الكارت، والعداد بيعرض كام واحد دسه =====
    القلب بيتحفظ في قاعدة الموقع (D1) مش في المتصفح، فالأرقام واحدة لكل الزوار.
    مفيش حسابات على الموقع، فالصوت مربوط بجهاز: المتصفح بيولّد معرّف عشوائي بيقعد في

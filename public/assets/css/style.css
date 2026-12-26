@@ -1504,3 +1504,12 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .next-slot-chip b{font-size:14px;font-weight:700}
 .next-slot-chip span{font-size:12.5px;color:#6f6a5d}
 @media(max-width:640px){.home-next-slots h2{font-size:20px}.next-slots-row{gap:10px}.next-slot-chip{padding:11px 14px}}
+
+/* فلتر سريع بالميعاد في «كل الجلسات» */
+.quick-days{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+.quick-day{font:inherit;font-size:13px;padding:8px 16px;border-radius:999px;border:1px solid #e6e0d1;background:#fffdf8;color:#3f3a30;cursor:pointer}
+.quick-day:hover{border-color:#c9a227}
+.quick-day.is-on{background:#c5a46d;border-color:#c5a46d;color:#fff;font-weight:700}
+
+/* الكروت اللي الفلتر بيشيلها لازم تختفي فعلاً (قواعد .card-v2 بتغلب خاصية hidden) */
+.sessions-grid a[hidden],.row-v2 a[hidden]{display:none!important}
