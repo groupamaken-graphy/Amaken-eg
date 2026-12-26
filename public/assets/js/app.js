@@ -1057,7 +1057,8 @@ const sessionCloseMarkup=(()=>{
  if(s.heroBookBar||s.offer||sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))return "";
  // جلسة من غير باقة: زرار واحد «اتفق مع المصور» بيفتح فورم الحجز بمواعيد المسار الافتراضي.
  if(!(Array.isArray(s.packages)&&s.packages.length)){
-  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"اتفق مع المصور",primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree"'})+'</div><p class="session-close-note">اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد.</p></div></section>';
+  const hasOwnNumber=Boolean((s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")))||/^20[0-9]{10}$/.test(String(s.phone||"")));
+  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"اتفق مع المصور",primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree"'})+'</div><p class="session-close-note">'+(hasOwnNumber?'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب المصور. الميعاد بيتحجز باسمك لحد ما يتأكد.':'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع وهو بيوصّله للمصور. الميعاد بيتحجز باسمك لحد ما يتأكد.')+'</p></div></section>';
  }
  const here=getSessionPlace(s)||{};
  const placeName=publicCopy(placeDisplayName(here.name||s.name));

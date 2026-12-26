@@ -48,7 +48,8 @@ export const PLACES = [
   },
   {
     "id": "mosheer-place",
-    "name": "مسجد المشير"
+    "name": "مسجد المشير",
+    "closeMin": 1080
   },
   {
     "id": "panorama-place",
