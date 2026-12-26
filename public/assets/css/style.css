@@ -1494,7 +1494,7 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 @media(max-width:640px){.book-steps ol{grid-template-columns:1fr;gap:10px}.book-steps li{padding:12px 14px}}
 
 /* أقرب مواعيد فاضية في الرئيسية */
-.home-next-slots{padding-top:26px}
+.home-next-slots{padding-top:26px;padding-bottom:40px}
 .home-next-slots .section-heading{align-items:flex-end;gap:12px}
 .home-next-slots h2{font-size:24px;margin:0}
 .home-next-slots .section-description{margin:6px 0 0;font-size:12.5px}
