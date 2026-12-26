@@ -246,12 +246,32 @@ async function ensureSchema(env) {
 }
 
 // الحجز المؤقت اللي صاحبه مابعتش رسالة الواتساب بيسيب الميعاد مقفول للأبد لو سبناه.
+/* الحجز المبدئي اللي بيخلص وقته لازم يخرج من التقويم كمان، مش من الجدول بس.
+   من غير كده كل حجز مهجور بيسيب حدث وراه، وبعد شهر التقويم يبقى مليان أشباح
+   بتقفل مواعيد حقيقية. بنمسح الحدث بنفس رقمه (google_event_id). */
+const EXPIRE_CALENDAR_BATCH = 5;
+
 async function releaseExpiredBookings(env) {
+  let expired = [];
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT " + BOOKING_COLUMNS + " FROM bookings WHERE status = 'pending' AND expires_at IS NOT NULL AND expires_at <= datetime('now') LIMIT " + EXPIRE_CALENDAR_BATCH
+    ).all();
+    expired = results || [];
+  } catch {}
   try {
     await env.DB.prepare(
       "UPDATE bookings SET status = 'expired', updated_at = datetime('now') WHERE status = 'pending' AND expires_at IS NOT NULL AND expires_at <= datetime('now')"
     ).run();
   } catch {}
+  // الحدث بيتشال بعد ما الصف يتقفل، ولو الجسر واقع الخطأ بيتسجل على الحجز
+  // وبنسيبه لنداء جاي، بدل ما نعطّل الطلب اللي في إيدنا.
+  for (const row of expired) {
+    if (!row || !row.google_event_id) continue;
+    try {
+      await syncBookingStatusToCalendar(env, { ...row, status: "cancelled" });
+    } catch {}
+  }
 }
 
 function bookingNowCairo() {

@@ -97,9 +97,14 @@ function isoDateTime(date, minutes) {
 }
 
 function bookingPayload(booking) {
+  // رقم الحجز واسم المكان بيتكتبوا في الحدث نفسه، عشان أي حد يقرا التقويم
+  // يعرف الحجز ده بتاع إيه من غير ما يرجع للموقع.
+  const tag = "Amaken #" + booking.id + " — " + (booking.place || "");
+  const notes = String(booking.notes || "").trim();
   return {
     id: booking.id,
     place: booking.place || "",
+    tag,
     session: booking.session_name || booking.session_id || "",
     photographer: booking.photographer_name || "",
     date: booking.date,
@@ -108,7 +113,7 @@ function bookingPayload(booking) {
     clientName: booking.client_name || "",
     clientPhone: booking.client_phone || "",
     package: booking.package || "",
-    notes: booking.notes || "",
+    notes: notes ? notes + "\n" + tag : tag,
     status: booking.status || "pending",
     site: "https://ph.groupamaken.workers.dev"
   };
