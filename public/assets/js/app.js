@@ -525,6 +525,24 @@ function searchCardLimit(q){
  if(n===2)return 12;
  return Infinity;
 }
+/* آخر صف في شبكة كروت الأماكن: بنوزّع كروته على عرض الصف كله بدل ما يسيب فراغ على الجنب. */
+function fillLastRow(grid){
+ if(!grid)return;
+ const kids=[...grid.children].filter(el=>el.nodeType===1);
+ if(!kids.length)return;
+ kids.forEach(el=>{el.style.gridColumn="";});
+ const cols=getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length;
+ if(cols<2||kids.length<cols)return;
+ const rest=kids.length%cols;
+ if(rest===0)return;
+ const span=Math.floor(cols/rest);
+ if(span<2)return;
+ kids.slice(-rest).forEach(el=>{el.style.gridColumn="span "+span;});
+}
+window.addEventListener("resize",()=>{
+ const grid=document.querySelector("#placePills");
+ if(grid&&grid.children.length)fillLastRow(grid);
+});
 /* عدّاد نتائج البحث: سطر صغير فوق الكروت، وبيختفي لما البحث يفضى. */
 function setSearchStatus(query,count){
  const box=document.getElementById("searchStatus");
@@ -602,6 +620,9 @@ function renderPlacePills(){
    const pinnedPlaces=HOME_PLACE_PINNED.map(id=>homes.find(p=>p.id===id)).filter(Boolean);
    if(pinnedPlaces.length)homes=pinnedPlaces.concat(homes.filter(p=>!HOME_PLACE_PINNED.includes(p.id)));
   }
+  /* ١٢ مكان في العرض الافتراضي: صفوف كاملة على ٦ و٤ و٢ عمود، فمفيش صف ناقص بيسيب فراغ.
+     باقي الأماكن بتوصل من «كل الأماكن» اللي في نفس الصفحة وفي باند الفوتر. */
+  if(activePlaceFilter==="all"&&!nearMe&&!savedOnly)homes=homes.slice(0,12);
   if(!homes.length){
    placePills.classList.remove("search-cards");
    placePills.innerHTML='<p class="places-empty">'+(savedOnly?"لسه مفيش حاجة في المفضلة. دوس القلب على أي كارت، وهتلاقيه هنا.":"لا توجد أماكن في هذا القسم الآن.")+'</p>';
@@ -615,6 +636,7 @@ function renderPlacePills(){
     const area=escapePlaceHtml(String(publicAddress(p.area)||"").split("،")[0].slice(0,26));
     return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'"'+respAttrs(cover,46,15)+fullAttr(cover)+' alt="'+name+'" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span></a>';
    }).join("");
+   fillLastRow(placePills);
    return;
   }
  }
