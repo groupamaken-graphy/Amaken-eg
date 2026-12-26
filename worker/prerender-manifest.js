@@ -232,7 +232,7 @@ export const PRERENDER = {
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 26091,
+  "bytes": 26115,
   "dir": "",
   "heading": "مسجد المشير"
  },
