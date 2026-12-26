@@ -551,6 +551,13 @@ async function handlePlaceApi(request, env) {
     return json({ error: "الطريقة غير مدعومة." }, 405);
   }
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+  /* حذف مكان من اللوحة: مفيش جسم للطلب، فبيتنفذ قبل قراءة البيانات. الحذف للسجل اللي في اللوحة بس. */
+  const deleteMatch = url.pathname.match(/^\/api\/admin\/places\/([a-zA-Z0-9_-]{1,64})$/);
+  if (request.method === "DELETE" && deleteMatch) {
+    const removed = await env.DB.prepare("DELETE FROM admin_places WHERE id = ?").bind(deleteMatch[1]).run();
+    if ((removed.meta?.changes || 0) !== 1) return json({ error: "المكان غير موجود." }, 404);
+    return json({ ok: true, id: deleteMatch[1] });
+  }
 
   let body;
   try {
