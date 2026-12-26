@@ -10,13 +10,13 @@ export const PRERENDER = {
  },
  "/photographers/flamingo-team/": {
   "file": "/prerender/photographers__flamingo-team.html",
-  "bytes": 3757,
+  "bytes": 4153,
   "dir": "",
   "heading": "فريق فلامنجو"
  },
  "/photographers/ibrahim-matar/": {
   "file": "/prerender/photographers__ibrahim-matar.html",
-  "bytes": 16914,
+  "bytes": 17272,
   "dir": "",
   "heading": "إبراهيم مطر"
  },
@@ -58,19 +58,19 @@ export const PRERENDER = {
  },
  "/sessions/flamingo-team-2/": {
   "file": "/prerender/sessions__flamingo-team-2.html",
-  "bytes": 24997,
+  "bytes": 28209,
   "dir": "",
   "heading": "فلامنجو لوكيشن — الكابينة"
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 34262,
+  "bytes": 43451,
   "dir": "",
   "heading": "فيلا الوزير — يناير"
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 7338,
+  "bytes": 7733,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -136,7 +136,7 @@ export const PRERENDER = {
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 5860,
+  "bytes": 6255,
   "dir": "",
   "heading": "فيلا الوزير"
  },

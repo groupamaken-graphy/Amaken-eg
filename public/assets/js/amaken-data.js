@@ -85,6 +85,8 @@ window.AMAKEN_DATA.FOLDER_PICKS={
  flamingo:{cover:"01.webp",card:"34.webp",pos:"center 45%"},
  "flamingo-adel":{cover:"20.webp",card:"08.webp",pos:"center 40%"},
  "flamingo-team":{cover:"01.webp",card:"03.webp",pos:"center 40%"},
+ "villa-wazir-2":{cover:"05.webp",card:"05.webp",pos:"center 40%"},
+ "flamingo-team-2":{cover:"01.webp",card:"01.webp",pos:"center 40%"},
  happiness:{cover:"01.webp",card:"02.webp",pos:"center 45%"},
  laura:{cover:"01.webp",card:"03.webp",pos:"center 40%"},
  "loaloa-hotel":{cover:"IMG_0294.webp",card:"IMG_0298.webp",pos:"center 40%"},
