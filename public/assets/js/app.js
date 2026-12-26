@@ -2283,7 +2283,7 @@ async function applyDayFilter(root,date){
  const photographers=[...new Set(items.map(i=>i.photographer))].sort((a,b)=>a.localeCompare(b,"ar"));
  const regions=[...new Set(items.map(i=>i.region))].sort((a,b)=>a.localeCompare(b,"ar"));
  const params=new URLSearchParams(location.search);
- const state=ALL_SESSIONS_FILTERS?{photographer:params.get("photographer")||"",region:params.get("region")||"",day:"",week:false}:{photographer:"",region:"",day:"",week:false};
+ const state=ALL_SESSIONS_FILTERS?{photographer:params.get("photographer")||"",region:params.get("region")||"",day:"",mode:""}:{photographer:"",region:"",day:"",mode:""};
  const tile=(key,value,label,icon)=>{
   const on=state[key]===value;
   return '<button class="tile'+(on?" tile-primary":"")+'" type="button" data-filter="'+key+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'
@@ -2297,21 +2297,20 @@ async function applyDayFilter(root,date){
  /* شريط الأيام: الزائر يختار يوم، والصفحة تعرض الجلسات اللي ليها ميعاد فاضي فيه بس. */
  const WEEKDAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
  /* فلتر سريع: النهاردة / بكرة / الأسبوع ده — قبل ما الزائر يدوّر في شريط الأيام. */
- const quickMarkup=()=>'<div class="quick-days" aria-label="فلتر بالميعاد">'
-  +'<button type="button" class="quick-day'+(state.day===cairoIsoDate(0)?" is-on":"")+'" data-quick="today" aria-pressed="'+(state.day===cairoIsoDate(0))+'">النهاردة</button>'
-  +'<button type="button" class="quick-day'+(state.day===cairoIsoDate(1)?" is-on":"")+'" data-quick="tomorrow" aria-pressed="'+(state.day===cairoIsoDate(1))+'">بكرة</button>'
-  +'<button type="button" class="quick-day'+(state.week?" is-on":"")+'" data-quick="week" aria-pressed="'+!!state.week+'">الأسبوع ده</button>'
-  +'</div>';
+ const quickMarkup=()=>{
+  const btn=(mode,label)=>{const on=state.mode===mode;return '<button type="button" class="quick-day'+(on?" is-on":"")+'" data-quick="'+mode+'" aria-pressed="'+on+'">'+label+'</button>';};
+  return '<div class="quick-days" aria-label="فلتر بالميعاد">'+btn("today","النهاردة")+btn("tomorrow","بكرة")+btn("week","الأسبوع ده")+'</div>';
+ };
  const dayStripMarkup=()=>{
   const days=[];
   for(let offset=0;offset<14;offset++){
    const iso=cairoIsoDate(offset);
    const d=new Date(iso+"T12:00:00");
    const label=WEEKDAYS[d.getDay()]||"";
-   const on=state.day===iso;
+   const on=state.mode==="day"&&state.day===iso;
    days.push('<button type="button" class="day-chip'+(on?" is-on":"")+'" data-day="'+iso+'" aria-pressed="'+on+'"><span class="day-name">'+(offset===0?"النهاردة":label)+'</span><span class="day-num">'+d.getDate()+'</span></button>');
   }
-  return '<div class="day-strip" id="dayStrip" aria-label="اختار يوم"><button type="button" class="day-chip day-chip-all'+(state.day?"":" is-on")+'" data-day="" aria-pressed="'+(state.day?false:true)+'">كل الأيام</button>'+days.join("")+'</div>';
+  return '<div class="day-strip" id="dayStrip" aria-label="اختار يوم"><button type="button" class="day-chip day-chip-all'+(state.mode?"":" is-on")+'" data-day="" aria-pressed="'+(!state.mode)+'">كل الأيام</button>'+days.join("")+'</div>';
  };
  const paint=()=>{
   const shown=items.filter(i=>(!state.photographer||i.photographer===state.photographer)&&(!state.region||i.region===state.region));
@@ -2333,17 +2332,20 @@ async function applyDayFilter(root,date){
      ?'<section class="section-wrap"><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
   /* يوم مختار: بنسأل عن اليوم ده بس (طلب واحد) بدل ما نجيب أقرب ميعاد لكل جلسة. */
-  if(state.day)applyDayFilter(main,state.day);
-  else if(state.week)applyWeekFilter(main);
+  if(state.mode==="week")applyWeekFilter(main);
+  else if(state.mode&&state.day)applyDayFilter(main,state.day);
   else paintNextSlots(main,shown);
+  /* حالة واحدة بس شغالة: يوم من الشريط، أو واحد من التلات أزرار، أو الكل. */
   main.querySelectorAll("[data-day]").forEach(chip=>chip.addEventListener("click",()=>{
-   state.day=chip.dataset.day||"";
-   state.week=false;
+   const day=chip.dataset.day||"";
+   state.day=day;
+   state.mode=day?"day":"";
    paint();
   }));
   main.querySelectorAll("[data-quick]").forEach(button=>button.addEventListener("click",()=>{
    const mode=button.dataset.quick||"";
-   state.week=mode==="week";
+   if(state.mode===mode){state.mode="";state.day="";paint();return;}
+   state.mode=mode;
    state.day=mode==="today"?cairoIsoDate(0):mode==="tomorrow"?cairoIsoDate(1):"";
    paint();
   }));
