@@ -2246,7 +2246,9 @@ async function paintNextSlots(root,list){
   const n=heartsOf(key);
   const isMine=!!(mine[key]&&mine[key].heart);
   box.classList.toggle("is-mine",isMine);
-  box.innerHTML=HEART_ICO+'<b class="rate-count">'+n+'</b>';
+  /* العداد بيظهر لما يكون فيه قلوب فعلًا، عشان الكروت الجديدة متبقاش كلها «٠» */
+  box.innerHTML=HEART_ICO+(n?'<b class="rate-count">'+n+'</b>':'');
+  box.classList.toggle('is-zero',!n);
   box.setAttribute("aria-label",(isMine?"شيل القلب من ":"ضيف قلب لـ")+(box.getAttribute("data-name")||"الكارت")+(n?"، "+n+" واحد دسه":""));
   box.setAttribute("aria-pressed",isMine?"true":"false");
  }
