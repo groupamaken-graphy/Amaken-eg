@@ -5,6 +5,7 @@ import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
 import { handleBlocksApi } from "./calendar-blocks.js";
 import { recordEvent, statsSummary } from "./stats.js";
+import { handleRatingsApi } from "./ratings.js";
 
 import { COOKIE, SESSION_SECONDS, encoder, json, bytesToBase64Url, base64UrlToBytes, hmac, safeEqual, cookieValue, readSessionToken, validSession, cookieHeader, sameOrigin, hashIp } from "./http.js";
 
@@ -908,6 +909,13 @@ export default {
         return await handleBookingApi(request, env, ctx);
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/ratings") {
+      try {
+        return await handleRatingsApi(request, env);
+      } catch {
+        return json({ ok: false, error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
     if (url.pathname === "/api/hit" && request.method === "POST") {

@@ -17,6 +17,7 @@
       "/share/*",
       "/add-place/*",
       "/api/hit",
+      "/api/ratings",
         "/api/bookings",
         "/api/bookings/*",
       "/api/admin/*",
