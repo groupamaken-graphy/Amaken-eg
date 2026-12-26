@@ -1220,6 +1220,20 @@ async function handleBookingApi(request, env, ctx) {
   if (url.pathname === "/api/bookings/calendar" && request.method === "GET") {
     return availabilityCalendar(request, env, ctx, url);
   }
+  /* عدّاد الحجوزات الحقيقية: آخر ٣٠ يوم، والمؤكد والمبدئي بس (الملغي والمنتهي ما بيتحسبوش).
+     مفيش ولا حجز = صفر، والواجهة ما بتعرضش أي سطر خالص. */
+  if (url.pathname === "/api/bookings/count" && request.method === "GET") {
+    const sessionId = cleanText(url.searchParams.get("session"), 64);
+    if (!env.DB) return json({ count: 0, lastAt: "" });
+    try {
+      const row = await env.DB.prepare(
+        "SELECT COUNT(*) AS n, MAX(created_at) AS last FROM bookings WHERE session_id = ? AND status IN ('pending','confirmed') AND created_at >= datetime('now','-30 days')"
+      ).bind(sessionId).first();
+      return json({ count: Number(row && row.n) || 0, lastAt: (row && row.last) || "" });
+    } catch {
+      return json({ count: 0, lastAt: "" });
+    }
+  }
   if (url.pathname === "/api/bookings" && request.method === "POST") {
     return createBooking(request, env, ctx);
   }

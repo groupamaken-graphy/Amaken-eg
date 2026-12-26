@@ -1572,3 +1572,7 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .booking-sunset{display:block;margin:8px 0 0;padding:9px 12px;border-radius:10px;background:#faf6ec;border:1px solid #efe7d5;font-size:12px;line-height:1.75;color:#6f6455}
 .booking-sunset b{display:block;font-size:12.5px;font-weight:600;color:#8a6f3e;margin-bottom:1px}
 .booking-sunset[hidden]{display:none}
+
+/* سطر عدّاد الحجوزات في صفحة الجلسة: هادي، ومش بيظهر غير لما يبقى فيه حجز حقيقي */
+.session-booked{margin:10px auto 0;text-align:center;font-size:12.5px;color:#8a6f3e}
+.session-booked[hidden]{display:none}

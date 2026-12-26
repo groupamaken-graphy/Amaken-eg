@@ -1227,7 +1227,9 @@ const sessionCloseMarkup=(()=>{
  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label,primary:true,href})+'</div></div></section>';
 })();
 const sessionFooterStrip=(()=>{
- const shareUrl=location.origin+"/sessions/"+s.id+"/";
+ /* المشاركة بتستخدم اللينك القصير /s/<id> — أقصر وأوضح في واتساب، والصفحة نفسها
+    بتحوّل على اللينك الطويل، فالجوجل بيشوف كانونيكال واحد. */
+ const shareUrl=location.origin+"/s/"+s.id;
  const footerPlace=getSessionPlace(s);
  const placeLabel=publicCopy(placeDisplayName((footerPlace||{}).name||s.name));
  const photographerLabel=publicCopy(sessionPhotographer(s));
@@ -1250,6 +1252,8 @@ const sessionFooterStrip=(()=>{
  /* تلات خطوات تحت زرار الحجز: الزائر الجديد بيسأل «أعمل إيه دلوقتي» قبل ما يدوس. */
  const bookStepsMarkup=s=>(s.heroBookBar||legacyBookingPhone(s))?'<section class="section-wrap book-steps" aria-label="إزاي تحجز"><h2>إزاي تحجز</h2><ol><li><span>١</span>اختار اليوم والميعاد من التقويم</li><li><span>٢</span>اكتب اسمك ورقم تليفونك</li><li><span>٣</span>ابعت الرسالة على واتساب واتفق على العربون</li></ol></section>':"";
  const heroBookMarkup=s.heroBookBar?'<div class="book-bar-wrap book-bar-hero"><button type="button" class="book-bar book-bar-session" data-book-session="'+escapePlaceHtml(s.id)+'">'+TILE.calendar+'<span>احجز جلستك الآن</span></button></div>':"";
+ /* عدّاد حجوزات حقيقي: سطر صغير جنب زرار الحجز، وبيختفي خالص لو مفيش ولا حجز. */
+ const bookedLineMarkup='<p class="session-booked" id="sessionBooked" data-session="'+escapePlaceHtml(s.id)+'" hidden></p>';
  const photoFigure=(file,i)=>{const full="/images/sessions/"+folder+"/"+file;return `<figure><img src="${full}"${respAttrs(full,47,100)}${fullAttr(full)} alt="${(s.photoAlts&&s.photoAlts[file])||(i===0&&coverAltText?coverAltText:s.name+' — جلسة تصوير '+publicCopy(sessionPhotographer(s))+' — صورة '+(i+1))}" loading="${i<6?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':i<6?'fetchpriority="low" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`;};
  const galleryMarkup=(()=>{
   const groups=(s.galleryGroups||[]).map(g=>({label:g.label,files:(g.files||[]).filter(f=>availablePhotos.indexOf(f)>=0&&stripFiles.indexOf(f)<0)})).filter(g=>g.files.length);
@@ -1271,8 +1275,30 @@ const sessionFooterStrip=(()=>{
   if(photoCount)bits.push('<span class="session-meta-count">'+photoCount+' صورة</span>');
   return bits.length?'<div class="session-meta">'+bits.join('<span class="session-meta-dot" aria-hidden="true">·</span>')+'</div>':"";
  })();
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${bookStepsMarkup(s)}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionCloseMarkup}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${bookedLineMarkup}${bookStepsMarkup(s)}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}${sessionCloseMarkup}`;
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
+ /* عدّاد الحجوزات: بيقرا من السيرفر، ولو مفيش حجوزات السطر بيفضل مخفي (مفيش مكان فاضي ولا وعد كداب). */
+ (function bookedLine(){
+  const el=document.querySelector("#sessionBooked");
+  if(!el)return;
+  const relative=iso=>{
+   const then=new Date(String(iso||"").replace(" ","T")+"Z").getTime();
+   if(!Number.isFinite(then))return "";
+   const days=Math.floor((Date.now()-then)/86400000);
+   if(days<=0)return "النهاردة";
+   if(days===1)return "امبارح";
+   if(days===2)return "من يومين";
+   if(days<11)return "من "+days+" أيام";
+   return "من "+days+" يوم";
+  };
+  fetch("/api/bookings/count?session="+encodeURIComponent(el.dataset.session))
+   .then(r=>r.json()).then(data=>{
+     const count=Number(data&&data.count)||0;
+     if(!count)return;
+     el.textContent=count===1?"آخر حجز: "+relative(data.lastAt):count+" حجوزات في آخر ٣٠ يوم";
+     el.hidden=false;
+   }).catch(()=>{});
+ })();
  /* شريط حجز ثابت على الموبايل: بيظهر لما زرار الحجز اللي في أول الصفحة يغيب عن الشاشة،
     وبيختفي تاني أول ما يرجع — فمفيش زرارين لنفس الغرض في نفس الوقت. */
  (function mobileBookBar(){

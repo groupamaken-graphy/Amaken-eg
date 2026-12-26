@@ -163,9 +163,35 @@ async function withPrerendered(html, path, env, url) {
  * Returns a Response when the request is an HTML page or the sitemap this module
  * owns, or null when the request should be handled by the assets layer.
  */
+/* لينك قصير للمشاركة: /s/<session> و /p/<place>.
+   بيحوّل على الصفحة الطويلة (الكانونيكال) بكود ٣٠١، ولو الرقم مش موجود بيرجّع ٤٠٤
+   حقيقي بدل ما يوقع على الرئيسية. اللينكات الطويلة القديمة شغالة زي ما هي. */
+async function shortLinkResponse(env, url, path) {
+  const match = /^\/(s|p)\/([a-z0-9][a-z0-9-]{0,63})\/?$/i.exec(path);
+  if (!match) return null;
+  const kind = match[1].toLowerCase() === "s" ? "sessions" : "places";
+  const id = match[2];
+  const target = `/${kind}/${id}/`;
+  let exists = Boolean(SEO.routes[target]);
+  if (!exists && kind === "sessions") {
+    const list = await loadPublishedSessions(env).catch(() => []);
+    exists = list.some(item => item.id === id);
+  }
+  if (exists) {
+    const base = SEO.base || url.origin;
+    return new Response(null, { status: 301, headers: { location: base + target, "cache-control": "public, max-age=86400" } });
+  }
+  const page = await env.ASSETS.fetch(new URL("/404.html", url.origin)).catch(() => null);
+  const body = page && page.ok ? await page.text() : "<!doctype html><meta charset=utf-8><title>الصفحة غير موجودة</title><h1>الصفحة غير موجودة</h1>";
+  return new Response(body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
 export async function handleSeo(request, env, url, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   if (url.pathname === "/sitemap.xml") return sitemapResponse(url.origin, env);
+
+  const shortLink = await shortLinkResponse(env, url, url.pathname);
+  if (shortLink) return shortLink;
 
   const path = normalise(url.pathname);
   let route = SEO.routes[path];
