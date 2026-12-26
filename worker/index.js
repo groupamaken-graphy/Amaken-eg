@@ -1,6 +1,7 @@
 import { handleSeo } from "./seo.js";
 import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat } from "./bookings.js";
-import { handleSiteSessionsApi } from "./site-sessions.js";
+import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js";
+import { SEO } from "./seo-data.js";
 import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
 import { handleBlocksApi } from "./calendar-blocks.js";
@@ -895,6 +896,26 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    /* لينك قصير للمشاركة: /s/<session-id> و /p/<place-id> بيحوّلوا على الصفحة الطويلة
+       (الكانونيكال) بكود ٣٠١، ولو الرقم مش موجود بيرجّع صفحة ٤٠٤ بكود ٤٠٤ حقيقي.
+       اللينكات الطويلة القديمة شغالة زي ما هي ومفيش حاجة اتكسرت. */
+    if (request.method === "GET" || request.method === "HEAD") {
+      const short = /^\/(s|p)\/([A-Za-z0-9][A-Za-z0-9-]{0,63})\/?$/.exec(url.pathname);
+      if (short) {
+        const kind = short[1].toLowerCase() === "s" ? "sessions" : "places";
+        const id = short[2];
+        const target = "/" + kind + "/" + id + "/";
+        let exists = Boolean(SEO.routes && SEO.routes[target]);
+        if (!exists && kind === "sessions") {
+          const list = await loadPublishedSessions(env).catch(() => []);
+          exists = list.some(item => item.id === id);
+        }
+        if (exists) return Response.redirect(url.origin + target, 301);
+        const page = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin).toString())).catch(() => null);
+        const body = page && page.ok ? await page.text() : "<!doctype html><meta charset=utf-8><title>الصفحة مش موجودة</title>";
+        return new Response(body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+      }
+    }
     if (url.pathname === "/api/places" || url.pathname === "/api/admin/places" || url.pathname.startsWith("/api/admin/places/")) {
       try {
         return await handlePlaceApi(request, env);
