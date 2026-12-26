@@ -1320,3 +1320,24 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .session-close .tile-ico{width:auto;height:auto;background:none;border:0;box-shadow:none;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;color:inherit}
 .session-close .tile-ico svg{width:20px;height:20px;flex:none}
 .session-close .tile-lbl{font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
+
+/* ---- مقياس واحد للخطوط الصغيرة والأهداف (مراجعة الموبايل، 26 ديسمبر) ----
+   كان فيه 8px و9px و10px متفرقة. بقى فيه مقياس واحد بيتطبق من هنا،
+   فأي ليبل جديد بياخد المقاس الصح بدل ما نصلحه لوحده. */
+:root{--fs-micro:11px;--fs-mini:12px;--tap-min:44px}
+.brand small{font-size:var(--fs-micro);letter-spacing:2px}
+.brand-mark{width:var(--tap-min);height:var(--tap-min)}
+.card-meta small{font-size:var(--fs-micro)}
+.sessions-section .session-card .card-meta small,.rail-card .card-meta small{font-size:10.5px}
+.c2-by{font-size:var(--fs-mini)}
+@container (max-width:220px){.c2-by{font-size:11.5px}}
+.action-strip .tile-lbl{font-size:var(--fs-mini)}
+@media(max-width:720px){.action-strip .tile-lbl{font-size:11.5px}}
+@media(max-width:720px){.action-strip.strip-footer .tile-lbl{font-size:11px}}
+.places-tiles .tile-lbl{font-size:11.5px}
+.place-tile{font-size:11.5px}
+.lightbox-hint{font-size:var(--fs-mini)}
+/* الأهداف الصغيرة: الخريطة والشرائح بتفضل بنفس الشكل، والمساحة اللي بتتداس بتكبر */
+.leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;font-size:20px!important}
+.hs-dot,.home .hero-slider .hs-dots button{position:relative}
+.hs-dot::after,.home .hero-slider .hs-dots button::after{content:"";position:absolute;inset:-18px -6px}
