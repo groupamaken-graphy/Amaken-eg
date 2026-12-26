@@ -525,6 +525,26 @@ function searchCardLimit(q){
  if(n===2)return 12;
  return Infinity;
 }
+/* عدّاد نتائج البحث: سطر صغير فوق الكروت، وبيختفي لما البحث يفضى. */
+function setSearchStatus(query,count){
+ const box=document.getElementById("searchStatus");
+ if(!box)return;
+ const q=String(query||"").trim();
+ if(!q){box.hidden=true;box.innerHTML="";return;}
+ /* صفر نتائج: الرسالة بتتكتب مرة واحدة بس في بلوك «مفيش نتائج» تحت، فالسطر ده بيختفي. */
+ if(!count){box.hidden=true;box.innerHTML="";return;}
+ const word=count===1?"نتيجة واحدة":count===2?"نتيجتين":count>=3&&count<=10?count+" نتائج":count+" نتيجة";
+ box.innerHTML='<span>'+escapePlaceHtml(word)+' لـ«'+escapePlaceHtml(q)+'»</span><button type="button" class="search-clear" data-clear-search>امسح البحث</button>';
+ box.hidden=false;
+}
+document.addEventListener("click",event=>{
+ const btn=event.target.closest("[data-clear-search]");
+ if(!btn||!searchInput)return;
+ searchInput.value="";
+ searchInput.focus();
+ showAllPlaces=false;
+ renderPlacesSection();renderPlacePills();renderPlacesMap();
+});
 function renderPlacePills(){
  if(!placePills)return;
  const q=((searchInput&&searchInput.value)||"").trim();
@@ -535,6 +555,19 @@ function renderPlacePills(){
    .sort((a,b)=>a.score-b.score||a.index-b.index)
    .slice(0,searchCardLimit(q))
    .map(item=>item.s);
+  /* عدّاد النتائج فوق الكروت، وحالة واضحة لما مفيش نتائج خالص. */
+  setSearchStatus(q,hits.length);
+  const mapBox=document.querySelector("#placesMap");
+  if(mapBox)mapBox.hidden=false;
+  if(!hits.length){
+   placePills.classList.remove("search-cards");
+   placePills.innerHTML='<div class="search-empty"><p>مفيش نتائج لـ«'+escapePlaceHtml(q)+'». جرّب اسم مكان أو منطقة تانية، أو امسح البحث وشوف كل الأماكن.</p><button type="button" class="search-clear" data-clear-search>امسح البحث</button></div>';
+   placePills.hidden=false;
+   /* خريطة كل الأماكن تحت نتيجة فاضية بتلخبط: بنخفيها لحد ما البحث يرجع نتايج. */
+   const map=document.querySelector("#placesMap");
+   if(map)map.hidden=true;
+   return;
+  }
   if(hits.length){
    placePills.classList.add("search-cards");
    placePills.innerHTML=hits.map(s=>{
@@ -550,6 +583,7 @@ function renderPlacePills(){
    return;
   }
  }
+ setSearchStatus("",0);
  /* الصفحة الرئيسية: كروت الأماكن المربعة بتظهر على طول تحت البحث، مش بس وقت البحث. */
  if(!q&&document.body.classList.contains("home")&&placePills){
   let homes=placeDirectory.filter(p=>isPublishedPlace(p)&&placeCover(p)&&placeInFilter(p,activePlaceFilter));

@@ -1526,3 +1526,16 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .booking-summary{display:block;margin:10px 0 0;padding:11px 14px;border:1px solid #e6e0d1;border-radius:12px;background:#fffdf8;font-size:12.5px;line-height:1.8;color:#3f3a30}
 .booking-summary b{display:block;font-size:11px;font-weight:600;color:#a08a63;margin-bottom:2px}
 .booking-summary[hidden]{display:none}
+
+/* عدّاد نتائج البحث وحالة «مفيش نتائج» */
+.search-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:#6f6455}
+.search-status[hidden]{display:none}
+.search-clear{font:inherit;font-size:12px;padding:6px 14px;border-radius:999px;border:1px solid #e0d8c6;background:#fffdf8;color:#241f17;cursor:pointer}
+.search-clear:hover{border-color:#c9a227}
+.search-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;padding:18px 4px 8px;color:#6f6455;font-size:13.5px;line-height:1.9}
+.search-empty p{margin:0}
+
+/* زرار المسح الافتراضي بتاع المتصفح جوه البحث: شكله أزرق ومش من هوية الموقع، وعندنا زرار مسح بتاعنا */
+.place-search input[type="search"]::-webkit-search-cancel-button,
+.place-search input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.places-map[hidden]{display:none!important}
