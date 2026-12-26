@@ -10,13 +10,13 @@ export const PRERENDER = {
  },
  "/photographers/flamingo-team/": {
   "file": "/prerender/photographers__flamingo-team.html",
-  "bytes": 4153,
+  "bytes": 2506,
   "dir": "",
-  "heading": "فريق فلامنجو"
+  "heading": ""
  },
  "/photographers/ibrahim-matar/": {
   "file": "/prerender/photographers__ibrahim-matar.html",
-  "bytes": 17272,
+  "bytes": 13507,
   "dir": "",
   "heading": "إبراهيم مطر"
  },
@@ -28,15 +28,15 @@ export const PRERENDER = {
  },
  "/photographers/mahmoud-adel/": {
   "file": "/prerender/photographers__mahmoud-adel.html",
-  "bytes": 5459,
+  "bytes": 4108,
   "dir": "",
-  "heading": "محمود عادل"
+  "heading": ""
  },
  "/photographers/porto-session/": {
   "file": "/prerender/photographers__porto-session.html",
-  "bytes": 3258,
+  "bytes": 2510,
   "dir": "",
-  "heading": "فريق بورتو سيشن"
+  "heading": ""
  },
  "/places/": {
   "file": "/prerender/places.html",
