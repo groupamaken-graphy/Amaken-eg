@@ -866,7 +866,14 @@ async function availabilityCalendar(request, env, ctx, url) {
           blocks: range.blocks[date] || [],
           events: range.events[date] || []
         });
-        const slot = result && Array.isArray(result.slots) ? result.slots.find(item => item.available) : null;
+        /* ميعاد النهاردة اللي فات ما بيتعرضش كـ«أقرب ميعاد»: بعد الضهر كان بيرجّع ١:٣٠ العصر
+           وهو عدّى، والزائر يدوس على ميعاد مش موجود. */
+        const now = bookingNowCairo();
+        const nowDate = now.slice(0, 10);
+        const nowMinutes = Number(now.slice(11, 13)) * 60 + Number(now.slice(14, 16));
+        const slot = result && Array.isArray(result.slots)
+          ? result.slots.find(item => item.available && !(date === nowDate && Number(String(item.time).slice(0, 2)) * 60 + Number(String(item.time).slice(3, 5)) <= nowMinutes))
+          : null;
         if (slot) found = { date, time: slot.time };
       }
       items.push({ id: entry.id, date: found ? found.date : "", time: found ? found.time : "" });
