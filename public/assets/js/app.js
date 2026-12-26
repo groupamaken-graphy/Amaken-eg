@@ -1023,7 +1023,7 @@ if(placeMatch){
    links:[{href:"/places/"+encodeURIComponent(p.id)+"/",label:publicCopy(rawPlaceName)}]};
   const placeFooterStrip="";
   /* شريط أقرب ميعاد فاضي: بيتحمّل مع نزول الزاير ليه بس (مش مع فتح الصفحة). */
-  const placeDaysMarkup='<section class="section-wrap place-days" id="placeDays" hidden><h2>أقرب ميعاد فاضي</h2><div class="day-strip" id="placeDayStrip" aria-label="أيام فيها مواعيد فاضية"></div><a class="place-days-cta" id="placeDaysCta" href="/sessions/"><span class="pdc-label">أقرب ميعاد فاضي</span><span class="pdc-value"></span></a></section>';
+  const placeDaysMarkup='<div class="place-days-sentinel" id="placeDaysSentinel" aria-hidden="true"></div><section class="section-wrap place-days" id="placeDays" hidden><h2>أقرب ميعاد فاضي</h2><div class="day-strip" id="placeDayStrip" aria-label="أيام فيها مواعيد فاضية"></div><a class="place-days-cta" id="placeDaysCta" href="/sessions/"><span class="pdc-label">أقرب ميعاد فاضي</span><span class="pdc-value"></span></a></section>';
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
   document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
@@ -2447,11 +2447,14 @@ function initPlaceDays(p){
   }
   box.hidden=false;
  };
+ /* بنراقب علامة ظاهرة في الصفحة، مش القسم نفسه — القسم مخفي لحد ما تيجي بيانات،
+    والعنصر المخفي مش بيتقاطع مع الشاشة أبدًا فالمراقب ما كانش بيشتغل. */
+ const watch=document.getElementById("placeDaysSentinel")||box;
  if("IntersectionObserver" in window){
   const io=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{if(entry.isIntersecting){io.disconnect();load();}});
   },{rootMargin:"250px"});
-  io.observe(box);
+  io.observe(watch);
  }else{
   load();
  }
