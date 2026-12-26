@@ -214,7 +214,7 @@ export const PRERENDER = {
  },
  "/sessions/villa/": {
   "file": "/prerender/sessions__villa.html",
-  "bytes": 30277,
+  "bytes": 30799,
   "dir": "",
   "heading": "فيلا لوكيشن"
  },
