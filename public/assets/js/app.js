@@ -2522,3 +2522,32 @@ async function applyDayFilter(root,date){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
  else boot();
 })();
+/* أقرب مواعيد فاضية في الرئيسية: طلب واحد للجلسات اللي فيها حجز، وأول ٥ مواعيد فاضية.
+   اللي جاي من إعلان بيدور على «إمتى» قبل «فين»، والشريط ده بيوصّله للحجز في دوسة. */
+(function homeNextSlots(){
+ const box=document.querySelector("#homeNextSlots");
+ if(!box)return;
+ const row=box.querySelector(".next-slots-row");
+ if(!row)return;
+ const bookable=sessions.filter(s=>isLiveSession(s)&&(s.heroBookBar||legacyBookingPhone(s))).map(s=>s.id);
+ if(!bookable.length)return;
+ fetch("/api/bookings/calendar?sessions="+encodeURIComponent(bookable.join(",")))
+  .then(r=>r.ok?r.json():null)
+  .then(data=>{
+   if(!data||!Array.isArray(data.items))return;
+   const rows=data.items
+    .filter(item=>item&&item.date&&item.time)
+    .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")))
+    .slice(0,5);
+   if(!rows.length)return;
+   row.innerHTML=rows.map(item=>{
+    const session=sessions.find(s=>s.id===item.id)||{};
+    const place=(getSessionPlace(session)||{}).name||session.name||"";
+    const day=typeof cairoDayLabel==="function"?cairoDayLabel(item.date):item.date;
+    const clock=typeof bookingTimeLabel==="function"?bookingTimeLabel(item.time):item.time;
+    return '<a class="next-slot-chip" href="/sessions/'+encodeURIComponent(item.id)+'/"><b>'+escapePlaceHtml(place)+'</b><span>'+escapePlaceHtml(day)+' · '+escapePlaceHtml(clock)+'</span></a>';
+   }).join("");
+   box.hidden=false;
+  })
+  .catch(()=>{});
+})();
