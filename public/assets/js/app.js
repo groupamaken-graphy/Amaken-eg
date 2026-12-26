@@ -574,11 +574,14 @@ function renderPlacePills(){
     const place=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name));
     const who=publicCopy(sessionPhotographer(s));
     if(s.addedFromPanel){
-     const photo=img(s);
+     const photo=img(s)||("/images/cards/"+encodeURIComponent(s.id)+".270.jpg");
      return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+photo+'" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+SC_PIN+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
     }
     const cardBase="/images/cards/"+encodeURIComponent(s.id);
-    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async"></a>';
+    /* بعض الجلسات مالهاش كارت جاهز في /images/cards، فبنرجع لصورة الجلسة نفسها
+       بدل ما الكارت يطلع بمربع مكسور. */
+    const fallback=img(s);
+    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.srcset=\'\';this.src=\''+escapePlaceHtml(fallback)+'\';this.onerror=function(){this.remove();}"></a>';
    }).join("");
    return;
   }
