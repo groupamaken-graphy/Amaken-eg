@@ -1749,8 +1749,10 @@ function renderBookingSummary(modal){
  const price=chosen?chosen.price:(offer?offer.price:"");
  const includes=((chosen&&chosen.features)||(offer&&offer.includes)||[]).slice(0,2);
  const parts=[];
- const duration=bookingDurationLabel(bookingState.duration);
- if(duration)parts.push("جلسة "+duration);
+ /* الباقة نفسها بتحمل المدة في اسمها («باقة الساعة» / «باقة الساعتين»)، فبنكتب اسمها
+    بدل ما نكتب مدة الميعاد ونعمل تناقض مع الباقة اللي الزائر شايفها تحتها. */
+ if(chosen&&chosen.name)parts.push(escapePlaceHtml(chosen.name));
+ else{const duration=bookingDurationLabel(bookingState.duration);if(duration)parts.push("جلسة "+duration);}
  if(price)parts.push(escapePlaceHtml(String(price))+" جنيه");
  if(includes.length)parts.push("جواها: "+includes.map(item=>escapePlaceHtml(item)).join(" · "));
  if(!parts.length){box.hidden=true;box.innerHTML="";return;}
