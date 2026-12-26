@@ -2339,16 +2339,26 @@ document.addEventListener("click",async event=>{
 })();
 
 /* كارت «شارك» في آخر الصفحة الرئيسية: اللينك بيتبني من عنوان الموقع نفسه. */
-/* لينك «مشاركة الصفحة» في شريط اللينكات فوق الفوتر: بيشارك اللينك القصير بتاع
-   الصفحة اللي الزائر فيها (جلسة أو مكان)، وعلى الرئيسية بيشارك الموقع نفسه.
-   وكمان بيضمن إن لينك المكان والمصور بتاع الصفحة موجودين نصًّا في نفس الشريط. */
-const bandShare=document.querySelector("[data-share-home]");
-if(bandShare){
- const ctx=window.__amakenShare||{};
- bandShare.dataset.nativeShare=ctx.url||location.origin+"/";
- bandShare.dataset.shareTitle=ctx.title||"أماكن — أماكن وحكايات";
+/* لينك «مشاركة الصفحة» في شريط اللينكات فوق الفوتر — مشاركة واحدة بس في الصفحة.
+   بيشارك الصفحة اللي الزائر واقف عليها: اللينك القصير /s/<id> أو /p/<id> لو موجود،
+   وإلا اللينك القانوني (canonical)، والعنوان بيسمّي الجلسة أو المكان. الرئيسية بس
+   هي اللي بتشارك الموقع نفسه. الصفحات بتترسم بعد تحميل السكربت، فبنعيد التطبيق
+   كام مرة في أول ثانيتين ونص لحد ما المحتوى يستقر. */
+const applyBandShare=()=>{
+ const bandShare=document.querySelector("[data-share-home]");
+ if(!bandShare)return;
+ const ctx=window.__amakenShare||null;
+ const canon=(document.querySelector("link[rel=canonical]")||{}).href||"";
+ const here=(document.querySelector("h1")||{}).textContent.trim();
+ const isHome=location.pathname==="/"||location.pathname==="";
+ let url="",title="";
+ if(ctx&&ctx.url){url=ctx.url;title=ctx.title||"";}
+ else if(!isHome&&canon){url=canon;title=here?here+" — أماكن":"أماكن — أماكن وحكايات";}
+ else {url=location.origin+"/";title="أماكن — أماكن وحكايات";}
+ bandShare.dataset.nativeShare=url;
+ bandShare.dataset.shareTitle=title;
  const bandRow=document.querySelector(".audience-band .ab-links:not(.ab-areas)");
- if(bandRow&&Array.isArray(ctx.links)){
+ if(bandRow&&ctx&&Array.isArray(ctx.links)){
   const have=new Set([...bandRow.querySelectorAll("a")].map(a=>a.getAttribute("href")));
   ctx.links.forEach(link=>{
    if(!link||!link.href||have.has(link.href))return;
@@ -2359,7 +2369,9 @@ if(bandShare){
    have.add(link.href);
   });
  }
-}
+};
+applyBandShare();
+[60,200,500,1000,1800,2800].forEach(ms=>setTimeout(applyBandShare,ms));
 
 /* كارت «شارك»: بيفتح شيت المشاركة بتاع الموبايل. على الكمبيوتر بينسخ اللينك ويقول للزائر. */
 document.addEventListener("click",async event=>{
