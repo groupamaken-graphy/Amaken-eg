@@ -27,7 +27,29 @@ function literal(marker) {
   return new Function('return ' + src.slice(open, end + 1))();
 }
 
-const places = literal('window.AMAKEN_DATA.placeDirectory=[');
+/* الأماكن المنشورة مصدرها جدول اللوحة (admin_places) مش الملف، فالملف ممكن يبقى فيه
+   مكان مخفي. بناخد القايمة من /api/places بتاع الموقع نفسه، وبنحفظ نسخة محلية
+   (scripts/places-published.json) عشان البناء يشتغل لو الشبكة وقعت. */
+const snapshotPath = path.join(here, 'places-published.json');
+async function publishedIds() {
+  try {
+    const response = await fetch('https://ph.groupamaken.workers.dev/api/places', {
+      headers: { 'user-agent': 'amaken-area-pages' }
+    });
+    if (response.ok) {
+      const data = await response.json();
+      const ids = (data.places || []).map(place => place.id).filter(Boolean);
+      if (ids.length) {
+        fs.writeFileSync(snapshotPath, JSON.stringify(ids, null, 2) + '\n');
+        return new Set(ids);
+      }
+    }
+  } catch (error) {}
+  if (fs.existsSync(snapshotPath)) return new Set(JSON.parse(fs.readFileSync(snapshotPath, 'utf8')));
+  throw new Error('مش عارفين الأماكن المنشورة: مفيش اتصال بالموقع ومفيش نسخة محفوظة.');
+}
+const publishedFromSite = await publishedIds();
+const places = literal('window.AMAKEN_DATA.placeDirectory=[').filter(place => publishedFromSite.has(place.id));
 const sessions = literal('window.AMAKEN_DATA.sessions=[');
 
 // المناطق: اسم المنطقة، وصف قصير، والمحافظات/الكلمات اللي بتحدد أماكنها.
