@@ -547,7 +547,7 @@ async function handlePlaceApi(request, env) {
     return json({ places: (results || []).map(placeRow) });
   }
 
-  if (!isAdminRoute || !["POST", "PUT"].includes(request.method)) {
+  if (!isAdminRoute || !["POST", "PUT", "DELETE"].includes(request.method)) {
     return json({ error: "الطريقة غير مدعومة." }, 405);
   }
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
