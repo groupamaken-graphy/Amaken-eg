@@ -142,7 +142,7 @@ export const PRERENDER = {
  },
  "/sessions/al-azhar-park/": {
   "file": "/prerender/sessions__al-azhar-park.html",
-  "bytes": 9580,
+  "bytes": 9618,
   "dir": "",
   "heading": "حديقة الأزهر"
  },
@@ -208,13 +208,13 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 13669,
+  "bytes": 13618,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/sessions/villa/": {
   "file": "/prerender/sessions__villa.html",
-  "bytes": 30799,
+  "bytes": 30836,
   "dir": "",
   "heading": "فيلا لوكيشن"
  },
