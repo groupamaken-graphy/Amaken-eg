@@ -1196,12 +1196,104 @@ async function createBackupNow() {
 
 if (backupNowButton) backupNowButton.addEventListener("click", createBackupNow);
 
+/* «مواعيد بكرة»: حجوزات اليوم اللي بعده، ومعاها زرار تذكير على واتساب.
+   الرسالة بتتبني من بيانات الحجز نفسه، والرقم هو رقم العميل اللي كتبه في الفورم. */
+function cairoTomorrowIso() {
+  const now = new Date();
+  const cairo = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
+  cairo.setDate(cairo.getDate() + 1);
+  return cairo.getFullYear() + "-" + String(cairo.getMonth() + 1).padStart(2, "0") + "-" + String(cairo.getDate()).padStart(2, "0");
+}
+
+/* الوقت في الرسالة بيتكتب بالكلام العادي (١:٣٠ ظهرًا) مش ١٣:٣٠، لأنه كلام بيتبعت للعميل. */
+function reminderClock(minutes) {
+  const total = Number(minutes);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  const suffix = h < 12 ? "صباحًا" : (h < 14 ? "ظهرًا" : (h < 17 ? "عصرًا" : "مساءً"));
+  return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + " " + suffix;
+}
+
+/* أرقام عربية في اللوحة، زي باقي الموقع. */
+function arDigits(value) {
+  return String(value ?? "").replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+}
+
+function reminderText(item) {
+  const full = String(item.client_name || "").trim();
+  const name = full.split(/\s+/)[0] || "";
+  const place = String(item.place || "").trim();
+  const time = reminderClock(item.start_min);
+  const lines = [];
+  lines.push("أهلاً" + (name ? " " + name : "") + "،");
+  lines.push("تذكير بموعد جلسة التصوير بكرة" + (place ? " في " + place : "") + " الساعة " + time + ".");
+  lines.push("لو فيه أي تعديل أو إلغاء، رد عليّا هنا.");
+  lines.push("— أماكن");
+  return lines.join("\n");
+}
+
+function reminderLink(item) {
+  const phone = String(item.client_phone || "").replace(/[^0-9]/g, "");
+  const local = phone.startsWith("20") ? phone : phone.replace(/^0+/, "20");
+  return "https://wa.me/" + local + "?text=" + encodeURIComponent(reminderText(item));
+}
+
+function renderTomorrow() {
+  const list = document.querySelector("#tomorrowList");
+  const badge = document.querySelector("#tomorrowBadge");
+  const message = document.querySelector("#tomorrowMessage");
+  if (!list) return;
+  const day = cairoTomorrowIso();
+  const rows = bookings
+    .filter(item => String(item.date || "") === day && item.status !== "cancelled" && item.status !== "expired")
+    .sort((a, b) => Number(a.start_min) - Number(b.start_min));
+  if (badge) { badge.hidden = rows.length === 0; badge.textContent = rows.length ? arDigits(rows.length) + " بكرة" : ""; }
+  if (message) { message.className = "message"; message.textContent = rows.length ? "" : "مفيش مواعيد بكرة."; }
+  list.replaceChildren();
+  if (!rows.length) { addText(list, "p", "muted", "مفيش مواعيد بكرة."); return; }
+  for (const item of rows) {
+    const card = document.createElement("article");
+    card.className = "request-row request-pending";
+    const main = document.createElement("div");
+    main.className = "request-main";
+    const top = document.createElement("div");
+    top.className = "request-top";
+    addText(top, "h3", "", bookingClock(item.start_min) + "–" + bookingClock(item.end_min));
+    addText(top, "span", "request-kind", item.place || "");
+    addText(top, "span", "request-state " + (item.status === "confirmed" ? "approved" : "pending"), BOOKING_STATUS_LABELS[item.status] || item.status);
+    main.append(top);
+    const facts = document.createElement("dl");
+    facts.className = "request-facts";
+    factRow(facts, "العميل", item.client_name);
+    factRow(facts, "الموبايل", item.client_phone, "tel:" + item.client_phone, item.client_phone);
+    if (item.package) factRow(facts, "الباقة", item.package);
+    main.append(facts);
+    card.append(main);
+    const actions = document.createElement("div");
+    actions.className = "place-row-actions";
+    const link = document.createElement("a");
+    link.className = "small-button";
+    link.href = reminderLink(item);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "ابعت تذكير";
+    link.style.display = "inline-flex";
+    link.style.alignItems = "center";
+    link.style.justifyContent = "center";
+    link.style.textDecoration = "none";
+    actions.append(link);
+    card.append(actions);
+    list.append(card);
+  }
+}
+
 async function loadBookings() {
   bookingsMessage.textContent = "جارٍ تحميل الحجوزات…";
   try {
     const data = await api("/api/admin/bookings");
     bookings = Array.isArray(data.bookings) ? data.bookings : [];
     renderBookings();
+    renderTomorrow();
     const live = bookings.filter(item => item.status === "pending").length;
     bookingsMessage.className = "message ok";
     bookingsMessage.textContent = "تم تحميل " + bookings.length + " حجزًا" + (live ? "، منهم " + live + " مستني تأكيد." : ".");
