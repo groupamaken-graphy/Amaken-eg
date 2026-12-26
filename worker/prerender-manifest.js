@@ -2,219 +2,39 @@
 // The rendered <main> of every session and place page, captured from the site
 // itself so the worker can put real content in the HTML.
 export const PRERENDER = {
- "/places/al-azhar-park-place/": {
-  "file": "/prerender/places__al-azhar-park-place.html",
-  "bytes": 5359,
+ "/photographers/": {
+  "file": "/prerender/photographers.html",
+  "bytes": 18225,
   "dir": "",
-  "heading": "حديقة الأزهر"
- },
- "/places/desert-rose-place/": {
-  "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 4861,
-  "dir": "",
-  "heading": "Desert Rose Resort"
- },
- "/places/flamingo-location/": {
-  "file": "/prerender/places__flamingo-location.html",
-  "bytes": 6717,
-  "dir": "",
-  "heading": "فلامنجو لوكيشن"
- },
- "/places/laura-place/": {
-  "file": "/prerender/places__laura-place.html",
-  "bytes": 4841,
-  "dir": "",
-  "heading": "قاعة لورا"
- },
- "/places/loaloa-hotel-place/": {
-  "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 5115,
-  "dir": "",
-  "heading": "فندق اللؤلؤة"
- },
- "/places/maadi-island-place/": {
-  "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 5025,
-  "dir": "",
-  "heading": "جزيرة المعادي"
- },
- "/places/madinaty-place/": {
-  "file": "/prerender/places__madinaty-place.html",
-  "bytes": 4820,
-  "dir": "",
-  "heading": "مدينتي"
- },
- "/places/mosheer-place/": {
-  "file": "/prerender/places__mosheer-place.html",
-  "bytes": 7310,
-  "dir": "",
-  "heading": "مسجد المشير"
- },
- "/places/plaza-place/": {
-  "file": "/prerender/places__plaza-place.html",
-  "bytes": 4858,
-  "dir": "",
-  "heading": "بلازا لوكيشن"
- },
- "/places/porto-session/": {
-  "file": "/prerender/places__porto-session.html",
-  "bytes": 7474,
-  "dir": "",
-  "heading": "بورتو سيشن"
- },
- "/places/qasr-place/": {
-  "file": "/prerender/places__qasr-place.html",
-  "bytes": 4931,
-  "dir": "",
-  "heading": "لوكيشن القصر"
- },
- "/places/rehana-place/": {
-  "file": "/prerender/places__rehana-place.html",
-  "bytes": 5374,
-  "dir": "",
-  "heading": "فيلا ريحانة"
- },
- "/places/villa-location/": {
-  "file": "/prerender/places__villa-location.html",
-  "bytes": 4845,
-  "dir": "",
-  "heading": "لوكيشن الفيلا"
- },
- "/places/villa-wazir-place/": {
-  "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 4911,
-  "dir": "",
-  "heading": "فيلا الوزير"
- },
- "/sessions/al-azhar-park/": {
-  "file": "/prerender/sessions__al-azhar-park.html",
-  "bytes": 9160,
-  "dir": "",
-  "heading": "حديقة الأزهر"
- },
- "/sessions/flamingo-adel/": {
-  "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 21243,
-  "dir": "",
-  "heading": "فلامنجو لوكيشن — جلسة زفاف"
- },
- "/sessions/flamingo-team/": {
-  "file": "/prerender/sessions__flamingo-team.html",
-  "bytes": 26020,
-  "dir": "",
-  "heading": "فلامنجو لوكيشن"
- },
- "/sessions/flamingo/": {
-  "file": "/prerender/sessions__flamingo.html",
-  "bytes": 17670,
-  "dir": "",
-  "heading": "فلامنجو لوكيشن"
- },
- "/sessions/laura/": {
-  "file": "/prerender/sessions__laura.html",
-  "bytes": 23819,
-  "dir": "",
-  "heading": "قاعة لورا"
- },
- "/sessions/loaloa-hotel/": {
-  "file": "/prerender/sessions__loaloa-hotel.html",
-  "bytes": 10103,
-  "dir": "",
-  "heading": "فندق اللؤلؤة"
- },
- "/sessions/maadi-island/": {
-  "file": "/prerender/sessions__maadi-island.html",
-  "bytes": 20810,
-  "dir": "",
-  "heading": "جزيرة المعادي"
- },
- "/sessions/madinaty/": {
-  "file": "/prerender/sessions__madinaty.html",
-  "bytes": 21801,
-  "dir": "",
-  "heading": "مدينتي"
- },
- "/sessions/mosheer-2/": {
-  "file": "/prerender/sessions__mosheer-2.html",
-  "bytes": 27677,
-  "dir": "",
-  "heading": "مسجد المشير — الغروب"
- },
- "/sessions/mosheer-3/": {
-  "file": "/prerender/sessions__mosheer-3.html",
-  "bytes": 26657,
-  "dir": "",
-  "heading": "مسجد المشير — النهار"
- },
- "/sessions/mosheer-4/": {
-  "file": "/prerender/sessions__mosheer-4.html",
-  "bytes": 32416,
-  "dir": "",
-  "heading": "مسجد المشير — الليل"
- },
- "/sessions/mosheer/": {
-  "file": "/prerender/sessions__mosheer.html",
-  "bytes": 35471,
-  "dir": "",
-  "heading": "مسجد المشير"
- },
- "/sessions/plaza/": {
-  "file": "/prerender/sessions__plaza.html",
-  "bytes": 24017,
-  "dir": "",
-  "heading": "بلازا لوكيشن"
- },
- "/sessions/porto/": {
-  "file": "/prerender/sessions__porto.html",
-  "bytes": 12550,
-  "dir": "",
-  "heading": "بورتو سيشن"
- },
- "/sessions/qasr/": {
-  "file": "/prerender/sessions__qasr.html",
-  "bytes": 22725,
-  "dir": "",
-  "heading": "لوكيشن القصر"
- },
- "/sessions/rehana/": {
-  "file": "/prerender/sessions__rehana.html",
-  "bytes": 17807,
-  "dir": "",
-  "heading": "فيلا ريحانة"
- },
- "/sessions/villa/": {
-  "file": "/prerender/sessions__villa.html",
-  "bytes": 29789,
-  "dir": "",
-  "heading": "فيلا لوكيشن"
- },
- "/sessions/wazir/": {
-  "file": "/prerender/sessions__wazir.html",
-  "bytes": 42601,
-  "dir": "",
-  "heading": "فيلا الوزير"
+  "heading": "المصورون"
  },
  "/photographers/flamingo-team/": {
   "file": "/prerender/photographers__flamingo-team.html",
-  "bytes": 4009,
+  "bytes": 3285,
   "dir": "",
   "heading": "فريق فلامنجو"
  },
  "/photographers/ibrahim-matar/": {
   "file": "/prerender/photographers__ibrahim-matar.html",
-  "bytes": 22254,
+  "bytes": 16452,
   "dir": "",
   "heading": "إبراهيم مطر"
  },
+ "/photographers/karem-ahmed/": {
+  "file": "/prerender/photographers__karem-ahmed.html",
+  "bytes": 1853,
+  "dir": "ltr",
+  "heading": "Karem Ahmed"
+ },
  "/photographers/mahmoud-adel/": {
   "file": "/prerender/photographers__mahmoud-adel.html",
-  "bytes": 7479,
+  "bytes": 5459,
   "dir": "",
   "heading": "محمود عادل"
  },
  "/photographers/porto-session/": {
   "file": "/prerender/photographers__porto-session.html",
-  "bytes": 3886,
+  "bytes": 3258,
   "dir": "",
   "heading": "فريق بورتو سيشن"
  },
@@ -224,10 +44,208 @@ export const PRERENDER = {
   "dir": "",
   "heading": "كل الأماكن"
  },
- "/photographers/": {
-  "file": "/prerender/photographers.html",
-  "bytes": 20634,
+ "/places/al-azhar-park-place/": {
+  "file": "/prerender/places__al-azhar-park-place.html",
+  "bytes": 5586,
   "dir": "",
-  "heading": "المصورون"
+  "heading": "حديقة الأزهر"
+ },
+ "/places/desert-rose-place/": {
+  "file": "/prerender/places__desert-rose-place.html",
+  "bytes": 4735,
+  "dir": "",
+  "heading": "Desert Rose Resort"
+ },
+ "/sessions/flamingo-team-2/": {
+  "file": "/prerender/sessions__flamingo-team-2.html",
+  "bytes": 24997,
+  "dir": "",
+  "heading": "فلامنجو لوكيشن — الكابينة"
+ },
+ "/sessions/villa-wazir-2/": {
+  "file": "/prerender/sessions__villa-wazir-2.html",
+  "bytes": 34262,
+  "dir": "",
+  "heading": "فيلا الوزير — يناير"
+ },
+ "/places/flamingo-location/": {
+  "file": "/prerender/places__flamingo-location.html",
+  "bytes": 6845,
+  "dir": "",
+  "heading": "فلامنجو لوكيشن"
+ },
+ "/places/laura-place/": {
+  "file": "/prerender/places__laura-place.html",
+  "bytes": 5415,
+  "dir": "",
+  "heading": "قاعة لورا"
+ },
+ "/places/loaloa-hotel-place/": {
+  "file": "/prerender/places__loaloa-hotel-place.html",
+  "bytes": 5569,
+  "dir": "",
+  "heading": "فندق اللؤلؤة"
+ },
+ "/places/maadi-island-place/": {
+  "file": "/prerender/places__maadi-island-place.html",
+  "bytes": 5525,
+  "dir": "",
+  "heading": "جزيرة المعادي"
+ },
+ "/places/madinaty-place/": {
+  "file": "/prerender/places__madinaty-place.html",
+  "bytes": 5344,
+  "dir": "",
+  "heading": "مدينتي"
+ },
+ "/places/mosheer-place/": {
+  "file": "/prerender/places__mosheer-place.html",
+  "bytes": 7347,
+  "dir": "",
+  "heading": "مسجد المشير"
+ },
+ "/places/plaza-place/": {
+  "file": "/prerender/places__plaza-place.html",
+  "bytes": 5394,
+  "dir": "",
+  "heading": "بلازا لوكيشن"
+ },
+ "/places/porto-session/": {
+  "file": "/prerender/places__porto-session.html",
+  "bytes": 7595,
+  "dir": "",
+  "heading": "بورتو سيشن"
+ },
+ "/places/qasr-place/": {
+  "file": "/prerender/places__qasr-place.html",
+  "bytes": 5542,
+  "dir": "",
+  "heading": "لوكيشن القصر"
+ },
+ "/places/rehana-place/": {
+  "file": "/prerender/places__rehana-place.html",
+  "bytes": 5364,
+  "dir": "",
+  "heading": "فيلا ريحانة"
+ },
+ "/places/villa-location/": {
+  "file": "/prerender/places__villa-location.html",
+  "bytes": 5318,
+  "dir": "",
+  "heading": "لوكيشن الفيلا"
+ },
+ "/places/villa-wazir-place/": {
+  "file": "/prerender/places__villa-wazir-place.html",
+  "bytes": 5383,
+  "dir": "",
+  "heading": "فيلا الوزير"
+ },
+ "/sessions/al-azhar-park/": {
+  "file": "/prerender/sessions__al-azhar-park.html",
+  "bytes": 9580,
+  "dir": "",
+  "heading": "حديقة الأزهر"
+ },
+ "/sessions/flamingo-adel/": {
+  "file": "/prerender/sessions__flamingo-adel.html",
+  "bytes": 22076,
+  "dir": "",
+  "heading": "فلامنجو لوكيشن — جلسة زفاف"
+ },
+ "/sessions/flamingo-team/": {
+  "file": "/prerender/sessions__flamingo-team.html",
+  "bytes": 29795,
+  "dir": "",
+  "heading": "فلامنجو لوكيشن"
+ },
+ "/sessions/flamingo/": {
+  "file": "/prerender/sessions__flamingo.html",
+  "bytes": 13189,
+  "dir": "",
+  "heading": "فلامنجو لوكيشن"
+ },
+ "/sessions/laura/": {
+  "file": "/prerender/sessions__laura.html",
+  "bytes": 22993,
+  "dir": "",
+  "heading": "قاعة لورا"
+ },
+ "/sessions/loaloa-hotel/": {
+  "file": "/prerender/sessions__loaloa-hotel.html",
+  "bytes": 10216,
+  "dir": "",
+  "heading": "فندق اللؤلؤة"
+ },
+ "/sessions/maadi-island/": {
+  "file": "/prerender/sessions__maadi-island.html",
+  "bytes": 19435,
+  "dir": "",
+  "heading": "جزيرة المعادي"
+ },
+ "/sessions/madinaty/": {
+  "file": "/prerender/sessions__madinaty.html",
+  "bytes": 21116,
+  "dir": "",
+  "heading": "مدينتي"
+ },
+ "/sessions/mosheer-2/": {
+  "file": "/prerender/sessions__mosheer-2.html",
+  "bytes": 27485,
+  "dir": "",
+  "heading": "مسجد المشير — الغروب"
+ },
+ "/sessions/mosheer-3/": {
+  "file": "/prerender/sessions__mosheer-3.html",
+  "bytes": 26294,
+  "dir": "",
+  "heading": "مسجد المشير — النهار"
+ },
+ "/sessions/qasr/": {
+  "file": "/prerender/sessions__qasr.html",
+  "bytes": 21696,
+  "dir": "",
+  "heading": "لوكيشن القصر"
+ },
+ "/sessions/rehana/": {
+  "file": "/prerender/sessions__rehana.html",
+  "bytes": 13669,
+  "dir": "",
+  "heading": "فيلا ريحانة"
+ },
+ "/sessions/villa/": {
+  "file": "/prerender/sessions__villa.html",
+  "bytes": 30277,
+  "dir": "",
+  "heading": "فيلا لوكيشن"
+ },
+ "/sessions/wazir/": {
+  "file": "/prerender/sessions__wazir.html",
+  "bytes": 31207,
+  "dir": "",
+  "heading": "فيلا الوزير"
+ },
+ "/sessions/mosheer-4/": {
+  "file": "/prerender/sessions__mosheer-4.html",
+  "bytes": 33048,
+  "dir": "",
+  "heading": "مسجد المشير — الليل"
+ },
+ "/sessions/mosheer/": {
+  "file": "/prerender/sessions__mosheer.html",
+  "bytes": 25470,
+  "dir": "",
+  "heading": "مسجد المشير"
+ },
+ "/sessions/plaza/": {
+  "file": "/prerender/sessions__plaza.html",
+  "bytes": 23203,
+  "dir": "",
+  "heading": "بلازا لوكيشن"
+ },
+ "/sessions/porto/": {
+  "file": "/prerender/sessions__porto.html",
+  "bytes": 11103,
+  "dir": "",
+  "heading": "بورتو سيشن"
  }
 };

@@ -2,7 +2,7 @@
 // Source of truth: public/assets/js/amaken-data.js (sessions, placeDirectory) and app.js (hiddenPlaceIds).
 export const SEO = {
  "base": "https://ph.groupamaken.workers.dev",
- "built": "2026-12-24",
+ "built": "2026-12-26",
  "routes": {
   "/": {
    "path": "/",
@@ -1505,6 +1505,170 @@ export const SEO = {
     }
    ]
   },
+  "/sessions/villa-wazir-2/": {
+   "path": "/sessions/villa-wazir-2/",
+   "type": "session",
+   "title": "فيلا الوزير | إبراهيم مطر — Amaken",
+   "description": "جلسة تصوير فيلا الوزير مع المصور إبراهيم مطر في كورنيش النيل — 49 صورة داخل فيلا الوزير (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+   "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/02.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/03.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/04.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/06.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/07.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/08.webp"
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "ImageGallery",
+     "name": "فيلا الوزير — جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير فيلا الوزير مع المصور إبراهيم مطر في كورنيش النيل — 49 صورة داخل فيلا الوزير (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "url": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/",
+     "inLanguage": "ar",
+     "image": [
+      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/02.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/03.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/04.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/06.webp"
+     ],
+     "author": {
+      "@type": "Person",
+      "name": "إبراهيم مطر"
+     },
+     "about": {
+      "@type": "Place",
+      "name": "فيلا الوزير",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة",
+       "addressCountry": "EG"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 30.1314817,
+       "longitude": 31.1769569
+      }
+     },
+     "isPartOf": {
+      "@type": "WebSite",
+      "name": "Amaken",
+      "url": "https://ph.groupamaken.workers.dev/"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "فيلا الوزير",
+       "item": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "جلسة إبراهيم مطر",
+       "item": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/"
+      }
+     ]
+    }
+   ]
+  },
+  "/sessions/flamingo-team-2/": {
+   "path": "/sessions/flamingo-team-2/",
+   "type": "session",
+   "title": "فلامنجو لوكيشن | فريق فلامنجو — Amaken",
+   "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 33 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
+   "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/02.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/03.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/04.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/05.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/06.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/07.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/08.webp"
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "ImageGallery",
+     "name": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو",
+     "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 33 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/",
+     "inLanguage": "ar",
+     "image": [
+      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/02.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/03.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/04.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/05.webp",
+      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/06.webp"
+     ],
+     "author": {
+      "@type": "Person",
+      "name": "فريق فلامنجو"
+     },
+     "about": {
+      "@type": "Place",
+      "name": "فلامنجو لوكيشن",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة",
+       "addressCountry": "EG"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 30.1022778,
+       "longitude": 31.2466544
+      }
+     },
+     "isPartOf": {
+      "@type": "WebSite",
+      "name": "Amaken",
+      "url": "https://ph.groupamaken.workers.dev/"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "فلامنجو لوكيشن",
+       "item": "https://ph.groupamaken.workers.dev/places/flamingo-location/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "جلسة فريق فلامنجو",
+       "item": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/"
+      }
+     ]
+    }
+   ]
+  },
   "/places/loaloa-hotel-place/": {
    "path": "/places/loaloa-hotel-place/",
    "type": "place",
@@ -1758,7 +1922,7 @@ export const SEO = {
    "path": "/places/flamingo-location/",
    "type": "place",
    "title": "فلامنجو لوكيشن | أماكن التصوير — Amaken",
-   "description": "موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات. 3 جلسات داخل المكان.",
+   "description": "موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات. 4 جلسات داخل المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
@@ -1773,7 +1937,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فلامنجو لوكيشن",
-     "description": "موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات. 3 جلسات داخل المكان.",
+     "description": "موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات. 4 جلسات داخل المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/flamingo-location/",
      "inLanguage": "ar",
      "image": [
@@ -1826,6 +1990,10 @@ export const SEO = {
     {
      "path": "/sessions/flamingo-team/",
      "name": "فلامنجو لوكيشن"
+    },
+    {
+     "path": "/sessions/flamingo-team-2/",
+     "name": "فلامنجو لوكيشن — الكابينة"
     }
    ]
   },
@@ -1833,23 +2001,26 @@ export const SEO = {
    "path": "/places/villa-wazir-place/",
    "type": "place",
    "title": "فيلا الوزير | أماكن التصوير — Amaken",
-   "description": "فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
+   "description": "فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم. جلستين داخل المكان.",
+   "image": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
    "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp"
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp"
    ],
    "jsonld": [
     {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فيلا الوزير",
-     "description": "فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم. جلسة واحدة داخل المكان.",
+     "description": "فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم. جلستين داخل المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/",
      "inLanguage": "ar",
      "image": [
+      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
       "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
       "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
       "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
@@ -1890,6 +2061,10 @@ export const SEO = {
     {
      "path": "/sessions/wazir/",
      "name": "فيلا الوزير"
+    },
+    {
+     "path": "/sessions/villa-wazir-2/",
+     "name": "فيلا الوزير — يناير"
     }
    ]
   },
@@ -2622,7 +2797,7 @@ export const SEO = {
    "path": "/sessions/",
    "type": "session",
    "title": "كل الجلسات | أماكن تصوير في مصر — Amaken",
-   "description": "كل جلسات التصوير على أماكن في مكان واحد: 18 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
+   "description": "كل جلسات التصوير على أماكن في مكان واحد: 20 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
    "jsonld": [
     {
@@ -2741,6 +2916,18 @@ export const SEO = {
         "position": 18,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 19,
+        "name": "فيلا الوزير",
+        "url": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 20,
+        "name": "فلامنجو لوكيشن",
+        "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/"
        }
       ]
      }
@@ -2953,6 +3140,7 @@ export const SEO = {
   "/sessions/",
   "/sessions/al-azhar-park/",
   "/sessions/flamingo-adel/",
+  "/sessions/flamingo-team-2/",
   "/sessions/flamingo-team/",
   "/sessions/flamingo/",
   "/sessions/laura/",
@@ -2967,6 +3155,7 @@ export const SEO = {
   "/sessions/porto/",
   "/sessions/qasr/",
   "/sessions/rehana/",
+  "/sessions/villa-wazir-2/",
   "/sessions/villa/",
   "/sessions/wazir/",
   "/places/",
