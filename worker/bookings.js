@@ -801,9 +801,13 @@ async function availabilityCalendar(request, env, ctx, url) {
 
   /* دفعة واحدة لصفحة كل الجلسات: أقرب ميعاد لكل جلسة، بقراءة واحدة لكل مصور. */
   if (batch) {
+    /* يوم محدد: صفحة «كل الجلسات» بتسأل عن يوم واحد وتعرض اللي ليه ميعاد فيه بس. */
+    const wantDate = String(url.searchParams.get("date") || "");
+    if (wantDate && !validDate(wantDate)) return json({ error: "التاريخ غير صحيح." }, 400);
     if (await calendarIsStale(env)) return cachedJson(ctx, cacheKey, { items: [], stale: true, message: CALENDAR_STALE_MESSAGE });
     const ids = batch.split(",").map(item => item.trim()).filter(Boolean).slice(0, 40);
-    const rangeTo = addDays(today, 13);
+    const rangeFrom = wantDate || today;
+    const rangeTo = wantDate || addDays(today, 13);
     const perPhotographer = new Map();
     const resolved = [];
     for (const id of ids) {
@@ -817,14 +821,15 @@ async function availabilityCalendar(request, env, ctx, url) {
     }
     for (const key of perPhotographer.keys()) {
       const first = resolved.find(entry => entry.session.photographerKey === key);
-      if (first) perPhotographer.set(key, await loadRangeData(env, first.session, today, rangeTo));
+      if (first) perPhotographer.set(key, await loadRangeData(env, first.session, rangeFrom, rangeTo));
     }
     const items = [];
     for (const entry of resolved) {
       const range = perPhotographer.get(entry.session.photographerKey) || { bookings: {}, blocks: {}, events: {} };
       let found = null;
-      for (let offset = 0; offset < 14 && !found; offset++) {
-        const date = addDays(today, offset);
+      const span = wantDate ? 1 : 14;
+      for (let offset = 0; offset < span && !found; offset++) {
+        const date = wantDate || addDays(today, offset);
         if (date > BOOKING_CONFIG.lastBookableDay) break;
         const result = computeDaySlots(entry.row, entry.session, date, {
           rows: range.bookings[date] || [],

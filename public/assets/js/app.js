@@ -2198,6 +2198,34 @@ async function paintNextSlots(root,list){
   });
  }catch{}
 }
+/* يوم محدد في «كل الجلسات»: طلب واحد لليوم ده لكل الجلسات، والكروت اللي مالهاش ميعاد بتتشال. */
+async function applyDayFilter(root,date){
+ const cards=[...root.querySelectorAll('.sessions-grid a[href^="/sessions/"]')];
+ if(!cards.length)return;
+ const idOf=card=>decodeURIComponent((card.getAttribute("href")||"").replace(/^\/sessions\//,"").replace(/\/$/,""));
+ const ids=cards.map(idOf).filter(Boolean);
+ if(!ids.length)return;
+ try{
+  const response=await fetch("/api/bookings/calendar?sessions="+encodeURIComponent(ids.join(","))+"&date="+encodeURIComponent(date));
+  const data=response.ok?await response.json().catch(()=>null):null;
+  if(!data||!Array.isArray(data.items))return;
+  const times=new Map(data.items.map(item=>[item.id,item.time||""]));
+  let shown=0;
+  cards.forEach(card=>{
+   const time=times.get(idOf(card))||"";
+   if(!time){card.hidden=true;return;}
+   card.hidden=false;shown++;
+   const meta=card.querySelector(".card-meta")||card;
+   let line=meta.querySelector(".next-slot");
+   if(!line){line=document.createElement("small");line.className="next-slot";meta.appendChild(line);}
+   line.innerHTML='<b>ميعاد متاح</b><span class="next-slot-time">'+escapePlaceHtml((typeof bookingTimeLabel==="function"?bookingTimeLabel(time):time))+'</span>';
+  });
+  const old=root.querySelector(".day-empty");
+  if(!shown){
+   if(!old){const p=document.createElement("p");p.className="places-empty day-empty";p.textContent="مفيش جلسات فيها ميعاد فاضي في اليوم ده. جرّب يوم تاني.";const grid=root.querySelector(".sessions-grid");if(grid)grid.after(p);}
+  }else if(old){old.remove();}
+ }catch{}
+}
 (function allSessionsPage(){
  if(!/^\/sessions\/?$/.test(location.pathname))return;
  const main=document.querySelector("main");
@@ -2222,7 +2250,7 @@ async function paintNextSlots(root,list){
  const photographers=[...new Set(items.map(i=>i.photographer))].sort((a,b)=>a.localeCompare(b,"ar"));
  const regions=[...new Set(items.map(i=>i.region))].sort((a,b)=>a.localeCompare(b,"ar"));
  const params=new URLSearchParams(location.search);
- const state=ALL_SESSIONS_FILTERS?{photographer:params.get("photographer")||"",region:params.get("region")||""}:{photographer:"",region:""};
+ const state=ALL_SESSIONS_FILTERS?{photographer:params.get("photographer")||"",region:params.get("region")||"",day:""}:{photographer:"",region:"",day:""};
  const tile=(key,value,label,icon)=>{
   const on=state[key]===value;
   return '<button class="tile'+(on?" tile-primary":"")+'" type="button" data-filter="'+key+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'
@@ -2233,6 +2261,19 @@ async function paintNextSlots(root,list){
   +tile(key,"",allLabel,TILE.grid)
   +list.map(v=>tile(key,v,v,icon)).join("")
   +'</div></div></section>';
+ /* شريط الأيام: الزائر يختار يوم، والصفحة تعرض الجلسات اللي ليها ميعاد فاضي فيه بس. */
+ const WEEKDAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ const dayStripMarkup=()=>{
+  const days=[];
+  for(let offset=0;offset<14;offset++){
+   const iso=cairoIsoDate(offset);
+   const d=new Date(iso+"T12:00:00");
+   const label=WEEKDAYS[d.getDay()]||"";
+   const on=state.day===iso;
+   days.push('<button type="button" class="day-chip'+(on?" is-on":"")+'" data-day="'+iso+'" aria-pressed="'+on+'"><span class="day-name">'+(offset===0?"النهاردة":label)+'</span><span class="day-num">'+d.getDate()+'</span></button>');
+  }
+  return '<div class="day-strip" id="dayStrip" aria-label="اختار يوم"><button type="button" class="day-chip day-chip-all'+(state.day?"":" is-on")+'" data-day="" aria-pressed="'+(state.day?false:true)+'">كل الأيام</button>'+days.join("")+'</div>';
+ };
  const paint=()=>{
   const shown=items.filter(i=>(!state.photographer||i.photographer===state.photographer)&&(!state.region||i.region===state.region));
   if(ALL_SESSIONS_FILTERS){
@@ -2244,6 +2285,7 @@ async function paintNextSlots(root,list){
   }
   main.innerHTML='<section class="section-wrap all-sessions-head"><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
+   +dayStripMarkup()
    +'</section>'
    +(ALL_SESSIONS_FILTERS?strip("المصورين",photographers,"photographer","كل المصورين",TILE.camera)
      +strip("المحافظات",regions,"region","كل المحافظات",TILE.pin):"")
@@ -2251,6 +2293,11 @@ async function paintNextSlots(root,list){
      ?'<section class="section-wrap"><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
   paintNextSlots(main,shown);
+  main.querySelectorAll("[data-day]").forEach(chip=>chip.addEventListener("click",()=>{
+   state.day=chip.dataset.day||"";
+   paint();
+   if(state.day)applyDayFilter(main,state.day);
+  }));
   main.querySelectorAll("[data-filter]").forEach(chip=>chip.addEventListener("click",()=>{
    state[chip.dataset.filter]=chip.dataset.value||"";
    paint();

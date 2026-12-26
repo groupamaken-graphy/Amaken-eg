@@ -1468,3 +1468,14 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
  .cal-count{margin:10px 2px 0;font-size:12.5px;color:#7a6a55}
 }
 .cal-count{margin:8px 2px 0;font-size:12px;color:#7a6a55}
+
+/* شريط أيام في «كل الجلسات»: الزائر يختار يوم ويعرض اللي ليه ميعاد فيه */
+.day-strip{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:14px 2px 4px;margin:0 -2px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.day-strip::-webkit-scrollbar{display:none}
+.day-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:9px 12px;border:1px solid #e3d9c8;border-radius:14px;background:#fff;color:#3f372c;font:600 12px/1.2 "Cairo",sans-serif;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
+.day-chip .day-name{font-size:11.5px;color:#7a6a55;font-weight:500}
+.day-chip .day-num{font-size:16px;font-weight:700}
+.day-chip.is-on{background:#A7834D;border-color:#A7834D;color:#fff}
+.day-chip.is-on .day-name{color:#fff;opacity:.88}
+.day-chip-all{justify-content:center;min-width:80px;font-size:13px}
+@media(max-width:720px){.day-chip{min-width:58px;padding:8px 10px}}
