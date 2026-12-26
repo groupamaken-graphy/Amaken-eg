@@ -1136,7 +1136,7 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .booking-slot.selected .slot-warn{background:rgba(255,255,255,.22);color:#fff}
 .session-close-note{font-size:12px;color:#777469;margin:8px 0 0;line-height:1.8;text-align:center}
 .booking-slot.taken small{color:#9c3b2e;font-size:9.5px;text-decoration:none;line-height:1.4}
-.booking-slot .slot-taken-label{font-size:9.5px;font-weight:700;color:#9c3b2e;background:#f7e7e1;border-radius:999px;padding:1px 6px;line-height:1.5;white-space:nowrap}
+.booking-slot .slot-taken-label{font-size:9px;font-weight:700;color:#9c3b2e;background:#f7e7e1;border-radius:999px;padding:1px 4px;line-height:1.5;white-space:nowrap}
 .booking-slots.field-invalid{outline:2px solid #9c3b2e;outline-offset:3px;border-radius:10px}
 @media(max-width:720px){.booking-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 

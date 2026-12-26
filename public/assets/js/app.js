@@ -1326,7 +1326,7 @@ function bookingApplySlots(root,slots){
     const time=escapePlaceHtml(slot.time);
     const best=slot.available&&bookingState.preferred&&slot.time===bookingState.preferred;
     const warn=slot.available&&!best&&bookingState.discouraged&&slot.time===bookingState.discouraged;
-    const mark=slot.available?(best?'<small class="slot-best">أفضل وقت</small>':(warn?'<small class="slot-warn">غير منصوح به</small>':"")):'<small class="slot-taken-label">تم حجز المصور</small>';
+    const mark=slot.available?(best?'<small class="slot-best">أفضل وقت</small>':(warn?'<small class="slot-warn">غير منصوح به</small>':"")):'<small class="slot-taken-label">'+(slot.elsewhere?'المصور محجوز':'محجوز')+'</small>';
     return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+mark+'</button>';
   }).join("");
   box.querySelectorAll(".booking-slot").forEach(button=>{

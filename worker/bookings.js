@@ -636,7 +636,7 @@ function computeDaySlots(row, session, date, data) {
   /* المصور محجوز في مكان تاني النهارده: المواعيد بتفضل ظاهرة ومكتوب عليها
      «تم حجز المصور» بدل ما اليوم كله يختفي من غير سبب ظاهر للعميل. */
   const busyDay = message => ({
-    ...slotsPayload(row, buildSlots(row).map(slot => ({ ...slot, available: false, taken: true }))),
+    ...slotsPayload(row, buildSlots(row).map(slot => ({ ...slot, available: false, taken: true, elsewhere: true }))),
     dayBlocked: true,
     message
   });
@@ -654,6 +654,7 @@ function computeDaySlots(row, session, date, data) {
     time: slot.time,
     endTime: slot.endTime,
     taken: overlaps(slot, rows, gap) || overlaps(slot, blockRows, gap) || busyEventsBlock(events, slot, gap, session.placeId, session.photographerName),
+    elsewhere: false,
     available: !overlaps(slot, rows, gap)
       && !overlaps(slot, blockRows, gap)
       && !busyEventsBlock(events, slot, gap, session.placeId, session.photographerName)
