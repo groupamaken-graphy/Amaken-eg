@@ -26,6 +26,7 @@ const hasVerifiedCoordinates=record=>Array.isArray(record.coordinates)&&record.c
 const hasLocalGallery=s=>s.id!=="mosheer"||Boolean(s.photoFiles?.length);
 const img=s=>`/images/sessions/${imageFolder(s)}/${s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 const sessionCardFiles={"porto":"card.webp"};
+const placeNameForCard=s=>publicCopy((getSessionPlace(s)||{}).name||s.name);
 const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFolder(s)]||s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 /* تسميات عربية لأنواع الأماكن والجلسات — كانت إنجليزي في الكروت */
 const KIND_AR={"ARCHITECTURE & ELEGANCE":"عمارة وأناقة","ARCHITECTURE":"عمارة","CLASSIC LOCATION":"مكان كلاسيكي","EVENT VENUE":"مكان مناسبات","HISTORIC LANDMARK":"معلم تاريخي","HOTEL LOCATION":"فندق","LUXURY VILLA":"فيلا فاخرة","OPEN AIR LOCATION":"مكان مفتوح","OPEN AIR":"مكان مفتوح","PALACE LOCATION":"قصر","PANORAMIC VENUE":"مكان بانورامي","PARK LOCATION":"حديقة","PHOTOGRAPHY LOCATION":"مكان تصوير","PHOTOGRAPHY SESSION":"جلسة تصوير","PRIVATE VILLA":"فيلا خاصة","RESORT LOCATION":"منتجع","RIVERSIDE LOCATION":"على النيل","URBAN LOCATION":"مكان حضري","VILLA LOCATION":"فيلا","VILLA SESSION":"جلسة فيلا"};
@@ -1025,7 +1026,12 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   const cover=phCover(g.page.split("/")[2]);
   const places=new Set(g.items.map(x=>x.placeId||x.id)).size;
   const count=g.items.length?(g.items.length+" "+(g.items.length>=3&&g.items.length<=10?"جلسات":"جلسة")+" · "+places+" "+(places>=3&&places<=10?"أماكن":"مكان")):(g.slug==="karem"?(karemPhotoCount+" photographs · Desert Rose"):"لسه مفيش جلسات منشورة");
-  return `<a class="team-card" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span class="team-photo"><img src="${cover}" alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span></a>`;
+  /* تلات صور صغيرة من شغله تحت الاسم: الزائر يشوف أسلوبه قبل ما يفتح صفحته. */
+  const shots=g.items.slice(0,3).map(session=>{
+   const photo=cardImg(session);
+   return '<img src="'+escapePlaceHtml(photo)+'" alt="'+escapePlaceHtml(placeNameForCard(session))+' — '+escapePlaceHtml(g.name)+'" loading="lazy" decoding="async">';
+  }).join("");
+  return `<a class="team-card" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span class="team-photo"><img src="${cover}" alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
  }).join("")}</div></section>`
   +`<section class="section-wrap photographers-block" id="karem-sessions"><div class="section-heading"><h2>Karem Ahmed</h2><a class="text-link" href="/photographers/karem-ahmed/">Photographer page <span>→</span></a></div>${karemShowcaseCard()}</section>`
   +groups.filter(g=>g.items.length).map(photographerRail).join("")

@@ -1479,3 +1479,8 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .day-chip.is-on .day-name{color:#fff;opacity:.88}
 .day-chip-all{justify-content:center;min-width:80px;font-size:13px}
 @media(max-width:720px){.day-chip{min-width:58px;padding:8px 10px}}
+
+/* تلات صور من شغل المصور تحت اسمه في صفحة فريق تصوير اماكن */
+.team-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.team-shots img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:8px;background:#efe9df}
+@media(min-width:760px){.team-shots{gap:8px;margin-top:12px}.team-shots img{border-radius:10px}}
