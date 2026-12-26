@@ -13,6 +13,8 @@
       "/sitemap.xml",
       "/sessions/*",
       "/places/*",
+      "/s/*",
+      "/p/*",
       "/photographers/*",
       "/share/*",
       "/add-place/*",
