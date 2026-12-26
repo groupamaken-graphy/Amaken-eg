@@ -180,7 +180,11 @@ for (const s of liveSessions) {
         description,
         url: BASE + path,
         inLanguage: 'ar',
-        image: photos.slice(0, 6).map(abs),
+        image: photos.slice(0, 6).map((photo, index) => ({
+          '@type': 'ImageObject',
+          contentUrl: abs(photo),
+          caption: `${name} — جلسة تصوير ${who} — صورة ${index + 1}`
+        })),
         author: { '@type': 'Person', name: who },
         about,
         isPartOf: { '@type': 'WebSite', name: 'Amaken', url: BASE + '/' }
@@ -216,7 +220,8 @@ for (const p of places) {
     type: 'place',
     title: `${name} | أماكن التصوير — Amaken`,
     description,
-    image: abs(photos[0]),
+    /* صورة المشاركة لازم تكون JPG: واتساب مش بيعرض WebP في المعاينة. */
+    image: abs(shareImage(p.id) || (linked[0] && shareImage(linked[0].id)) || photos[0]),
     images: photos.map(abs),
     jsonld: [
       {
@@ -226,7 +231,11 @@ for (const p of places) {
         description,
         url: BASE + path,
         inLanguage: 'ar',
-        image: photos.slice(0, 5).map(abs),
+        image: photos.slice(0, 5).map((photo, index) => ({
+          '@type': 'ImageObject',
+          contentUrl: abs(photo),
+          caption: `${name}${area ? ' — ' + area.split(/[،,]/)[0] : ''} — صورة ${index + 1}`
+        })),
         ...(area ? { address: { '@type': 'PostalAddress', streetAddress: area, addressCountry: 'EG' } } : {}),
         ...(geo ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {}),
         ...(p.category ? { additionalType: p.category } : {})

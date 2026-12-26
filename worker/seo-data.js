@@ -55,12 +55,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3393 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3395 copy.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3393 copy.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3395 copy.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -137,12 +161,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-2/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/06.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/02.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/03.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/04.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/05.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/06.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -219,12 +267,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-3/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/06.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/02.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/03.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/04.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/05.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/06.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -301,12 +373,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-4/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/06.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/02.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/03.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/04.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/05.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/06.webp",
+       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -383,12 +479,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/01.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/02.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/03.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/04.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/05.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -465,12 +585,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/rehana/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
+       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
+       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
+       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
+       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
+       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/05.webp",
+       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -547,12 +691,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/laura/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
+       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
+       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
+       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp",
+       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/04.webp",
+       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/05.webp",
+       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -629,12 +797,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/plaza/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
+       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/01.webp",
+       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/02.webp",
+       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/03.webp",
+       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/04.webp",
+       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/05.webp",
+       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -711,12 +903,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/qasr/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
+       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
+       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
+       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
+       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/04.webp",
+       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/05.webp",
+       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -793,12 +1009,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/villa/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
+       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/01.webp",
+       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/02.webp",
+       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/03.webp",
+       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/04.webp",
+       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/05.webp",
+       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -875,12 +1115,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/madinaty/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
+       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
+       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/02.webp",
+       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/03.webp",
+       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/04.webp",
+       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/05.webp",
+       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -957,12 +1221,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/maadi-island/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
+       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/01.webp",
+       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/02.webp",
+       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/03.webp",
+       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/04.webp",
+       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/05.webp",
+       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1039,12 +1327,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/wazir/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/06.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/05.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/06.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1120,12 +1432,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/loaloa-hotel/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0297.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
+       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
+       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
+       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp",
+       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0297.webp",
+       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
+       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1202,12 +1538,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0022.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0023.jpg"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
+       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
+       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
+       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
+       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0022.webp",
+       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0023.jpg",
+       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1284,12 +1644,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/porto/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/07.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/08.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
+       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
+       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
+       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
+       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/07.webp",
+       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/08.webp",
+       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1366,12 +1750,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/20.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/08.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/10.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/11.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/35.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/12.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/20.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/08.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/10.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/11.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/35.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/12.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1448,12 +1856,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/01.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/02.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/03.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/04.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/05.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1530,12 +1962,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/06.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/02.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/03.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/04.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/06.webp",
+       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1612,12 +2068,36 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/06.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/02.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/03.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/04.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/05.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/06.webp",
+       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 6"
+      }
      ],
      "author": {
       "@type": "Person",
@@ -1674,7 +2154,7 @@ export const SEO = {
    "type": "place",
    "title": "فندق اللؤلؤة | أماكن التصوير — Amaken",
    "description": "مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
@@ -1691,11 +2171,31 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/loaloa-hotel-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
+       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
+       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
+       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
+       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp",
+       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 5"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -1740,7 +2240,7 @@ export const SEO = {
    "type": "place",
    "title": "حديقة الأزهر | أماكن التصوير — Amaken",
    "description": "حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
@@ -1756,10 +2256,26 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
+       "caption": "حديقة الأزهر — صلاح سالم — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
+       "caption": "حديقة الأزهر — صلاح سالم — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
+       "caption": "حديقة الأزهر — صلاح سالم — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
+       "caption": "حديقة الأزهر — صلاح سالم — صورة 4"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -1817,7 +2333,11 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/desert-rose-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp",
+       "caption": "Desert Rose Resort — طريق القرى (فيلدج رود) — صورة 1"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -1857,7 +2377,7 @@ export const SEO = {
    "type": "place",
    "title": "بورتو سيشن | أماكن التصوير — Amaken",
    "description": "بورتو سيشن (Session Porto) لوكيشن تصوير على كورنيش النيل في المعادي، أمام أكاديمية طيبة. فيوهات النيل وديكورات خاصة — برج على شكل إيفل، حروف LOVE، برج ساعة، بوابات…",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/porto.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
@@ -1874,11 +2394,31 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/porto-session/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
+       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
+       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
+       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
+       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
+       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 5"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -1923,7 +2463,7 @@ export const SEO = {
    "type": "place",
    "title": "فلامنجو لوكيشن | أماكن التصوير — Amaken",
    "description": "موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات. 4 جلسات داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/flamingo.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
@@ -1941,11 +2481,31 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/flamingo-location/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/flamingo/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
+       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
+       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/01.webp",
+       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/02.webp",
+       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/03.webp",
+       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 5"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2002,7 +2562,7 @@ export const SEO = {
    "type": "place",
    "title": "فيلا الوزير | أماكن التصوير — Amaken",
    "description": "فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم. جلستين داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/wazir.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
@@ -2020,11 +2580,31 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+       "caption": "فيلا الوزير — كورنيش النيل — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
+       "caption": "فيلا الوزير — كورنيش النيل — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
+       "caption": "فيلا الوزير — كورنيش النيل — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
+       "caption": "فيلا الوزير — كورنيش النيل — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp",
+       "caption": "فيلا الوزير — كورنيش النيل — صورة 5"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2073,7 +2653,7 @@ export const SEO = {
    "type": "place",
    "title": "فيلا ريحانة | أماكن التصوير — Amaken",
    "description": "مكان تصوير فيلا ريحانة في Harraneya Sakkara — صور جلسات حقيقية وأماكن تصوير في مصر على أماكن. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/rehana.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
@@ -2090,11 +2670,31 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/rehana-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
+       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
+       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
+       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
+       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
+       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 5"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2139,7 +2739,7 @@ export const SEO = {
    "type": "place",
    "title": "مدينتي | أماكن التصوير — Amaken",
    "description": "موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/madinaty.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
@@ -2155,10 +2755,26 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/madinaty-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/madinaty/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
+       "caption": "مدينتي — مدخل  — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
+       "caption": "مدينتي — مدخل  — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/02.webp",
+       "caption": "مدينتي — مدخل  — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/03.webp",
+       "caption": "مدينتي — مدخل  — صورة 4"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2203,7 +2819,7 @@ export const SEO = {
    "type": "place",
    "title": "جزيرة المعادي | أماكن التصوير — Amaken",
    "description": "وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/maadi-island.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/01.webp",
@@ -2219,10 +2835,26 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/maadi-island-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
+       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/01.webp",
+       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/02.webp",
+       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/03.webp",
+       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 4"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2267,7 +2899,7 @@ export const SEO = {
    "type": "place",
    "title": "لوكيشن القصر | أماكن التصوير — Amaken",
    "description": "موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
@@ -2283,10 +2915,26 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/qasr-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
+       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
+       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
+       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
+       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 4"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2331,7 +2979,7 @@ export const SEO = {
    "type": "place",
    "title": "مسجد المشير | أماكن التصوير — Amaken",
    "description": "معلم معماري على محور المشير طنطاوي بمدينة نصر. 4 جلسات داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/mosheer.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
@@ -2349,11 +2997,31 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/mosheer-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
+       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
+       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
+       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
+       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 5"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2410,7 +3078,7 @@ export const SEO = {
    "type": "place",
    "title": "قاعة لورا | أماكن التصوير — Amaken",
    "description": "قاعة تقع بمنطقة شيراتون المطار بالقاهرة. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/laura.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
@@ -2426,10 +3094,26 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/laura-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
+       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
+       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
+       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp",
+       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 4"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2474,7 +3158,7 @@ export const SEO = {
    "type": "place",
    "title": "بلازا لوكيشن | أماكن التصوير — Amaken",
    "description": "موقع تصوير داخل حديقة بالحي السابع في مدينة نصر. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/plaza.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/plaza/01.webp",
@@ -2490,10 +3174,26 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/plaza-place/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/plaza/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
+       "caption": "بلازا لوكيشن — داخل حديقة — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/01.webp",
+       "caption": "بلازا لوكيشن — داخل حديقة — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/02.webp",
+       "caption": "بلازا لوكيشن — داخل حديقة — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/03.webp",
+       "caption": "بلازا لوكيشن — داخل حديقة — صورة 4"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
@@ -2538,7 +3238,7 @@ export const SEO = {
    "type": "place",
    "title": "لوكيشن الفيلا | أماكن التصوير — Amaken",
    "description": "فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة. جلسة واحدة داخل المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/villa.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa/01.webp",
@@ -2554,10 +3254,26 @@ export const SEO = {
      "url": "https://ph.groupamaken.workers.dev/places/villa-location/",
      "inLanguage": "ar",
      "image": [
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/01.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/02.webp",
-      "https://ph.groupamaken.workers.dev/images/sessions/villa/03.webp"
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
+       "caption": "لوكيشن الفيلا — أبو رواش — صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/01.webp",
+       "caption": "لوكيشن الفيلا — أبو رواش — صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/02.webp",
+       "caption": "لوكيشن الفيلا — أبو رواش — صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/03.webp",
+       "caption": "لوكيشن الفيلا — أبو رواش — صورة 4"
+      }
      ],
      "address": {
       "@type": "PostalAddress",
