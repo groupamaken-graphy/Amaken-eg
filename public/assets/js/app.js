@@ -122,11 +122,17 @@ const packagesSection=(entity,opts)=>{
  return '<section class="section-wrap place-packages'+(opts.inline?" place-packages-inline":"")+'"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div>'+lead+'<div class="package-block"><div class="package-grid'+(opts.slider?" package-slider":"")+(opts.slider&&entity.packages.length===1?" package-slider-single":"")+'">'+entity.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+(opts.foot?'<p class="package-foot package-addon">'+escapePlaceHtml(opts.foot)+'</p>':'')+'</div>'+(payNote?'<p class="package-pay-note">'+escapePlaceHtml(payNote)+'</p>':'')+bar+'</section>';
 };
 
-const actionStrip=(items,extra)=>items&&items.length?'<section class="action-strip'+(extra?" "+extra:"")+'" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
+const actionStrip=(items,extra,opts)=>items&&items.length?'<section class="action-strip'+(extra?" "+extra:"")+'" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
  // زرار بصورة صغيرة بدل الأيقونة: نفس المربع، بس الوش صورة من المكان أو الجلسة.
- const inner=it.photo
-  ?'<span class="tile-ico tile-photo"><img src="'+escapePlaceHtml(it.photo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>'
-  :'<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>';
+ const below=opts&&opts.labelsBelow;
+ const media=it.photo
+  ?'<img src="'+escapePlaceHtml(it.photo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
+  :(it.icon||"");
+ const inner=below
+  ?'<span class="tile-ico'+(it.photo?" tile-photo":"")+'">'+media+'</span><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span>'
+  :(it.photo
+   ?'<span class="tile-ico tile-photo"><img src="'+escapePlaceHtml(it.photo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>'
+   :'<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>');
  if(it.nativeShare)return '<button type="button" class="tile" data-native-share="'+escapePlaceHtml(it.nativeShare.url)+'" data-share-title="'+escapePlaceHtml(it.nativeShare.title)+'">'+inner+'</button>';
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';
  return '<a class="tile" href="'+it.href+'"'+(it.blank?' target="_blank" rel="noopener"':'')+(it.share?' data-share="'+escapePlaceHtml(it.share)+'"':'')+'>'+inner+'</a>';
@@ -1242,7 +1248,7 @@ const sessionFooterStrip=(()=>{
  const sessionShooterPage=photographerPageFor(sessionPhotographer(s));
  items.push({photo:(sessionShooterPage&&PHOTOGRAPHER_PAGES[String(sessionShooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"});
  items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
- return actionStrip(items,"strip-footer photo-tiles");
+ return actionStrip(items,"strip-footer photo-tiles labels-below",{labelsBelow:true});
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=(v2s&&s.heroBook!==false)?actionStrip([
   ...((s.id==="porto"||((sessionBooking(s)||legacyBookingPhone(s))&&Array.isArray(s.packages)&&s.packages.length))?[{icon:TILE.calendar,tag:"button",data:s.id,label:(/^\s*فريق/.test(String(sessionPhotographer(s)||""))?"احجز مع المكان":"احجز الجلسة"),primary:true}]:[]),
