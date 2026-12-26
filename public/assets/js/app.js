@@ -1,4 +1,24 @@
 const {sessions,heroFiles,V2,placeDirectory,placePhotoCount,placeSearchAliases,SESSION_OWN_FOLDER,FOLDER_PICKS,PHOTOGRAPHER_PAGES,FOLDER_FILES}=window.AMAKEN_DATA;
+/* مصدر الأماكن واحد: اللوحة بتحقن نسختها في الصفحة (AMAKEN_DB_PLACES)، ودي اللي بتظهر للزائر.
+   الاسم والمنطقة والوصف والتصنيف والإحداثيات بتتحدّث من اللوحة، والنشر بيتشال من اللوحة كمان.
+   اللي مش في اللوحة بيفضل على بياناته في الملف، ومفيش مكان بيضيع في الاتجاهين. */
+(function applyPanelPlaces(){
+ const rows=Array.isArray(window.AMAKEN_DB_PLACES)?window.AMAKEN_DB_PLACES:[];
+ if(!rows.length)return;
+ const byId=new Map((placeDirectory||[]).map(place=>[place.id,place]));
+ for(const row of rows){
+  const place=byId.get(row.id);
+  if(!place)continue;
+  if(row.name)place.name=row.name;
+  if(row.area)place.area=row.area;
+  if(row.description)place.description=row.description;
+  if(row.category)place.category=row.category;
+  if(row.kind)place.kind=row.kind;
+  if(Array.isArray(row.coordinates)&&row.coordinates.length===2&&row.coordinates.every(Number.isFinite))place.coordinates=row.coordinates;
+  /* النشر: اللوحة تقدر تخفي مكان، لكن ما بتظهرش مكان مخفي في الملف ومالوش صور. */
+  if(row.published===false)place.published=false;
+ }
+})();
 /* الجلسات المضافة من لوحة الإدارة بتيجي من قاعدة البيانات قبل الملف ده، وبتتقرأ زي أي جلسة تانية. */
 if(Array.isArray(window.AMAKEN_DB_SESSIONS)&&window.AMAKEN_DB_SESSIONS.length){
  for(const added of window.AMAKEN_DB_SESSIONS){

@@ -8,6 +8,7 @@ import { SEO } from "./seo-data.js";
 import { PRERENDER } from "./prerender-manifest.js";
 import { recordView } from "./stats.js";
 import { loadPublishedSessions, sessionsScript, sessionRouteMeta } from "./site-sessions.js";
+import { loadPanelPlaces, placesScript } from "./site-places.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ESC[char]);
@@ -186,6 +187,12 @@ export async function handleSeo(request, env, url, ctx) {
   // الجلسات المضافة من اللوحة بتتحقن في الصفحات اللي بتعرض جلسات بس.
   const showsSessions = path === "/" || /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
   const added = showsSessions ? await loadPublishedSessions(env).catch(() => []) : [];
-  const withData = added.length ? trimmed.replace("</head>", sessionsScript(added) + "</head>") : trimmed;
+  let withData = added.length ? trimmed.replace("</head>", sessionsScript(added) + "</head>") : trimmed;
+  /* الأماكن: اللوحة هي المصدر، وبنحقن نسختها في كل صفحة بتعرض أماكن. */
+  const showsPlaces = path === "/" || path === "/places/" || /^\/(places|sessions)\/[^/]+\/$/.test(path);
+  if (showsPlaces) {
+    const panelPlaces = await loadPanelPlaces(env).catch(() => []);
+    if (panelPlaces.length) withData = withData.replace("</head>", placesScript(panelPlaces) + "</head>");
+  }
   return htmlResponse(await withPrerendered(withData, path, env, url));
 }

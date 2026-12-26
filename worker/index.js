@@ -565,9 +565,19 @@ async function handlePlaceApi(request, env) {
   const p = checked.value;
 
   if (request.method === "POST" && url.pathname === "/api/admin/places") {
-    const random = crypto.getRandomValues(new Uint8Array(12));
-    const suffix = Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
-    const id = "place-" + suffix;
+    /* لو الطلب جاي برقم مكان معروف (ترحيل أماكن الموقع للوحة) بنستخدمه،
+       وإلا بنولّد رقم جديد زي الأول. */
+    let id = "";
+    const wanted = String(body?.id || "").trim();
+    if (/^[a-z0-9][a-z0-9-]{1,63}$/.test(wanted)) {
+      const exists = await env.DB.prepare("SELECT id FROM admin_places WHERE id = ? LIMIT 1").bind(wanted).first();
+      if (!exists) id = wanted;
+    }
+    if (!id) {
+      const random = crypto.getRandomValues(new Uint8Array(12));
+      const suffix = Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
+      id = "place-" + suffix;
+    }
     await env.DB.prepare(
       "INSERT INTO admin_places (id, name, kind, category, section_id, area, description, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(id, p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0).run();
@@ -575,6 +585,11 @@ async function handlePlaceApi(request, env) {
   }
 
   const match = url.pathname.match(/^\/api\/admin\/places\/([a-zA-Z0-9_-]{1,64})$/);
+  if (request.method === "DELETE" && match) {
+    const removed = await env.DB.prepare("DELETE FROM admin_places WHERE id = ?").bind(match[1]).run();
+    if ((removed.meta?.changes || 0) !== 1) return json({ error: "المكان غير موجود." }, 404);
+    return json({ ok: true, id: match[1] });
+  }
   if (request.method !== "PUT" || !match) return json({ error: "المكان غير موجود." }, 404);
   const result = await env.DB.prepare(
     "UPDATE admin_places SET name = ?, kind = ?, category = ?, section_id = ?, area = ?, description = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
