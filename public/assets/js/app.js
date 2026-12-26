@@ -257,7 +257,7 @@ function renderPlaceFilters(){
    return '<button class="tile'+(on?" active":"")+'" type="button" data-occasion="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
   };
   const occasionChips=available.length?available.map(occasionChip).join(""):"";
-  placeFiltersBox.innerHTML='<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+placeSections.map(section=>tile(section.id,section.name)).join("")+occasionChips+'</div>';
+  placeFiltersBox.innerHTML='<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+occasionChips+'</div>';
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
@@ -412,6 +412,10 @@ function railPlaceCard(p){
  return '<a class="card-v2" href="'+href+'"><div class="c2-photo"><img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+name+'</h3></div>'+by+'</div></div></a>';
 }
 function renderPlaceRails(){
+ /* الأقسام اتشالت من الموقع بقراره (٢٦ ديسمبر): مفيش صفوف أقسام فوق الكروت،
+    الفلاتر بقت «الكل» و«قريب مني» والمناسبات بس. */
+ if(placeRails){placeRails.innerHTML="";placeRails.hidden=true;}
+ return;
  if(!placeRails)return;
  const rails=placeSections.map(section=>{
   if(activePlaceFilter!=="all"&&activePlaceFilter!==section.id)return "";
@@ -901,21 +905,22 @@ if(placeMatch){
   /* هيرو متحرك: أغلفة ٥ جلسات للمصور، بنفس حركة السلايدر الرئيسي */
   const picks=items.slice(0,5);
   head='<section class="hero hero-slider" aria-label="جلسات '+escapePlaceHtml(pg.name)+'"><div class="hs-slides">'
-   +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'"><img class="hs-img" src="'+heroImg(s)+'"'+respAttrs(heroImg(s),100,100)+' alt="'+escapePlaceHtml(placeNameOf(s)+" — جلسة تصوير "+sectionOf(s))+'" loading="eager"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">'+escapePlaceHtml(sectionOf(s))+'</span></span></a>').join("")
-   +'</div><div class="hs-dots">'+picks.map((s,i)=>'<button class="hs-dot'+(i===0?" is-on":"")+'" type="button" aria-label="'+escapePlaceHtml(placeNameOf(s))+'"></button>').join("")+'</div></section>'
-   +'<section class="section-wrap profile-head"><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1></section>';
+   +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'"><img class="hs-img" src="'+heroImg(s)+'"'+respAttrs(heroImg(s),100,100)+' alt="'+escapePlaceHtml(placeNameOf(s)+" — جلسة تصوير")+'" loading="eager"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">'+escapePlaceHtml(sectionOf(s))+'</span></span></a>').join("")
+   +'</div><div class="hs-dots">'+picks.map((s,i)=>'<button class="hs-dot'+(i===0?" is-on":"")+'" type="button" aria-label="'+escapePlaceHtml(placeNameOf(s))+'"></button>').join("")+'</div></section>';
  }else{
   head=coverV2({img:pg.cover,pos:pg.pos,name:pg.name,minimal:true});
  }
+ /* صفحة المصور: رأس واحد فيه الاسم والدور والأرقام، وبعده شبكة جلسات واحدة -
+    مفيش تقسيم بالأقسام زي الأول. */
+ const placesCount=new Set(items.map(session=>session.placeId||session.id)).size;
+ const profile='<section class="section-wrap profile-block"><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1>'
+  +'<p class="profile-role">مصور جلسات تصوير على أماكن</p>'
+  +(items.length?'<p class="profile-stats"><span><b>'+items.length+'</b> جلسة منشورة</span><span class="dot">·</span><span><b>'+placesCount+'</b> مكان</span></p>':'')
+  +(pg.bio?'<p class="profile-bio">'+pg.bio+'</p>':'')
+  +'</section>';
  let body="";
- if(pg.sections&&items.length){
-  const groups=placeSections.map(sec=>({id:sec.id,name:sec.name,items:items.filter(s=>sectionOf(s)===sec.name)})).filter(g=>g.items.length);
-  const shown=new Set(groups.flatMap(g=>g.items.map(s=>s.id)));
-  const rest=items.filter(s=>!shown.has(s.id));
-  if(rest.length)groups.push({id:"more",name:"جلسات أخرى",items:rest});
-  body=groups.map((g,gi)=>'<section class="section-wrap photographers-block" id="portfolio-'+escapePlaceHtml(g.id)+'"><div class="section-heading"><div><h2>'+escapePlaceHtml(g.name)+'</h2></div></div><div class="row-v2">'+g.items.map((s,i)=>v2Card(s,gi===0&&i<3)).join("")+'</div></section>').join("");
- }else if(items.length){
-  body='<section class="section-wrap" id="portfolio"><div class="section-heading" style="padding-top:45px"><div><h2>جلسات التصوير</h2></div></div><div class="row-v2">'+items.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>';
+ if(items.length){
+  body='<section class="section-wrap" id="portfolio"><div class="section-heading"><div><h2>جلسات التصوير</h2></div><a class="text-link" href="/sessions/">كل الجلسات <span>←</span></a></div><div class="row-v2">'+items.map((s,i)=>v2Card(s,i<3)).join("")+'</div></section>';
  }
  /* أماكن بيصور فيها: كل مكان له جلسة منشورة معاه، بصورته، وبيفتح الجلسة نفسها. */
  const shooterPlaces=(()=>{
@@ -931,11 +936,11 @@ if(placeMatch){
   return '<section class="section-wrap photographer-places" id="photographer-places"><div class="section-heading"><div><h2>أماكن بيصور فيها</h2></div></div>'
    +'<div class="row-v2">'+list.slice(0,8).map(place=>v2Card(place.session,false)).join("")+'</div></section>';
  })();
- const shooterCount=items.length?('<section class="section-wrap"><p class="photographer-count">'+items.length+' جلسة منشورة في '+new Set(items.map(session=>session.placeId||session.id)).size+' مكان على أماكن.</p></section>'):"";
+ const shooterCount="";
  const topTiles=pg.slider?"":actionStrip([{icon:TILE.camera,href:"#portfolio",label:"جلسات "+pg.short},{icon:TILE.back,href:"/photographers/",label:"فريق تصوير اماكن"}]);
  /* صفحة المصور بالسلايدر: شريط الأيقونات اللي تحت الفوتر فيه نفس اللينكات، فمفيش شريط تاني هنا */
  const bottomTiles="";
- document.querySelector("main").innerHTML=head+topTiles+body+bottomTiles
+ document.querySelector("main").innerHTML=head+profile+body+bottomTiles
   +shooterCount+shooterPlaces
   +(pg.bio?'<section class="section-wrap place-about"><p class="place-description">'+pg.bio+'</p></section>':'');
 })();

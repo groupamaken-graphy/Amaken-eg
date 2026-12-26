@@ -1411,3 +1411,18 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
    ودي بتغلبها بنفس القوة وبعدها في الترتيب. */
 .home #placeFilters .tile-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;margin:0;padding:2px 0 6px}
 .home #placeFilters .tile-row::-webkit-scrollbar{display:none}
+
+/* رأس صفحة المصور: الاسم والدور والأرقام في بلوك واحد تحت الهيرو */
+.profile-block{text-align:center;padding-top:24px;padding-bottom:4px}
+.profile-name{font-size:30px;line-height:1.2;margin:0 0 6px}
+.profile-role{font-size:14px;color:#8a8577;margin:0 0 12px}
+.profile-stats{font-size:13.5px;color:#241f17;display:flex;gap:8px;justify-content:center;align-items:center;margin:0}
+.profile-stats b{font-weight:700}
+.profile-stats .dot{color:#b9b2a2}
+.profile-bio{max-width:620px;margin:12px auto 0;font-size:14px;line-height:1.9;color:#4a463c}
+@media(max-width:720px){
+ .profile-block{padding-top:18px}
+ .profile-name{font-size:24px}
+ .profile-role{font-size:13px;margin-bottom:10px}
+ .profile-stats{font-size:12.5px}
+}
