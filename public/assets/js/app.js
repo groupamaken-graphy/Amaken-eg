@@ -1277,7 +1277,7 @@ function bookingCalendarRender(modal,monthKey,state){
    +(empty
      ?'<p class="cal-empty">مفيش مواعيد فاضية في '+bookingMonthNames[month-1]+' '+year+'. جرّب الشهر اللي بعده.</p>'
      :'<div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div>')
-   +(!state.loading&&available.size?'<p class="cal-count">'+(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيه مواعيد فاضية'))+' في '+bookingMonthNames[month-1]+'</p>':'')
+   +(!state.loading&&available.size?'<p class="cal-count">'+(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية'))+' في '+bookingMonthNames[month-1]+'</p>':'')
    +(state.loading?'<p class="cal-loading">بنجيب الأيام المتاحة…</p>':"");
 }
 async function bookingCalendarLoad(modal,monthKey,selected){
