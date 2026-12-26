@@ -974,12 +974,11 @@ if(placeMatch){
   const placeShareUrl=location.origin+"/places/"+encodeURIComponent(p.id)+"/";
   const placeShareText=publicCopy(rawPlaceName)+" — مكان تصوير على أماكن";
   const placeShareEsc=escapePlaceHtml(p.id);
-  const placeFooterStrip=actionStrip([
-   {photo:placeCover(p)||CATEGORY_COVERS.all,icon:TILE.pin,href:"/#places",label:"الأماكن"},
-   {photo:(linkedSessions.map(ls=>sessionPhotos(ls).find(src=>!/cover\.webp$/.test(src)&&src!==placeCover(p))).find(Boolean))||placeCover(p)||CATEGORY_COVERS.all,icon:TILE.grid,href:"/sessions/",label:"الجلسات"},
-   {icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"},
-   {icon:TILE.share,label:"شارك",nativeShare:{url:placeShareUrl,title:placeShareText}}
-  ],"strip-footer");
+  /* شريط المربعات اتشال بقراره (٢٦ ديسمبر). المشاركة بقت لينك نصّي في شريط
+     اللينكات فوق الفوتر، بنفس اللينك القصير /p/<id>، ولينك المكان موجود هناك. */
+  window.__amakenShare={url:location.origin+"/p/"+encodeURIComponent(p.id),title:placeShareText,
+   links:[{href:"/places/"+encodeURIComponent(p.id)+"/",label:publicCopy(rawPlaceName)}]};
+  const placeFooterStrip="";
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
   document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
@@ -1240,15 +1239,15 @@ const sessionFooterStrip=(()=>{
  const placeLabel=publicCopy(placeDisplayName((footerPlace||{}).name||s.name));
  const photographerLabel=publicCopy(sessionPhotographer(s));
  const shareText=sessionShareMessage(placeLabel,photographerLabel,shareUrl);
- const items=[];
- if(s.placeId)items.push({photo:heroImg(s)||placeCover(footerPlace)||null,icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
+ /* شريط المربعات اتشال بقراره (٢٦ ديسمبر): مفيش صف مربعات آخر الصفحة.
+    اللي كان فيه بقى لينكات نصّية في شريط اللينكات فوق الفوتر، والمشاركة لينك نصّي
+    بنفس اللينك القصير /s/<id>. */
  const shooterPage=photographerPageFor(sessionPhotographer(s));
- if(shooterPage)items.push({photo:(PHOTOGRAPHER_PAGES[String(shooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.camera,href:shooterPage,label:photographerLabel});
- items.push({icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
- const sessionShooterPage=photographerPageFor(sessionPhotographer(s));
- items.push({icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"});
- items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
- return actionStrip(items,"strip-footer photo-tiles labels-below",{labelsBelow:true});
+ const links=[];
+ if(s.placeId)links.push({href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
+ if(shooterPage)links.push({href:shooterPage,label:photographerLabel});
+ window.__amakenShare={url:shareUrl,title:shareText,links};
+ return "";
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=(v2s&&s.heroBook!==false)?actionStrip([
   ...((s.id==="porto"||((sessionBooking(s)||legacyBookingPhone(s))&&Array.isArray(s.packages)&&s.packages.length))?[{icon:TILE.calendar,tag:"button",data:s.id,label:(/^\s*فريق/.test(String(sessionPhotographer(s)||""))?"احجز مع المكان":"احجز الجلسة"),primary:true}]:[]),
@@ -2340,8 +2339,27 @@ document.addEventListener("click",async event=>{
 })();
 
 /* كارت «شارك» في آخر الصفحة الرئيسية: اللينك بيتبني من عنوان الموقع نفسه. */
-const homeShareTile=document.querySelector("[data-share-home]");
-if(homeShareTile){homeShareTile.dataset.nativeShare=location.origin+"/";homeShareTile.dataset.shareTitle="أماكن — أماكن وحكايات";}
+/* لينك «مشاركة الصفحة» في شريط اللينكات فوق الفوتر: بيشارك اللينك القصير بتاع
+   الصفحة اللي الزائر فيها (جلسة أو مكان)، وعلى الرئيسية بيشارك الموقع نفسه.
+   وكمان بيضمن إن لينك المكان والمصور بتاع الصفحة موجودين نصًّا في نفس الشريط. */
+const bandShare=document.querySelector("[data-share-home]");
+if(bandShare){
+ const ctx=window.__amakenShare||{};
+ bandShare.dataset.nativeShare=ctx.url||location.origin+"/";
+ bandShare.dataset.shareTitle=ctx.title||"أماكن — أماكن وحكايات";
+ const bandRow=document.querySelector(".audience-band .ab-links:not(.ab-areas)");
+ if(bandRow&&Array.isArray(ctx.links)){
+  const have=new Set([...bandRow.querySelectorAll("a")].map(a=>a.getAttribute("href")));
+  ctx.links.forEach(link=>{
+   if(!link||!link.href||have.has(link.href))return;
+   const a=document.createElement("a");
+   a.href=link.href;
+   a.textContent=link.label;
+   bandRow.insertBefore(a,bandRow.firstChild);
+   have.add(link.href);
+  });
+ }
+}
 
 /* كارت «شارك»: بيفتح شيت المشاركة بتاع الموبايل. على الكمبيوتر بينسخ اللينك ويقول للزائر. */
 document.addEventListener("click",async event=>{
