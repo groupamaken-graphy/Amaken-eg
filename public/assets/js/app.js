@@ -126,12 +126,12 @@ const actionStrip=(items,extra,opts)=>items&&items.length?'<section class="actio
  // زرار بصورة صغيرة بدل الأيقونة: نفس المربع، بس الوش صورة من المكان أو الجلسة.
  const below=opts&&opts.labelsBelow;
  const media=it.photo
-  ?'<img src="'+escapePlaceHtml(it.photo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
+  ?'<img src="'+escapePlaceHtml(encodeURI(it.photo))+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
   :(it.icon||"");
  const inner=below
   ?'<span class="tile-ico'+(it.photo?" tile-photo":"")+'">'+media+'</span><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span>'
   :(it.photo
-   ?'<span class="tile-ico tile-photo"><img src="'+escapePlaceHtml(it.photo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>'
+   ?'<span class="tile-ico tile-photo"><img src="'+escapePlaceHtml(encodeURI(it.photo))+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>'
    :'<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>');
  if(it.nativeShare)return '<button type="button" class="tile" data-native-share="'+escapePlaceHtml(it.nativeShare.url)+'" data-share-title="'+escapePlaceHtml(it.nativeShare.title)+'">'+inner+'</button>';
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';
@@ -1246,7 +1246,7 @@ const sessionFooterStrip=(()=>{
  if(shooterPage)items.push({photo:(PHOTOGRAPHER_PAGES[String(shooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.camera,href:shooterPage,label:photographerLabel});
  items.push({photo:heroImg(s)||null,icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
  const sessionShooterPage=photographerPageFor(sessionPhotographer(s));
- items.push({photo:(sessionShooterPage&&PHOTOGRAPHER_PAGES[String(sessionShooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"});
+ items.push({icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"});
  items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
  return actionStrip(items,"strip-footer photo-tiles labels-below",{labelsBelow:true});
 })();const sessionPlace=getSessionPlace(s);
