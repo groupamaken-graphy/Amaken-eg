@@ -58,7 +58,7 @@ export const PRERENDER = {
  },
  "/sessions/flamingo-team-2/": {
   "file": "/prerender/sessions__flamingo-team-2.html",
-  "bytes": 28209,
+  "bytes": 27413,
   "dir": "",
   "heading": "فلامنجو لوكيشن — الكابينة"
  },
@@ -154,7 +154,7 @@ export const PRERENDER = {
  },
  "/sessions/flamingo-team/": {
   "file": "/prerender/sessions__flamingo-team.html",
-  "bytes": 29795,
+  "bytes": 29865,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -244,7 +244,7 @@ export const PRERENDER = {
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 11103,
+  "bytes": 8951,
   "dir": "",
   "heading": "بورتو سيشن"
  },

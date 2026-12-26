@@ -401,8 +401,13 @@ async function handleContentApi(request, env) {
       const place = await env.DB.prepare("SELECT name FROM admin_places WHERE id = ? LIMIT 1").bind(targetId).first();
       if (!place) return json({ error: "المكان غير موجود." }, 404);
       defaultLabel = place.name;
+    } else if (targetType === "url") {
+      /* صفحة داخل الموقع بس (زي /about/ و/faq/) - مفيش روابط خارجية من القائمة. */
+      if (!/^\/[A-Za-z0-9._~\/-]*$/.test(targetId) || targetId.startsWith("//")) {
+        return json({ error: "الرابط لازم يكون صفحة داخل الموقع تبدأ بـ/." }, 400);
+      }
     } else {
-      return json({ error: "الإضافة من اللوحة بتسمح بقسم أو مكان بس." }, 400);
+      return json({ error: "الإضافة من اللوحة بتسمح بقسم أو مكان أو صفحة داخل الموقع." }, 400);
     }
     const label = cleanName(parsed.body?.label, 40) || cleanName(defaultLabel, 40);
     if (label.length < 2) return json({ error: "اسم العنصر مطلوب (حرفين على الأقل)." }, 400);

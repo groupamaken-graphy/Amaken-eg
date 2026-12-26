@@ -1079,7 +1079,13 @@ const sessionCloseMarkup=(()=>{
  // جلسة من غير باقة: زرار واحد «اتفق مع المصور» بيفتح فورم الحجز بمواعيد المسار الافتراضي.
  if(!(Array.isArray(s.packages)&&s.packages.length)){
   const hasOwnNumber=Boolean((s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")))||/^20[0-9]{10}$/.test(String(s.phone||"")));
-  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"اتفق مع المصور",primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree"'})+'</div><p class="session-close-note">'+(hasOwnNumber?'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب المصور. الميعاد بيتحجز باسمك لحد ما يتأكد.':'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع وهو بيوصّله للمصور. الميعاد بيتحجز باسمك لحد ما يتأكد.')+'</p></div></section>';
+  /* جلسات فرق الأماكن (فريق فلامنجو، فريق بورتو سيشن) مش مصور مستقل، فبنقول «المكان». */
+  const venueTeam=/^\s*فريق/.test(String(sessionPhotographer(s)||""));
+  const agreeLabel=venueTeam?"اتفق مع المكان":"اتفق مع المصور";
+  const agreeNote=venueTeam
+   ?(hasOwnNumber?'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب المكان. الميعاد بيتحجز باسمك لحد ما يتأكد.':'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع وهو بيوصّله للمكان. الميعاد بيتحجز باسمك لحد ما يتأكد.')
+   :(hasOwnNumber?'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب المصور. الميعاد بيتحجز باسمك لحد ما يتأكد.':'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع وهو بيوصّله للمصور. الميعاد بيتحجز باسمك لحد ما يتأكد.');
+  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label:agreeLabel,primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree"'})+'</div><p class="session-close-note">'+agreeNote+'</p></div></section>';
  }
  if(sessionBooking(s)||legacyBookingPhone(s))return "";
  const here=getSessionPlace(s)||{};
