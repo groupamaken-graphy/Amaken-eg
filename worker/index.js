@@ -1,5 +1,5 @@
 import { handleSeo } from "./seo.js";
-import { handleBookingApi, releaseExpiredBookings } from "./bookings.js";
+import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat } from "./bookings.js";
 import { handleSiteSessionsApi } from "./site-sessions.js";
 import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
@@ -854,7 +854,12 @@ export default {
        كل خمس دقايق الإفراج عن الحجوزات اللي خلص وقتها، والاثنين ٣:٣٠ النسخة الاحتياطية. */
     const cron = String((event && event.cron) || "");
     if (cron === "*/5 * * * *") {
-      ctx.waitUntil(releaseExpiredBookings(env).catch(() => {}));
+      ctx.waitUntil(
+        recordCronHeartbeat(env)
+          .catch(() => {})
+          .then(() => releaseExpiredBookings(env))
+          .catch(() => {})
+      );
       return;
     }
     ctx.waitUntil(createBackup(env, "weekly").catch(() => {}));
@@ -895,6 +900,7 @@ export default {
       url.pathname.startsWith("/api/admin/bookings/") ||
       url.pathname === "/api/admin/hours" ||
       url.pathname.startsWith("/api/admin/hours/") ||
+      url.pathname === "/api/admin/cron-status" ||
       url.pathname === "/api/admin/calendar" ||
       url.pathname === "/api/admin/calendar/test"
     ) {

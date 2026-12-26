@@ -251,6 +251,20 @@ async function ensureSchema(env) {
    بتقفل مواعيد حقيقية. بنمسح الحدث بنفس رقمه (google_event_id). */
 const EXPIRE_CALENDAR_BATCH = 5;
 
+/* نبضة الكرون: بنسجّل كل مرة الكرون الخمس دقايق بيصحى، عشان نقدر نتأكد
+   إنه بيشتغل فعلًا من غير ما نستنى حجز يخلص وقته. جدول صغير، قراءة بس من الأدمن. */
+export async function recordCronHeartbeat(env) {
+  try {
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS cron_heartbeat (id TEXT PRIMARY KEY, last_run TEXT NOT NULL, runs INTEGER NOT NULL DEFAULT 0)"
+    ).run();
+    await env.DB.prepare(
+      "INSERT INTO cron_heartbeat (id, last_run, runs) VALUES ('five_min', datetime('now'), 1) " +
+      "ON CONFLICT(id) DO UPDATE SET last_run = datetime('now'), runs = cron_heartbeat.runs + 1"
+    ).run();
+  } catch {}
+}
+
 export async function releaseExpiredBookings(env) {
   let expired = [];
   try {
@@ -1086,6 +1100,15 @@ async function handleBookingApi(request, env, ctx) {
   if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
   if (!env.DB) return json({ error: "قاعدة البيانات غير متاحة." }, 503);
   await ensureSchema(env);
+
+  if (url.pathname === "/api/admin/cron-status" && request.method === "GET") {
+    /* قراءة بس: آخر مرة الكرون الخمس دقايق اشتغل وعدد مراته. */
+    let row = null;
+    try {
+      row = (await env.DB.prepare("SELECT id, last_run, runs FROM cron_heartbeat WHERE id = 'five_min'").first()) || null;
+    } catch {}
+    return json({ cron: "*/5 * * * *", heartbeat: row, now: new Date().toISOString() });
+  }
 
   if (url.pathname === "/api/admin/bookings" && request.method === "GET") {
     /* قراءة الأدمن للقراءة بس: مينفعش تفضّي حجز حد بيتشاف دلوقتي.
