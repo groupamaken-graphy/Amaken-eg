@@ -907,6 +907,7 @@ export default {
       url.pathname === "/api/admin/hours" ||
       url.pathname.startsWith("/api/admin/hours/") ||
       url.pathname === "/api/admin/cron-status" ||
+      url.pathname === "/api/admin/notifications" ||
       url.pathname === "/api/admin/calendar" ||
       url.pathname === "/api/admin/calendar/test"
     ) {

@@ -1125,6 +1125,28 @@ async function saveCalendarCheck(env, result) {
   }
 }
 
+/* حالة المزامنة للتنبيه: آخر قراءة للتقويم، وهل بقت بايتة (أكتر من ساعة) أو فشلت. */
+async function notifySyncState(env, now) {
+  const check = await calendarCheck(env);
+  const busy = await busyCheck(env);
+  const minutesSince = at => {
+    const stamp = Date.parse(String(at || "").replace(" ", "T"));
+    const current = Date.parse(String(now || "").replace(" ", "T"));
+    if (!stamp || !current) return null;
+    return Math.round((current - stamp) / 60000);
+  };
+  const age = minutesSince(check.at);
+  return {
+    lastCheck: check.at,
+    ok: check.ok,
+    error: check.error,
+    minutes: age,
+    stale: check.ok === false || age === null || age > 60,
+    busyAt: busy.at,
+    busyOk: busy.ok
+  };
+}
+
 async function calendarCheck(env) {
   const out = { at: "", ok: null, error: "" };
   try {
@@ -1199,6 +1221,37 @@ async function handleBookingApi(request, env, ctx) {
       row = (await env.DB.prepare("SELECT id, last_run, runs FROM cron_heartbeat WHERE id = 'five_min'").first()) || null;
     } catch {}
     return json({ cron: "*/5 * * * *", heartbeat: row, now: new Date().toISOString() });
+  }
+
+  /* التنبيهات: الحجوزات الجديدة من آخر مرة، وحالة مزامنة التقويم.
+     القراءة بس من الأدمن، والعلامة (آخر تنبيه) بتتحفظ في booking_settings
+     عشان نفس الحجز ما يتبعتش مرتين. */
+  if (url.pathname === "/api/admin/notifications") {
+    const session = await validSession(request, env);
+    if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+    if (request.method !== "GET" && request.method !== "POST") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (request.method === "POST" && !sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    const now = bookingNowCairo();
+    const markRow = await env.DB.prepare("SELECT value FROM booking_settings WHERE key = 'booking_notify_at'").bind().first().catch(() => null);
+    const mark = String((markRow && markRow.value) || "");
+    if (request.method === "POST") {
+      await env.DB.prepare(
+        "INSERT INTO booking_settings (key, value, updated_at) VALUES ('booking_notify_at', ?, datetime('now')) " +
+        "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')"
+      ).bind(now).run();
+      return json({ ok: true, mark: now });
+    }
+    if (!mark) return json({ ok: true, mark: "", fresh: true, bookings: [], sync: await notifySyncState(env, now) });
+    const { results } = await env.DB.prepare(
+      "SELECT id, session_id, photographer_name, place, date, start_min, end_min, client_name, client_phone, package, notes, status, created_at FROM bookings WHERE created_at > ? ORDER BY created_at ASC LIMIT 50"
+    ).bind(mark).all();
+    return json({
+      ok: true,
+      mark,
+      now,
+      bookings: (results || []).map(row => ({ ...row, time: timeLabel(Number(row.start_min || 0)), endTime: timeLabel(Number(row.end_min || 0)) })),
+      sync: await notifySyncState(env, now)
+    });
   }
 
   if (url.pathname === "/api/admin/bookings" && request.method === "GET") {
