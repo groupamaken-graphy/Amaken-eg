@@ -1198,7 +1198,8 @@ function bookingTimeLabel(value){
   const parts=String(value||"").split(":");
   if(parts.length<2)return String(value||"");
   const hours=Number(parts[0]),minutes=Number(parts[1]);
-  const suffix=hours<12?"صباحًا":(hours<17?"ظهرًا":"مساءً");
+  // ١٢ و١ ظهرًا، ٢ ل٤ العصر، من ٥ مساءً. «٣:٣٠ ظهرًا» غلط في الكلام العادي.
+  const suffix=hours<12?"صباحًا":(hours<14?"ظهرًا":(hours<17?"عصرًا":"مساءً"));
   return (hours%12||12)+":"+String(minutes).padStart(2,"0")+" "+suffix;
 }
 function bookingFillDateSelects(modal){
