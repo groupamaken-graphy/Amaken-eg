@@ -1244,7 +1244,7 @@ const sessionFooterStrip=(()=>{
  if(s.placeId)items.push({photo:heroImg(s)||placeCover(footerPlace)||null,icon:TILE.pin,href:"/places/"+encodeURIComponent(s.placeId)+"/",label:placeLabel});
  const shooterPage=photographerPageFor(sessionPhotographer(s));
  if(shooterPage)items.push({photo:(PHOTOGRAPHER_PAGES[String(shooterPage).split("/").filter(Boolean).pop()]||{}).cover||null,icon:TILE.camera,href:shooterPage,label:photographerLabel});
- items.push({photo:heroImg(s)||null,icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
+ items.push({icon:TILE.grid,href:"/sessions/",label:"الجلسات"});
  const sessionShooterPage=photographerPageFor(sessionPhotographer(s));
  items.push({icon:TILE.people,href:"/photographers/",label:"فريق تصوير اماكن"});
  items.push({icon:TILE.share,label:"شارك",nativeShare:{url:shareUrl,title:shareText}});
