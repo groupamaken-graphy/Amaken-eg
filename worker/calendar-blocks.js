@@ -63,7 +63,7 @@ export async function syncState(env) {
 /* رقم الحدث في جوجل بييجي مرتين: مرة كامل بـ@google.com ومرة من غير اللاحقة.
    اللي بيبعته المُزامِن هو الأساس من غير اللاحقة، واللي في جدول الحجوزات فيه اللاحقة،
    فالمقارنة الحرفية بتفشل والصورة تبان زي بعض. بنقارن بالأساس في الحالتين. */
-const blockEventKey = value => String(value || "").trim().split("@")[0];
+const blockEventKey = value => String(value || "").trim().replace(/@google\.com$/i, "");
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ""));
 const minutes = value => {
   const n = Number(value);
