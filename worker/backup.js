@@ -9,8 +9,25 @@ const TABLES = [
   "sections",
   "nav_items",
   "submissions",
-  "site_sessions"
+  "site_sessions",
+  "admin_places",
+  "admin_sessions",
+  "calendar_blocks",
+  "calendar_sync"
 ];
+
+// أسرار مش بتتكتب في النسخة الاحتياطية أبدًا.
+const SECRET_SETTING_KEYS = ["calendar_secret"];
+const REDACTED = "[محذوف]";
+
+function redactRows(table, rows) {
+  if (table !== "booking_settings") return rows;
+  return rows.map(row => {
+    const key = String(row && row.key || "");
+    if (!SECRET_SETTING_KEYS.includes(key)) return row;
+    return { ...row, value: REDACTED };
+  });
+}
 
 const KEEP = 8;
 
@@ -38,14 +55,20 @@ export async function createBackup(env, kind = "auto") {
   for (const table of TABLES) {
     try {
       const { results } = await env.DB.prepare("SELECT * FROM " + table).all();
-      tables[table] = results || [];
-      counts[table] = (results || []).length;
+      const rows = redactRows(table, results || []);
+      tables[table] = rows;
+      counts[table] = rows.length;
     } catch {
       tables[table] = [];
       counts[table] = 0;
     }
   }
-  const payload = JSON.stringify({ version: 1, created_at: new Date().toISOString(), tables });
+  const payload = JSON.stringify({
+    version: 1,
+    created_at: new Date().toISOString(),
+    redacted: SECRET_SETTING_KEYS.slice(),
+    tables
+  });
   const id = "bkp-" + crypto.randomUUID().replace(/-/g, "").slice(0, 24);
   await env.DB.prepare(
     "INSERT INTO backups (id, kind, bytes, counts, payload) VALUES (?, ?, ?, ?, ?)"
