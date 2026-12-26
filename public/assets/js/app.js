@@ -247,7 +247,17 @@ function renderPlaceFilters(){
   return '<div class="tile-row occasion-row">'+chip("")+available.map(chip).join("")+'</div>';
  };
  const nearTile='<button class="tile'+(nearMe?" active":"")+'" type="button" data-nearme aria-pressed="'+(!!nearMe)+'"><span class="tile-ico">'+TILE.pin+'<span class="tile-lbl">قريب مني</span></span></button>';
- placeFiltersBox.innerHTML='<div class="tile-row">'+nearTile+tile("all","كل الأماكن")+placeSections.map(section=>tile(section.id,section.name)).join("")+'</div>'+occasionRow();
+  /* صف واحد بيتزحلق بدل تلات صفوف: «الكل» الأول، وبعده قريب مني والأقسام والمناسبات،
+     فأول كروت الأماكن تبدأ أعلى بكتير على الموبايل. */
+  const available=occasionList();
+  if(activeOccasion&&!available.includes(activeOccasion))activeOccasion="";
+  const occasionChip=value=>{
+   const on=activeOccasion===value;
+   const label=value||"كل المناسبات";
+   return '<button class="tile'+(on?" active":"")+'" type="button" data-occasion="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">'+escapePlaceHtml(label)+'</span></span></button>';
+  };
+  const occasionChips=available.length?available.map(occasionChip).join(""):"";
+  placeFiltersBox.innerHTML='<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+placeSections.map(section=>tile(section.id,section.name)).join("")+occasionChips+'</div>';
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
