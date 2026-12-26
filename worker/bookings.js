@@ -104,6 +104,13 @@ const placeName = placeId => (PLACES.find(place => place.id === placeId) || {}).
 
 async function ensureSchema(env) {
   if (schemaReady) return;
+  /* الفحص الأول: لو الجداول موجودة (وده الحال دايمًا بعد أول مرة) منعملش DDL خالص.
+     الـDDL على D1 هو أغلى حاجة في الطلب البارد، وكان بيأخّر أقرب ميعاد ٧–١٠ ثواني. */
+  try {
+    await env.DB.prepare("SELECT 1 FROM booking_settings LIMIT 1").first();
+    schemaReady = true;
+    return;
+  } catch {}
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS bookings (
       id TEXT PRIMARY KEY,

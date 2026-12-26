@@ -6,6 +6,11 @@ let ready = false;
 
 export async function ensureBlocksSchema(env) {
   if (ready) return;
+  try {
+    await env.DB.prepare("SELECT 1 FROM calendar_sync LIMIT 1").first();
+    ready = true;
+    return;
+  } catch {}
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS calendar_blocks (
       id TEXT PRIMARY KEY,
