@@ -1,5 +1,6 @@
 // الفواصل الجاية من التقويم (حجوزات الواتساب وغيرها) بتتخزن هنا، والموقع بيخصمها
 // من المواعيد المتاحة زي حجوزات الموقع بالظبط. المزامنة هي اللي بتكتبها.
+import { PHOTOGRAPHER_KEYS, PLACES } from "./booking-map.js";
 import { json } from "./http.js";
 
 let ready = false;
@@ -161,7 +162,9 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
       kept.push(row);
     }
 
-    await env.DB.prepare("DELETE FROM calendar_blocks WHERE date >= ? AND date <= ?").bind(from, to).run();
+    /* الإغلاق اليدوي من اللوحة مش بلوك تقويم: المزامنة بتمسح النطاق وبتكتبه من جوجل،
+       فلو مسحناه بقى الإغلاق بيختفي في أول مزامنة. بنسيب اليدوي في مكانه. */
+    await env.DB.prepare("DELETE FROM calendar_blocks WHERE date >= ? AND date <= ? AND source <> 'manual'").bind(from, to).run();
     for (const row of kept) {
       const id = "blk-" + crypto.randomUUID().replace(/-/g, "").slice(0, 22);
       await env.DB.prepare(
@@ -169,6 +172,52 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
       ).bind(id, row.photographer, row.place, row.date, row.start, row.end, row.source, row.event_id, row.summary).run();
     }
     return json({ ok: true, from, to, written: kept.length, skipped: list.length - rows.length, skippedBookings, checked: eventIds.length, state: await syncState(env) });
+  }
+
+  /* إغلاق يوم أو فترة من اللوحة: المكان مقفول أو المصور مسافر، بدل إلغاء المواعيد واحدة واحدة. */
+  if (url.pathname === "/api/admin/calendar-blocks/manual") {
+    if (request.method === "POST") {
+      if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+      let body = {};
+      try { body = await request.json(); } catch { return json({ error: "بيانات الطلب غير صحيحة." }, 400); }
+      const date = String(body.date || "");
+      const start = minutes(body.start);
+      const end = minutes(body.end);
+      const place = String(body.placeId || "").slice(0, 60);
+      const photographer = String(body.photographerKey || "").slice(0, 60);
+      if (!validDate(date)) return json({ error: "اختار اليوم." }, 400);
+      if (start === null || end === null || end <= start) return json({ error: "الوقت غير صحيح: النهاية لازم تكون بعد البداية." }, 400);
+      if (!place && !photographer) return json({ error: "اختار المكان أو المصور." }, 400);
+      const note = String(body.note || "").slice(0, 120);
+      const id = "blk-manual-" + crypto.randomUUID().replace(/-/g, "").slice(0, 18);
+      await env.DB.prepare(
+        "INSERT INTO calendar_blocks (id, photographer_key, place_id, date, start_min, end_min, source, event_id, summary) VALUES (?, ?, ?, ?, ?, ?, 'manual', ?, ?)"
+      ).bind(id, photographer, place, date, start, end, id, note || "مقفول من اللوحة").run();
+      const booked = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM bookings WHERE date = ? AND (status = 'confirmed' OR (status = 'pending' AND expires_at > datetime('now')))"
+      ).bind(date).first().catch(() => ({ n: 0 }));
+      return json({ ok: true, block: { id, date, start, end, place, photographer, note }, bookings: Number(booked?.n || 0) });
+    }
+    if (request.method === "DELETE") {
+      if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+      const id = String(url.searchParams.get("id") || "");
+      if (!id) return json({ error: "الإغلاق غير معروف." }, 400);
+      const result = await env.DB.prepare("DELETE FROM calendar_blocks WHERE id = ? AND source = 'manual'").bind(id).run();
+      return json({ ok: true, deleted: result.meta ? result.meta.changes || 0 : 0 });
+    }
+    if (request.method === "GET") {
+      const from = String(url.searchParams.get("from") || "");
+      const { results } = await env.DB.prepare(
+        "SELECT id, photographer_key, place_id, date, start_min, end_min, summary FROM calendar_blocks WHERE source = 'manual' AND date >= ? ORDER BY date, start_min LIMIT 60"
+      ).bind(validDate(from) ? from : "2000-01-01").all();
+      /* اللوحة محتاجة الاختيارات: الأماكن بأرقامها والمصورين بمفاتيحهم. */
+      return json({
+        blocks: results || [],
+        places: PLACES.map(place => ({ id: place.id, name: place.name })),
+        photographers: Object.entries(PHOTOGRAPHER_KEYS).map(([name, key]) => ({ name, key }))
+      });
+    }
+    return json({ error: "الطريقة غير مدعومة." }, 405);
   }
 
   if (url.pathname === "/api/admin/calendar-blocks") {

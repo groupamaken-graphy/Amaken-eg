@@ -430,6 +430,7 @@ const panelLoaders = [
   ["النسخ الاحتياطية", loadBackups],
   ["فحص الموقع", loadLiveCheck],
   ["المواعيد", loadHours],
+  ["الإغلاق", loadClosures],
   ["مزامنة التقويم", loadCalendarSync],
   ["التقويم", loadCalendar]
 ];
@@ -1970,4 +1971,114 @@ sessionForm.addEventListener("submit", event => {
 });
 publishSessionButton.addEventListener("click", () => {
   if (updateSessionChecklist()) saveSession("published");
+});
+
+
+/* ===== إغلاق يوم أو فترة من اللوحة ===== */
+const closuresList = document.querySelector("#closuresList");
+const closuresMessage = document.querySelector("#closuresMessage");
+const closureForm = document.querySelector("#closureForm");
+const closureTargetType = document.querySelector("#closureTargetType");
+const closureTarget = document.querySelector("#closureTarget");
+const closureDate = document.querySelector("#closureDate");
+const closureFrom = document.querySelector("#closureFrom");
+const closureTo = document.querySelector("#closureTo");
+const closureNote = document.querySelector("#closureNote");
+const closureChoices = { places: [], photographers: [], blocks: [] };
+
+function closureMinutes(value) {
+  const parts = String(value || "").split(":");
+  if (parts.length < 2) return null;
+  const h = Number(parts[0]), m = Number(parts[1]);
+  if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 24 || m < 0 || m > 59) return null;
+  return h * 60 + m;
+}
+function closureClock(total) {
+  const h = Math.floor(total / 60), m = total % 60;
+  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+}
+function fillClosureTargets() {
+  if (!closureTarget) return;
+  const isShooter = closureTargetType && closureTargetType.value === "photographer";
+  const list = (isShooter ? closureChoices.photographers : closureChoices.places) || [];
+  closureTarget.replaceChildren();
+  list.forEach(item => {
+    const option = document.createElement("option");
+    option.value = isShooter ? item.key : item.id;
+    option.textContent = item.name;
+    closureTarget.append(option);
+  });
+}
+async function loadClosures() {
+  if (!closuresList) return;
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const data = await api("/api/admin/calendar-blocks/manual?from=" + today);
+    closureChoices.places = data.places || [];
+    closureChoices.photographers = data.photographers || [];
+    closureChoices.blocks = data.blocks || [];
+    fillClosureTargets();
+    closuresList.replaceChildren();
+    if (!closureChoices.blocks.length) {
+      addText(closuresList, "p", "muted", "مفيش أيام مقفولة جاية.");
+      return;
+    }
+    closureChoices.blocks.forEach(row => {
+      const card = document.createElement("div");
+      card.className = "place-row";
+      const place = closureChoices.places.find(item => item.id === row.place_id);
+      const shooter = closureChoices.photographers.find(item => item.key === row.photographer_key);
+      const target = place ? place.name : shooter ? shooter.name : "الكل";
+      addText(card, "p", "place-row-title", row.date + " · " + closureClock(row.start_min) + "–" + closureClock(row.end_min) + " · " + target);
+      if (row.summary) addText(card, "p", "muted", row.summary);
+      const actions = document.createElement("div");
+      actions.className = "place-row-actions";
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "small-button";
+      open.textContent = "افتح الفترة";
+      open.addEventListener("click", async () => {
+        if (!window.confirm("أفتح الفترة دي تاني؟")) return;
+        try {
+          await api("/api/admin/calendar-blocks/manual?id=" + encodeURIComponent(row.id), { method: "DELETE" });
+          await loadClosures();
+        } catch (error) {
+          if (closuresMessage) closuresMessage.textContent = "تعذر فتح الفترة: " + (error && error.message ? error.message : "");
+        }
+      });
+      actions.append(open);
+      card.append(actions);
+      closuresList.append(card);
+    });
+  } catch (error) {
+    noteLoadFailure("الإغلاق", error);
+    if (closuresList) {
+      closuresList.replaceChildren();
+      addText(closuresList, "p", "muted", "تعذر تحميل الإغلاقات.");
+    }
+  }
+}
+if (closureTargetType) closureTargetType.addEventListener("change", fillClosureTargets);
+if (closureForm) closureForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const start = closureMinutes(closureFrom && closureFrom.value);
+  const end = closureMinutes(closureTo && closureTo.value);
+  const day = closureDate && closureDate.value;
+  if (!day) { if (closuresMessage) closuresMessage.textContent = "اختار اليوم."; return; }
+  if (start === null || end === null || end <= start) { if (closuresMessage) closuresMessage.textContent = "النهاية لازم تكون بعد البداية."; return; }
+  const isShooter = closureTargetType && closureTargetType.value === "photographer";
+  const payload = { date: day, start, end, note: (closureNote && closureNote.value) || "" };
+  if (isShooter) payload.photographerKey = closureTarget ? closureTarget.value : "";
+  else payload.placeId = closureTarget ? closureTarget.value : "";
+  if (!payload.placeId && !payload.photographerKey) { if (closuresMessage) closuresMessage.textContent = "اختار المكان أو المصور."; return; }
+  try {
+    const result = await api("/api/admin/calendar-blocks/manual", { method: "POST", body: JSON.stringify(payload) });
+    if (closuresMessage) closuresMessage.textContent = result && result.bookings
+      ? "اتقفلت. فيه " + result.bookings + " حجز في اليوم ده، والإغلاق مش بيلغيهم — الغيهم من قايمة الحجوزات لو لازم."
+      : "اتقفلت الفترة.";
+    if (closureNote) closureNote.value = "";
+    await loadClosures();
+  } catch (error) {
+    if (closuresMessage) closuresMessage.textContent = "تعذر الإغلاق: " + (error && error.message ? error.message : "");
+  }
 });

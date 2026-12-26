@@ -81,6 +81,24 @@
 
     </section>
 
+    <section class="panel requests-panel" aria-labelledby="closuresTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">CLOSURES</p><h2 id="closuresTitle">إغلاق يوم</h2></div>
+      </div>
+      <p class="muted">اقفل يوم أو فترة عشان المكان مقفول أو المصور مسافر. الإغلاق بيمنع الحجز في الفترة دي، ومش بيلغي أي حجز موجود.</p>
+      <p class="message" id="closuresMessage" role="status" aria-live="polite"></p>
+      <form class="inline-add" id="closureForm">
+        <label>النوع<select id="closureTargetType"><option value="place">مكان</option><option value="photographer">مصور</option></select></label>
+        <label>الاختيار<select id="closureTarget"></select></label>
+        <label>اليوم<input id="closureDate" type="date" required></label>
+        <label>من<input id="closureFrom" type="time" value="08:00" required></label>
+        <label>إلى<input id="closureTo" type="time" value="23:00" required></label>
+        <label>السبب<input id="closureNote" type="text" maxlength="120" placeholder="سفر، صيانة، إجازة"></label>
+        <button type="submit">اقفل الفترة</button>
+      </form>
+      <div class="places-list" id="closuresList"><p class="muted">جارٍ تحميل الإغلاقات…</p></div>
+    </section>
+
     <section class="panel requests-panel" aria-labelledby="liveCheckTitle">
       <div class="section-head">
         <div><p class="eyebrow">SITE CHECK</p><h2 id="liveCheckTitle">فحص الموقع</h2></div>
