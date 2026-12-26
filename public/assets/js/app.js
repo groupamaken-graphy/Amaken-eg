@@ -952,10 +952,11 @@ function photographerBio(slug, info) {
  /* صفحة المصور: رأس واحد فيه الاسم والدور والأرقام، وبعده شبكة جلسات واحدة -
     مفيش تقسيم بالأقسام زي الأول. */
  const placesCount=new Set(items.map(session=>session.placeId||session.id)).size;
+ const pageBio=photographerBio(m[1],{sessions:items.length,places:placesCount,placeNames:[...new Set(items.map(session=>placeNameOf(session)))]});
  const profile='<section class="section-wrap profile-block"><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1>'
-  +'<p class="profile-role">مصور جلسات تصوير على أماكن</p>'
+  +(pageBio?'':'<p class="profile-role">مصور جلسات تصوير على أماكن</p>')
   +(items.length?'<p class="profile-stats"><span><b>'+items.length+'</b> جلسة منشورة</span><span class="dot">·</span><span><b>'+placesCount+'</b> مكان</span></p>':'')
-  +(()=>{const bio=photographerBio(m[1],{sessions:items.length,places:placesCount,placeNames:[...new Set(items.map(session=>placeNameOf(session)))]});return bio?'<p class="profile-bio">'+escapePlaceHtml(bio)+'</p>':'';})()
+  +(pageBio?'<p class="profile-bio">'+escapePlaceHtml(pageBio)+'</p>':'')
   +'</section>';
  /* قسم «جلسات التصوير» اتشال بقراره (٢٦ ديسمبر): كان بيعرض نفس الجلسات اللي
     تحت «أماكن بيصور فيها»، فالصفحة بقت هيرو + رأس المصور + أماكنه. */
@@ -1054,7 +1055,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
    const photo=cardImg(session);
    return '<img src="'+escapePlaceHtml(photo)+'" alt="'+escapePlaceHtml(placeNameForCard(session))+' — '+escapePlaceHtml(g.name)+'" loading="lazy" decoding="async">';
   }).join("");
-  return `<a class="team-card" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span class="team-photo"><img src="${cover}" alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i>${(()=>{const bio=photographerBio(g.page.split("/")[2],{sessions:g.items.length,places:places,placeNames:[...new Set(g.items.map(x=>publicCopy((getSessionPlace(x)||{}).name||x.name)))]});return bio?'<span class="team-bio">'+escapePlaceHtml(bio)+'</span>':'';})()}</span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
+  return `<a class="team-card" href="${g.items.length?"#"+g.slug+"-sessions":g.page}"><span class="team-photo"><img src="${cover}" alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
  }).join("")}</div></section>`
   +`<section class="section-wrap photographers-block" id="karem-sessions"><div class="section-heading"><h2>Karem Ahmed</h2><a class="text-link" href="/photographers/karem-ahmed/">Photographer page <span>→</span></a></div>${karemShowcaseCard()}</section>`
   +groups.filter(g=>g.items.length).map(photographerRail).join("")
