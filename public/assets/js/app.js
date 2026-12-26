@@ -1055,6 +1055,10 @@ function sessionShareMessage(placeLabel,photographerLabel,url){
    الجلسات اللي ليها حجز أو باقة أو شريط حجز عندها زرايرها، فمبتاخدش الزرار ده. */
 const sessionCloseMarkup=(()=>{
  if(s.heroBookBar||s.offer||sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))return "";
+ // جلسة من غير باقة: زرار واحد «اتفق مع المصور» بيفتح فورم الحجز بمواعيد المسار الافتراضي.
+ if(!(Array.isArray(s.packages)&&s.packages.length)){
+  return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row"><button type="button" class="tile tile-primary" data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree">'+TILE.calendar+'<span>اتفق مع المصور</span></button></div><p class="session-close-note">اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد.</p></div></section>';
+ }
  const here=getSessionPlace(s)||{};
  const placeName=publicCopy(placeDisplayName(here.name||s.name));
  const who=publicCopy(sessionPhotographer(s));
@@ -1110,7 +1114,7 @@ const sessionFooterStrip=(()=>{
   if(photoCount)bits.push('<span class="session-meta-count">'+photoCount+' صورة</span>');
   return bits.length?'<div class="session-meta">'+bits.join('<span class="session-meta-dot" aria-hidden="true">·</span>')+'</div>':"";
  })();
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}${s.heroBookBar?"":sessionSlotsMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionCloseMarkup}${sessionFooterStrip}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionCloseMarkup}${sessionFooterStrip}`;
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  initInlineMaps();
 
@@ -1316,7 +1320,8 @@ function bookingApplySlots(root,slots){
   if(!list.length){box.innerHTML='<p class="booking-slots-hint">مفيش مواعيد متاحة في اليوم ده. جرّب يوم تاني.</p>';return;}
   box.innerHTML=list.map(slot=>{
     const time=escapePlaceHtml(slot.time);
-    return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+(slot.available?"":'<small>محجوز</small>')+'</button>';
+    const best=slot.available&&bookingState.preferred&&slot.time===bookingState.preferred;
+    return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+(slot.available?(best?'<small class="slot-best">أفضل وقت</small>':""):'<small>محجوز</small>')+'</button>';
   }).join("");
   box.querySelectorAll(".booking-slot").forEach(button=>{
     if(button.disabled)return;
@@ -1421,6 +1426,7 @@ async function bookingLoadSlots(modal){
     if(data&&data.blocking===false){bookingState.slotsMode=false;bookingSetSlotsMode(modal,false);return;}
     if(!response.ok||!data){box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد. جرّب تاني.</p>';return;}
     if(data.message&&(!data.slots||!data.slots.length)){box.innerHTML='<p class="booking-slots-hint">'+escapePlaceHtml(data.message)+'</p>';return;}
+    bookingState.preferred=(data&&data.preferred)||"";
     bookingApplySlots(modal,data.slots);
   }catch{
     box.innerHTML='<p class="booking-slots-hint">تعذر قراءة المواعيد المتاحة. جرّب تاني.</p>';
@@ -1668,6 +1674,17 @@ function bookingConfigForPlace(id){
  if(bookable.length!==1)return null;
  return bookingConfigForSession(bookable[0].id);
 }
+/* مسار «اتفق مع المصور»: جلسة من غير باقة. مفيش أرقام للمصورين في البيانات،
+   فالطلب بيروح على واتساب الموقع (نفس رقم صفحتي «شارك بجلساتك» و«اضافة مكان»)
+   وهو اللي بيرتّب مع المصور. الرقم عمره ما بيظهر على الصفحة. */
+function bookingConfigForSessionAgree(id){
+  const session=sessions.find(x=>x.id===id);
+  if(!session||!isLiveSession(session))return null;
+  const place=placeDirectory.find(p=>p.id===session.placeId);
+  const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone)||(place&&place.booking&&place.booking.phone)||"201065234640";
+  const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
+  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:null,payNote:session.packagesNote||null,perPersonExtra:false};
+}
 function bookingConfigForSession(id){
   const session=sessions.find(x=>x.id===id);
   if(!session||!isLiveSession(session))return null;
@@ -1691,7 +1708,8 @@ document.addEventListener("click",e=>{
   const sessionButton=e.target.closest("[data-book-session]");
   if(sessionButton){
     e.preventDefault();
-    const config=bookingConfigForSession(sessionButton.dataset.bookSession);
+    const agree=sessionButton.dataset.bookPlan==="agree";
+    const config=agree?bookingConfigForSessionAgree(sessionButton.dataset.bookSession):bookingConfigForSession(sessionButton.dataset.bookSession);
     if(config)openBooking(config);
     if(sessionButton.dataset.slotDate)bookingPreselectSlot(sessionButton.dataset.slotDate,sessionButton.dataset.slotTime);
   }

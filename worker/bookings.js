@@ -491,7 +491,22 @@ async function sessionHoursFor(env, sessionId) {
   }
 }
 
-async function hoursFor(env, placeId, sessionId) {
+/* مسار «اتفق مع المصور»: الجلسات اللي ملهاش باقة ومكانها من غير مواعيد مضبوطة.
+   كل يوم ميعادين بس، ١:٣٠ و٣:٣٠، و٣:٣٠ هو الأفضل. مش بيغيّر مواعيد أي مكان
+   متظبّط في booking_place_hours، ففلامنجو وريحانة زي ما هما. */
+const DEFAULT_PLAN = {
+  days: "0,1,2,3,4,5,6",
+  open_min: 810,
+  close_min: 1020,
+  duration_min: 90,
+  gap_min: 15,
+  step_min: 120,
+  enabled: 1,
+  note: "",
+  preferred: "15:30"
+};
+
+async function hoursFor(env, placeId, sessionId, session) {
   if (!placeId) return null;
   const override = await sessionHoursFor(env, sessionId);
   if (override) {
@@ -500,7 +515,13 @@ async function hoursFor(env, placeId, sessionId) {
   const row = await env.DB.prepare(
     "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours WHERE place_id = ? AND enabled = 1 LIMIT 1"
   ).bind(placeId).first();
-  return row || null;
+  if (row) return row;
+  // جلسة من غير باقة ومكانها من غير مواعيد: بنفتح لها المسار الافتراضي.
+  // قراءة الدفعة في صفحة الجلسات مش بتاخد الصف ده، فسلوك الصفحة زي ما هو.
+  if (session && !Object.keys(session.packages || {}).length) {
+    return { ...DEFAULT_PLAN, place_id: placeId, place: placeName(placeId) };
+  }
+  return null;
 }
 
 // رسالة اليوم المقفول: لو القاعدة على الجلسة نفسها (زي جلسة إبراهيم في فلامنجو وريحانة)
@@ -521,6 +542,7 @@ function slotsPayload(row, slots) {
     closeTime: timeLabel(Number(row.close_min)),
     days: openDays(row),
     note: row.note || "",
+    preferred: row.preferred || "",
     slots
   };
 }
@@ -531,7 +553,7 @@ async function availability(request, env, ctx, url) {
   if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
   await ensureSchema(env);
   const session = await resolveSession(env, sessionId);
-  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
+  const row = session ? await hoursFor(env, session.placeId, sessionId, session) : null;
   // البوابة: مفيش مواعيد متأكدة للمكان ده = مفيش شبكة، والفورم القديم زي ما هو.
   if (!row) return json({ blocking: false, slots: [] });
   if (!date) return json(slotsPayload(row, []));
@@ -680,7 +702,7 @@ async function availabilityCalendar(request, env, ctx, url) {
   if (!windowDays && !batch && !/^[0-9]{4}-[0-9]{2}$/.test(month)) return json({ error: "الشهر غير صحيح." }, 400);
   await ensureSchema(env);
   const session = await resolveSession(env, sessionId);
-  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
+  const row = session ? await hoursFor(env, session.placeId, sessionId, session) : null;
   if (!row && !batch) return json({ blocking: false, dates: [], days: [] });
 
   const cacheKey = new Request(url.toString(), { method: "GET" });
@@ -791,7 +813,7 @@ async function createBooking(request, env, ctx) {
   await ensureSchema(env);
   const sessionId = cleanText(body?.session, 40);
   const session = await resolveSession(env, sessionId);
-  const row = session ? await hoursFor(env, session.placeId, sessionId) : null;
+  const row = session ? await hoursFor(env, session.placeId, sessionId, session) : null;
   if (!row) return json({ error: "الحجز غير متاح هنا حاليًا." }, 400);
 
   const date = cleanText(body?.date, 10);
