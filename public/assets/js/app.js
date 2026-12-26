@@ -530,6 +530,13 @@ function renderPlacePills(){
  if(!q&&document.body.classList.contains("home")&&placePills){
   let homes=placeDirectory.filter(p=>isPublishedPlace(p)&&placeCover(p)&&placeInFilter(p,activePlaceFilter));
   if(nearMe)homes=homes.slice().sort((a,b)=>{const da=placeDistance(a),db=placeDistance(b);return (da===null?Infinity:da)-(db===null?Infinity:db);});
+  /* ترتيب الرئيسية الافتراضي: فيلا ريحانة، مسجد المشير، فيلا الوزير، جزيرة المعادي
+     في أول صفين. ده ترتيب مبدئي بس - أي فلتر أو «قريب مني» بيرتّب براحته. */
+  const HOME_PLACE_PINNED=["rehana-place","mosheer-place","villa-wazir-place","maadi-island-place"];
+  if(activePlaceFilter==="all"&&!nearMe){
+   const pinnedPlaces=HOME_PLACE_PINNED.map(id=>homes.find(p=>p.id===id)).filter(Boolean);
+   if(pinnedPlaces.length)homes=pinnedPlaces.concat(homes.filter(p=>!HOME_PLACE_PINNED.includes(p.id)));
+  }
   if(!homes.length){
    placePills.classList.remove("search-cards");
    placePills.innerHTML='<p class="places-empty">لا توجد أماكن في هذا القسم الآن.</p>';
