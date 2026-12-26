@@ -247,5 +247,11 @@ export const PRERENDER = {
   "bytes": 11103,
   "dir": "",
   "heading": "بورتو سيشن"
+ },
+ "/sessions/": {
+  "file": "/prerender/sessions.html",
+  "bytes": 12392,
+  "dir": "",
+  "heading": "كل الجلسات"
  }
 };

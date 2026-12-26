@@ -24,6 +24,7 @@ const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 const routes = Object.keys(SEO.routes)
   .filter(p => /^\/sessions\/[^/]+\/$/.test(p)
     || /^\/places\/[^/]+\/$/.test(p)
+    || p === "/sessions/"
     || p === "/places/"
     || p === "/photographers/"
     || /^\/photographers\/[^/]+\/$/.test(p))
