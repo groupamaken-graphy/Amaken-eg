@@ -112,6 +112,34 @@ const actionTile=opts=>{
  const attrs=opts.attrs||"";
  return opts.href?'<a class="'+cls+'" href="'+opts.href+'"'+attrs+'>'+inner+'</a>':'<button type="button" class="'+cls+'"'+attrs+'>'+inner+'</button>';
 };
+/* «شوف جلسة كاملة»: لينك تحت كل باقة يفتح جلسة حقيقية منشورة على الموقع.
+   مدة الباقة من البيانات (durationMin) أو من اسمها، ومدة الجلسة من قاعدة الموقع
+   (جلسات الفرق ٦٠ دقيقة والباقي ٩٠). لو فيه جلسة بنفس المدة بنختارها، ولو مفيش
+   بنختار أقرب مدة حقيقية واللينك بيقول المدة الحقيقية بتاعتها — مفيش رقم بيتألف. */
+const sessionDurationMin=s=>/^(porto|flamingo-team|flamingo-team-2)$/.test(String((s&&s.id)||""))?60:90;
+const packageDurationMin=pk=>{
+ const own=Number(pk&&pk.durationMin);
+ if(own>=30)return own;
+ const text=String((pk&&pk.name)||"")+" "+String((pk&&pk.note)||"");
+ if(/ساعتين/.test(text))return 120;
+ if(/ساعة ونص|ساعة ونصف/.test(text))return 90;
+ if(/ساعة/.test(text))return 60;
+ return null;
+};
+const minutesLabel=m=>m===60?"ساعة":(m===90?"ساعة ونص":(m===120?"ساعتين":arDigits(Math.round(m/60))+" ساعات"));
+const fullSessionFor=(entity,pk)=>{
+ const wanted=packageDurationMin(pk);
+ if(!wanted)return null;
+ const pool=sessions.filter(x=>isLiveSession(x)&&!x.hidden&&(placePhotoCount[imageFolder(x)]||0)>0);
+ if(!pool.length)return null;
+ const exact=pool.filter(x=>sessionDurationMin(x)===wanted);
+ const samePlace=x=>x.placeId===(entity.placeId||entity.id);
+ const sameShooter=x=>sessionPhotographer(x)===sessionPhotographer(entity);
+ const pick=exact.find(samePlace)||exact.find(sameShooter)||exact[0];
+ if(pick)return {session:pick,exact:true};
+ const nearest=pool.slice().sort((a,b)=>Math.abs(sessionDurationMin(a)-wanted)-Math.abs(sessionDurationMin(b)-wanted))[0];
+ return nearest?{session:nearest,exact:false}:null;
+};
 const packagesSection=(entity,opts)=>{
  opts=opts||{};
  if(!entity||!entity.packages||!entity.packages.length)return "";
@@ -119,7 +147,7 @@ const packagesSection=(entity,opts)=>{
  const payNote=opts.payNote||"";
  const lead=opts.lead?'<p class="package-lead">'+escapePlaceHtml(opts.lead)+'</p>':"";
  const bar=opts.noCta?"":opts.bar?'<div class="book-bar-wrap"><button type="button" class="book-bar book-bar-session"'+bookAttr+'>'+TILE.calendar+'<span>'+escapePlaceHtml(opts.bookLabel||"احجز")+'</span></button></div>':'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:opts.bookLabel||"احجز موعد",primary:true,attrs:bookAttr})+'</div></div>';
- return '<section class="section-wrap place-packages'+(opts.inline?" place-packages-inline":"")+'"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div>'+lead+'<div class="package-block"><div class="package-grid'+(opts.slider?" package-slider":"")+(opts.slider&&entity.packages.length===1?" package-slider-single":"")+'">'+entity.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul></article>').join("")+'</div>'+(opts.foot?'<p class="package-foot package-addon">'+escapePlaceHtml(opts.foot)+'</p>':'')+'</div>'+(payNote?'<p class="package-pay-note">'+escapePlaceHtml(payNote)+'</p>':'')+bar+'</section>';
+ return '<section class="section-wrap place-packages'+(opts.inline?" place-packages-inline":"")+'"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div>'+lead+'<div class="package-block"><div class="package-grid'+(opts.slider?" package-slider":"")+(opts.slider&&entity.packages.length===1?" package-slider-single":"")+'">'+entity.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul>'+(()=>{const full=fullSessionFor(entity,pk);if(!full)return "";const mins=sessionDurationMin(full.session);return '<a class="package-see" href="/sessions/'+encodeURIComponent(full.session.id)+'/">شوف جلسة كاملة<span class="package-see-min">'+minutesLabel(mins)+'</span></a>';})()+'</article>').join("")+'</div>'+(opts.foot?'<p class="package-foot package-addon">'+escapePlaceHtml(opts.foot)+'</p>':'')+'</div>'+(payNote?'<p class="package-pay-note">'+escapePlaceHtml(payNote)+'</p>':'')+bar+'</section>';
 };
 
 const actionStrip=(items,extra,opts)=>items&&items.length?'<section class="action-strip'+(extra?" "+extra:"")+'" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
