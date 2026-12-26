@@ -105,9 +105,19 @@ async function sitemapResponse(origin, env) {
   const base = SEO.base || origin;
   const lastmod = SEO.built;
   const priority = { home: "1.0", session: "0.9", place: "0.8", photographer: "0.7", page: "0.4" };
-  const areaRoutes = ["/areas/", "/areas/maadi/", "/areas/nasr-city/", "/areas/giza/"]
-    .filter(path => !SEO.sitemap.includes(path))
-    .map(path => "  <url><loc>" + esc(base + path) + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>");
+  /* صفحات ثابتة مالهاش سجل في ملف الـ SEO (بتتقدم كملفات جاهزة)، فبنضيفها هنا
+     عشان الزاحف يلاقيها في الخريطة زي باقي الصفحات. */
+  const staticPages = [
+    { path: "/areas/", pr: "0.7" },
+    { path: "/areas/maadi/", pr: "0.7" },
+    { path: "/areas/nasr-city/", pr: "0.7" },
+    { path: "/areas/giza/", pr: "0.7" },
+    { path: "/about/", pr: "0.4" },
+    { path: "/faq/", pr: "0.4" }
+  ];
+  const areaRoutes = staticPages
+    .filter(page => !SEO.sitemap.includes(page.path))
+    .map(page => "  <url><loc>" + esc(base + page.path) + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>" + page.pr + "</priority></url>");
   const extra = areaRoutes.concat((await loadPublishedSessions(env))
     .filter(session => !SEO.sitemap.includes("/sessions/" + session.id + "/"))
     .map(session => "  <url><loc>" + esc(base + "/sessions/" + session.id + "/") + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>"));
