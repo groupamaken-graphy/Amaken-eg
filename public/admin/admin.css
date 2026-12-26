@@ -193,6 +193,7 @@ a.small-button{display:inline-flex;align-self:center;align-items:center;justify-
 a.small-button:hover{background:#96713e}
 
 /* مواعيد بكرة: الكارت بلوك واحد، والزرار على طرفه ومش بعيد عن بياناته */
+#tomorrowList{max-width:680px}
 #tomorrowList .request-row{align-items:center;gap:14px}
 #tomorrowList .request-main{flex:0 1 auto;max-width:560px}
 #tomorrowList .request-facts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin-bottom:0}
