@@ -1054,12 +1054,13 @@ function sessionShareMessage(placeLabel,photographerLabel,url){
 /* ختام صفحة الجلسة: زرار واحد واضح بدل ما الصفحة تخلص على الخريطة.
    الجلسات اللي ليها حجز أو باقة أو شريط حجز عندها زرايرها، فمبتاخدش الزرار ده. */
 const sessionCloseMarkup=(()=>{
- if(s.heroBookBar||s.offer||sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))return "";
+ if(s.heroBookBar||s.offer||s.id==="porto")return "";
  // جلسة من غير باقة: زرار واحد «اتفق مع المصور» بيفتح فورم الحجز بمواعيد المسار الافتراضي.
  if(!(Array.isArray(s.packages)&&s.packages.length)){
   const hasOwnNumber=Boolean((s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")))||/^20[0-9]{10}$/.test(String(s.phone||"")));
   return '<section class="section-wrap session-close"><div class="session-close-card"><p class="session-close-eyebrow">عايز جلسة زي دي؟</p><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"اتفق مع المصور",primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'" data-book-plan="agree"'})+'</div><p class="session-close-note">'+(hasOwnNumber?'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب المصور. الميعاد بيتحجز باسمك لحد ما يتأكد.':'اختار اليوم والميعاد، واكتب بياناتك، وطلبك يوصل على واتساب الموقع وهو بيوصّله للمصور. الميعاد بيتحجز باسمك لحد ما يتأكد.')+'</p></div></section>';
  }
+ if(sessionBooking(s)||legacyBookingPhone(s))return "";
  const here=getSessionPlace(s)||{};
  const placeName=publicCopy(placeDisplayName(here.name||s.name));
  const who=publicCopy(sessionPhotographer(s));
@@ -1089,7 +1090,7 @@ const sessionFooterStrip=(()=>{
  return actionStrip(items,"strip-footer photo-tiles");
 })();const sessionPlace=getSessionPlace(s);
  const sessionTiles=(v2s&&s.heroBook!==false)?actionStrip([
-  ...((sessionBooking(s)||s.id==="porto"||legacyBookingPhone(s))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
+  ...((s.id==="porto"||((sessionBooking(s)||legacyBookingPhone(s))&&Array.isArray(s.packages)&&s.packages.length))?[{icon:TILE.calendar,tag:"button",data:s.id,label:"احجز الجلسة",primary:true}]:[]),
 
  ]):"";
  const sessionSlotsMarkup='<section class="section-wrap session-slots" id="sessionSlots" data-session="'+escapePlaceHtml(s.id)+'" hidden><h2>أقرب مواعيد فاضية</h2><div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div><p class="slots-note">المواعيد دي فاضية دلوقتي. الميعاد بيتحجز باسمك لحد ما يتأكد، ولو حد خده قبلك مش هتقدر تكمّل.</p></section>';
