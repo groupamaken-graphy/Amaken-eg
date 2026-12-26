@@ -115,14 +115,40 @@ export async function handleBlocksApi(request, env, { validSession, sameOrigin }
         summary: String(item.summary || "").slice(0, 160)
       });
     }
-    await env.DB.prepare("DELETE FROM calendar_blocks WHERE date >= ? AND date <= ?").bind(from, to).run();
+    /* الحجز اللي الموقع نفسه عمله مش بلوك تقويم.
+       الموقع بيقفل الميعاد من جدول الحجوزات وبالمصور صاحبه؛ لو الحدث ده دخل هنا
+       بقى بلوك عام من غير مكان ومن غير مصور، وبيقفل الميعاد على كل المصورين.
+       فبنسقط أي حدث شايل تاج الحجز أو رقم حدثه مسجّل في جدول الحجوزات. */
+    const eventIds = [...new Set(rows.map(row => row.event_id).filter(Boolean))].slice(0, 200);
+    const ownEvents = new Set();
+    if (eventIds.length) {
+      try {
+        const marks = eventIds.map(() => "?").join(",");
+        const { results } = await env.DB.prepare(
+          "SELECT google_event_id FROM bookings WHERE google_event_id IN (" + marks + ")"
+        ).bind(...eventIds).all();
+        for (const row of results || []) if (row.google_event_id) ownEvents.add(row.google_event_id);
+      } catch {}
+    }
+    const kept = [];
+    let skippedBookings = 0;
     for (const row of rows) {
+      const text = row.summary + " " + row.event_id;
+      if (ownEvents.has(row.event_id) || /bk-[a-f0-9]{24}/.test(text) || text.includes("Amaken #")) {
+        skippedBookings++;
+        continue;
+      }
+      kept.push(row);
+    }
+
+    await env.DB.prepare("DELETE FROM calendar_blocks WHERE date >= ? AND date <= ?").bind(from, to).run();
+    for (const row of kept) {
       const id = "blk-" + crypto.randomUUID().replace(/-/g, "").slice(0, 22);
       await env.DB.prepare(
         "INSERT INTO calendar_blocks (id, photographer_key, place_id, date, start_min, end_min, source, event_id, summary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
       ).bind(id, row.photographer, row.place, row.date, row.start, row.end, row.source, row.event_id, row.summary).run();
     }
-    return json({ ok: true, from, to, written: rows.length, skipped: list.length - rows.length, state: await syncState(env) });
+    return json({ ok: true, from, to, written: kept.length, skipped: list.length - rows.length, skippedBookings, state: await syncState(env) });
   }
 
   if (url.pathname === "/api/admin/calendar-blocks") {
