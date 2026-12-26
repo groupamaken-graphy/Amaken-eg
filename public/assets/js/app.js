@@ -2369,6 +2369,11 @@ const applyBandShare=()=>{
    have.add(link.href);
   });
  }
+ /* الشريط بيوري طرق تانية، مش الصفحة اللي الزائر واقف عليها: بنشيل أي لينك
+    بيوّدي على نفس المسار (زي اسم المكان في صفحة المكان نفسه). */
+ [...bandRow?bandRow.querySelectorAll("a"):[]].forEach(a=>{
+  try{ if(new URL(a.getAttribute("href"),location.href).pathname===location.pathname) a.remove(); }catch(e){}
+ });
 };
 applyBandShare();
 [60,200,500,1000,1800,2800].forEach(ms=>setTimeout(applyBandShare,ms));
