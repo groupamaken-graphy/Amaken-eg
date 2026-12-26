@@ -802,7 +802,9 @@ async function availabilityCalendar(request, env, ctx, url) {
     const resolved = [];
     for (const id of ids) {
       const item = await resolveSession(env, id);
-      const itemRow = item ? await hoursFor(env, item.placeId, id) : null;
+      /* لازم نمرّر الجلسة نفسها، وإلا hoursFor بيرجع على جدول المواعيد القديم
+         بدل خطة الموقع: كان بيدي ١٢:٠٠ بدل ١٣:٣٠، وبيسقط كل جلسة مالهاش صف قديم. */
+      const itemRow = item ? await hoursFor(env, item.placeId, id, item) : null;
       if (!itemRow) continue;
       resolved.push({ id, session: item, row: itemRow });
       if (!perPhotographer.has(item.photographerKey)) perPhotographer.set(item.photographerKey, null);
