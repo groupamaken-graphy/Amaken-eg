@@ -135,10 +135,10 @@ const fullSessionFor=(entity,pk)=>{
  const exact=pool.filter(x=>sessionDurationMin(x)===wanted);
  const samePlace=x=>x.placeId===(entity.placeId||entity.id);
  const sameShooter=x=>sessionPhotographer(x)===sessionPhotographer(entity);
+ /* مدة مطابقة بالظبط بس. مفيش «أقرب مدة»: لينك تحت «باقة الساعتين» بيقول
+    «ساعة ونص» بيوهم إن الباقة ٩٠ دقيقة. مفيش مطابقة = مفيش لينك. */
  const pick=exact.find(samePlace)||exact.find(sameShooter)||exact[0];
- if(pick)return {session:pick,exact:true};
- const nearest=pool.slice().sort((a,b)=>Math.abs(sessionDurationMin(a)-wanted)-Math.abs(sessionDurationMin(b)-wanted))[0];
- return nearest?{session:nearest,exact:false}:null;
+ return pick?{session:pick,exact:true}:null;
 };
 const packagesSection=(entity,opts)=>{
  opts=opts||{};
