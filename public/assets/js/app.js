@@ -2415,7 +2415,7 @@ function initPlaceDays(p){
   await Promise.all(list.map(async item=>{
    for(const month of months){
     try{
-     const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(item.id)+"&month="+month);
+     const response=await fetch("/api/bookings/calendar?session="+encodeURIComponent(item.id)+"&month="+month);
      if(!response.ok)continue;
      const data=await response.json().catch(()=>null);
      (data&&Array.isArray(data.dates)?data.dates:[]).forEach(date=>{
