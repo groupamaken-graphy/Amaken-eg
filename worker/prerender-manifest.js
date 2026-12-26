@@ -46,7 +46,7 @@ export const PRERENDER = {
  },
  "/places/al-azhar-park-place/": {
   "file": "/prerender/places__al-azhar-park-place.html",
-  "bytes": 5600,
+  "bytes": 3944,
   "dir": "",
   "heading": "حديقة الأزهر"
  },
@@ -76,37 +76,37 @@ export const PRERENDER = {
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 5429,
+  "bytes": 3831,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 5583,
+  "bytes": 3968,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 5539,
+  "bytes": 3935,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/places/madinaty-place/": {
   "file": "/prerender/places__madinaty-place.html",
-  "bytes": 5358,
+  "bytes": 3749,
   "dir": "",
   "heading": "مدينتي"
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 7361,
+  "bytes": 6963,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/places/plaza-place/": {
   "file": "/prerender/places__plaza-place.html",
-  "bytes": 5408,
+  "bytes": 3816,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
@@ -118,7 +118,7 @@ export const PRERENDER = {
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 5556,
+  "bytes": 3966,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
@@ -130,13 +130,13 @@ export const PRERENDER = {
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 5332,
+  "bytes": 3739,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 6269,
+  "bytes": 5071,
   "dir": "",
   "heading": "فيلا الوزير"
  },

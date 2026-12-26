@@ -862,10 +862,11 @@ if(placeMatch){
     else if(linkedSessions.length){
       /* آخر الصفحة ميكررش الزرار اللي في أولها: الأول بيوديك على الجلسات اللي فوق،
          وده بيوديك على باقي شغل المصور بره المكان ده. لو المكان فيه أكتر من مصور، يوديك على صفحة المصورين. */
+      /* زرار «شوف باقي جلسات المصور» اتشال من صفحة المكان بقراره (٢٦ ديسمبر):
+         الصفحة بتوديك على جلسات المكان نفسه، ومش محتاجة توديك على شغل المصور بره المكان.
+         فضل زرار فريق المصورين بس لما المكان فيه أكتر من مصور. */
       const shooters=[...new Set(linkedSessions.map(x=>sessionPhotographer(x)).filter(Boolean))];
-      const onePage=shooters.length===1?photographerPageFor(shooters[0]):"";
-      if(onePage)btn=actionTile({icon:TILE.camera,label:"شوف باقي جلسات "+publicCopy(shooters[0]),primary:true,href:onePage});
-      else if(shooters.length>1)btn=actionTile({icon:TILE.people,label:"شوف فريق تصوير اماكن",primary:true,href:"/photographers/"});
+      if(shooters.length>1)btn=actionTile({icon:TILE.people,label:"شوف فريق تصوير اماكن",primary:true,href:"/photographers/"});
     }
     return btn?'<div class="tile-row place-actions">'+btn+'</div>':"";
   })();
