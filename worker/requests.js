@@ -187,7 +187,10 @@ async function createRequest(request, env, ctx) {
 
   await ensureRequestsTable(env);
   const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "requests");
-  const id = newId();
+  /* الزائر بيبعت رقم الطلب مع الطلب (عشان يقدر يكتبه في رسالة واتساب قبل الحفظ)،
+     وبنقبله لو شكله صح، وإلا بنولّد واحد. */
+  const clientId = clean(body?.id, 40);
+  const id = /^rq-[a-f0-9]{24}$/.test(clientId) ? clientId : newId();
 
   const result = await env.DB.prepare(`
     INSERT INTO requests (id, kind, name, phone, place_id, place_label, session_id, session_label, photographer, day, time_label, package, extra, notes, booking_id, ip_hash)

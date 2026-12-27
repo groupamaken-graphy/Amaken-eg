@@ -2050,40 +2050,43 @@ function bookingModalEl(){
        بنوديه للرسالة الكاملة. الإيميل لصاحب المكان بيتبعت بعدها ومش مشروط بالدوسة. */
     const waPhone=String(bookingState.phone||"").replace(/[^0-9]/g,"");
     let waWin=null;
-    if(/^20[0-9]{10}$/.test(waPhone)){try{waWin=window.open("about:blank","_blank");}catch{waWin=null;}}
+    /* على الموبايل مفيش نافذة بتتفتح مقدّمًا: الانتقال نفسه بيحصل جوه الدوسة. */
+    if(!waIsMobile&&/^20[0-9]{10}$/.test(waPhone)){try{waWin=window.open("about:blank","_blank");}catch{waWin=null;}}
     const closeWa=()=>{if(waWin){try{waWin.close();}catch{}}};
-    /* جلسة من غير شبكة مواعيد: الطلب بيتسجل على السيرفر وبيتبعت إيميل لصاحب أماكن. */
+    /* جلسة من غير شبكة مواعيد: الطلب بيتحفظ في الخلفية (keepalive) والانتقال لواتساب
+       بيحصل جوه نفس دوسة الزائر — قبل أي انتظار، عشان المتصفح مايرفضش مخطط whatsapp. */
     if(!bookingState.slotsMode){
-      if(submitButton)submitButton.disabled=true;
       if(error)error.hidden=true;
+      if(waWin){try{waWin.close();}catch{waWin=null;}}
+      const reqId="rq-"+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
+      lines.push("رقم الطلب: "+reqId);
+      const payload={
+        id:reqId,
+        kind:bookingState.requestKind,
+        name:name,
+        phone:phone,
+        placeId:bookingState.placeId||"",
+        placeLabel:bookingState.place||"",
+        sessionId:bookingState.sessionId||"",
+        sessionLabel:bookingState.session||"",
+        photographer:bookingState.photographer||"",
+        day:dateOk?dateLabel:"",
+        timeLabel:time?bookingTimeLabel(time):"",
+        package:chosen?(chosen.name+" — "+chosen.price):(bookingState.offer?(bookingState.offer.name+" — "+bookingState.offer.price):""),
+        extra:extra&&extra!=="0"?extra:"",
+        notes:notes
+      };
       try{
-        const data=await postRequest({
-          kind:bookingState.requestKind,
-          name:name,
-          phone:phone,
-          placeId:bookingState.placeId||"",
-          placeLabel:bookingState.place||"",
-          sessionId:bookingState.sessionId||"",
-          sessionLabel:bookingState.session||"",
-          photographer:bookingState.photographer||"",
-          day:dateOk?dateLabel:"",
-          timeLabel:time?bookingTimeLabel(time):"",
-          package:chosen?(chosen.name+" — "+chosen.price):(bookingState.offer?(bookingState.offer.name+" — "+bookingState.offer.price):""),
-          extra:extra&&extra!=="0"?extra:"",
-          notes:notes
-        });
-        lines.push("رقم الطلب: "+String(data.id||""));
-        if(waWin){try{waWin.location.href=waLink(waPhone,lines.join("\n"));}catch{}}
-        bookingShowDone(modal,{
-          title:"وصلنا طلبك",
-          note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(String(data.id||""))+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
-          wa:{phone:bookingState.phone,text:lines.join("\n")}
-        });
-      }catch(err){
-        closeWa();
-        return fail(null,err.message||"تعذر إرسال الطلب. جرّب تاني.");
-      }finally{
-        if(submitButton)submitButton.disabled=false;
+        fetch("/api/requests",{method:"POST",credentials:"same-origin",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify(payload)}).catch(()=>{});
+      }catch{}
+      bookingShowDone(modal,{
+        title:"وصلنا طلبك",
+        note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(reqId)+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
+        wa:{phone:waPhone,text:lines.join("\n")}
+      });
+      if(/^20[0-9]{10}$/.test(waPhone)){
+        const href=waLink(waPhone,lines.join("\n"));
+        if(waIsMobile){location.href=href;}else{try{window.open(href,"_blank","noopener");}catch{}}
       }
       return;
     }
