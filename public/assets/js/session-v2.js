@@ -1,15 +1,18 @@
-/* صفحة الجلسة — التصميم الجديد (تجربة على جلسة واحدة).
+/* صفحة الجلسة — التصميم الجديد (معتمد من مسعد ٢٨ ديسمبر ٢٠٢٦).
  *
- * بيشتغل على الجلسات اللي في S2_SESSIONS بس، وأي جلسة تانية بتكمل على التصميم
- * القديم زي ما هو. الكود ده مستقل تمامًا: ملف CSS لوحده، وكل الكلاسات بادئتها
- * s2- عشان مفيش حاجة في الموقع تتأثر. بيستخدم نفس زرار الحجز (data-book-session)
- * ونفس عارض الصور (.gallery + #photoLightbox) ونفس شريط المواعيد (#sessionSlots)
- * اللي app.js بيعرفهم، فمسار الحجز الحقيقي ما اتغيرش.
+ * الكود ده مستقل: ملف CSS لوحده، وكل الكلاسات بادئتها s2- عشان مفيش حاجة في
+ * الموقع تتأثر. بيستخدم نفس زرار الحجز (data-book-session) ونفس عارض الصور
+ * (.gallery + #photoLightbox) ونفس شريط المواعيد (#sessionSlots) اللي app.js
+ * بيعرفهم، فمسار الحجز الحقيقي ما اتغيرش.
+ *
+ * بيشتغل على كل صفحات الجلسات. الجلسة اللي ليها باقات (أو باقات مكانها) بتاخد
+ * كارت سعر وزرار حجز، واللي ملهاش باقات بتاخد مسار «اتفق مع المصور» زي الأول.
  */
 (function () {
   "use strict";
 
-  var S2_SESSIONS = ["flamingo-adel"];
+  /* أي جلسة تتستثنى من التصميم الجديد تتكتب هنا. */
+  var EXCLUDED = [];
 
   var esc = function (value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
@@ -18,9 +21,8 @@
   };
 
   var CHECK = '<svg class="s2-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
-  var PIN = '<svg class="s2-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+  var PIN = '<svg class="s2-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cy="10" cx="12" r="2.4"/></svg>';
   var ARROW = '<svg class="s2-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>';
-
 
   /* اسم الجلسة بيتقسم سطرين: المكان بخط كبير، ونوع الجلسة تحته أخف —
      عشان العنوان مايتكسرش عند الشرطة على الموبايل. */
@@ -31,15 +33,21 @@
       '<span class="s2-title-sub">' + esc(parts.slice(1).join(" — ")) + '</span>';
   }
 
+  function covers(s) {
+    return Boolean(s && s.id) && EXCLUDED.indexOf(String(s.id)) < 0;
+  }
+
   function markup(s, h) {
     document.body.classList.add("s2-page");
+
     var folder = h.folder;
     var esc_ = h.escapePlaceHtml || esc;
     var files = (s.photoFiles && s.photoFiles.length) ? s.photoFiles.slice() : (h.availablePhotos || []).slice();
     if (!files.length) files = ["cover.webp"];
 
-    /* الغلاف: صورة واحدة قوية. لو موجودة في الجلسة بنختارها، وإلا أول صورة. */
-    var heroFile = files.indexOf("35.webp") >= 0 ? "35.webp" : files[0];
+    /* غلاف مختار بالعين لجلسات معيّنة، وإلا أول صورة في الجلسة (اللي هي غلافها في كل الموقع). */
+    var HERO_PICK = { "flamingo-adel": "35.webp" };
+    var heroFile = (HERO_PICK[s.id] && files.indexOf(HERO_PICK[s.id]) >= 0) ? HERO_PICK[s.id] : files[0];
     var galleryFiles = files.filter(function (file) { return file !== heroFile; });
 
     var src = function (file) { return "/images/sessions/" + folder + "/" + file; };
@@ -50,16 +58,24 @@
     };
 
     var who = h.publicCopy(h.sessionPhotographer(s));
-    var place = h.getSessionPlace(s) || {};
+    var place = h.place || h.getSessionPlace(s) || {};
     var placeName = h.publicCopy(h.placeDisplayName(place.name || s.name));
     var placeId = s.placeId || place.id || "";
     var placeArea = h.publicAddress ? h.publicAddress(place.area || s.area || "") : (place.area || s.area || "");
     var placeIntro = h.placeIntroFor ? h.placeIntroFor(placeId) : "";
     var directions = s.map || place.map || "";
     var photoCount = files.length;
-    var pk = (s.packages && s.packages.length) ? s.packages[0] : null;
+    var pkgs = h.packages || ((s.packages && s.packages.length) ? s.packages : ((place.packages) || []));
+    var bookingOn = pkgs.length > 0;
     var sessionId = esc_(s.id);
-    var bookAttrs = pk ? ' data-book-session="' + sessionId + '"' : ' data-book-session="' + sessionId + '" data-book-plan="agree"';
+    var bookAttrs = bookingOn
+      ? ' data-book-session="' + sessionId + '"'
+      : ' data-book-session="' + sessionId + '" data-book-plan="agree"';
+    var ctaLabel = bookingOn ? "احجز ميعادك" : "اتفق مع المصور";
+    var lowest = bookingOn ? String(pkgs.reduce(function (min, pk) {
+      var price = Number(String(pk.price || "").replace(/[^\d.]/g, ""));
+      return price && (!min || price < min) ? price : min;
+    }, 0) || pkgs[0].price) : "";
 
     /* ── الغلاف ───────────────────────────────────────────────────────── */
     var hero = '<section class="s2-hero">' +
@@ -75,7 +91,6 @@
           '<span>' + photoCount + ' صورة</span>' +
         '</p>' +
       '</div>' +
-      '<span class="s2-hero-fade" aria-hidden="true"></span>' +
     '</section>';
 
     /* ── الصور ────────────────────────────────────────────────────────── */
@@ -87,55 +102,94 @@
     };
     var gallery = '<div class="s2-gallery gallery">' + galleryFiles.map(figure).join("") + '</div>';
 
-    /* ── المكان والمصور ───────────────────────────────────────────────── */
-    var placeBlock = '<section class="s2-block s2-place">' +
-      '<p class="s2-eyebrow">المكان</p>' +
-      '<h2 class="s2-h2">' + esc_(placeName) + '</h2>' +
-      (placeArea ? '<p class="s2-area">' + PIN + '<span>' + esc_(placeArea) + '</span></p>' : "") +
-      (placeIntro ? '<p class="s2-text">' + esc_(placeIntro) + '</p>' : "") +
-      '<div class="s2-links">' +
-        (directions ? '<a class="s2-link" href="' + esc_(directions) + '" target="_blank" rel="noopener">الاتجاهات على خرائط جوجل' + ARROW + '</a>' : "") +
-        (placeId ? '<a class="s2-link" href="/places/' + encodeURIComponent(placeId) + '/">صفحة المكان' + ARROW + '</a>' : "") +
-      '</div>' +
-    '</section>';
+    /* ── كارت الباقة والحجز ───────────────────────────────────────────── */
+    var featuresOf = function (pk) {
+      return (pk && pk.features && pk.features.length)
+        ? '<ul class="s2-feats">' + pk.features.map(function (line) { return '<li>' + CHECK + '<span>' + esc_(line) + '</span></li>'; }).join("") + '</ul>'
+        : "";
+    };
+    var packagesHtml;
+    if (!bookingOn) {
+      packagesHtml = '<div class="s2-book-head">' +
+        '<p class="s2-eyebrow">الحجز</p>' +
+        '<p class="s2-pack-name s2-agree-line">السعر بالاتفاق مع المصور</p>' +
+        '<p class="s2-pack-note">اختار اليوم والميعاد وابعت بياناتك، والطلب يوصل على واتساب ' + esc_(who) + '.</p>' +
+      '</div>';
+    } else if (pkgs.length === 1) {
+      var one = pkgs[0];
+      packagesHtml = '<div class="s2-book-head">' +
+        '<p class="s2-eyebrow">الباقة والسعر</p>' +
+        '<p class="s2-price"><b>' + esc_(one.price) + '</b><span>جنيه</span></p>' +
+        (one.name ? '<p class="s2-pack-name">' + esc_(one.name) + '</p>' : "") +
+        (one.note ? '<p class="s2-pack-note">' + esc_(one.note) + '</p>' : "") +
+      '</div>' + featuresOf(one) +
+      (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");
+    } else {
+      packagesHtml = '<div class="s2-book-head">' +
+        '<p class="s2-eyebrow">الباقات والسعر</p>' +
+      '</div><div class="s2-pkgs">' + pkgs.map(function (pk) {
+        return '<article class="s2-pkg' + (pk.highlight ? " is-highlight" : "") + '">' +
+          '<div class="s2-pkg-top"><span class="s2-pkg-name">' + esc_(pk.name) + '</span>' +
+          '<span class="s2-pkg-price"><b>' + esc_(pk.price) + '</b> جنيه</span></div>' +
+          (pk.note ? '<p class="s2-pkg-note">' + esc_(pk.note) + '</p>' : "") +
+          featuresOf(pk) +
+        '</article>';
+      }).join("") + '</div>' +
+      (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");
+    }
 
-    var photographerPage = h.photographerPageFor ? h.photographerPageFor(h.sessionPhotographer(s)) : "";
-    var whoBlock = '<section class="s2-block s2-who">' +
-      '<p class="s2-eyebrow">المصور</p>' +
-      '<h2 class="s2-h2">' + esc_(who) + '</h2>' +
-      (photographerPage ? '<div class="s2-links"><a class="s2-link" href="' + esc_(photographerPage) + '">كل جلسات ' + esc_(who) + ARROW + '</a></div>' : "") +
-    '</section>';
-
-    /* ── الباقة والحجز ────────────────────────────────────────────────── */
-    var features = (pk && pk.features && pk.features.length)
-      ? '<ul class="s2-feats">' + pk.features.map(function (line) { return '<li>' + CHECK + '<span>' + esc_(line) + '</span></li>'; }).join("") + '</ul>'
-      : "";
-    var slots = pk ? '<div class="s2-slots" id="sessionSlots" data-session="' + sessionId + '" hidden>' +
+    var slots = bookingOn ? '<div class="s2-slots" id="sessionSlots" data-session="' + sessionId + '" hidden>' +
         '<p class="s2-slots-title">أقرب مواعيد فاضية</p>' +
         '<div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div>' +
       '</div>' : "";
+
     var bookCard = '<aside class="s2-book" id="s2Book">' +
-      '<div class="s2-book-head">' +
-        '<p class="s2-eyebrow">' + (pk ? "الباقة والسعر" : "الحجز") + '</p>' +
-        (pk ? '<p class="s2-price"><b>' + esc_(pk.price) + '</b><span>جنيه</span></p>' : "") +
-        (pk && pk.name ? '<p class="s2-pack-name">' + esc_(pk.name) + '</p>' : "") +
-        (pk && pk.note ? '<p class="s2-pack-note">' + esc_(pk.note) + '</p>' : "") +
-      '</div>' +
-      features +
-      (pk && s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "") +
-      slots +
-      '<button type="button" class="s2-cta"' + bookAttrs + '>' + (pk ? "احجز ميعادك" : "اتفق مع المصور") + '</button>' +
+      packagesHtml + slots +
+      '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
       '<p class="s2-fine">الميعاد بيتحجز باسمك لحد ما يتأكد، والطلب بيوصل على واتساب ' + esc_(who) + '.</p>' +
       '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
     '</aside>';
 
-    /* ── شريط الحجز الثابت على الموبايل ───────────────────────────────── */
-    var bar = '<div class="s2-bar">' +
-      '<div class="s2-bar-price">' +
-        (pk ? '<b>' + esc_(pk.price) + '</b><span>جنيه</span>' : '<b>الحجز</b>') +
-        (pk && pk.note ? '<i>' + esc_(pk.note) + '</i>' : "") +
+    /* ── المكان والمصور (آخر الصفحة فوق الفوتر) ────────────────────────── */
+    var placePhoto = h.placeCover ? h.placeCover(place) : "";
+    var placeBlock = '<article class="s2-endcard s2-endcard-place">' +
+      (placePhoto ? '<a class="s2-endcard-photo" href="/places/' + encodeURIComponent(placeId) + '/" tabindex="-1" aria-hidden="true"><img src="' + esc_(placePhoto) + '" alt="" loading="lazy" decoding="async"></a>' : "") +
+      '<div class="s2-endcard-body">' +
+        '<p class="s2-eyebrow">المكان</p>' +
+        '<h2 class="s2-h2">' + esc_(placeName) + '</h2>' +
+        (placeArea ? '<p class="s2-area">' + PIN + '<span>' + esc_(placeArea) + '</span></p>' : "") +
+        (placeIntro ? '<p class="s2-text">' + esc_(placeIntro) + '</p>' : "") +
+        '<div class="s2-links">' +
+          (directions ? '<a class="s2-link" href="' + esc_(directions) + '" target="_blank" rel="noopener">الاتجاهات على خرائط جوجل' + ARROW + '</a>' : "") +
+          (placeId ? '<a class="s2-link" href="/places/' + encodeURIComponent(placeId) + '/">صفحة المكان' + ARROW + '</a>' : "") +
+        '</div>' +
       '</div>' +
-      '<button type="button" class="s2-cta s2-cta-bar"' + bookAttrs + '>' + (pk ? "احجز ميعادك" : "اتفق مع المصور") + '</button>' +
+    '</article>';
+
+    var photographerPage = h.photographerPageFor ? h.photographerPageFor(h.sessionPhotographer(s)) : "";
+    var count = h.photographerCount || 0;
+    var countLine = count > 1 ? (count + " جلسات لـ" + esc_(who) + " على أماكن") : "جلسة واحدة لـ" + esc_(who) + " على أماكن";
+    var whoBlock = '<article class="s2-endcard s2-endcard-who">' +
+      (h.photographerPhoto ? '<span class="s2-endcard-photo" aria-hidden="true"><img src="' + esc_(h.photographerPhoto) + '" alt="" loading="lazy" decoding="async"></span>' : "") +
+      '<div class="s2-endcard-body">' +
+        '<p class="s2-eyebrow">المصور</p>' +
+        '<h2 class="s2-h2">' + esc_(who) + '</h2>' +
+        '<p class="s2-text s2-who-count">' + countLine + '</p>' +
+        (photographerPage ? '<div class="s2-links"><a class="s2-link" href="' + esc_(photographerPage) + '">كل جلسات ' + esc_(who) + ARROW + '</a></div>' : "") +
+      '</div>' +
+    '</article>';
+
+    var endBlock = '<section class="s2-end" aria-label="المكان والمصور">' + placeBlock + whoBlock + '</section>';
+
+    /* ── شريط الحجز الثابت على الموبايل ───────────────────────────────── */
+    var barPrice = bookingOn
+      ? (pkgs.length === 1
+        ? '<b>' + esc_(pkgs[0].price) + '</b><span>جنيه</span>' + (pkgs[0].note ? '<i>' + esc_(pkgs[0].note) + '</i>' : "")
+        : '<b>من ' + esc_(lowest) + '</b><span>جنيه</span><i>حسب الباقة</i>')
+      : '<b>الحجز</b><span>بالاتفاق</span><i>اختار الميعاد وابعت بياناتك</i>';
+    var bar = '<div class="s2-bar">' +
+      '<div class="s2-bar-price">' + barPrice + '</div>' +
+      '<button type="button" class="s2-cta s2-cta-bar"' + bookAttrs + '>' + ctaLabel + '</button>' +
     '</div>';
 
     var lightbox = '<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم">' +
@@ -155,8 +209,7 @@
             '<span class="s2-count">' + photoCount + ' صورة</span>' +
           '</div>' +
           gallery +
-          placeBlock +
-          whoBlock +
+          endBlock +
         '</div>' +
         bookCard +
       '</div>' +
@@ -166,12 +219,11 @@
   }
 
   function render(s, h) {
-    document.body.classList.add("s2-page");
     var main = document.querySelector("main");
     if (!main) return false;
     main.innerHTML = markup(s, h);
     return true;
   }
 
-  window.AmakenSessionV2 = { sessions: S2_SESSIONS, markup: markup, render: render };
+  window.AmakenSessionV2 = { covers: covers, markup: markup, render: render, excluded: EXCLUDED };
 })();
