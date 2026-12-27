@@ -1,0 +1,212 @@
+/* الصفحة الرئيسية — نفس لغة تصميم صفحة الجلسة الجديدة (session-v2.css).
+   كل حاجة متحوّطة جوه body.home، فمفيش أثر على أي صفحة تانية. */
+
+body.home {
+  --s2-bg: #f7f5f0;
+  --s2-card: #fffdf9;
+  --s2-ink: #23211c;
+  --s2-text: #4a453c;
+  --s2-muted: #6b6250;
+  --s2-gold: #a7834d;
+  --s2-line: #e6e0d3;
+  --s2-pad: clamp(16px, 4.4vw, 40px);
+  background: var(--s2-bg);
+  color: var(--s2-ink);
+}
+
+body.home main { display: block; }
+
+/* ── الغلاف: صورة واحدة بتاخد الشاشة، والاسم الكبير تحت ──────────────── */
+body.home .hero.hero-slider {
+  position: relative;
+  height: calc(100svh - var(--site-header-height, 70px));
+  min-height: 520px;
+  max-height: 880px;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #141210;
+  isolation: isolate;
+}
+body.home .hero.hero-slider .hs-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+body.home .hero.hero-slider .hs-slide { border-radius: 0; }
+body.home .hs-slide { background-image: none !important; }
+body.home .hs-slide:before {
+  background: linear-gradient(180deg, rgba(12, 11, 9, .30) 0%, rgba(12, 11, 9, 0) 24%, rgba(12, 11, 9, .28) 56%, rgba(12, 11, 9, .88) 100%);
+}
+body.home .hero.hero-slider .hs-slide img.hs-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+body.home .hero.hero-slider .hs-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s2-pad) calc(78px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: right;
+}
+body.home .hero.hero-slider .hs-kicker {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #e8d8b8;
+}
+body.home .hero.hero-slider .hs-place {
+  display: block;
+  font-size: clamp(30px, 8.4vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .28);
+  text-wrap: balance;
+}
+body.home .hs-place .pin { display: none; }
+body.home .hero.hero-slider .hs-ph {
+  display: block;
+  font-size: clamp(13.5px, 3.4vw, 16px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, .88);
+}
+body.home .hero.hero-slider .hs-dots {
+  inset-inline-start: var(--s2-pad);
+  inset-inline-end: auto;
+  bottom: 20px;
+  justify-content: flex-start;
+  gap: 2px;
+}
+body.home .hero.hero-slider .hs-dots button::after { background: rgba(255, 255, 255, .5); }
+body.home .hero.hero-slider .hs-dots button.is-on::after { background: #fff; }
+
+/* ── جسم الصفحة ─────────────────────────────────────────────────────── */
+body.home .section-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s2-pad);
+}
+
+/* أقرب مواعيد فاضية */
+body.home .home-next-slots {
+  padding-top: clamp(24px, 4vw, 40px);
+  padding-bottom: clamp(18px, 3vw, 28px);
+}
+body.home .home-next-slots .section-heading { align-items: flex-end; gap: 12px; }
+body.home .home-next-slots h2 {
+  font-size: clamp(21px, 3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  margin: 0;
+}
+body.home .home-next-slots .section-description {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--s2-muted);
+}
+body.home .next-slots-row { gap: 10px; margin-top: 14px; }
+body.home .next-slot-chip {
+  border: 1px solid var(--s2-line);
+  border-radius: 14px;
+  background: var(--s2-card);
+  padding: 12px 16px;
+  color: var(--s2-ink);
+}
+body.home .next-slot-chip b { font-size: 14px; font-weight: 700; }
+body.home .next-slot-chip span { font-size: 12.5px; color: var(--s2-muted); }
+
+/* البحث والفلاتر */
+body.home .place-chooser {
+  margin-top: 0;
+  padding: clamp(6px, 2vw, 14px) 0 clamp(28px, 4vw, 44px);
+  background: var(--s2-bg);
+}
+body.home .place-chooser .section-wrap { padding-top: 0; }
+body.home .place-search {
+  max-width: none;
+  min-height: 54px;
+  border: 1px solid var(--s2-line);
+  border-radius: 14px;
+  background: var(--s2-card);
+  box-shadow: none;
+  padding: 0 16px;
+}
+body.home .place-search input { font-size: 15px; }
+body.home .place-search span { color: var(--s2-gold); }
+body.home .action-strip.home-tiles { margin-top: 12px; }
+body.home .action-strip.home-tiles .tile {
+  border: 1px solid var(--s2-line);
+  border-radius: 999px;
+  background: var(--s2-card);
+  color: var(--s2-text);
+}
+body.home .action-strip.home-tiles .tile.active {
+  border-color: var(--s2-gold);
+  color: var(--s2-gold);
+}
+body.home .search-status { font-size: 13px; color: var(--s2-muted); }
+
+/* كروت الأماكن: نفس شبكة الصور في صفحة الجلسة */
+body.home .place-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+body.home .place-square .ps-shot {
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  background: #e8e2d6;
+}
+body.home .place-square .ps-name {
+  margin-top: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--s2-ink);
+}
+body.home .place-square .ps-area {
+  font-size: 12.5px;
+  color: var(--s2-muted);
+}
+body.home .place-square .place-dist,
+body.home .place-square .rate-heart { font-size: 11.5px; }
+
+/* الخريطة */
+body.home .places-map {
+  height: clamp(260px, 42vw, 420px);
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  border: 1px solid var(--s2-line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* الأقسام اللي تحت (كل الأماكن / الأبواب) */
+body.home .places-section { padding: clamp(30px, 4vw, 48px) 0; }
+body.home .places-section h2,
+body.home .audience-band .ab-title { letter-spacing: -.01em; }
+body.home .audience-band { border-top: 1px solid var(--s2-line); }
+
+@media (min-width: 760px) {
+  body.home .place-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+@media (min-width: 1180px) {
+  body.home .place-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  body.home .hero.hero-slider .hs-copy { padding-bottom: clamp(28px, 4vw, 48px); }
+}

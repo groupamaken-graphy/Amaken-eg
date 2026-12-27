@@ -3256,17 +3256,19 @@ async function applyWeekFilter(root){
  if(!box)return;
  const row=box.querySelector(".next-slots-row");
  if(!row)return;
+ /* السطر بيفضل مكانه لو مفيش مواعيد، بدل ما القسم يختفي ويحرّك الصفحة كلها */
+ const NEXT_SLOTS_EMPTY='<p class="next-slots-loading">مفيش مواعيد فاضية معلنة دلوقتي. شوف كل الجلسات.</p>';
  const bookable=sessions.filter(s=>isLiveSession(s)&&(s.heroBookBar||legacyBookingPhone(s))).map(s=>s.id);
  if(!bookable.length){box.hidden=true;return;}
  fetch("/api/bookings/calendar?sessions="+encodeURIComponent(bookable.join(",")))
   .then(r=>r.ok?r.json():null)
   .then(data=>{
-   if(!data||!Array.isArray(data.items)){box.hidden=true;return;}
+   if(!data||!Array.isArray(data.items)){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
    const rows=data.items
     .filter(item=>item&&item.date&&item.time)
     .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")))
     .slice(0,5);
-   if(!rows.length){box.hidden=true;return;}
+   if(!rows.length){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
    row.innerHTML=rows.map(item=>{
     const session=sessions.find(s=>s.id===item.id)||{};
     const place=(getSessionPlace(session)||{}).name||session.name||"";
@@ -3276,7 +3278,7 @@ async function applyWeekFilter(root){
    }).join("");
    box.hidden=false;
   })
-  .catch(()=>{box.hidden=true;});
+  .catch(()=>{row.innerHTML=NEXT_SLOTS_EMPTY;});
 })();
 
 /* سطر «الحجز» في صفحة المكان: بيتفتح بس لو المكان ليه مواعيد مفعّلة على السيرفر.
