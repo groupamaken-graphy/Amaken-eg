@@ -1948,7 +1948,7 @@ function bookingModalEl(){
     if(error)error.hidden=true;
     const lines=["طلب حجز موعد — Amaken"];
     if(bookingState.place)lines.push("المكان: "+bookingState.place);
-    if(bookingState.session)lines.push("الجلسة: "+bookingState.session);
+    if(bookingState.session&&bookingState.session!==bookingState.place)lines.push("الجلسة: "+bookingState.session);
     if(chosen)lines.push("الباقة: "+chosen.name+" — "+chosen.price+" جنيه");
     if(bookingState.offer&&!chosen)lines.push("الباقة: "+bookingState.offer.name+" — "+bookingState.offer.price+" جنيه (السعر الإجمالي)");
     lines.push("الاسم: "+name,"الموبايل: "+phone,"تاريخ المناسبة: "+dateLabel,"الوقت: "+bookingTimeLabel(time));
