@@ -80,6 +80,35 @@ const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="
 ;
 const V2PIN='<svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const SC_PIN='<svg class="sc-pin" viewBox="5 3 14 18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+/* رقم المكان نفسه (فريق المكان) من بيانات الموقع — مش رقم المصور الافتراضي.
+   لو فريق المكان مش متسجل برقم واحد واضح، بنرجع فاضي ومبنخترعش رقم. */
+const DEFAULT_PHOTOGRAPHER_PHONE="201069216204";
+function venuePhoneFor(place){
+ const teams=sessions.filter(x=>x.placeId===place.id&&/^فريق /.test(String(sessionPhotographer(x)||""))).map(x=>bookingDigits((x.booking&&x.booking.phone)||x.phone||"")).filter(v=>/^20[0-9]{10}$/.test(v));
+ if(!teams.length)return "";
+ const own=teams.filter(v=>v!==DEFAULT_PHOTOGRAPHER_PHONE);
+ const pick=own.length?own[0]:teams[0];
+ return /^20[0-9]{10}$/.test(pick)?pick:"";
+}
+function waAgreeUrl(phone,message){return "https://wa.me/"+phone+"?text="+encodeURIComponent(message);}
+/* جلسة من غير باقات: السعر بالاتفاق مع المصور، وزرار واتساب على رقم الجلسة نفسه. */
+function sessionAgreeMarkup(s){
+ const phone=bookingDigits((s.booking&&s.booking.phone)||s.phone||"");
+ const line='<p class="agree-line">السعر بالاتفاق مع المصور</p>';
+ const btn=/^20[0-9]{10}$/.test(phone)
+  ?'<div class="agree-row"><a class="agree-wa" href="'+waAgreeUrl(phone,"استفسار عن سعر جلسة "+publicCopy(s.name)+" وحجز ميعاد. عايز أعرف السعر والمواعيد المتاحة.")+'" target="_blank" rel="noopener"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المصور</span></a></div>'
+  :"";
+ return '<section class="section-wrap session-agree">'+line+btn+'</section>';
+}
+/* صفحة المكان: زرار اتفاق مع المكان بس لو رقم المكان موجود في البيانات. */
+function placeAgreeMarkup(p){
+ const phone=venuePhoneFor(p);
+ const line='<p class="agree-line">الأسعار بالاتفاق مع المكان</p>';
+ const btn=phone
+  ?'<div class="agree-row"><a class="agree-wa" href="'+waAgreeUrl(phone,"استفسار عن أسعار وحجز مكان "+publicCopy(placeDisplayName(p.name))+" على أماكن.")+'" target="_blank" rel="noopener"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المكان</span></a></div>'
+  :"";
+ return '<section class="section-wrap place-agree">'+line+btn+'</section>';
+}
 const v2Card=(s,eager,title)=>{const load=eager?'loading="eager" fetchpriority="high"':'loading="lazy"';
  const cfg=V2[s.id]||{};
  const photo=cfg.card||cardImg(s);
@@ -1354,36 +1383,7 @@ const sessionFooterStrip=(()=>{
  window.__amakenShare={url:shareUrl,title:shareText,links};
  return "";
 })();const sessionPlace=getSessionPlace(s);
- /* رقم المكان نفسه (فريق المكان) من بيانات الموقع — مش رقم المصور الافتراضي.
-   لو فريق المكان مش متسجل برقم واحد واضح، بنرجع فاضي ومبنخترعش رقم. */
-const DEFAULT_PHOTOGRAPHER_PHONE="201069216204";
-function venuePhoneFor(place){
- const teams=sessions.filter(x=>x.placeId===place.id&&/^فريق /.test(String(sessionPhotographer(x)||""))).map(x=>bookingDigits((x.booking&&x.booking.phone)||x.phone||"")).filter(v=>/^20[0-9]{10}$/.test(v));
- if(!teams.length)return "";
- const own=teams.filter(v=>v!==DEFAULT_PHOTOGRAPHER_PHONE);
- const pick=own.length?own[0]:teams[0];
- return /^20[0-9]{10}$/.test(pick)?pick:"";
-}
-function waAgreeUrl(phone,message){return "https://wa.me/"+phone+"?text="+encodeURIComponent(message);}
-/* جلسة من غير باقات: السعر بالاتفاق مع المصور، وزرار واتساب على رقم الجلسة نفسه. */
-function sessionAgreeMarkup(s){
- const phone=bookingDigits((s.booking&&s.booking.phone)||s.phone||"");
- const line='<p class="agree-line">السعر بالاتفاق مع المصور</p>';
- const btn=/^20[0-9]{10}$/.test(phone)
-  ?'<div class="agree-row"><a class="agree-wa" href="'+waAgreeUrl(phone,"استفسار عن سعر جلسة "+publicCopy(s.name)+" وحجز ميعاد. عايز أعرف السعر والمواعيد المتاحة.")+'" target="_blank" rel="noopener"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المصور</span></a></div>'
-  :"";
- return '<section class="section-wrap session-agree">'+line+btn+'</section>';
-}
-/* صفحة المكان: زرار اتفاق مع المكان بس لو رقم المكان موجود في البيانات. */
-function placeAgreeMarkup(p){
- const phone=venuePhoneFor(p);
- const line='<p class="agree-line">الأسعار بالاتفاق مع المكان</p>';
- const btn=phone
-  ?'<div class="agree-row"><a class="agree-wa" href="'+waAgreeUrl(phone,"استفسار عن أسعار وحجز مكان "+publicCopy(placeDisplayName(p.name))+" على أماكن.")+'" target="_blank" rel="noopener"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المكان</span></a></div>'
-  :"";
- return '<section class="section-wrap place-agree">'+line+btn+'</section>';
-}
-const sessionTiles=(v2s&&s.heroBook!==false)?actionStrip([
+ const sessionTiles=(v2s&&s.heroBook!==false)?actionStrip([
   ...((s.id==="porto"||((sessionBooking(s)||legacyBookingPhone(s))&&Array.isArray(s.packages)&&s.packages.length))?[{icon:TILE.calendar,tag:"button",data:s.id,label:(/^\s*فريق/.test(String(sessionPhotographer(s)||""))?"احجز مع المكان":"احجز الجلسة"),primary:true}]:[]),
 
  ]):"";
