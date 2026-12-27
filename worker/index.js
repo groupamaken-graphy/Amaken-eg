@@ -7,6 +7,7 @@ import { handleLiveCheckApi } from "./live-check.js";
 import { handleBlocksApi } from "./calendar-blocks.js";
 import { recordEvent, statsSummary } from "./stats.js";
 import { handleRatingsApi } from "./ratings.js";
+import { handleRequestsApi, retryPendingRequests, recordAndSendRequest } from "./requests.js";
 
 import { COOKIE, SESSION_SECONDS, encoder, json, bytesToBase64Url, base64UrlToBytes, hmac, safeEqual, cookieValue, readSessionToken, validSession, cookieHeader, sameOrigin, hashIp } from "./http.js";
 
@@ -806,6 +807,22 @@ async function createSubmission(request, env) {
     return json({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
   }
 
+  /* الطلب بيتبعت كمان على إيميل صاحب الموقع، زي كل الطلبات التانية. */
+  const mailNotes = [
+    value.address ? "العنوان: " + value.address : "",
+    value.location ? "اللوكيشن: " + value.location : "",
+    value.driveLink ? "درايف: " + value.driveLink : "",
+    value.details ? "تفاصيل: " + value.details : ""
+  ].filter(Boolean).join("\n");
+  await recordAndSendRequest(env, {
+    kind: value.kind === "place" ? "place-add" : "share",
+    name: value.personName,
+    phone: value.whatsapp,
+    placeLabel: value.placeName,
+    notes: mailNotes,
+    ipHash
+  }).catch(() => ({}));
+
   return json({ ok: true, stored: true, submission: { id, kind: value.kind, status: "pending" } }, 201);
 }
 
@@ -888,6 +905,8 @@ export default {
           .catch(() => {})
           .then(() => releaseExpiredBookings(env))
           .catch(() => {})
+          .then(() => retryPendingRequests(env))
+          .catch(() => {})
       );
       return;
     }
@@ -938,6 +957,18 @@ export default {
     if (url.pathname === "/api/submissions" || url.pathname.startsWith("/api/admin/submissions")) {
       try {
         return await handleSubmissionsApi(request, env);
+      } catch {
+        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
+      }
+    }
+    if (
+      url.pathname === "/api/requests" ||
+      url.pathname === "/api/admin/requests" ||
+      url.pathname === "/api/admin/mail" ||
+      url.pathname === "/api/admin/mail/test"
+    ) {
+      try {
+        return await handleRequestsApi(request, env, ctx);
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }

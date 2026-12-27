@@ -10,31 +10,31 @@ export const PRERENDER = {
  },
  "/photographers/flamingo-team/": {
   "file": "/prerender/photographers__flamingo-team.html",
-  "bytes": 2127,
+  "bytes": 2609,
   "dir": "",
   "heading": ""
  },
  "/photographers/ibrahim-matar/": {
   "file": "/prerender/photographers__ibrahim-matar.html",
-  "bytes": 13486,
+  "bytes": 16737,
   "dir": "",
   "heading": "إبراهيم مطر"
  },
  "/photographers/karem-ahmed/": {
   "file": "/prerender/photographers__karem-ahmed.html",
-  "bytes": 1783,
+  "bytes": 1741,
   "dir": "ltr",
   "heading": "Karem Ahmed"
  },
  "/photographers/mahmoud-adel/": {
   "file": "/prerender/photographers__mahmoud-adel.html",
-  "bytes": 4192,
+  "bytes": 5330,
   "dir": "",
   "heading": ""
  },
  "/photographers/porto-session/": {
   "file": "/prerender/photographers__porto-session.html",
-  "bytes": 2136,
+  "bytes": 2554,
   "dir": "",
   "heading": ""
  },
@@ -46,211 +46,211 @@ export const PRERENDER = {
  },
  "/places/al-azhar-park-place/": {
   "file": "/prerender/places__al-azhar-park-place.html",
-  "bytes": 6138,
+  "bytes": 7019,
   "dir": "",
   "heading": "حديقة الأزهر"
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 5064,
+  "bytes": 5425,
   "dir": "",
   "heading": "Desert Rose Resort"
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 10047,
+  "bytes": 11432,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 6009,
+  "bytes": 6554,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 6145,
+  "bytes": 6794,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 6015,
+  "bytes": 6616,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/places/madinaty-place/": {
   "file": "/prerender/places__madinaty-place.html",
-  "bytes": 5836,
+  "bytes": 6405,
   "dir": "",
   "heading": "مدينتي"
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 9129,
+  "bytes": 10604,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/places/plaza-place/": {
   "file": "/prerender/places__plaza-place.html",
-  "bytes": 5929,
+  "bytes": 6474,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 8794,
+  "bytes": 9672,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 6048,
+  "bytes": 6585,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 6443,
+  "bytes": 6326,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 5842,
+  "bytes": 6387,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 7199,
+  "bytes": 7791,
   "dir": "",
   "heading": "فيلا الوزير"
  },
  "/sessions/": {
   "file": "/prerender/sessions.html",
-  "bytes": 27290,
+  "bytes": 27173,
   "dir": "",
   "heading": "كل الجلسات"
  },
  "/sessions/al-azhar-park/": {
   "file": "/prerender/sessions__al-azhar-park.html",
-  "bytes": 11010,
+  "bytes": 10705,
   "dir": "",
   "heading": "حديقة الأزهر"
  },
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 31412,
+  "bytes": 31104,
   "dir": "",
   "heading": "فلامنجو لوكيشن — جلسة زفاف"
  },
  "/sessions/flamingo-team-2/": {
   "file": "/prerender/sessions__flamingo-team-2.html",
-  "bytes": 26692,
+  "bytes": 26386,
   "dir": "",
   "heading": "فلامنجو لوكيشن — الكابينة"
  },
  "/sessions/flamingo-team/": {
   "file": "/prerender/sessions__flamingo-team.html",
-  "bytes": 42215,
+  "bytes": 41909,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 16049,
+  "bytes": 16029,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 34754,
+  "bytes": 34438,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/sessions/loaloa-hotel/": {
   "file": "/prerender/sessions__loaloa-hotel.html",
-  "bytes": 11754,
+  "bytes": 11449,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/sessions/maadi-island/": {
   "file": "/prerender/sessions__maadi-island.html",
-  "bytes": 29552,
+  "bytes": 29236,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/sessions/madinaty/": {
   "file": "/prerender/sessions__madinaty.html",
-  "bytes": 32331,
+  "bytes": 32015,
   "dir": "",
   "heading": "مدينتي"
  },
  "/sessions/mosheer-2/": {
   "file": "/prerender/sessions__mosheer-2.html",
-  "bytes": 41973,
+  "bytes": 41657,
   "dir": "",
   "heading": "مسجد المشير — الغروب"
  },
  "/sessions/mosheer-3/": {
   "file": "/prerender/sessions__mosheer-3.html",
-  "bytes": 40173,
+  "bytes": 39857,
   "dir": "",
   "heading": "مسجد المشير — النهار"
  },
  "/sessions/mosheer-4/": {
   "file": "/prerender/sessions__mosheer-4.html",
-  "bytes": 50581,
+  "bytes": 50265,
   "dir": "",
   "heading": "مسجد المشير — الليل"
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 40314,
+  "bytes": 39998,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/sessions/plaza/": {
   "file": "/prerender/sessions__plaza.html",
-  "bytes": 34751,
+  "bytes": 34435,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 12102,
+  "bytes": 12082,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 32692,
+  "bytes": 32376,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 16906,
+  "bytes": 16886,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 47298,
+  "bytes": 46982,
   "dir": "",
   "heading": "فيلا الوزير — يناير"
  },
  "/sessions/villa/": {
   "file": "/prerender/sessions__villa.html",
-  "bytes": 45339,
+  "bytes": 45023,
   "dir": "",
   "heading": "فيلا لوكيشن"
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 47557,
+  "bytes": 47241,
   "dir": "",
   "heading": "فيلا الوزير"
  }

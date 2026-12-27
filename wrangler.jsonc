@@ -24,6 +24,7 @@
         "/api/bookings/*",
       "/api/admin/*",
       "/api/submissions",
+      "/api/requests",
       "/api/sections",
       "/api/nav",
       "/api/places"

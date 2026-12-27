@@ -1,4 +1,5 @@
 import { loadBlocks, syncState } from "./calendar-blocks.js";
+import { recordAndSendRequest } from "./requests.js";
 import { json, sameOrigin, hashIp, validSession } from "./http.js";
 import { PLACES, SESSION_BOOKING, PHOTOGRAPHER_KEYS } from "./booking-map.js";
 import {
@@ -1001,6 +1002,8 @@ async function createBooking(request, env, ctx) {
   const packageName = cleanText(body?.packageName, 80);
   const notes = cleanText(body?.notes, 300);
   const place = cleanText(body?.place, 120);
+  const sessionLabel = cleanText(body?.sessionLabel, 120);
+  const extraPeople = cleanText(body?.extra, 10);
 
   if (!validDate(date)) return json({ error: "اختار تاريخ المناسبة." }, 400);
   const today = bookingTodayCairo();
@@ -1101,6 +1104,24 @@ async function createBooking(request, env, ctx) {
   };
   const sync = pushBookingToCalendar(env, booking).catch(() => {});
   if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(sync);
+
+  /* إيميل الطلب لصاحب الموقع: بيتبعت في الخلفية عشان مايأخرش رد الموقع على الزائر. */
+  const mail = recordAndSendRequest(env, {
+    kind: "booking",
+    name,
+    phone,
+    placeLabel,
+    sessionLabel,
+    photographer: session.photographerName,
+    day: date,
+    timeLabel: slot.time + " – " + slot.endTime,
+    package: packageLabel,
+    extra: extraPeople && extraPeople !== "0" ? extraPeople : "",
+    notes,
+    bookingId: id,
+    ipHash
+  }).catch(() => ({}));
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(mail);
 
   return json({
     ok: true,
@@ -1329,12 +1350,29 @@ async function handleBookingApi(request, env, ctx) {
       ).bind(mark).all();
       submissions = list.results || [];
     } catch {}
+    /* طلبات الفورمات (اتفق مع المصور/المكان) كمان، ومعاها أي إيميل طلب مابعتش. */
+    let requests = [];
+    let mailFailures = [];
+    try {
+      const list = await env.DB.prepare(
+        "SELECT id, kind, name, phone, place_label, session_label, photographer, day, time_label, package, notes, booking_id, email_status, created_at FROM requests WHERE created_at > ? ORDER BY created_at ASC LIMIT 50"
+      ).bind(mark).all();
+      requests = list.results || [];
+    } catch {}
+    try {
+      const list = await env.DB.prepare(
+        "SELECT id, kind, name, email_error, tries, created_at FROM requests WHERE email_status != 'sent' AND created_at > datetime('now', '-3 days') ORDER BY created_at DESC LIMIT 20"
+      ).all();
+      mailFailures = list.results || [];
+    } catch {}
     return json({
       ok: true,
       mark,
       now,
       bookings: (results || []).map(row => ({ ...row, time: timeLabel(Number(row.start_min || 0)), endTime: timeLabel(Number(row.end_min || 0)) })),
       submissions,
+      requests,
+      mailFailures,
       sync: await notifySyncState(env, now)
     });
   }

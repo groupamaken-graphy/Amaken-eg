@@ -1653,5 +1653,10 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .agree-row{display:flex;justify-content:center}
 .agree-wa{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border:1px solid #d9cfb8;border-radius:999px;background:#fffdf8;color:#292820;font:700 15px "Cairo",sans-serif;text-decoration:none}
 .agree-wa:hover{background:#f7f2e8}
+button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
+.booking-done{margin:6px 0 4px;padding:18px 16px;border:1px solid #e4dccb;border-radius:14px;background:#f7f2e8;text-align:center}
+.request-done-title{margin:0 0 8px;font:700 19px "Cairo",sans-serif;color:#292820}
+.request-done-line{margin:0 0 6px;font-size:15px;line-height:1.7;color:#6b6250}
+.request-done-link{color:#8a6d2f;font-weight:700;text-decoration:underline}
 .agree-ico{display:inline-flex;width:20px;height:20px}
 .agree-ico svg{width:20px;height:20px}
