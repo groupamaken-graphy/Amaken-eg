@@ -1637,3 +1637,7 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .package-see:hover{color:#6f5228;border-bottom-color:#6f5228}
 .package-see .package-see-min{color:#9a8a6d;font-weight:500}
 @media(max-width:720px){.package-see{font-size:12px}}
+
+/* فقرة التعريف فوق بلوك «عن المكان» */
+.place-intro{margin-bottom:0}
+.place-intro .place-description{margin:0;max-width:70ch}

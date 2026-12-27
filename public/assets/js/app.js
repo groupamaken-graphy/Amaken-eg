@@ -1040,6 +1040,8 @@ if(placeMatch){
     }
     return btn?'<div class="tile-row place-actions">'+btn+'</div>':"";
   })();
+  const placeIntro=placeIntroFor(p.id);
+  const placeIntroMarkup=placeIntro?'<section class="section-wrap place-intro" aria-label="عن المكان باختصار"><p class="place-description">'+escapePlaceHtml(placeIntro)+'</p></section>':"";
   const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+placeActionMarkup+mapMarkup+'</section>';
   const placeTiles="";
   const placeShareUrl=location.origin+"/places/"+encodeURIComponent(p.id)+"/";
@@ -1052,7 +1054,27 @@ if(placeMatch){
   const placeFooterStrip="";
   /* شريط أقرب ميعاد فاضي: بيتحمّل مع نزول الزاير ليه بس (مش مع فتح الصفحة). */
   const placeDaysMarkup='<div class="place-days-sentinel" id="placeDaysSentinel" aria-hidden="true"></div><section class="section-wrap place-days" id="placeDays" hidden><h2>أقرب ميعاد فاضي</h2><div class="day-strip" id="placeDayStrip" aria-label="أيام فيها مواعيد فاضية"></div><a class="place-days-cta" id="placeDaysCta" href="/sessions/"><span class="pdc-label">أقرب ميعاد فاضي</span><span class="pdc-value"></span></a></section>';
-  /* «أماكن قريبة»: ٣ أماكن مرتبة بالمسافة من إحداثيات المكان نفسه — مفيش موقع
+  /* فقرات تعريفية لصفحات الأماكن — النصوص دي من مسعد (٢٧ ديسمبر) ووافق عليها بنفسه:
+   كل فقرة بتتحط فوق بلوك «عن المكان» في صفحة المكان بتاعها، ومالهاش أي علاقة
+   بالوصف القديم اللي جوّه البلوك. ممنوع تتكتب فقرة من عندنا أو تتعدّل كلمة. */
+const PLACE_INTROS={
+ "al-azhar-park-place":"حديقة فيها نجيلة وشجر ونخل، ومبنى حجري أحمر بأقواس، وبحيرة. الجلسات بتتصور على النجيلة قدام المبنى، أو على سلم خشب بين الشجر، وفيه صور وقت المغرب.",
+ "flamingo-location":"مكان تصوير في شبرا. جواه كابينة خشبية بسلم وباب وشبابيك خشب، وقوس أبيض بنجفة معلقة.",
+ "laura-place":"قاعة في شيراتون المطار. قدامها حديقة بممشى ونخيل وأزهار، وعريشة متزينة بالورد، وخلفية ورد بتتصور عليها الجلسات.",
+ "loaloa-hotel-place":"فندق على كورنيش النيل في المعادي. صوره كلها بالليل: واجهة الفندق المضيئة، والفسقية بانعكاس النور، وفناء فيه نخيل ونور معلق، وقوس ورد مضيء.",
+ "maadi-island-place":"مكان على كورنيش المعادي. الجلسة بتتصور على الحشيش والنيل وأبراج المدينة في الخلفية.",
+ "madinaty-place":"مكان مفتوح في مدينتي عند المدخل الأول. فيه ممشى بحدائق ونخيل، والسماء بتطلع صافية في الصور.",
+ "mosheer-place":"المسجد على محور المشير طنطاوي في مدينة نصر، والجلسات جوه القاعة. القاعة فيها باب خشبي عالي منقوش، وباب مقوس، وقاعدة زرقا.",
+ "plaza-place":"مكان داخل حديقة في الحي السابع بمدينة نصر. مدخل القاعة بأعمدة كلاسيكية وإضاءة دافئة.",
+ "porto-session":"مكان على كورنيش النيل في المعادي. فيه قوس ورد مدهب، وعريشة خشبية زرقا، وسور أبيض، وبرج ساعة بينوّر بالليل، والنيل ورا كل ده.",
+ "qasr-place":"مكان في برك الخيام في بولاق الدكرور. جواه شارع بطابع أوروبي قديم فيه لافتات ومحلات.",
+ "rehana-place":"فيلا في الحرانية على طريق سقارة في الجيزة. جواها قاعة بجدران حمرا، وبيانو، وأقواس حجرية، وشبابيك ملونة، وصور معلقة على الحيطة.",
+ "villa-location":"فيلا في أبو رواش في كرداسة. فيها مدخل أحمر مقوس، وجدار بالقرميد ونباتات متدلية، وحديقة بشجر وكرسي أبيض.",
+ "villa-wazir-place":"فيلا على كورنيش النيل في سقيل. مدخلها أبيض، وجواها سلم رخام، والفيلا بتبان كاملة في لقطة واسعة في النهار.",
+};
+const placeIntroFor=id=>PLACE_INTROS[String(id||"")]||"";
+
+/* «أماكن قريبة»: ٣ أماكن مرتبة بالمسافة من إحداثيات المكان نفسه — مفيش موقع
      زاير ولا خدمة مدفوعة، ولو المكان مالوش إحداثيات القسم ما يظهرش خالص. */
   const nearbyMarkup=(()=>{
     const here=placeCoords(p);
@@ -1070,7 +1092,7 @@ if(placeMatch){
       +'</div></section>';
   })();
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+aboutMarkup+nearbyMarkup+(v2Cover?'':stripMarkup)+placeBack;
+  document.querySelector("main").innerHTML=heroBlock+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+feesMarkup+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+nearbyMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
   initPlaceDays(p);
  }else{
