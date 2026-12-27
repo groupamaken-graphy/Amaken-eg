@@ -67,7 +67,7 @@
       ' alt="' + esc_(alt(heroFile, 0)) + '" loading="eager" fetchpriority="high" decoding="async">' +
       '<span class="s2-hero-scrim" aria-hidden="true"></span>' +
       '<div class="s2-hero-inner">' +
-        '<p class="s2-kicker">AMAKEN · SESSION</p>' +
+        '<p class="s2-kicker">أماكن · جلسة تصوير</p>' +
         '<h1 class="s2-title">' + titleHtml(h.publicCopy(s.name)) + '</h1>' +
         '<p class="s2-hero-meta">' +
           '<span class="s2-hero-who">تصوير ' + esc_(who) + '</span>' +
