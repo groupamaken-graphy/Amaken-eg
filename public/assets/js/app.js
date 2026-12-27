@@ -2061,7 +2061,7 @@ function bookingModalEl(){
        (المتصفح بيمنع مخطط whatsapp من نافذة جديدة)، وعلى الكمبيوتر نافذة wa.me. */
     const openWhatsApp=()=>{
       if(!waHref)return;
-      if(waIsMobile&&!bookingState.slotsMode){try{location.href=waHref;return;}catch{}}
+      if(waIsMobile){try{location.href=waHref;return;}catch{}}
       try{window.open(waHref,"_blank");}catch{}
     };
     if(bookingState.slotsMode&&waIsMobile&&waHref){
