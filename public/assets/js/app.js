@@ -1698,6 +1698,19 @@ function bookingSetSlotsMode(modal,on){
   if(box)box.hidden=!on;
   if(input){input.hidden=on;input.required=!on;if(on)input.removeAttribute("required");else input.setAttribute("required","");}
 }
+function bookingSyncSubmit(root){
+ const form=(root&&root.querySelector)?root.querySelector("#bookingForm"):document.querySelector("#bookingForm");
+ if(!form)return;
+ const button=form.querySelector(".booking-submit");
+ if(!button)return;
+ const label=button.querySelector(".tile-lbl");
+ const needSlot=bookingState.slotsMode;
+ const slot=bookingState.slot;
+ const base="إتمام الحجز";
+ button.disabled=needSlot&&!slot;
+ button.setAttribute("aria-disabled",button.disabled?"true":"false");
+ if(label)label.textContent=(needSlot&&slot)?base+" — "+bookingTimeLabel(slot):(needSlot?base:base);
+}
 function bookingApplySlots(root,slots){
   const box=root.querySelector("#bookingSlots");
   if(!box)return;
@@ -1722,8 +1735,10 @@ function bookingApplySlots(root,slots){
       box.classList.remove("field-invalid");
       const error=root.querySelector("#bookingError");
       if(error)error.hidden=true;
+      bookingSyncSubmit(root);
     });
   });
+  bookingSyncSubmit(root);
 }
 function bookingMarkMine(root,time){
   const box=root.querySelector("#bookingSlots");
@@ -1842,6 +1857,7 @@ async function bookingDetectSlots(modal){
     renderBookingSummary(modal);
     bookingState.slotsMode=true;
     bookingSetSlotsMode(modal,true);
+    bookingSyncSubmit(modal);
     bookingCalendarStart(modal);
     bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),"");
     const hint=modal.querySelector(".booking-intro");
@@ -1991,6 +2007,7 @@ function bookingModalEl(){
         const input=form.querySelector("#bkTime");
         if(input)input.value="";
         bookingApplySlots(form,data.slots);
+        bookingSyncSubmit(form);
         return fail(form.querySelector("#bookingSlots"),"الميعاد ده اتحجز للتو. اختار ميعاد تاني من المتاح.");
       }
       if(!response.ok){
@@ -2004,6 +2021,7 @@ function bookingModalEl(){
       if(note)note.innerHTML=(bookingState.payNote?escapePlaceHtml(bookingState.payNote):'الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي). ابعت الرسالة على واتساب واتفق على العربون، والتأكيد بييجي من المصور')+' — ولو واتساب مفتحش، <a href="'+waUrl+'" target="_blank" rel="noopener">دوس هنا</a>.'+' <a href="'+mineUrl+'" target="_blank" rel="noopener">صفحة حجزي</a>';
       bookingMarkMine(form,data.booking.time);
       bookingState.slot=null;
+      bookingSyncSubmit(form);
       const input=form.querySelector("#bkTime");
       if(input)input.value="";
       return;
