@@ -8,6 +8,10 @@ import { json, sameOrigin, hashIp, validSession } from "./http.js";
 import { mailSettings, saveMailSettings, sendMail, sendRequestEmail, requestEmail, DEFAULT_FROM } from "./mail.js";
 
 const MAX_PER_HOUR = 6;
+/* واتساب المصور أو المكان بيفتح من دوسة الزائر الأول، والإيميل بيتبعت بعده بشوية
+   عشان الترتيب يبان صح عند صاحب أماكن. لو الإرسال اتأخر أو وقع، الكرون بيكمّله. */
+const EMAIL_DELAY_MS = 20000;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const KINDS = new Set(["session", "place", "booking", "share", "place-add"]);
 
 let schemaReady = false;
@@ -129,10 +133,17 @@ export async function deliverRequest(env, id) {
 }
 
 /* حفظ وإرسال في خطوة واحدة. الفشل في البريد مابيرجعش خطأ للزائر. */
-export async function recordAndSendRequest(env, data) {
+export async function recordAndSendRequest(env, data, options) {
   const id = await recordRequest(env, data).catch(() => null);
   if (!id) return { id: "", emailed: false };
-  const result = await deliverRequest(env, id).catch(() => ({ ok: false }));
+  const delay = Number(options && options.delayMs) || 0;
+  const job = (async () => {
+    if (delay > 0) await sleep(delay);
+    return deliverRequest(env, id).catch(() => ({ ok: false }));
+  })();
+  const ctx = options && options.ctx;
+  if (ctx && typeof ctx.waitUntil === "function") { ctx.waitUntil(job); return { id, emailed: false, scheduled: true }; }
+  const result = await job;
   return { id, emailed: Boolean(result && result.ok) };
 }
 
@@ -198,8 +209,11 @@ async function createRequest(request, env, ctx) {
     return json({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
   }
 
-  const delivery = await deliverRequest(env, id).catch(() => ({ ok: false }));
-  return json({ ok: true, stored: true, id, emailed: Boolean(delivery && delivery.ok) }, 201);
+  /* الطلب اتحفظ خلاص. الإيميل بيتأخر شوية عن واتساب، ولو الجلسة اتقفلت قبل ما يتبعت
+     الطلب بيفضل في الجدول والكرون بيبعته. */
+  const job = (async () => { await sleep(EMAIL_DELAY_MS); return deliverRequest(env, id).catch(() => ({ ok: false })); })();
+  if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(job); else await job;
+  return json({ ok: true, stored: true, id, email: "pending" }, 201);
 }
 
 async function mailApi(request, env, url) {

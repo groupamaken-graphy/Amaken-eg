@@ -1120,7 +1120,7 @@ async function createBooking(request, env, ctx) {
     notes,
     bookingId: id,
     ipHash
-  }).catch(() => ({}));
+  }, { ctx, delayMs: 20000 }).catch(() => ({}));
   if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(mail);
 
   return json({

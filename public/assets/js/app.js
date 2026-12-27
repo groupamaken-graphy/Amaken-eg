@@ -2027,6 +2027,12 @@ function bookingModalEl(){
     if(notes)lines.push("ملاحظات: "+notes);
     const note=form.querySelector(".booking-note");
     const submitButton=form.querySelector(".booking-submit");
+    /* واتساب المصور أو المكان بيفتح من نفس دوسة الزائر (قبل أي انتظار)، وبعد الحفظ
+       بنوديه للرسالة الكاملة. الإيميل لصاحب المكان بيتبعت بعدها ومش مشروط بالدوسة. */
+    const waPhone=String(bookingState.phone||"").replace(/[^0-9]/g,"");
+    let waWin=null;
+    if(/^20[0-9]{10}$/.test(waPhone)){try{waWin=window.open("about:blank","_blank");}catch{waWin=null;}}
+    const closeWa=()=>{if(waWin){try{waWin.close();}catch{}}};
     /* جلسة من غير شبكة مواعيد: الطلب بيتسجل على السيرفر وبيتبعت إيميل لصاحب أماكن. */
     if(!bookingState.slotsMode){
       if(submitButton)submitButton.disabled=true;
@@ -2048,12 +2054,14 @@ function bookingModalEl(){
           notes:notes
         });
         lines.push("رقم الطلب: "+String(data.id||""));
+        if(waWin){try{waWin.location.href=waLink(waPhone,lines.join("\n"));}catch{}}
         bookingShowDone(modal,{
           title:"وصلنا طلبك",
           note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(String(data.id||""))+"<br>لو حابب، ابعت نفس التفاصيل على واتساب من الزرار ده.",
           wa:{phone:bookingState.phone,text:lines.join("\n")}
         });
       }catch(err){
+        closeWa();
         return fail(null,err.message||"تعذر إرسال الطلب. جرّب تاني.");
       }finally{
         if(submitButton)submitButton.disabled=false;
@@ -2077,6 +2085,7 @@ function bookingModalEl(){
       })});
       const data=await response.json().catch(()=>({}));
       if(response.status===409){
+        closeWa();
         const taken=bookingState.slot;
         bookingState.slot=null;
         const input=form.querySelector("#bkTime");
@@ -2086,10 +2095,12 @@ function bookingModalEl(){
         return fail(form.querySelector("#bookingSlots"),"الميعاد ده اتحجز للتو. اختار ميعاد تاني من المتاح.");
       }
       if(!response.ok){
+        closeWa();
         return fail(null,data.error||"تعذر تأكيد الميعاد. جرّب تاني.");
       }
       const mineUrl=location.origin+"/booking/?id="+data.booking.id;
       lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون","متابعة الحجز أو إلغائه من هنا: "+mineUrl);
+      if(waWin){try{waWin.location.href=waLink(waPhone,lines.join("\n"));}catch{}}
       bookingShowDone(modal,{
         title:"تم حجز الميعاد باسمك",
         note:(bookingState.payNote?escapePlaceHtml(bookingState.payNote):"الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.")+"<br>رقم الحجز: "+escapePlaceHtml(String(data.booking.id))+"<br>ولو حابب، ابعت التفاصيل على واتساب من الزرار.",
@@ -2103,6 +2114,7 @@ function bookingModalEl(){
       if(input)input.value="";
       return;
     }catch{
+      closeWa();
       return fail(null,"تعذر الاتصال. جرّب تاني.");
     }finally{
       if(submitButton)submitButton.disabled=false;
