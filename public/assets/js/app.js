@@ -92,6 +92,14 @@ function venuePhoneFor(place){
 }
 function waAgreeUrl(phone,message){return "https://wa.me/"+phone+"?text="+encodeURIComponent(message);}
 /* جلسة من غير باقات: السعر بالاتفاق مع المصور، وزرار واتساب على رقم الجلسة نفسه. */
+/* الجلسة بتعرض باقات؟ باقاتها أو باقات المكان اللي بتتوارث. لو آه، مفيش سطر اتفاق:
+   صفحة واحدة ميكونش فيها مسارين للسعر. */
+function sessionHasPackages(s){
+ if(!s)return false;
+ if(Array.isArray(s.packages)&&s.packages.length)return true;
+ const place=(placeDirectory||[]).find(p=>p&&p.id===s.placeId);
+ return Boolean(place&&Array.isArray(place.packages)&&place.packages.length);
+}
 function sessionAgreeMarkup(s){
  const phone=String((s.booking&&s.booking.phone)||s.phone||"").replace(/[^0-9]/g,"");
  const line='<p class="agree-line">السعر بالاتفاق مع المصور</p>';
@@ -1416,7 +1424,7 @@ const sessionFooterStrip=(()=>{
   if(photoCount)bits.push('<span class="session-meta-count">'+photoCount+' صورة</span>');
   return bits.length?'<div class="session-meta">'+bits.join('<span class="session-meta-dot" aria-hidden="true">·</span>')+'</div>':"";
  })();
- document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${bookedLineMarkup}${bookStepsMarkup(s)}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${(!s.offer&&!(s.packages&&s.packages.length))?sessionAgreeMarkup(s):''}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}${sessionCloseMarkup}`;
+ document.querySelector("main").innerHTML=`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${bookedLineMarkup}${bookStepsMarkup(s)}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${(!s.offer&&!sessionHasPackages(s))?sessionAgreeMarkup(s):''}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}${sessionCloseMarkup}`;
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  /* عدّاد الحجوزات: بيقرا من السيرفر، ولو مفيش حجوزات السطر بيفضل مخفي (مفيش مكان فاضي ولا وعد كداب). */
  (function bookedLine(){
