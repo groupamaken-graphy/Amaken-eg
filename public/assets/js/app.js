@@ -1342,7 +1342,9 @@ function sessionShareMessage(placeLabel,photographerLabel,url){
 const sessionCloseMarkup=(()=>{
  if(s.heroBookBar||s.offer||s.id==="porto")return "";
  // جلسة من غير باقة: زرار واحد «اتفق مع المصور» بيفتح فورم الحجز بمواعيد المسار الافتراضي.
- if(!(Array.isArray(s.packages)&&s.packages.length)){
+ /* جلسة من غير باقة: السطر والزرار بقوا في sessionAgreeMarkup (واتساب مباشر)،
+    فمفيش زرار تاني هنا بيعمل نفس الشغل. */
+ if(false){
   const hasOwnNumber=Boolean((s.booking&&/^20[0-9]{10}$/.test(String(s.booking.phone||"")))||/^20[0-9]{10}$/.test(String(s.phone||"")));
   /* جلسات فرق الأماكن (فريق فلامنجو، فريق بورتو سيشن) مش مصور مستقل، فبنقول «المكان». */
   const venueTeam=/^\s*فريق/.test(String(sessionPhotographer(s)||""));
