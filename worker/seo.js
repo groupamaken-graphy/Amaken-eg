@@ -98,8 +98,8 @@ function trimForRoute(html, path) {
 const SESSION_V2_PATHS = new Set(["/sessions/flamingo-adel/"]);
 function sessionV2Assets(html, path) {
   if (!SESSION_V2_PATHS.has(path)) return html;
-  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261228"></head>');
-  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-20261228"></script><script defer src="/assets/js/app.js');
+  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261228b"></head>');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-20261228b"></script><script defer src="/assets/js/app.js');
   return out;
 }
 
