@@ -725,6 +725,15 @@ async function calendarIsStale(env) {
 
 /* القاعدة الواحدة اللي بتحدد مواعيد اليوم: نفس الدالة بتخدم يوم واحد
    (الفورم) وشهر كامل (التقويم)، فأي ميعاد بيظهر في التقويم هو نفسه اللي بيتحجز. */
+/* الميعاد المفضل للمصور (preferred) لو فاضي، وإلا أول ميعاد فاضي.
+   الحجز بيفضّل الوقت اللي المصور بيحبه بدل ما ياخد أول ميعاد في اليوم. */
+function preferredSlot(result, filter) {
+  const slots = (result && Array.isArray(result.slots)) ? result.slots : [];
+  const ok = typeof filter === "function" ? filter : (item => item && item.available);
+  const wanted = result && result.preferred ? slots.find(item => item.time === result.preferred && ok(item)) : null;
+  return wanted || slots.find(ok) || null;
+}
+
 function computeDaySlots(row, session, date, data) {
   const rows = data.rows || [];
   const blocks = data.blocks || [];
@@ -908,7 +917,7 @@ async function availabilityCalendar(request, env, ctx, url) {
         const nowDate = now.slice(0, 10);
         const nowMinutes = Number(now.slice(11, 13)) * 60 + Number(now.slice(14, 16));
         const slot = result && Array.isArray(result.slots)
-          ? result.slots.find(item => item.available && !(date === nowDate && Number(String(item.time).slice(0, 2)) * 60 + Number(String(item.time).slice(3, 5)) <= nowMinutes))
+          ? preferredSlot(result, item => item.available && !(date === nowDate && Number(String(item.time).slice(0, 2)) * 60 + Number(String(item.time).slice(3, 5)) <= nowMinutes))
           : null;
         if (slot) found = { date, time: slot.time };
       }
@@ -931,7 +940,7 @@ async function availabilityCalendar(request, env, ctx, url) {
         blocks: range.blocks[date] || [],
         events: range.events[date] || []
       });
-      const slot = result && Array.isArray(result.slots) ? result.slots.find(item => item.available) : null;
+      const slot = result && Array.isArray(result.slots) ? preferredSlot(result) : null;
       if (slot) days.push({ date, time: slot.time });
     }
     /* المدة بتروح مع الرد عشان صفحة الجلسة تقدر تكتب «جلسة ساعة ونص» في ملخص الفورم. */

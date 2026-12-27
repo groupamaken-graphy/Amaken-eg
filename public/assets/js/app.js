@@ -2524,7 +2524,10 @@ function initPlaceDays(p){
   try{
    const response=await fetch("/api/bookings/availability?session="+encodeURIComponent(chosen.id)+"&date="+encodeURIComponent(first));
    const data=await response.json().catch(()=>null);
-   const slot=(data&&Array.isArray(data.slots)?data.slots:[]).find(x=>x.available);
+   /* الميعاد المفضل للمصور لو فاضي، وإلا أول ميعاد فاضي. */
+   const list=data&&Array.isArray(data.slots)?data.slots:[];
+   const wanted=data&&data.preferred?list.find(x=>x.available&&x.time===data.preferred):null;
+   const slot=wanted||list.find(x=>x.available);
    if(slot)time=typeof bookingTimeLabel==="function"?bookingTimeLabel(slot.time):String(slot.time||"");
   }catch(e){}
   const cta=box.querySelector("#placeDaysCta");
