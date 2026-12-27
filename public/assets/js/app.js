@@ -837,6 +837,10 @@ function renderPlacePills(){
   }
   if(homes.length){
    placePills.classList.remove("search-cards");
+   /* الكروت اللي جاية من السيرفر بتتحط زي ما هي طالما نفس الأماكن بنفس الترتيب:
+      إعادة بنائها بتفضّي المكان لحظة وترجّعه، وده كان بيعمل قفزة في الصفحة. */
+   const shown=[...placePills.querySelectorAll('a[href^="/places/"]')];
+   if(shown.length===homes.length&&homes.every((p,i)=>shown[i].getAttribute("href")==="/places/"+p.id+"/")){fillLastRow(placePills);return;}
    setPillsHTML(homes.map(p=>{
     const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
     const cover=escapePlaceHtml(placeCover(p));
