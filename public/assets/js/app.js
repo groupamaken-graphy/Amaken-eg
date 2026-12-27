@@ -161,14 +161,14 @@ function placeAgreeMarkup(p){
  const btn='<div class="agree-row"><button type="button" class="agree-wa" data-request-place="'+escapePlaceHtml(p.id)+'"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المكان</span></button></div>';
  return '<section class="section-wrap place-agree">'+line+btn+'</section>';
 }
-const v2Card=(s,eager,title)=>{const load=eager?'loading="eager" fetchpriority="high"':'loading="lazy"';
+const v2Card=(s,eager,title,sizes)=>{const load=eager?'loading="eager" fetchpriority="high"':'loading="lazy"';
  const cfg=V2[s.id]||{};
  const photo=cfg.card||cardImg(s);
  const place=getSessionPlace(s);
  const placeName=publicCopy(place?placeDisplayName(place.name):s.name);
  const who=sessionPhotographer(s);
  const cardName=title?publicCopy(title):placeName;
- return '<a class="card-v2" href="/sessions/'+s.id+'/"><div class="c2-photo"><img src="'+photo+'"'+respAttrs(photo,48,32)+fullAttr(photo)+' alt="'+escapePlaceHtml(cardName)+'" '+load+' onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+escapePlaceHtml(cardName)+'</h3></div><p class="c2-by">'+escapePlaceHtml(who)+'</p></div></div></a>';
+ return '<a class="card-v2" href="/sessions/'+s.id+'/"><div class="c2-photo"><img src="'+photo+'"'+respAttrs(photo,(sizes&&sizes[0])||48,(sizes&&sizes[1])||32)+fullAttr(photo)+' alt="'+escapePlaceHtml(cardName)+'" '+load+' onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+escapePlaceHtml(cardName)+'</h3></div><p class="c2-by">'+escapePlaceHtml(who)+'</p></div></div></a>';
 };
 const TILE={
  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
@@ -1109,7 +1109,7 @@ if(placeMatch){
   const hero=placeCover(p);
   const mapMarkup=venueMap(p,p.id,true,true);
   const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">'+eb("AMAKEN · SESSION","جلسة تصوير")+'</span></div><div class="card-meta"><small>'+escapePlaceHtml(publicCopy(sessionPhotographer(linked)))+' · '+(placePhotoCount[imageFolder(linked)]||(linked.photoFiles||[]).length)+' صورة</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
-  const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="sessions-grid place-session-grid">'+linkedSessions.map((s,i)=>v2Card(s,i<3,linkedSessions.length>1?s.name:"")).join("")+'</div></section>':''):sessionMarkup;
+  const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="sessions-grid place-session-grid">'+linkedSessions.map((s,i)=>v2Card(s,i<3,linkedSessions.length>1?s.name:"",[100,50])).join("")+'</div></section>':''):sessionMarkup;
   const stripPhotos=[];
   for(const ls of linkedSessions){
    for(const src of sessionPhotos(ls)){
