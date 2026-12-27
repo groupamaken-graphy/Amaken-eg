@@ -1655,6 +1655,10 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .agree-wa:hover{background:#f7f2e8}
 button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .booking-done{margin:6px 0 4px;padding:18px 16px;border:1px solid #e4dccb;border-radius:14px;background:#f7f2e8;text-align:center}
+/* بعد نجاح الطلب: مفيش حاجة تحت التأكيد غير زرار الإغلاق. */
+.booking-box.booking-success > *{display:none !important}
+.booking-box.booking-success > #bookingDone{display:block !important}
+.booking-box.booking-success > .close-modal{display:inline-flex !important}
 .request-done-title{margin:0 0 8px;font:700 19px "Cairo",sans-serif;color:#292820}
 .request-done-line{margin:0 0 6px;font-size:15px;line-height:1.7;color:#6b6250}
 .request-done-link{color:#8a6d2f;font-weight:700;text-decoration:underline}

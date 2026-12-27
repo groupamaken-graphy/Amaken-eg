@@ -96,11 +96,11 @@ function bookingShowDone(modal,opts){
  const form=modal.querySelector("#bookingForm");
  const done=modal.querySelector("#bookingDone");
  if(!form||!done)return;
- form.querySelectorAll(".booking-grid,.tile-row,.booking-error,.booking-note,.booking-intro,.booking-summary,.booking-sunset,.booking-packages,.booking-calendar").forEach(node=>{node.hidden=true;});
+ form.classList.add("booking-success");
  done.hidden=false;
  done.innerHTML='<p class="request-done-title">'+escapePlaceHtml(opts.title||"وصلنا طلبك")+'</p>'
   +(opts.note?'<p class="request-done-line">'+opts.note+'</p>':'')
-  +(opts.manageUrl?'<p class="request-done-line"><a class="request-done-link" href="'+opts.manageUrl+'" target="_blank" rel="noopener">صفحة حجزي</a></p>':'');
+  +(opts.manageUrl?'<p class="request-done-line"><a class="request-done-link" href="'+opts.manageUrl+'" target="_blank" rel="noopener">مشاهدة حجزي</a></p>':'');
  done.scrollIntoView({block:"center",behavior:"smooth"});
 }
 async function postRequest(payload){
@@ -1750,7 +1750,7 @@ function bookingSyncSubmit(root){
  const label=button.querySelector(".tile-lbl");
  const needSlot=bookingState.slotsMode;
  const slot=bookingState.slot;
- const base="إتمام الحجز";
+ const base=needSlot?"إتمام الحجز":"ابعت الطلب";
  button.disabled=needSlot&&!slot;
  button.setAttribute("aria-disabled",button.disabled?"true":"false");
  if(label)label.textContent=(needSlot&&slot)?base+" — "+bookingTimeLabel(slot):(needSlot?base:base);
@@ -1921,7 +1921,7 @@ function bookingModalEl(){
 <button type="button" class="close-modal" aria-label="إغلاق">×</button>
 <p class="eyebrow">احجز جلستك</p>
 <h2>حجز موعد</h2>
-<p class="booking-intro">اختار الباقة واكتب بياناتك، والطلب بيوصل لصاحب أماكن على الإيميل وهو بيكلمك على رقمك.</p>
+<p class="booking-intro">اختار الباقة واكتب بياناتك، والطلب يوصل لصاحب المكان على الإيميل وهو بيكلمك على رقمك.</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
 <p class="booking-sunset" id="bookingSunset" hidden></p>
@@ -1935,8 +1935,8 @@ function bookingModalEl(){
 <label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
 </div>
 <p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
-<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">إتمام الحجز</span></span></button></div>
-<p class="booking-note">مفيش دفع على الموقع. الطلب بيوصل لصاحب أماكن على الإيميل، وهو بيكلمك على رقمك.</p>
+<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">ابعت الطلب</span></span></button></div>
+<p class="booking-note">مفيش دفع على الموقع. الطلب يوصل لصاحب المكان على الإيميل، وهو هيكلمك على رقمك.</p>
 </form>`;
   document.body.appendChild(modal);
 
@@ -2144,6 +2144,10 @@ function renderBookingPackages(){
 }
 function openBooking(config){
   const modal=bookingModalEl();
+  const formEl=modal.querySelector("#bookingForm");
+  const doneEl=modal.querySelector("#bookingDone");
+  if(formEl)formEl.classList.remove("booking-success");
+  if(doneEl){doneEl.hidden=true;doneEl.innerHTML="";}
   const packages=(config&&config.packages)||[];
   bookingState.place=(config&&config.place)||null;
   bookingState.session=(config&&config.session)||null;
@@ -2175,11 +2179,11 @@ function openBooking(config){
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
-  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الطلب بيوصل لصاحب أماكن على الإيميل، وهو بيكلمك على رقمك.";
+  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الطلب يوصل لصاحب المكان على الإيميل، وهو هيكلمك على رقمك.";
   const intro=modal.querySelector(".booking-intro");
   if(intro){
     const offer=bookingState.offer;
-    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك. الطلب بيوصل لصاحب أماكن على الإيميل، وهو بيكلمك على رقمك.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والطلب بيوصل لصاحب أماكن على الإيميل.":"اكتب بياناتك، والطلب بيوصل لصاحب أماكن على الإيميل، وهو بيكلمك على رقمك.";
+    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك. الطلب يوصل لصاحب المكان على الإيميل، وهو بيكلمك على رقمك.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والطلب يوصل لصاحب المكان على الإيميل.":"اكتب بياناتك، والطلب يوصل لصاحب المكان على الإيميل، وهو بيكلمك على رقمك.";
   }
   modal.hidden=false;
   modal.setAttribute("aria-hidden","false");
@@ -2221,7 +2225,7 @@ function bookingConfigForSessionAgree(id){
   return {place:place?place.name:session.area,placeId:place?place.id:null,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:null,payNote:session.packagesNote||null,perPersonExtra:false,coords:bookingCoordsFor(place,session),requestKind:"session",photographer:sessionPhotographer(session)};
 }
 /* «اتفق مع المكان»: فورم طلب للمكان نفسه. مفيش رقم بيتفتح ولا واتساب —
-   الطلب بيتسجل على الموقع وبيوصل لصاحب أماكن على الإيميل. */
+   الطلب بيتسجل على الموقع وبيوصل لصاحب المكان على الإيميل. */
 function requestConfigForPlace(id){
  const place=placeDirectory.find(p=>p.id===id);
  if(!place||!isPublishedPlace(place))return null;
@@ -2348,7 +2352,7 @@ if(shareRoute==="/share"){
       button.disabled=false;
     }
     if(!ok)return;
-    shareSay("وصلنا طلبك واتسجل، وبيوصل لصاحب أماكن على الإيميل. لو محتاجين أي حاجة هنكلمك على الرقم اللي كتبته.","success");
+    shareSay("وصلنا طلبك واتسجل، وبيوصل لصاحب المكان على الإيميل. لو محتاجين أي حاجة هنكلمك على الرقم اللي كتبته.","success");
   });
 }
 
@@ -2446,7 +2450,7 @@ if(placeAddRoute==="/add-place"){
       button.disabled=false;
     }
     if(!ok)return;
-    placeSay("وصلنا طلبك واتسجل، وبيوصل لصاحب أماكن على الإيميل. لو محتاجين أي حاجة هنكلمك على الرقم اللي كتبته.","done");
+    placeSay("وصلنا طلبك واتسجل، وبيوصل لصاحب المكان على الإيميل. لو محتاجين أي حاجة هنكلمك على الرقم اللي كتبته.","done");
     placeForm.reset();
   });
 }
