@@ -162,6 +162,7 @@ for (const area of AREAS) {
     + '\n' + header
     + '\n<main class="about-page">\n<h1>أماكن تصوير في ' + esc(area.name) + '</h1>\n<p class="about-lead">' + esc(area.lead) + '</p>\n'
     + '<div id="areaMap" class="area-map" role="application" aria-label="خريطة أماكن ' + esc(area.name) + '"></div>\n'
+    + '<h2 class="sr-only">الأماكن والجلسات في ' + esc(area.name) + '</h2>\n'
     + '<div class="area-grid">' + cards + '</div>\n'
     + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/areas/">كل المناطق</a><a class="ghost" href="/about/">عن المشروع</a></div>\n</main>\n'
     + footer + '\n' + LEAFLET_SCRIPT + mapScript(inArea) + '\n</body>\n</html>\n';
@@ -183,6 +184,7 @@ const indexPage = head
   .replace('</head>', style + extraStyle + '\n</head>')
   + '\n' + header
   + '\n<main class="about-page">\n<h1>أماكن التصوير حسب المنطقة</h1>\n<p class="about-lead">اختار المنطقة اللي بتدور فيها، وشوف الأماكن والجلسات اللي فيها.</p>\n'
+  + '<h2 class="sr-only">المناطق</h2>\n'
   + '<div class="area-grid">' + indexCards + '</div>\n'
   + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/about/">عن المشروع</a></div>\n</main>\n'
   + footer + '\n</body>\n</html>\n';
