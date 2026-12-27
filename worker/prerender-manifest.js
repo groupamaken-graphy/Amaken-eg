@@ -46,85 +46,85 @@ export const PRERENDER = {
  },
  "/places/al-azhar-park-place/": {
   "file": "/prerender/places__al-azhar-park-place.html",
-  "bytes": 6892,
+  "bytes": 6939,
   "dir": "",
   "heading": "حديقة الأزهر"
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 5298,
+  "bytes": 5335,
   "dir": "",
   "heading": "Desert Rose Resort"
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 11013,
+  "bytes": 11003,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 6427,
+  "bytes": 6466,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 6667,
+  "bytes": 6713,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 6489,
+  "bytes": 6535,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/places/madinaty-place/": {
   "file": "/prerender/places__madinaty-place.html",
-  "bytes": 6278,
+  "bytes": 6320,
   "dir": "",
   "heading": "مدينتي"
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 10518,
+  "bytes": 10508,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/places/plaza-place/": {
   "file": "/prerender/places__plaza-place.html",
-  "bytes": 6347,
+  "bytes": 6386,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 9212,
+  "bytes": 9245,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 6458,
+  "bytes": 6496,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 6239,
+  "bytes": 6229,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 6260,
+  "bytes": 6302,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 7664,
+  "bytes": 7709,
   "dir": "",
   "heading": "فيلا الوزير"
  },
