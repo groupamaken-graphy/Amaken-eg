@@ -2064,6 +2064,25 @@ function bookingModalEl(){
       if(waIsMobile&&!bookingState.slotsMode){try{location.href=waHref;return;}catch{}}
       try{window.open(waHref,"_blank");}catch{}
     };
+    if(bookingState.slotsMode&&waIsMobile&&waHref){
+      /* نفس طريقة فورم الطلب على الموبايل: الحجز بيتبعت keepalive، والانتقال لواتساب
+         بيحصل جوه الدوسة، والنتيجة بتظهر لما الزائر يرجع للصفحة. */
+      if(error)error.hidden=true;
+      try{
+        sessionStorage.setItem("amakenPendingBooking",JSON.stringify({id:refId,session:bookingState.sessionId,place:bookingState.place||"",date:dateLabel,time:time?bookingTimeLabel(time):""}));
+      }catch{}
+      try{
+        fetch("/api/bookings",{method:"POST",credentials:"same-origin",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({
+          id:refId,session:bookingState.sessionId,date:isoDate,time:bookingState.slot,name:name,phone:phone,
+          place:bookingState.place||"",
+          package:chosen?(chosen.name+" — "+chosen.price):(bookingState.offer?(bookingState.offer.name+" — "+bookingState.offer.price):""),
+          packageName:chosen?chosen.name:(bookingState.offer?bookingState.offer.name:""),
+          sessionLabel:bookingState.session||"",extra:extra&&extra!=="0"?extra:"",notes:notes
+        })}).catch(()=>{});
+      }catch{}
+      openWhatsApp();
+      return;
+    }
     if(bookingState.slotsMode)openWhatsApp();
     if(!bookingState.slotsMode){
       if(error)error.hidden=true;
@@ -2322,6 +2341,40 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-sheet-close]")){e.preventDefault();closePlaceSheet();}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlaceSheet();});
+
+/* بعد ما الزائر يرجع من واتساب: بنقرأ نتيجة الحجز اللي اتبعت في الخلفية ونعرضها. */
+(function resumePendingBooking(){
+  let pending=null;
+  try{pending=JSON.parse(sessionStorage.getItem("amakenPendingBooking")||"null");}catch{}
+  if(!pending||!pending.id)return;
+  try{sessionStorage.removeItem("amakenPendingBooking");}catch{}
+  const openResult=(title,note,manageUrl,waText)=>{
+    const modal=bookingModalEl();
+    modal.hidden=false;modal.setAttribute("aria-hidden","false");
+    modal.classList.add("open");document.body.classList.add("booking-open");
+    bookingShowDone(modal,{title:title,note:note,manageUrl:manageUrl,wa:null});
+  };
+  let tries=0;
+  const poll=async()=>{
+    tries++;
+    try{
+      const response=await fetch("/api/bookings/mine?id="+encodeURIComponent(pending.id));
+      if(response.ok){
+        const data=await response.json().catch(()=>null);
+        if(data&&data.booking){
+          const b=data.booking;
+          return openResult("تم حجز الميعاد باسمك","الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.<br>رقم الحجز: "+escapePlaceHtml(String(b.id||pending.id)),location.origin+"/booking/?id="+encodeURIComponent(b.id||pending.id));
+        }
+      }
+      if(response.status===404&&tries>=6){
+        return openResult("الميعاد ده اتحجز للتو","مقدرناش نحفظ الميعاد لأنه اتحجز في نفس اللحظة. افتح الجلسة واختار ميعاد تاني من المتاح.",location.origin+(pending.session?"/sessions/"+encodeURIComponent(pending.session)+"/":"/sessions/"));
+      }
+    }catch{}
+    if(tries<12)return setTimeout(poll,1200);
+    openResult("الميعاد ده اتحجز للتو","مقدرناش نحفظ الميعاد لأنه اتحجز في نفس اللحظة. افتح الجلسة واختار ميعاد تاني من المتاح.",location.origin+(pending.session?"/sessions/"+encodeURIComponent(pending.session)+"/":"/sessions/"));
+  };
+  setTimeout(poll,1200);
+})();
 
 /* ─────────── «شارك بجلساتك»: submission form ─────────── */
 const shareRoute=path.replace(/\/+$/,"");
