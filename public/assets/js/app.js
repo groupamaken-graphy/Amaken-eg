@@ -2053,7 +2053,12 @@ function bookingModalEl(){
     const refId=(bookingState.slotsMode?"bk-":"rq-")+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
     lines.push((bookingState.slotsMode?"رقم الحجز: ":"رقم الطلب: ")+refId);
     const waHref=/^20[0-9]{10}$/.test(waPhone)?waLink(waPhone,lines.join("\n")):"";
-    if(waHref){try{window.open(waHref,"_blank","noopener");}catch{}}
+    /* نافذة جديدة جوه الدوسة. لو المتصفح رفضها، في الفورم اللي مش محتاج رد من السيرفر
+       بننتقل بنفسنا (نفس الدوسة) عشان التطبيق يفتح برضه. في فورم المواعيد بنسيب
+       الصفحة مكانها عشان الزائر يشوف نتيجة الحجز، والزرار في شاشة التأكيد هو البديل. */
+    let waOpened=false;
+    if(waHref){try{waOpened=Boolean(window.open(waHref,"_blank"));}catch{waOpened=false;}}
+    if(waHref&&!waOpened&&!bookingState.slotsMode&&waIsMobile){try{location.href=waHref;}catch{}}
     if(!bookingState.slotsMode){
       if(error)error.hidden=true;
       const payload={
