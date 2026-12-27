@@ -1296,7 +1296,12 @@ async function handleBookingApi(request, env, ctx) {
     if (!env.DB) return json({ places: [] });
     try {
       await ensureSchema(env);
-      const { results } = await env.DB.prepare("SELECT place_id FROM booking_place_hours WHERE enabled = 1").all();
+      /* مواعيد المكان نفسه، وكمان مواعيد جلسة جوه المكان (زي مسجد المشير) —
+         أي مكان ليه مواعيد فعلية بيتقال عليه إن الحجز متاح. */
+      const { results } = await env.DB.prepare(
+        "SELECT place_id FROM booking_place_hours WHERE enabled = 1 " +
+        "UNION SELECT s.place_id FROM booking_session_hours h JOIN site_sessions s ON s.id = h.session_id WHERE h.enabled = 1"
+      ).all();
       return json({ places: (results || []).map(row => String(row.place_id)) });
     } catch {
       return json({ places: [] });
