@@ -1390,6 +1390,26 @@ async function handleBookingApi(request, env, ctx) {
     });
   }
 
+  /* حجز تجريبي أو حجز بالغلط: الأدمن بيلغيه فيتقفل من التقويم، ولو المطلوب حذف
+     بيتشال من قاعدة البيانات خالص عشان الميعاد يرجع فاضي. */
+  const adminBookingMatch = url.pathname.match(/^\/api\/admin\/bookings\/(bk-[a-f0-9]{24})(\/cancel)?$/);
+  if (adminBookingMatch) {
+    if (request.method !== "POST" && request.method !== "DELETE") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    const id = adminBookingMatch[1];
+    const cancelOnly = Boolean(adminBookingMatch[2]);
+    const row = await env.DB.prepare("SELECT " + BOOKING_COLUMNS + " FROM bookings WHERE id = ?").bind(id).first();
+    if (!row) return json({ error: "الحجز مش موجود." }, 404);
+    let calendar = { ok: true, skipped: true, error: "" };
+    if (row.status !== "cancelled") {
+      await env.DB.prepare("UPDATE bookings SET status = 'cancelled', updated_at = datetime('now') WHERE id = ?").bind(id).run();
+      try { calendar = await syncBookingStatusToCalendar(env, { ...row, status: "cancelled" }); }
+      catch (error) { calendar = { ok: false, error: String(error?.message || error) }; }
+    }
+    if (!cancelOnly) await env.DB.prepare("DELETE FROM bookings WHERE id = ?").bind(id).run();
+    return json({ ok: true, id, status: "cancelled", deleted: !cancelOnly, calendar });
+  }
+
   if (url.pathname === "/api/admin/hours" && request.method === "GET") {
     const { results } = await env.DB.prepare(
       "SELECT " + HOURS_COLUMNS + " FROM booking_place_hours ORDER BY place ASC"
