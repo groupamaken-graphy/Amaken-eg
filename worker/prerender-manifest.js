@@ -190,25 +190,25 @@ export const PRERENDER = {
  },
  "/sessions/mosheer-2/": {
   "file": "/prerender/sessions__mosheer-2.html",
-  "bytes": 41657,
+  "bytes": 29293,
   "dir": "",
   "heading": "مسجد المشير — الغروب"
  },
  "/sessions/mosheer-3/": {
   "file": "/prerender/sessions__mosheer-3.html",
-  "bytes": 39857,
+  "bytes": 27465,
   "dir": "",
   "heading": "مسجد المشير — النهار"
  },
  "/sessions/mosheer-4/": {
   "file": "/prerender/sessions__mosheer-4.html",
-  "bytes": 50265,
+  "bytes": 37819,
   "dir": "",
   "heading": "مسجد المشير — الليل"
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 39998,
+  "bytes": 27471,
   "dir": "",
   "heading": "مسجد المشير"
  },

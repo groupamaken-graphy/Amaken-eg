@@ -652,6 +652,44 @@ const SESSION_PLAN_OVERRIDES = {
     gap_min: 15,
     step_min: 120,
     note: "المواعيد: ١:٣٠ و٣:٣٠، والجلسة ساعتين."
+  },
+  /* مسجد المشير: جلسات إبراهيم مطر الأربعة، الخميس والجمعة بس، ١ و٣، والجلسة ساعتين.
+     (ده بدل أي أيام أو مواعيد كانت للمكان قبل كده.) */
+  "mosheer": {
+    days: "4,5",
+    open_min: 13 * 60,
+    close_min: 17 * 60,
+    duration_min: 120,
+    gap_min: 15,
+    step_min: 120,
+    note: "الخميس والجمعة بس: ١ و٣، والجلسة ساعتين."
+  },
+  "mosheer-2": {
+    days: "4,5",
+    open_min: 13 * 60,
+    close_min: 17 * 60,
+    duration_min: 120,
+    gap_min: 15,
+    step_min: 120,
+    note: "الخميس والجمعة بس: ١ و٣، والجلسة ساعتين."
+  },
+  "mosheer-3": {
+    days: "4,5",
+    open_min: 13 * 60,
+    close_min: 17 * 60,
+    duration_min: 120,
+    gap_min: 15,
+    step_min: 120,
+    note: "الخميس والجمعة بس: ١ و٣، والجلسة ساعتين."
+  },
+  "mosheer-4": {
+    days: "4,5",
+    open_min: 13 * 60,
+    close_min: 17 * 60,
+    duration_min: 120,
+    gap_min: 15,
+    step_min: 120,
+    note: "الخميس والجمعة بس: ١ و٣، والجلسة ساعتين."
   }
 };
 
