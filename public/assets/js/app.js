@@ -2775,7 +2775,7 @@ async function applyDayFilter(root,date){
    +(ALL_SESSIONS_FILTERS?strip("المصورين",photographers,"photographer","كل المصورين",TILE.camera)
      +strip("المحافظات",regions,"region","كل المحافظات",TILE.pin):"")
    +(shown.length
-     ?'<section class="section-wrap"><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
+     ?'<section class="section-wrap"><h2 class="sr-only">الجلسات المنشورة</h2><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
   /* يوم مختار: بنسأل عن اليوم ده بس (طلب واحد) بدل ما نجيب أقرب ميعاد لكل جلسة. */
   if(state.mode==="week")applyWeekFilter(main);
