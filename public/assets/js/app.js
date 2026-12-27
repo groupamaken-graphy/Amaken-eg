@@ -151,12 +151,14 @@ function sessionAgreeMarkup(s){
  return '<section class="section-wrap session-agree">'+line+btn+'</section>';
 }
 /* صفحة المكان: زرار اتفاق مع المكان بس لو رقم المكان موجود في البيانات. */
+/* صفحة المكان: مفيش أي كلام عن أسعار المكان دلوقتي — لا سطر ولا زرار.
+   المسار موجود زي ما هو: أي مكان بيتفعّل له السطر والزرار لما يبقى في بياناته
+   agreeBooking: true، يعني لما حجز المكان لوحده يبقى جاهز وتبعت تفاصيل الأماكن. */
+function placeAgreeButtonOn(p){return Boolean(p&&p.agreeBooking===true);}
 function placeAgreeMarkup(p){
- const phone=venuePhoneFor(p);
+ if(!placeAgreeButtonOn(p))return "";
  const line='<p class="agree-line">الأسعار بالاتفاق مع المكان</p>';
- const btn=phone
-  ?'<div class="agree-row"><button type="button" class="agree-wa" data-request-place="'+escapePlaceHtml(p.id)+'"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المكان</span></button></div>'
-  :"";
+ const btn='<div class="agree-row"><button type="button" class="agree-wa" data-request-place="'+escapePlaceHtml(p.id)+'"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المكان</span></button></div>';
  return '<section class="section-wrap place-agree">'+line+btn+'</section>';
 }
 const v2Card=(s,eager,title)=>{const load=eager?'loading="eager" fetchpriority="high"':'loading="lazy"';
@@ -1100,8 +1102,9 @@ if(placeMatch){
     const region=district.replace(/^قسم\s+/,"");
     if(region)facts.push(["المنطقة",region]);
     const linked=placeDirectory.length?sessions.filter(x=>x.placeId===p.id&&!x.hidden):[];
-    const bookable=linked.some(x=>sessionBooking(x));
-    facts.push(["الحجز",bookable?"متاح من الموقع":"بالاتفاق مع المصور"]);
+    /* سطر «الحجز: متاح من الموقع» بيظهر بس للأماكن اللي ليها مواعيد فعلية على الموقع
+       (جدول booking_place_hours). باقي الأماكن مبيقولش حاجة عن الحجز. */
+    const bookingRow='<div class="place-fact" data-book-fact="'+escapePlaceHtml(p.id)+'" hidden><span class="place-fact-k">الحجز</span><span class="place-fact-v">متاح من الموقع</span></div>';
     if(linked.length)facts.push(["جلسات مصورة هنا",linked.length+(linked.length===1?" جلسة":" جلسات")]);
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
@@ -1111,7 +1114,7 @@ if(placeMatch){
     const km=placeDistance(p);
     const distRow='<div class="place-fact place-fact-dist" data-dist-fact="'+escapePlaceHtml(p.id)+'"'+(km===null?" hidden":"")+'><span class="place-fact-k">المسافة منك</span><span class="place-fact-v">'+(km===null?"":distanceLabel(km))+'</span></div>';
     const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
-    return '<div class="place-facts" aria-label="حقائق المكان">'+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+nearBtn;
+    return '<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{
@@ -1258,7 +1261,7 @@ const karemShowcase=window.KAREM_SHOWCASE||{photos:[]};
 const karemPhotos=Array.isArray(karemShowcase.photos)?karemShowcase.photos:[];
 const karemPhotoCount=karemPhotos.length;
 const karemShowcasePath="/photographers/karem-ahmed/showcase/";
-/* الحجز مع كريم بقى طلب من الموقع: الزائر بيكتب بياناته والطلب بيوصل لصاحب أماكن بالإيميل. */
+/* الحجز مع كريم بقى طلب من الموقع: الزائر بيكتب بياناته والطلب بيتبعت على واتساب كريم. */
 const karemImg=p=>"/images/showcase/karem-ahmed/"+p.src;
 const karemBookMarkup=()=>`<section class="ks-book section-wrap"><div><p class="eyebrow">BOOK A SESSION</p><h2>Shoot with Karem in Hurghada</h2><p class="ks-book-line">Send your details and we will get back to you to arrange the session. Desert Rose Resort, Hurghada, Red Sea.</p></div><div class="ks-book-actions">${actionTile({icon:TILE.chat,label:"Request a session",primary:true,tag:"button",attrs:' data-request-place="desert-rose-place" data-request-phone="'+(karemShowcase.booking||"201030730924")+'"'})}<a class="text-link" href="/places/desert-rose-place/">See the location <span>→</span></a></div></section>`;
 const karemShowcaseCard=()=>`<a class="ks-card" href="${karemShowcasePath}"><div class="ks-card-media"><img src="/images/showcase/karem-ahmed/cover.webp" alt="The Desert Rose Portfolio — Karem Ahmed" loading="eager" fetchpriority="high" decoding="async"><span class="ks-card-count" dir="ltr">${karemPhotoCount} photographs</span></div><div class="ks-card-body"><p class="eyebrow">CURATED SHOWCASE</p><h2>${escapePlaceHtml(karemShowcase.title||"The Desert Rose Portfolio")}</h2><p class="ks-card-line">${escapePlaceHtml(karemShowcase.lede||"")}</p><div class="ks-card-meta"><span>${escapePlaceHtml(karemShowcase.place||"Desert Rose Resort, Hurghada")}</span><span class="ks-card-cta">Open the showcase <span aria-hidden="true">→</span></span></div></div></a>`;
@@ -1948,7 +1951,7 @@ function bookingModalEl(){
 <button type="button" class="close-modal" aria-label="إغلاق">×</button>
 <p class="eyebrow">احجز جلستك</p>
 <h2>حجز موعد</h2>
-<p class="booking-intro">اختار الباقة واكتب بياناتك، والطلب يوصل لصاحب المكان على الإيميل وهو بيكلمك على رقمك.</p>
+<p class="booking-intro">اختار الباقة واكتب بياناتك، والطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
 <p class="booking-sunset" id="bookingSunset" hidden></p>
@@ -1963,7 +1966,7 @@ function bookingModalEl(){
 </div>
 <p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
 <div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">ابعت الطلب</span></span></button></div>
-<p class="booking-note">مفيش دفع على الموقع. الطلب يوصل لصاحب المكان على الإيميل، وهو هيكلمك على رقمك.</p>
+<p class="booking-note">مفيش دفع على الموقع. الطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
 </form>`;
   document.body.appendChild(modal);
 
@@ -2108,7 +2111,7 @@ function bookingModalEl(){
       }catch{}
       bookingShowDone(modal,{
         title:"وصلنا طلبك",
-        note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(refId)+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
+        note:"الطلب اتسجل، والتفاصيل بتروح للمصور أو فريق المكان على واتساب. رقم الطلب: "+escapePlaceHtml(refId)+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
         wa:{phone:waPhone,text:lines.join("\n")}
       });
       openWhatsApp();
@@ -2249,11 +2252,11 @@ function openBooking(config){
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
-  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الطلب يوصل لصاحب المكان على الإيميل، وهو هيكلمك على رقمك.";
+  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
   const intro=modal.querySelector(".booking-intro");
   if(intro){
     const offer=bookingState.offer;
-    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك. الطلب يوصل لصاحب المكان على الإيميل، وهو بيكلمك على رقمك.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والطلب يوصل لصاحب المكان على الإيميل.":"اكتب بياناتك، والطلب يوصل لصاحب المكان على الإيميل، وهو بيكلمك على رقمك.";
+    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك. الطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والطلب بيوصل للمصور أو فريق المكان على واتساب.":"اكتب بياناتك، والطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
   }
   modal.hidden=false;
   modal.setAttribute("aria-hidden","false");
@@ -2295,7 +2298,7 @@ function bookingConfigForSessionAgree(id){
   return {place:place?place.name:session.area,placeId:place?place.id:null,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:null,payNote:session.packagesNote||null,perPersonExtra:false,coords:bookingCoordsFor(place,session),requestKind:"session",photographer:sessionPhotographer(session)};
 }
 /* «اتفق مع المكان»: فورم طلب للمكان نفسه. مفيش رقم بيتفتح ولا واتساب —
-   الطلب بيتسجل على الموقع وبيوصل لصاحب المكان على الإيميل. */
+   الطلب بيتسجل على الموقع وبيتبعت للمصور أو فريق المكان على واتساب. */
 function requestConfigForPlace(id,phone){
  const place=placeDirectory.find(p=>p.id===id);
  if(!place||!isPublishedPlace(place))return null;
@@ -2456,7 +2459,7 @@ if(shareRoute==="/share"){
       button.disabled=false;
     }
     if(!ok)return;
-    shareSay("وصلنا طلبك واتسجل، وبيوصل لصاحب المكان على الإيميل. لو محتاجين أي حاجة هنكلمك على الرقم اللي كتبته.","success");
+    shareSay("وصلنا طلبك واتسجل. هنراجعه ونكلمك على الرقم اللي كتبته لو محتاجين أي حاجة.","success");
   });
 }
 
@@ -2554,7 +2557,7 @@ if(placeAddRoute==="/add-place"){
       button.disabled=false;
     }
     if(!ok)return;
-    placeSay("وصلنا طلبك واتسجل، وبيوصل لصاحب المكان على الإيميل. لو محتاجين أي حاجة هنكلمك على الرقم اللي كتبته.","done");
+    placeSay("وصلنا طلبك واتسجل. هنراجعه ونكلمك على الرقم اللي كتبته لو محتاجين أي حاجة.","done");
     placeForm.reset();
   });
 }
@@ -3233,4 +3236,14 @@ async function applyWeekFilter(root){
    box.hidden=false;
   })
   .catch(()=>{});
+})();
+
+/* سطر «الحجز» في صفحة المكان: بيتفتح بس لو المكان ليه مواعيد مفعّلة على السيرفر. */
+(function showBookablePlaces(){
+ const rows=Array.prototype.slice.call(document.querySelectorAll("[data-book-fact]"));
+ if(!rows.length)return;
+ fetch("/api/bookings/places").then(r=>r.ok?r.json():null).then(data=>{
+  const set=new Set((data&&data.places)||[]);
+  rows.forEach(row=>{if(set.has(row.getAttribute("data-book-fact")))row.hidden=false;});
+ }).catch(()=>{});
 })();

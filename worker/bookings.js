@@ -1290,6 +1290,19 @@ async function handleBookingApi(request, env, ctx) {
   }
   /* عدّاد الحجوزات الحقيقية: آخر ٣٠ يوم، والمؤكد والمبدئي بس (الملغي والمنتهي ما بيتحسبوش).
      مفيش ولا حجز = صفر، والواجهة ما بتعرضش أي سطر خالص. */
+  /* الأماكن اللي ليها مواعيد فعلية على الموقع — بتستخدمها صفحة المكان عشان
+     ماتقولش «الحجز متاح» لمكان مالوش مواعيد. */
+  if (url.pathname === "/api/bookings/places" && request.method === "GET") {
+    if (!env.DB) return json({ places: [] });
+    try {
+      await ensureSchema(env);
+      const { results } = await env.DB.prepare("SELECT place_id FROM booking_place_hours WHERE enabled = 1").all();
+      return json({ places: (results || []).map(row => String(row.place_id)) });
+    } catch {
+      return json({ places: [] });
+    }
+  }
+
   if (url.pathname === "/api/bookings/count" && request.method === "GET") {
     const sessionId = cleanText(url.searchParams.get("session"), 64);
     if (!env.DB) return json({ count: 0, lastAt: "" });
