@@ -1364,7 +1364,7 @@ async function handleBookingApi(request, env, ctx) {
     } catch {}
     try {
       const list = await env.DB.prepare(
-        "SELECT id, kind, name, email_error, tries, created_at FROM requests WHERE email_status != 'sent' AND created_at > datetime('now', '-3 days') ORDER BY created_at DESC LIMIT 20"
+        "SELECT id, kind, name, email_error, tries, created_at FROM requests WHERE email_status = 'failed' AND created_at > datetime('now', '-3 days') ORDER BY created_at DESC LIMIT 20"
       ).all();
       mailFailures = list.results || [];
     } catch {}

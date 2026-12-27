@@ -125,6 +125,13 @@ export async function deliverRequest(env, id) {
   if (!row) return { ok: false, error: "الطلب مش موجود." };
   if (row.email_status === "sent") return { ok: true, skipped: true };
   const request = rowToRequest(row);
+  /* الإيميل مقفول بقراره: مفيش محاولة إرسال، والصف بيتعلّم «مقفول» بدل «فشل»
+     عشان مايفضلش يحاول تاني في الكرون. */
+  const settings = await mailSettings(env);
+  if (!settings.enabled) {
+    await env.DB.prepare("UPDATE requests SET email_status = 'off', email_error = '' WHERE id = ?").bind(id).run().catch(() => {});
+    return { ok: false, disabled: true, error: "إرسال البريد مقفول." };
+  }
   const result = await sendRequestEmail(env, request);
   await env.DB.prepare(
     "UPDATE requests SET email_status = ?, email_error = ?, tries = tries + 1 WHERE id = ?"
@@ -152,7 +159,7 @@ export async function retryPendingRequests(env) {
   if (!env?.DB) return { tried: 0, sent: 0 };
   await ensureRequestsTable(env);
   const { results } = await env.DB.prepare(
-    "SELECT id FROM requests WHERE email_status != 'sent' AND tries < 3 AND created_at > datetime('now', '-3 days') ORDER BY created_at ASC LIMIT 5"
+    "SELECT id FROM requests WHERE email_status = 'failed' AND tries < 3 AND created_at > datetime('now', '-3 days') ORDER BY created_at ASC LIMIT 5"
   ).all().catch(() => ({ results: [] }));
   let sent = 0;
   for (const row of results || []) {
