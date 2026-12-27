@@ -1646,3 +1646,12 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 /* فقرة التعريف فوق بلوك «عن المكان» */
 .place-intro{margin-bottom:0}
 .place-intro .place-description{margin:0;max-width:70ch}
+
+/* السعر بالاتفاق: سطر وزرار واتساب واحد، على رقم الجلسة أو المكان نفسه. */
+.session-agree,.place-agree{padding-top:6px;padding-bottom:26px;text-align:center}
+.agree-line{margin:0 0 14px;font-size:15px;color:#6b6250}
+.agree-row{display:flex;justify-content:center}
+.agree-wa{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border:1px solid #d9cfb8;border-radius:999px;background:#fffdf8;color:#292820;font:700 15px "Cairo",sans-serif;text-decoration:none}
+.agree-wa:hover{background:#f7f2e8}
+.agree-ico{display:inline-flex;width:20px;height:20px}
+.agree-ico svg{width:20px;height:20px}
