@@ -2633,7 +2633,7 @@ function renderAllPlacesPage(){
   const src=index===0?(image||thumb):(thumb||image);
   const cls="pg-card"+(cols>=6?" pg-wide":"")+(cols<=3?" pg-tall":"")+(index===0?" pg-hero":"");
   return '<a class="'+cls+'" href="/places/'+encodeURIComponent(p.id)+'/" style="grid-column:'+(entry.col?entry.col+' / span '+cols:'span '+cols)+';grid-row:'+(entry.row?entry.row+' / span '+entry.rows:'span '+entry.rows)+'">'
-   +'<img src="'+escapePlaceHtml(String(src).replace(/ /g,"%20"))+'"'+(index===0?'':respAttrs(String(src).replace(/ /g,"%20"),50,20,true))+' alt="'+name+'" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="object-position:'+pos+'" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')||this.src" data-fallback="'+escapePlaceHtml(String(image||"").replace(/ /g,"%20"))+'">'
+   +'<img src="'+escapePlaceHtml(String(src).replace(/ /g,"%20"))+'" alt="'+name+'" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="object-position:'+pos+'" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')||this.src" data-fallback="'+escapePlaceHtml(String(image||"").replace(/ /g,"%20"))+'">'
    +'<span class="pg-shade"></span>'
    +'<span class="pg-meta"><span class="pg-name">'+name+'</span><span class="pg-region">'+region+'</span></span></a>';
  };
