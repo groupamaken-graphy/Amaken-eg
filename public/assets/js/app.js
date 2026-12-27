@@ -1289,7 +1289,7 @@ if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){doc
  const stripList=(s.photoStrip||[]).filter(f=>availablePhotos.indexOf(f)>=0);
  const stripFiles=stripList.length?stripList:(s.photoFirst?availablePhotos.slice(0,6):[]);
  const galleryFiles=stripFiles.length?availablePhotos.filter(f=>stripFiles.indexOf(f)<0):availablePhotos;
- const photoStripMarkup=stripFiles.length?'<section class="session-photo-strip" aria-label="احسن صور الجلسة"><div class="photo-strip">'+stripFiles.map(f=>{const u="/images/sessions/"+folder+"/"+f;return '<img src="'+u+'"'+respAttrs(u,60,100)+fullAttr(u)+' alt="'+escapePlaceHtml(publicCopy(s.name))+'" loading="eager" decoding="async">';}).join('')+'</div></section>':'';
+ const photoStripMarkup=stripFiles.length?'<section class="session-photo-strip" aria-label="احسن صور الجلسة"><div class="photo-strip">'+stripFiles.map(f=>{const u="/images/sessions/"+folder+"/"+f;return '<img src="'+u+'"'+respAttrs(u,25,20,true)+fullAttr(u)+' alt="'+escapePlaceHtml(publicCopy(s.name))+'" loading="eager" decoding="async">';}).join('')+'</div></section>':'';
  const v2s=(V2[s.id]&&V2[s.id].cover)||"";
  const coverAltText=s.coverAlt?publicCopy(s.coverAlt):"";
  const sessionHeroMarkup=v2s?coverV2({img:v2s,pos:V2[s.id].pos,name:publicCopy(s.name),minimal:true,byLine:s.heroBy,alt:coverAltText||undefined}):`<section class="detail-hero" style="--session-hero:url('${heroImg(s)}')"><p class="eyebrow">${s.photographer||"إبراهيم مطر"} · جلسة تصوير</p><h1>${escapePlaceHtml(publicCopy(s.name))}</h1><p>${escapePlaceHtml(publicAddress(s.area))}</p></section>`;
