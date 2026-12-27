@@ -3238,12 +3238,19 @@ async function applyWeekFilter(root){
   .catch(()=>{});
 })();
 
-/* سطر «الحجز» في صفحة المكان: بيتفتح بس لو المكان ليه مواعيد مفعّلة على السيرفر. */
+/* سطر «الحجز» في صفحة المكان: بيتفتح بس لو المكان ليه مواعيد مفعّلة على السيرفر.
+   الصفحة بترسم محتواها بعد تحميل السكربت، فبنحاول أكتر من مرة بدل مرة واحدة. */
 (function showBookablePlaces(){
- const rows=Array.prototype.slice.call(document.querySelectorAll("[data-book-fact]"));
- if(!rows.length)return;
- fetch("/api/bookings/places").then(r=>r.ok?r.json():null).then(data=>{
-  const set=new Set((data&&data.places)||[]);
-  rows.forEach(row=>{if(set.has(row.getAttribute("data-book-fact")))row.hidden=false;});
+ let places=null;
+ const apply=()=>{
+  const rows=Array.prototype.slice.call(document.querySelectorAll("[data-book-fact]"));
+  if(!rows.length||!places)return;
+  rows.forEach(row=>{if(places.has(row.getAttribute("data-book-fact")))row.hidden=false;});
+ };
+ const load=()=>fetch("/api/bookings/places").then(r=>r.ok?r.json():null).then(data=>{
+  places=new Set((data&&data.places)||[]);
+  apply();
  }).catch(()=>{});
+ load();
+ [300,1200,2500].forEach(ms=>setTimeout(apply,ms));
 })();
