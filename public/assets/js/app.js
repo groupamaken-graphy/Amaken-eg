@@ -93,7 +93,26 @@ function venuePhoneFor(place){
 /* كل الطلبات بقت فورم + إيميل: مفيش لينك واتساب بيتبني في الموقع خالص. */
 /* لينك واتساب بيتبني من رقم الجلسة أو المكان نفسه — الزائر بيدوس عليه بنفسه،
    فمفيش نافذة بتتقفل من مانع النوافذ. */
-function waLink(phone,text){return "https://wa.me/"+String(phone||"").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(String(text||""));}
+/* على الموبايل بنفتح تطبيق واتساب نفسه بمخطط whatsapp:// — لينك wa.me بيفتح صفحة
+   بين الموقع والتطبيق («فتح التطبيق / التنزيل») والزائر بيدوس تاني. على الكمبيوتر
+   بيفضل wa.me. الرسالة مقصوصة عند حد آمن عشان اللينك مايتقطعش. */
+const waIsMobile=(()=>{try{return /Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini/i.test(navigator.userAgent||"");}catch{return false;}})();
+const WA_MAX_ENCODED=1500;
+function waText(text){
+ const lines=String(text||"").split("\n");
+ let out=lines.join("\n");
+ if(encodeURIComponent(out).length<=WA_MAX_ENCODED)return out;
+ /* لو الرسالة طويلة: نشيل الملاحظات الأول، وبعدها نقصر السطور الطويلة. */
+ const trimmed=lines.filter(line=>!line.startsWith("ملاحظات")).map(line=>line.length>120?line.slice(0,120):line);
+ out=trimmed.join("\n");
+ while(encodeURIComponent(out).length>WA_MAX_ENCODED&&out.length>200)out=out.slice(0,out.length-40);
+ return out;
+}
+function waLink(phone,text){
+ const num=String(phone||"").replace(/[^0-9]/g,"");
+ const body=encodeURIComponent(waText(text));
+ return waIsMobile?("whatsapp://send?phone="+num+"&text="+body):("https://wa.me/"+num+"?text="+body);
+}
 /* شاشة النهاية: الطلب اتسجل واتبعت إيميل، والزائر بيدوس زرار واحد يبعت التفاصيل على واتساب. */
 function bookingShowDone(modal,opts){
  const form=modal.querySelector("#bookingForm");
