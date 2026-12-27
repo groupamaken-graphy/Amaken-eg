@@ -2057,7 +2057,7 @@ function bookingModalEl(){
         if(waWin){try{waWin.location.href=waLink(waPhone,lines.join("\n"));}catch{}}
         bookingShowDone(modal,{
           title:"وصلنا طلبك",
-          note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(String(data.id||""))+"<br>لو حابب، ابعت نفس التفاصيل على واتساب من الزرار ده.",
+          note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(String(data.id||""))+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
           wa:{phone:bookingState.phone,text:lines.join("\n")}
         });
       }catch(err){
@@ -2103,7 +2103,7 @@ function bookingModalEl(){
       if(waWin){try{waWin.location.href=waLink(waPhone,lines.join("\n"));}catch{}}
       bookingShowDone(modal,{
         title:"تم حجز الميعاد باسمك",
-        note:(bookingState.payNote?escapePlaceHtml(bookingState.payNote):"الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.")+"<br>رقم الحجز: "+escapePlaceHtml(String(data.booking.id))+"<br>ولو حابب، ابعت التفاصيل على واتساب من الزرار.",
+        note:(bookingState.payNote?escapePlaceHtml(bookingState.payNote):"الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.")+"<br>رقم الحجز: "+escapePlaceHtml(String(data.booking.id))+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
         wa:{phone:bookingState.phone,text:lines.join("\n")},
         manageUrl:mineUrl
       });

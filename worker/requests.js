@@ -265,6 +265,17 @@ export async function handleRequestsApi(request, env, ctx) {
   }
   const session = await validSession(request, env);
   if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+  /* حذف طلب تجريبي من اللوحة: الأدمن بس، ومحتاج نفس تسجيل الدخول. */
+  const delMatch = url.pathname.match(/^\/api\/admin\/requests\/(rq-[a-f0-9]{24})$/);
+  if (delMatch) {
+    if (request.method !== "DELETE") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    await ensureRequestsTable(env);
+    const result = await env.DB.prepare("DELETE FROM requests WHERE id = ?").bind(delMatch[1]).run();
+    if ((result.meta?.changes || 0) !== 1) return json({ error: "الطلب مش موجود." }, 404);
+    return json({ ok: true, id: delMatch[1], deleted: true });
+  }
+
   if (url.pathname === "/api/admin/requests" && request.method === "GET") {
     await ensureRequestsTable(env);
     const { results } = await env.DB.prepare(
