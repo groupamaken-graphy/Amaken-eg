@@ -302,9 +302,25 @@ function setPillsHTML(html){
  if(placePills&&placePills.innerHTML===next)return;
  placePills.innerHTML=next;
 }
+/* صف الفلاتر بيتكتب بس لما الأزرار اللي فيه تتغير فعلاً: نفس الأزرار بنفس الترتيب
+   ونفس المحدد منها معناها إن مفيش حاجة اتغيرت، وإعادة الكتابة بتعمل قفزة في الصفحة. */
+function filterRowKey(root){
+ return [...root.querySelectorAll("button")].map(b=>[
+  b.getAttribute("data-place-filter")??"",
+  b.getAttribute("data-occasion")??"",
+  b.hasAttribute("data-nearme")?"near":"",
+  b.hasAttribute("data-saved")?"saved":"",
+  b.classList.contains("active")?"1":"0",
+  (b.textContent||"").trim()
+ ].join("~")).join(";");
+}
 function setFiltersHTML(html){
  const next=String(html);
- if(placeFiltersBox&&placeFiltersBox.innerHTML===next)return;
+ if(!placeFiltersBox)return;
+ if(placeFiltersBox.innerHTML===next)return;
+ const probe=document.createElement("div");
+ probe.innerHTML=next;
+ if(filterRowKey(probe)===filterRowKey(placeFiltersBox))return;
  placeFiltersBox.innerHTML=next;
 }
 const searchInput=document.querySelector("#placeSearch");
