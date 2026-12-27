@@ -136,13 +136,13 @@ export const PRERENDER = {
  },
  "/sessions/al-azhar-park/": {
   "file": "/prerender/sessions__al-azhar-park.html",
-  "bytes": 10705,
+  "bytes": 8990,
   "dir": "",
   "heading": "حديقة الأزهر"
  },
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 31104,
+  "bytes": 27906,
   "dir": "",
   "heading": "فلامنجو لوكيشن — جلسة زفاف"
  },
@@ -172,7 +172,7 @@ export const PRERENDER = {
  },
  "/sessions/loaloa-hotel/": {
   "file": "/prerender/sessions__loaloa-hotel.html",
-  "bytes": 11449,
+  "bytes": 9583,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },

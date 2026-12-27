@@ -620,6 +620,41 @@ const SESSION_PLAN = {
    مواعيد اليوم نفسها ما بتتغيّرش، لأن المسافة بين المواعيد (step_min) هي اللي بتحددها. */
 const SESSION_DURATION_MIN = { porto: 60, "flamingo-team": 60, "flamingo-team-2": 60 };
 
+/* مواعيد محددة لكل جلسة، بقرار صاحب الموقع (٢٧ ديسمبر ٢٠٢٦): دي المواعيد الوحيدة
+   اللي بتتعرض على الصفحات دي، ومفيش رجوع لخطة الموقع الافتراضية.
+   الفتح والقفل والمدة مضبوطين عشان buildSlots يطلع المواعيد دي بالظبط:
+   اللؤلؤة وفلامنجو (جلسة محمود عادل): ١ و٣ و٥ و٧، كل واحدة ساعة.
+   حديقة الأزهر: ١:٣٠ و٣:٣٠ بس، والجلسة ساعتين. */
+const SESSION_PLAN_OVERRIDES = {
+  "loaloa-hotel": {
+    days: "0,1,2,3,4,5,6",
+    open_min: 13 * 60,
+    close_min: 20 * 60,
+    duration_min: 60,
+    gap_min: 15,
+    step_min: 120,
+    note: "المواعيد: ١ و٣ و٥ و٧، والجلسة ساعة."
+  },
+  "flamingo-adel": {
+    days: "0,1,2,3,4,5,6",
+    open_min: 13 * 60,
+    close_min: 20 * 60,
+    duration_min: 60,
+    gap_min: 15,
+    step_min: 120,
+    note: "المواعيد: ١ و٣ و٥ و٧، والجلسة ساعة."
+  },
+  "al-azhar-park": {
+    days: "0,1,2,3,4,5,6",
+    open_min: 13 * 60 + 30,
+    close_min: 18 * 60,
+    duration_min: 120,
+    gap_min: 15,
+    step_min: 120,
+    note: "المواعيد: ١:٣٠ و٣:٣٠، والجلسة ساعتين."
+  }
+};
+
 /* لو المكان مالوش ساعة قفل مسجّلة، بنفترض ٧:٠٠ م — يعني الميعاد التالت بيتعرض.
    أول ما تتحط ساعة قفل حقيقية للمكان، الميعاد بيزيد أو يختفي لوحده. */
 const PLACE_CLOSE_FALLBACK = 1140;
@@ -650,6 +685,12 @@ async function hoursFor(env, placeId, sessionId, session) {
   // أي طلب جاي من جلسة بيمشي على خطة الموقع الموحّدة، ومواعيد المكان المضبوطة
   // بقت متجاوَزة بقرار صاحب الموقع. قراءة الدفعة في صفحة الجلسات لسه على الجدول.
   if (session) {
+    /* مواعيد الجلسة دي متحددة بالنص من صاحب الموقع: بتتعرض زي ما هي،
+       ومش بتتأثر بساعة قفل المكان ولا بخطة الموقع. */
+    const fixed = SESSION_PLAN_OVERRIDES[sessionId];
+    if (fixed) {
+      return { ...fixed, preferred: "", discouraged: "", place_id: placeId, place: placeName(placeId) };
+    }
     // الخطة بتعرض تلات مواعيد بالكتير: القفل بيتقفل عند ٧:٠٠ مهما كان المكان فاتح،
     // عشان مايطلعش ميعاد رابع بعد ٥:٣٠ في الأماكن اللي بتقفل متأخر.
     const close = Math.min(await placeCloseMinutes(env, placeId), PLACE_CLOSE_FALLBACK);
