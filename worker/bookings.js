@@ -737,7 +737,7 @@ async function hoursFor(env, placeId, sessionId, session) {
        ومش بتتأثر بساعة قفل المكان ولا بخطة الموقع. */
     const fixed = SESSION_PLAN_OVERRIDES[sessionId];
     if (fixed) {
-      return { ...fixed, preferred: "", discouraged: "", place_id: placeId, place: placeName(placeId) };
+      return { ...fixed, session_id: sessionId, preferred: "", discouraged: "", place_id: placeId, place: placeName(placeId) };
     }
     // الخطة بتعرض تلات مواعيد بالكتير: القفل بيتقفل عند ٧:٠٠ مهما كان المكان فاتح،
     // عشان مايطلعش ميعاد رابع بعد ٥:٣٠ في الأماكن اللي بتقفل متأخر.
