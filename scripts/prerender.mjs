@@ -115,6 +115,9 @@ const CAPTURE = `(() => {
     const cleaned = s.replace(/(^|;)\\s*font-size:[^;]*/g, '').replace(/^\\s*;+\\s*|\\s*;+\\s*$/g, '').trim();
     if (cleaned) el.setAttribute('style', cleaned); else el.removeAttribute('style');
   });
+  // nearest free slots: they change every day, so the static HTML keeps the
+  // app's neutral loading state instead of freezing "no free slots" or a date
+  clone.querySelectorAll('#sessionSlotChips').forEach(el => { el.innerHTML = '<p class="muted">بنجيب المواعيد…</p>'; });
   // maps: keep the empty container the app builds, not the live Leaflet DOM
   clone.querySelectorAll('.venue-map').forEach(el => {
     el.className = 'place-map venue-map';
