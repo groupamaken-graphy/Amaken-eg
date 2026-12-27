@@ -21,6 +21,16 @@
   var PIN = '<svg class="s2-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
   var ARROW = '<svg class="s2-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>';
 
+
+  /* اسم الجلسة بيتقسم سطرين: المكان بخط كبير، ونوع الجلسة تحته أخف —
+     عشان العنوان مايتكسرش عند الشرطة على الموبايل. */
+  function titleHtml(name) {
+    var parts = String(name || "").split(/\s+[—–-]\s+/);
+    if (parts.length < 2) return esc(parts[0] || "");
+    return '<span class="s2-title-main">' + esc(parts[0]) + '</span> ' +
+      '<span class="s2-title-sub">' + esc(parts.slice(1).join(" — ")) + '</span>';
+  }
+
   function markup(s, h) {
     document.body.classList.add("s2-page");
     var folder = h.folder;
@@ -58,7 +68,7 @@
       '<span class="s2-hero-scrim" aria-hidden="true"></span>' +
       '<div class="s2-hero-inner">' +
         '<p class="s2-kicker">AMAKEN · SESSION</p>' +
-        '<h1 class="s2-title">' + esc_(h.publicCopy(s.name)) + '</h1>' +
+        '<h1 class="s2-title">' + titleHtml(h.publicCopy(s.name)) + '</h1>' +
         '<p class="s2-hero-meta">' +
           '<span class="s2-hero-who">تصوير ' + esc_(who) + '</span>' +
           '<span class="s2-dot" aria-hidden="true"></span>' +

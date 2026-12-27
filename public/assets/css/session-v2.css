@@ -70,6 +70,15 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   text-wrap: balance;
   text-shadow: 0 2px 24px rgba(0, 0, 0, .28);
 }
+.s2-title-main { display: block; }
+.s2-title-sub {
+  display: block;
+  margin-top: .14em;
+  font-size: .54em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, .88);
+}
 .s2-hero-meta {
   display: flex;
   flex-wrap: wrap;

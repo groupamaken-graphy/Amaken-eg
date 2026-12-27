@@ -142,9 +142,9 @@ export const PRERENDER = {
  },
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 24643,
+  "bytes": 24708,
   "dir": "",
-  "heading": "فلامنجو لوكيشن — جلسة زفاف"
+  "heading": "فلامنجو لوكيشن جلسة زفاف"
  },
  "/sessions/flamingo-team-2/": {
   "file": "/prerender/sessions__flamingo-team-2.html",
