@@ -29,7 +29,7 @@ footer{min-height:110px;padding:30px 6vw;display:flex;align-items:center;justify
 :root{--ink:#f7f5f0;--panel:#fff;--panel2:#f0ede6;--cream:#292820;--muted:#6b6250;--gold:#a7834d;--line:#e7e1d6}
 body{background:#f7f5f0;color:#292820}
 .site-header{background:rgba(255,255,255,.94);border-bottom:1px solid #e9e3d8;backdrop-filter:blur(14px)}
-.brand{color:#292820}.brand small{color:#a7834d}.brand-mark{border-color:#b99a67;color:#a7834d}
+.brand{color:#292820}.brand small{color:#8a6a34}.brand-mark{border-color:#b99a67;color:#a7834d}
 .site-header nav{color:#5e5a50}.site-header nav a:hover,.text-link:hover{color:#96713e}
 .header-cta,.primary-link{border-color:#b99a67;color:#39352c;background:#fff}
 .header-cta:hover,.primary-link:hover{background:#f2eadc}
@@ -40,7 +40,7 @@ body{background:#f7f5f0;color:#292820}
 .hero-copy{color:#686459}.eyebrow{color:#9a7747}.hero-index{color:#777469}.hero-index b{color:#a7834d}
 .intro{color:#292820}.intro-row>p{color:#777469}
 .photographer-section{background:#eeeae2;border-color:#e4ddd1}
-.section-description,.horizontal-controls{color:#777469}
+.section-description,.horizontal-controls{color:#6e6b60}
 .round-control{border-color:#cbb99b;color:#947143}.round-control:hover{background:#a7834d;color:#fff}
 .session-rail{scrollbar-color:#b99a67 #e8e2d8}
 .session-card,.vertical-card{background:#fff;border-color:#e7e1d6;box-shadow:0 8px 24px #51442b0b}
@@ -1358,7 +1358,7 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
    (Peerspace "List your space"، Flytographer "Join us") بتعمله: باب لكل جمهور. */
 .audience-band{padding:34px 0 26px;border-top:1px solid #ece7db;margin-top:10px}
 .audience-band .ab-inner{max-width:1120px;margin:0 auto;padding:0 var(--gutter,5%)}
-.audience-band .ab-kicker{margin:0 0 18px;color:#8a8577;font-size:13px;text-align:center}
+.audience-band .ab-kicker{margin:0 0 18px;color:#6f6b60;font-size:13px;text-align:center}
 .audience-band .ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .audience-band .ab-card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid #e6e0d1;border-radius:16px;background:#fffdf8;text-decoration:none;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
 .audience-band .ab-card:hover,.audience-band .ab-card:focus-visible{border-color:#c9a227;transform:translateY(-2px);box-shadow:0 8px 22px #0000000f;outline:none}
@@ -1665,3 +1665,13 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .request-done-wa{margin:14px 0 8px;display:flex;justify-content:center}
 .agree-ico{display:inline-flex;width:20px;height:20px}
 .agree-ico svg{width:20px;height:20px}
+
+/* تباين النصوص الصغيرة على الخلفيات الفاتحة: الرمادي والذهبي الفاتح كانوا تحت 4.5:1 */
+.home-next-slots .text-link{color:#8a6a34}
+/* اللينكات النصية كانت بارتفاع سطر واحد بس، فمساحة الدوس بقت 24px على الأقل */
+.text-link{display:inline-flex;align-items:center;min-height:24px}
+/* نقط السلايدر: الشكل 7px زي ما هو، لكن الزرار نفسه 24px علشان الدوس عليه */
+.home .hero-slider .hs-dots{gap:2px}
+.home .hero-slider .hs-dots button{width:24px;height:24px;background:transparent;border:0;padding:0}
+.home .hero-slider .hs-dots button::after{content:"";position:absolute;inset:auto;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgba(255,255,255,.5)}
+.home .hero-slider .hs-dots button.is-on::after{background:#fff}

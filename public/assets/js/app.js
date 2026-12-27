@@ -294,6 +294,19 @@ if(/^\/?$/.test(location.pathname))document.body.classList.add("home");
 const placeGrid=document.querySelector("#placesGrid");
 const placeRails=document.querySelector("#placeRails");
 const placePills=document.querySelector("#placePills");
+/* الصفحة بتوصل ومعاها كروت الأماكن جاهزة من السيرفر. إعادة كتابة نفس المحتوى
+   بتفضّي المكان لحظة وترجّعه، وده كان بيعمل قفزة في الصفحة وقت التحميل، فبنكتب
+   بس لما المحتوى الجديد يختلف فعلاً. */
+function setPillsHTML(html){
+ const next=String(html);
+ if(placePills&&placePills.innerHTML===next)return;
+ placePills.innerHTML=next;
+}
+function setFiltersHTML(html){
+ const next=String(html);
+ if(placeFiltersBox&&placeFiltersBox.innerHTML===next)return;
+ placeFiltersBox.innerHTML=next;
+}
 const searchInput=document.querySelector("#placeSearch");
 const placeFiltersBox=document.querySelector("#placeFilters")||(()=>{
  const host=document.querySelector("#places");
@@ -435,7 +448,7 @@ function renderPlaceFilters(){
   };
   const occasionChips=available.length?available.map(occasionChip).join(""):"";
   const savedTile='<button class="tile'+(savedOnly?" active":"")+'" type="button" data-saved aria-pressed="'+(!!savedOnly)+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">المفضلة</span></span></button>';
-  placeFiltersBox.innerHTML='<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+occasionChips+'</div>';
+  setFiltersHTML('<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+occasionChips+'</div>');
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
@@ -773,7 +786,7 @@ function renderPlacePills(){
   if(mapBox)mapBox.hidden=false;
   if(!hits.length){
    placePills.classList.remove("search-cards");
-   placePills.innerHTML='<div class="search-empty"><p>مفيش نتائج لـ«'+escapePlaceHtml(q)+'». جرّب اسم مكان أو منطقة تانية، أو امسح البحث وشوف كل الأماكن.</p><button type="button" class="search-clear" data-clear-search>امسح البحث</button></div>';
+   setPillsHTML('<div class="search-empty"><p>مفيش نتائج لـ«'+escapePlaceHtml(q)+'». جرّب اسم مكان أو منطقة تانية، أو امسح البحث وشوف كل الأماكن.</p><button type="button" class="search-clear" data-clear-search>امسح البحث</button></div>');
    placePills.hidden=false;
    /* خريطة كل الأماكن تحت نتيجة فاضية بتلخبط: بنخفيها لحد ما البحث يرجع نتايج. */
    const map=document.querySelector("#placesMap");
@@ -782,7 +795,7 @@ function renderPlacePills(){
   }
   if(hits.length){
    placePills.classList.add("search-cards");
-   placePills.innerHTML=hits.map(s=>{
+   setPillsHTML(hits.map(s=>{
     const place=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name));
     const who=publicCopy(sessionPhotographer(s));
     if(s.addedFromPanel){
@@ -794,7 +807,7 @@ function renderPlacePills(){
        بدل ما الكارت يطلع بمربع مكسور. */
     const fallback=img(s);
     return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.srcset=\'\';this.src=\''+escapePlaceHtml(fallback)+'\';this.onerror=function(){this.remove();}"></a>';
-   }).join("");
+   }).join(""));
    return;
   }
  }
@@ -819,17 +832,17 @@ function renderPlacePills(){
   if(activePlaceFilter==="all"&&!nearMe&&!savedOnly)homes=homes.slice(0,12);
   if(!homes.length){
    placePills.classList.remove("search-cards");
-   placePills.innerHTML='<p class="places-empty">'+(savedOnly?"لسه مفيش حاجة في المفضلة. دوس القلب على أي كارت، وهتلاقيه هنا.":"لا توجد أماكن في هذا القسم الآن.")+'</p>';
+   setPillsHTML('<p class="places-empty">'+(savedOnly?"لسه مفيش حاجة في المفضلة. دوس القلب على أي كارت، وهتلاقيه هنا.":"لا توجد أماكن في هذا القسم الآن.")+'</p>');
    return;
   }
   if(homes.length){
    placePills.classList.remove("search-cards");
-   placePills.innerHTML=homes.map(p=>{
+   setPillsHTML(homes.map(p=>{
     const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
     const cover=escapePlaceHtml(placeCover(p));
     const area=escapePlaceHtml(String(publicAddress(p.area)||"").split("،")[0].slice(0,26));
     return '<a class="place-square" href="/places/'+escapePlaceHtml(p.id)+'/"><span class="ps-shot"><img src="'+cover+'"'+respAttrs(cover,46,15)+fullAttr(cover)+' alt="'+name+'" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()"></span><span class="ps-name">'+name+'</span><span class="ps-area">'+area+'</span>'+distanceChip(p)+'</a>';
-   }).join("");
+   }).join(""));
    fillLastRow(placePills);
    return;
   }
@@ -837,7 +850,7 @@ function renderPlacePills(){
  /* شريط أيقونات الأماكن فوق الخريطة اتشال: البحث بيعرض كروت جلسات بس،
     و«كل الأماكن» لسه متاحة من زرارها في الصفحة ومن القائمة. */
  placePills.classList.remove("search-cards");
- placePills.innerHTML="";
+ setPillsHTML("");
 }
 /* ── الخريطة: فلتر بالفئة، تجميع الدبابيس، وشيت المكان جوه الموقع ── */
 function openPlaceSheet(p){
@@ -876,8 +889,12 @@ function renderPlacesMap(){
  const q=searchInput?.value||"";
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  visible.forEach(p=>{
-  const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]})}).addTo(placesMarkers);
+    const pinName=publicCopy(placeDisplayName(p.name));
+  /* الدبوس زرار على الخريطة، فلازم يكون ليه اسم يتقرا */
+  const marker=L.marker(p.coordinates,{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]}),title:pinName,alt:pinName});
+  marker.on("add",()=>{const icon=marker.getElement();if(icon){icon.setAttribute("aria-label",pinName);icon.setAttribute("title",pinName);}});
   marker.on("click",()=>openPlaceSheet(p));
+  marker.addTo(placesMarkers);
  });
 }
 function initInlineMaps(){
