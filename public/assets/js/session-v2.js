@@ -151,7 +151,9 @@
     '</aside>';
 
     /* ── المكان والمصور (آخر الصفحة فوق الفوتر) ────────────────────────── */
-    var placePhoto = h.placeCover ? h.placeCover(place) : "";
+    /* صورة كارت المكان من فولدر الجلسة نفسها — مش من فولدر مصور تاني،
+       عشان مايظهرش شغل حد تحت اسم حد. */
+    var placePhoto = files[1] ? src(files[1]) : "";
     var placeBlock = '<article class="s2-endcard s2-endcard-place">' +
       (placePhoto ? '<a class="s2-endcard-photo" href="/places/' + encodeURIComponent(placeId) + '/" tabindex="-1" aria-hidden="true"><img src="' + esc_(placePhoto) + '" alt="" loading="lazy" decoding="async"></a>' : "") +
       '<div class="s2-endcard-body">' +
@@ -170,7 +172,6 @@
     var count = h.photographerCount || 0;
     var countLine = count > 1 ? (count + " جلسات لـ" + esc_(who) + " على أماكن") : "جلسة واحدة لـ" + esc_(who) + " على أماكن";
     var whoBlock = '<article class="s2-endcard s2-endcard-who">' +
-      (h.photographerPhoto ? '<span class="s2-endcard-photo" aria-hidden="true"><img src="' + esc_(h.photographerPhoto) + '" alt="" loading="lazy" decoding="async"></span>' : "") +
       '<div class="s2-endcard-body">' +
         '<p class="s2-eyebrow">المصور</p>' +
         '<h2 class="s2-h2">' + esc_(who) + '</h2>' +
