@@ -84,7 +84,7 @@ const SC_PIN='<svg class="sc-pin" viewBox="5 3 14 18" fill="none" stroke="curren
    لو فريق المكان مش متسجل برقم واحد واضح، بنرجع فاضي ومبنخترعش رقم. */
 const DEFAULT_PHOTOGRAPHER_PHONE="201069216204";
 function venuePhoneFor(place){
- const teams=sessions.filter(x=>x.placeId===place.id&&/^فريق /.test(String(sessionPhotographer(x)||""))).map(x=>bookingDigits((x.booking&&x.booking.phone)||x.phone||"")).filter(v=>/^20[0-9]{10}$/.test(v));
+ const teams=sessions.filter(x=>x.placeId===place.id&&/^فريق /.test(String(sessionPhotographer(x)||""))).map(x=>String((x.booking&&x.booking.phone)||x.phone||"").replace(/[^0-9]/g,"")).filter(v=>/^20[0-9]{10}$/.test(v));
  if(!teams.length)return "";
  const own=teams.filter(v=>v!==DEFAULT_PHOTOGRAPHER_PHONE);
  const pick=own.length?own[0]:teams[0];
@@ -93,7 +93,7 @@ function venuePhoneFor(place){
 function waAgreeUrl(phone,message){return "https://wa.me/"+phone+"?text="+encodeURIComponent(message);}
 /* جلسة من غير باقات: السعر بالاتفاق مع المصور، وزرار واتساب على رقم الجلسة نفسه. */
 function sessionAgreeMarkup(s){
- const phone=bookingDigits((s.booking&&s.booking.phone)||s.phone||"");
+ const phone=String((s.booking&&s.booking.phone)||s.phone||"").replace(/[^0-9]/g,"");
  const line='<p class="agree-line">السعر بالاتفاق مع المصور</p>';
  const btn=/^20[0-9]{10}$/.test(phone)
   ?'<div class="agree-row"><a class="agree-wa" href="'+waAgreeUrl(phone,"استفسار عن سعر جلسة "+publicCopy(s.name)+" وحجز ميعاد. عايز أعرف السعر والمواعيد المتاحة.")+'" target="_blank" rel="noopener"><span class="agree-ico">'+TILE.chat+'</span><span>اتفق مع المصور</span></a></div>'
