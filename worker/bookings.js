@@ -700,6 +700,16 @@ const SESSION_PLAN_OVERRIDES = {
     gap_min: 15,
     step_min: 120,
     note: "المواعيد: ١ و٣ و٥، والجلسة ساعة."
+  },
+  /* بلازا لوكيشن: جلسة إبراهيم مطر، كل يوم، ١ و٣ و٥، والجلسة ساعة. */
+  "plaza": {
+    days: "0,1,2,3,4,5,6",
+    open_min: 13 * 60,
+    close_min: 18 * 60,
+    duration_min: 60,
+    gap_min: 15,
+    step_min: 120,
+    note: "المواعيد: ١ و٣ و٥، والجلسة ساعة."
   }
 };
 

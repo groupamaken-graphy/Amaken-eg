@@ -214,7 +214,7 @@ export const PRERENDER = {
  },
  "/sessions/plaza/": {
   "file": "/prerender/sessions__plaza.html",
-  "bytes": 34435,
+  "bytes": 18423,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
