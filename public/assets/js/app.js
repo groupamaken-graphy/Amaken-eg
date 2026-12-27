@@ -1677,7 +1677,7 @@ function sessionWindow(id){
  // الكاش جوه الدالة نفسها، عشان الدالة بتترفع قبل أي استخدام ومفيش اعتماد على ترتيب الملف.
  sessionWindow.cache=sessionWindow.cache||{};
  if(!sessionWindow.cache[id]){
-  sessionWindow.cache[id]=fetch("/api/bookings/calendar?session="+encodeURIComponent(id)+"&window=14")
+  sessionWindow.cache[id]=fetch("/api/bookings/calendar?session="+encodeURIComponent(id)+"&window=15")
    .then(res=>res.ok?res.json().catch(()=>null):null)
    .catch(()=>null);
  }
@@ -2483,8 +2483,9 @@ function cairoDayIso(offset){
  return parts;
 }
 function dayLabelAr(iso,firstIso,secondIso){
- if(iso===firstIso)return "النهاردة";
- if(iso===secondIso)return "بكرة";
+ /* أقرب ميعاد ممكن بقى بكرة (٢٤ ساعة حد أدنى)، فمفيش «النهاردة» في الشريط. */
+ if(iso===firstIso)return "بكرة";
+ if(iso===secondIso)return WEEKDAY_AR[new Date(iso+"T12:00:00").getDay()]||"";
  const d=new Date(iso+"T12:00:00");
  return WEEKDAY_AR[d.getDay()]||"";
 }
@@ -2493,7 +2494,7 @@ function initPlaceDays(p){
  if(!box||box.dataset.ready==="1")return;
  const list=sessions.filter(x=>x.placeId===p.id&&!x.hidden&&sessionBooking(x));
  if(!list.length)return;
- const days=[];for(let i=0;i<14;i++)days.push(cairoDayIso(i));
+ const days=[];for(let i=1;i<=14;i++)days.push(cairoDayIso(i));
  const months=[...new Set(days.map(d=>d.slice(0,7)))];
  let started=false;
  const load=async()=>{
@@ -2763,16 +2764,16 @@ async function applyDayFilter(root,date){
  /* فلتر سريع: النهاردة / بكرة / الأسبوع ده — قبل ما الزائر يدوّر في شريط الأيام. */
  const quickMarkup=()=>{
   const btn=(mode,label)=>{const on=state.mode===mode;return '<button type="button" class="quick-day'+(on?" is-on":"")+'" data-quick="'+mode+'" aria-pressed="'+on+'">'+label+'</button>';};
-  return '<div class="quick-days" aria-label="فلتر بالميعاد">'+btn("today","النهاردة")+btn("tomorrow","بكرة")+btn("week","الأسبوع ده")+'</div>';
+  return '<div class="quick-days" aria-label="فلتر بالميعاد">'+btn("tomorrow","بكرة")+btn("week","الأسبوع ده")+'</div>';
  };
  const dayStripMarkup=()=>{
   const days=[];
-  for(let offset=0;offset<14;offset++){
+  for(let offset=1;offset<=14;offset++){
    const iso=cairoIsoDate(offset);
    const d=new Date(iso+"T12:00:00");
    const label=WEEKDAYS[d.getDay()]||"";
    const on=state.mode==="day"&&state.day===iso;
-   days.push('<button type="button" class="day-chip'+(on?" is-on":"")+'" data-day="'+iso+'" aria-pressed="'+on+'"><span class="day-name">'+(offset===0?"النهاردة":label)+'</span><span class="day-num">'+d.getDate()+'</span></button>');
+   days.push('<button type="button" class="day-chip'+(on?" is-on":"")+'" data-day="'+iso+'" aria-pressed="'+on+'"><span class="day-name">'+(offset===1?"بكرة":label)+'</span><span class="day-num">'+d.getDate()+'</span></button>');
   }
   return '<div class="day-strip" id="dayStrip" aria-label="اختار يوم"><button type="button" class="day-chip day-chip-all'+(state.mode?"":" is-on")+'" data-day="" aria-pressed="'+(!state.mode)+'">كل الأيام</button>'+days.join("")+'</div>';
  };

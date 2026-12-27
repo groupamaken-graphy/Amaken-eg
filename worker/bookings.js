@@ -346,6 +346,37 @@ function bookingNowCairo() {
   }
 }
 
+/* أقل مدة بين الحجز والميعاد: ٢٤ ساعة. القاعدة دي بتتنفّذ على السيرفر،
+   فمش ممكن حد يلتف عليها من الواجهة أو بطلب مباشر. */
+const BOOKING_MIN_LEAD_MS = 24 * 60 * 60 * 1000;
+
+function cairoOffsetMs(utcMs) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Africa/Cairo", hour12: false,
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).formatToParts(new Date(utcMs));
+    const get = type => Number((parts.find(part => part.type === type) || {}).value || 0);
+    const asUtc = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour") % 24, get("minute"), get("second"));
+    return asUtc - utcMs;
+  } catch {
+    return 2 * 60 * 60 * 1000;
+  }
+}
+
+/* لحظة بداية الميعاد بتوقيت القاهرة، كرقم UTC صريح. */
+function slotStartMs(date, minutes) {
+  const [y, m, d] = String(date).split("-").map(Number);
+  const naive = Date.UTC(y, m - 1, d, 0, 0, 0) + Number(minutes) * 60000;
+  return naive - cairoOffsetMs(naive);
+}
+
+/* الميعاد قريب جدًا؟ (أقل من ٢٤ ساعة من دلوقتي) */
+function slotTooSoon(date, minutes) {
+  return slotStartMs(date, minutes) - Date.now() < BOOKING_MIN_LEAD_MS;
+}
+
 function bookingTodayCairo() {
   try {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
@@ -719,7 +750,7 @@ function computeDaySlots(row, session, date, data) {
     return busyDay("المصور مشغول في مكان تاني اليوم ده حسب التقويم. اختار يوم تاني.");
   }
   const blockRows = photographerBlocks.concat(placeBlocks, unassigned);
-  const slots = buildSlots(row).map(slot => ({
+  const slots = buildSlots(row).filter(slot => !slotTooSoon(date, slot.start)).map(slot => ({
     time: slot.time,
     endTime: slot.endTime,
     taken: overlaps(slot, rows, gap) || overlaps(slot, blockRows, gap) || busyEventsBlock(events, slot, gap, session.placeId, session.photographerName),
@@ -977,6 +1008,10 @@ async function createBooking(request, env, ctx) {
 
   const slot = buildSlots(row).find(item => item.time === time);
   if (!slot) return json({ error: "اختار ميعاد من المواعيد المتاحة." }, 400);
+  /* قاعدة المسعد: الحجز قبل الميعاد بـ٢٤ ساعة على الأقل. */
+  if (slotTooSoon(date, slot.start)) {
+    return json({ error: "الحجز لازم يكون قبل الميعاد بـ٢٤ ساعة على الأقل. اختار ميعاد بعد كده.", code: "too_soon" }, 400);
+  }
 
   // الباقة اللي ليها مدة (زي «باقة الساعتين») بتقفل الميعاد بمقدتها، مش بمدة المكان.
   const packageMinutes = Number(session.packages?.[packageName] || 0);
