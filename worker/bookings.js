@@ -1048,7 +1048,10 @@ async function createBooking(request, env, ctx) {
 
   const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "bookings");
   const random = crypto.getRandomValues(new Uint8Array(12));
-  const id = "bk-" + Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
+  /* الزائر بيبعت رقم الحجز مع الطلب عشان يبقى في رسالة واتساب اللي بتتفتح قبل الحفظ،
+     وبنقبله لو شكله صح، وإلا بنولّد واحد. */
+  const clientId = cleanText(body?.id, 40);
+  const id = /^bk-[a-f0-9]{24}$/.test(clientId) ? clientId : "bk-" + Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
   const placeLabel = place || row.place;
 
   // الفحص والكتابة في أمر واحد: لو حد تاني خد الميعاد في نفس اللحظة، الصف مش هيتكتب.
