@@ -178,7 +178,7 @@ export const PRERENDER = {
  },
  "/sessions/maadi-island/": {
   "file": "/prerender/sessions__maadi-island.html",
-  "bytes": 29236,
+  "bytes": 13330,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
