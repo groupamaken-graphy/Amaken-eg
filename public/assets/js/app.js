@@ -62,7 +62,7 @@ const imgSize=src=>{
  if(!hit){try{hit=IMG_SIZES[decodeURIComponent(src)]||0;}catch{hit=0;}}
  return hit||0;
 };
-const respAttrs=(src,phoneVw,deskVw)=>{
+const respAttrs=(src,phoneVw,deskVw,onlySmall)=>{
  const w=imgSize(src);
  if(!w)return "";
  const base=src.replace(/\.webp$/i,"");
@@ -70,7 +70,8 @@ const respAttrs=(src,phoneVw,deskVw)=>{
  /* المسار ممكن ييجي مشفّر (%20) أو بمسافة عادية؛ لازم نفكّه الأول قبل ما نشفّره،
     وإلا % بتبقى %25 والنسخة الصغيرة بتطلب عنوان مش موجود. */
  const enc=u=>{let v=u;try{v=decodeURIComponent(u);}catch{}return encodeURI(v).replace(/#/g,"%23");};
- return ' srcset="'+enc(base)+'.480.webp 480w, '+enc(base)+'.960.webp 960w, '+enc(src)+' '+w+'w" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
+ const cand=enc(base)+'.480.webp 480w, '+enc(base)+'.960.webp 960w'+(onlySmall?'':', '+enc(src)+' '+w+'w');
+ return ' srcset="'+cand+'" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
 };
 const fullAttr=src=>imgSize(src)?' data-full="'+src+'"':"";
 const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}"${respAttrs(cardImg(s),50,100)}${fullAttr(cardImg(s))} alt="${s.name} — جلسة تصوير ${s.photographer||"إبراهيم مطر"}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
@@ -1192,7 +1193,7 @@ const karemBookingUrl="https://wa.me/"+(karemShowcase.booking||"201030730924")+"
 const karemImg=p=>"/images/showcase/karem-ahmed/"+p.src;
 const karemBookMarkup=()=>`<section class="ks-book section-wrap"><div><p class="eyebrow">BOOK A SESSION</p><h2>Shoot with Karem in Hurghada</h2><p class="ks-book-line">Sessions are booked directly with him on WhatsApp. Desert Rose Resort, Hurghada, Red Sea.</p></div><div class="ks-book-actions">${actionTile({icon:TILE.chat,label:"WhatsApp",primary:true,href:karemBookingUrl,attrs:' target="_blank" rel="noopener"'})}<a class="text-link" href="/places/desert-rose-place/">See the location <span>→</span></a></div></section>`;
 const karemShowcaseCard=()=>`<a class="ks-card" href="${karemShowcasePath}"><div class="ks-card-media"><img src="/images/showcase/karem-ahmed/cover.webp" alt="The Desert Rose Portfolio — Karem Ahmed" loading="eager" fetchpriority="high" decoding="async"><span class="ks-card-count" dir="ltr">${karemPhotoCount} photographs</span></div><div class="ks-card-body"><p class="eyebrow">CURATED SHOWCASE</p><h2>${escapePlaceHtml(karemShowcase.title||"The Desert Rose Portfolio")}</h2><p class="ks-card-line">${escapePlaceHtml(karemShowcase.lede||"")}</p><div class="ks-card-meta"><span>${escapePlaceHtml(karemShowcase.place||"Desert Rose Resort, Hurghada")}</span><span class="ks-card-cta">Open the showcase <span aria-hidden="true">→</span></span></div></div></a>`;
-const karemFigure=(p,i)=>`<figure class="ks-fig${i===0?" ks-fig-open":""}" data-index="${i}" style="--ks-ar:${p.w}/${p.h}"><img src="${karemImg(p)}"${respAttrs(karemImg(p),100,33)} alt="${escapePlaceHtml(p.caption||"")}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':" "}decoding="async"><figcaption><span>${escapePlaceHtml(p.spot||"Desert Rose")}</span><span>${escapePlaceHtml(p.caption||"")}</span></figcaption></figure>`;
+const karemFigure=(p,i)=>`<figure class="ks-fig${i===0?" ks-fig-open":""}" data-index="${i}" style="--ks-ar:${p.w}/${p.h}"><img src="${karemImg(p)}"${respAttrs(karemImg(p),100,33,true)} alt="${escapePlaceHtml(p.caption||"")}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':" "}decoding="async"><figcaption><span>${escapePlaceHtml(p.spot||"Desert Rose")}</span><span>${escapePlaceHtml(p.caption||"")}</span></figcaption></figure>`;
 function karemLightbox(){
  const box=document.querySelector("#ksLightbox");if(!box)return;
  const img=box.querySelector(".ks-lb-img");
@@ -1373,7 +1374,7 @@ const sessionFooterStrip=(()=>{
  const heroBookMarkup=s.heroBookBar?'<div class="book-bar-wrap book-bar-hero"><button type="button" class="book-bar book-bar-session" data-book-session="'+escapePlaceHtml(s.id)+'">'+TILE.calendar+'<span>احجز جلستك الآن</span></button></div>':"";
  /* عدّاد حجوزات حقيقي: سطر صغير جنب زرار الحجز، وبيختفي خالص لو مفيش ولا حجز. */
  const bookedLineMarkup='<p class="session-booked" id="sessionBooked" data-session="'+escapePlaceHtml(s.id)+'" hidden></p>';
- const photoFigure=(file,i)=>{const full="/images/sessions/"+folder+"/"+file;return `<figure><img src="${full}"${respAttrs(full,47,33)}${fullAttr(full)} alt="${(s.photoAlts&&s.photoAlts[file])||(i===0&&coverAltText?coverAltText:s.name+' — جلسة تصوير '+publicCopy(sessionPhotographer(s))+' — صورة '+(i+1))}" loading="${i<6?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':i<6?'fetchpriority="low" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`;};
+ const photoFigure=(file,i)=>{const full="/images/sessions/"+folder+"/"+file;return `<figure><img src="${full}"${respAttrs(full,47,33,true)}${fullAttr(full)} alt="${(s.photoAlts&&s.photoAlts[file])||(i===0&&coverAltText?coverAltText:s.name+' — جلسة تصوير '+publicCopy(sessionPhotographer(s))+' — صورة '+(i+1))}" loading="${i<6?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':i<6?'fetchpriority="low" ':""}decoding="async" onerror="this.closest('figure').classList.add('image-missing')"><span class="photo-placeholder">A</span></figure>`;};
  const galleryMarkup=(()=>{
   const groups=(s.galleryGroups||[]).map(g=>({label:g.label,files:(g.files||[]).filter(f=>availablePhotos.indexOf(f)>=0&&stripFiles.indexOf(f)<0)})).filter(g=>g.files.length);
   if(!groups.length)return `<section class="gallery" aria-label="معرض صور الجلسة">${galleryFiles.map(photoFigure).join("")}</section>`;
