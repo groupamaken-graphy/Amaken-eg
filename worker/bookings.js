@@ -1302,7 +1302,10 @@ async function handleBookingApi(request, env, ctx) {
         "SELECT place_id FROM booking_place_hours WHERE enabled = 1 " +
         "UNION SELECT s.place_id FROM booking_session_hours h JOIN site_sessions s ON s.id = h.session_id WHERE h.enabled = 1"
       ).all();
-      return json({ places: (results || []).map(row => String(row.place_id)) });
+      /* المواعيد الافتراضية (البذرة) بتتحسب كمان، لأنها اللي بتشتغل لما مفيش صفوف في الجدول. */
+      const ids = new Set((results || []).map(row => String(row.place_id)).filter(Boolean));
+      for (const seed of PLACE_HOURS_SEED) if (seed && seed.placeId) ids.add(String(seed.placeId));
+      return json({ places: [...ids] });
     } catch {
       return json({ places: [] });
     }
