@@ -1586,7 +1586,9 @@ document.addEventListener("keydown",e=>{
 });
 }}
 
-if(!nonHomeRoute)renderPlacesSection();
+/* الرئيسية بتوصل ومعاها كروت الأماكن جاهزة، فأول رسم بيستنى دمج /api/places
+   (اللي بيتم في initializePlaceViews) علشان الصفحة ما تتغيرش مرتين. */
+if(!nonHomeRoute&&!document.body.classList.contains("home"))renderPlacesSection();
 loadSiteNav();
 initializePlaceViews();
 
