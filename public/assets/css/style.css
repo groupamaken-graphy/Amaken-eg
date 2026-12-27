@@ -1662,5 +1662,6 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .request-done-title{margin:0 0 8px;font:700 19px "Cairo",sans-serif;color:#292820}
 .request-done-line{margin:0 0 6px;font-size:15px;line-height:1.7;color:#6b6250}
 .request-done-link{color:#8a6d2f;font-weight:700;text-decoration:underline}
+.request-done-wa{margin:14px 0 8px;display:flex;justify-content:center}
 .agree-ico{display:inline-flex;width:20px;height:20px}
 .agree-ico svg{width:20px;height:20px}

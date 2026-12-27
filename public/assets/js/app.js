@@ -91,15 +91,23 @@ function venuePhoneFor(place){
  return /^20[0-9]{10}$/.test(pick)?pick:"";
 }
 /* كل الطلبات بقت فورم + إيميل: مفيش لينك واتساب بيتبني في الموقع خالص. */
-/* شاشة النهاية: بدل ما الصفحة تفتح واتساب، بنقول للزائر إن الطلب وصل. */
+/* لينك واتساب بيتبني من رقم الجلسة أو المكان نفسه — الزائر بيدوس عليه بنفسه،
+   فمفيش نافذة بتتقفل من مانع النوافذ. */
+function waLink(phone,text){return "https://wa.me/"+String(phone||"").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(String(text||""));}
+/* شاشة النهاية: الطلب اتسجل واتبعت إيميل، والزائر بيدوس زرار واحد يبعت التفاصيل على واتساب. */
 function bookingShowDone(modal,opts){
  const form=modal.querySelector("#bookingForm");
  const done=modal.querySelector("#bookingDone");
  if(!form||!done)return;
  form.classList.add("booking-success");
  done.hidden=false;
+ const waPhone=String((opts.wa&&opts.wa.phone)||"").replace(/[^0-9]/g,"");
+ const waBtn=/^20[0-9]{10}$/.test(waPhone)
+  ?'<div class="request-done-wa"><a class="tile tile-primary" href="'+waLink(waPhone,opts.wa.text)+'" target="_blank" rel="noopener"><span class="tile-ico">'+TILE.chat+'<span class="tile-lbl">ابعت التفاصيل على واتساب</span></span></a></div>'
+  :'';
  done.innerHTML='<p class="request-done-title">'+escapePlaceHtml(opts.title||"وصلنا طلبك")+'</p>'
   +(opts.note?'<p class="request-done-line">'+opts.note+'</p>':'')
+  +waBtn
   +(opts.manageUrl?'<p class="request-done-line"><a class="request-done-link" href="'+opts.manageUrl+'" target="_blank" rel="noopener">مشاهدة حجزي</a></p>':'');
  done.scrollIntoView({block:"center",behavior:"smooth"});
 }
@@ -1233,7 +1241,7 @@ const karemPhotoCount=karemPhotos.length;
 const karemShowcasePath="/photographers/karem-ahmed/showcase/";
 /* الحجز مع كريم بقى طلب من الموقع: الزائر بيكتب بياناته والطلب بيوصل لصاحب أماكن بالإيميل. */
 const karemImg=p=>"/images/showcase/karem-ahmed/"+p.src;
-const karemBookMarkup=()=>`<section class="ks-book section-wrap"><div><p class="eyebrow">BOOK A SESSION</p><h2>Shoot with Karem in Hurghada</h2><p class="ks-book-line">Send your details and we will get back to you to arrange the session. Desert Rose Resort, Hurghada, Red Sea.</p></div><div class="ks-book-actions">${actionTile({icon:TILE.chat,label:"Request a session",primary:true,tag:"button",attrs:' data-request-place="desert-rose-place" data-request-title="Shoot with Karem in Hurghada"'})}<a class="text-link" href="/places/desert-rose-place/">See the location <span>→</span></a></div></section>`;
+const karemBookMarkup=()=>`<section class="ks-book section-wrap"><div><p class="eyebrow">BOOK A SESSION</p><h2>Shoot with Karem in Hurghada</h2><p class="ks-book-line">Send your details and we will get back to you to arrange the session. Desert Rose Resort, Hurghada, Red Sea.</p></div><div class="ks-book-actions">${actionTile({icon:TILE.chat,label:"Request a session",primary:true,tag:"button",attrs:' data-request-place="desert-rose-place" data-request-phone="'+(karemShowcase.booking||"201030730924")+'"'})}<a class="text-link" href="/places/desert-rose-place/">See the location <span>→</span></a></div></section>`;
 const karemShowcaseCard=()=>`<a class="ks-card" href="${karemShowcasePath}"><div class="ks-card-media"><img src="/images/showcase/karem-ahmed/cover.webp" alt="The Desert Rose Portfolio — Karem Ahmed" loading="eager" fetchpriority="high" decoding="async"><span class="ks-card-count" dir="ltr">${karemPhotoCount} photographs</span></div><div class="ks-card-body"><p class="eyebrow">CURATED SHOWCASE</p><h2>${escapePlaceHtml(karemShowcase.title||"The Desert Rose Portfolio")}</h2><p class="ks-card-line">${escapePlaceHtml(karemShowcase.lede||"")}</p><div class="ks-card-meta"><span>${escapePlaceHtml(karemShowcase.place||"Desert Rose Resort, Hurghada")}</span><span class="ks-card-cta">Open the showcase <span aria-hidden="true">→</span></span></div></div></a>`;
 const karemFigure=(p,i)=>`<figure class="ks-fig${i===0?" ks-fig-open":""}" data-index="${i}" style="--ks-ar:${p.w}/${p.h}"><img${respAttrs(karemImg(p),100,33,true)} src="${karemImg(p)}" alt="${escapePlaceHtml(p.caption||"")}" loading="${i<3?"eager":"lazy"}" ${i===0?'fetchpriority="high" ':" "}decoding="async"><figcaption><span>${escapePlaceHtml(p.spot||"Desert Rose")}</span><span>${escapePlaceHtml(p.caption||"")}</span></figcaption></figure>`;
 function karemLightbox(){
@@ -1414,7 +1422,7 @@ const sessionFooterStrip=(()=>{
  ]):"";
  const sessionSlotsMarkup='<section class="section-wrap session-slots" id="sessionSlots" data-session="'+escapePlaceHtml(s.id)+'" hidden><h2>أقرب مواعيد فاضية</h2><div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div><p class="slots-note">المواعيد دي فاضية دلوقتي. الميعاد بيتحجز باسمك لحد ما يتأكد، ولو حد خده قبلك مش هتقدر تكمّل.</p></section>';
  /* تلات خطوات تحت زرار الحجز: الزائر الجديد بيسأل «أعمل إيه دلوقتي» قبل ما يدوس. */
- const bookStepsMarkup=s=>(s.heroBookBar||legacyBookingPhone(s))?'<section class="section-wrap book-steps" aria-label="إزاي تحجز"><h2>إزاي تحجز</h2><ol><li><span>١</span>اختار اليوم والميعاد من التقويم</li><li><span>٢</span>اكتب اسمك ورقم تليفونك</li><li><span>٣</span>هنكلمك على رقمك لتأكيد العربون</li></ol></section>':"";
+ const bookStepsMarkup=s=>(s.heroBookBar||legacyBookingPhone(s))?'<section class="section-wrap book-steps" aria-label="إزاي تحجز"><h2>إزاي تحجز</h2><ol><li><span>١</span>اختار اليوم والميعاد من التقويم</li><li><span>٢</span>اكتب اسمك ورقم تليفونك</li><li><span>٣</span>ابعت التفاصيل على واتساب من زرار التأكيد واتفق على العربون</li></ol></section>':"";
  const heroBookMarkup=s.heroBookBar?'<div class="book-bar-wrap book-bar-hero"><button type="button" class="book-bar book-bar-session" data-book-session="'+escapePlaceHtml(s.id)+'">'+TILE.calendar+'<span>احجز جلستك الآن</span></button></div>':"";
  /* عدّاد حجوزات حقيقي: سطر صغير جنب زرار الحجز، وبيختفي خالص لو مفيش ولا حجز. */
  const bookedLineMarkup='<p class="session-booked" id="sessionBooked" data-session="'+escapePlaceHtml(s.id)+'" hidden></p>';
@@ -2039,7 +2047,12 @@ function bookingModalEl(){
           extra:extra&&extra!=="0"?extra:"",
           notes:notes
         });
-        bookingShowDone(modal,{title:"وصلنا طلبك",note:"هنكلمك على الرقم اللي كتبته في أقرب وقت. رقم الطلب: "+escapePlaceHtml(String(data.id||""))});
+        lines.push("رقم الطلب: "+String(data.id||""));
+        bookingShowDone(modal,{
+          title:"وصلنا طلبك",
+          note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(String(data.id||""))+"<br>لو حابب، ابعت نفس التفاصيل على واتساب من الزرار ده.",
+          wa:{phone:bookingState.phone,text:lines.join("\n")}
+        });
       }catch(err){
         return fail(null,err.message||"تعذر إرسال الطلب. جرّب تاني.");
       }finally{
@@ -2076,9 +2089,11 @@ function bookingModalEl(){
         return fail(null,data.error||"تعذر تأكيد الميعاد. جرّب تاني.");
       }
       const mineUrl=location.origin+"/booking/?id="+data.booking.id;
+      lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون","متابعة الحجز أو إلغائه من هنا: "+mineUrl);
       bookingShowDone(modal,{
         title:"تم حجز الميعاد باسمك",
-        note:(bookingState.payNote?escapePlaceHtml(bookingState.payNote):"الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.")+"<br>رقم الحجز: "+escapePlaceHtml(String(data.booking.id)),
+        note:(bookingState.payNote?escapePlaceHtml(bookingState.payNote):"الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.")+"<br>رقم الحجز: "+escapePlaceHtml(String(data.booking.id))+"<br>ولو حابب، ابعت التفاصيل على واتساب من الزرار.",
+        wa:{phone:bookingState.phone,text:lines.join("\n")},
         manageUrl:mineUrl
       });
       bookingMarkMine(form,data.booking.time);
@@ -2226,10 +2241,10 @@ function bookingConfigForSessionAgree(id){
 }
 /* «اتفق مع المكان»: فورم طلب للمكان نفسه. مفيش رقم بيتفتح ولا واتساب —
    الطلب بيتسجل على الموقع وبيوصل لصاحب المكان على الإيميل. */
-function requestConfigForPlace(id){
+function requestConfigForPlace(id,phone){
  const place=placeDirectory.find(p=>p.id===id);
  if(!place||!isPublishedPlace(place))return null;
- return {place:publicCopy(placeDisplayName(place.name)),placeId:place.id,requestKind:"place",packages:[],offer:null,payNote:null,perPersonExtra:false,coords:bookingCoordsFor(place,null)};
+ return {place:publicCopy(placeDisplayName(place.name)),placeId:place.id,requestKind:"place",phone:phone||venuePhoneFor(place),packages:[],offer:null,payNote:null,perPersonExtra:false,coords:bookingCoordsFor(place,null)};
 }
 function bookingConfigForSession(id){
   const session=sessions.find(x=>x.id===id);
@@ -2254,7 +2269,7 @@ document.addEventListener("click",e=>{
   const requestPlace=e.target.closest("[data-request-place]");
   if(requestPlace){
     e.preventDefault();
-    const config=requestConfigForPlace(requestPlace.dataset.requestPlace);
+    const config=requestConfigForPlace(requestPlace.dataset.requestPlace,requestPlace.dataset.requestPhone);
     if(config)openBooking(config);
     return;
   }
