@@ -2056,9 +2056,15 @@ function bookingModalEl(){
     /* نافذة جديدة جوه الدوسة. لو المتصفح رفضها، في الفورم اللي مش محتاج رد من السيرفر
        بننتقل بنفسنا (نفس الدوسة) عشان التطبيق يفتح برضه. في فورم المواعيد بنسيب
        الصفحة مكانها عشان الزائر يشوف نتيجة الحجز، والزرار في شاشة التأكيد هو البديل. */
-    let waOpened=false;
-    if(waHref){try{waOpened=Boolean(window.open(waHref,"_blank"));}catch{waOpened=false;}}
-    if(waHref&&!waOpened&&!bookingState.slotsMode&&waIsMobile){try{location.href=waHref;}catch{}}
+    /* فورم المواعيد: نافذة جديدة جوه الدوسة والصفحة تفضل مكانها عشان تبان النتيجة.
+       فورم الطلب: نفس الحفظ بيتبعت keepalive وبعدها بننتقل بنفسنا على الموبايل
+       (المتصفح بيمنع مخطط whatsapp من نافذة جديدة)، وعلى الكمبيوتر نافذة wa.me. */
+    const openWhatsApp=()=>{
+      if(!waHref)return;
+      if(waIsMobile&&!bookingState.slotsMode){try{location.href=waHref;return;}catch{}}
+      try{window.open(waHref,"_blank");}catch{}
+    };
+    if(bookingState.slotsMode)openWhatsApp();
     if(!bookingState.slotsMode){
       if(error)error.hidden=true;
       const payload={
@@ -2086,6 +2092,7 @@ function bookingModalEl(){
         note:"الطلب اتسجل ووصل لصاحب المكان على الإيميل. رقم الطلب: "+escapePlaceHtml(refId)+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
         wa:{phone:waPhone,text:lines.join("\n")}
       });
+      openWhatsApp();
       return;
     }
     // الميعاد بيتقفل على السيرفر الأول. لو اتحجز في نفس اللحظة، مفيش طلب بيتسجل.
