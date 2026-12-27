@@ -93,6 +93,16 @@ function trimForRoute(html, path) {
   return out;
 }
 
+/* التصميم الجديد لصفحة الجلسة: ملفاته بتتحمّل على الصفحة اللي بيشتغل عليها بس،
+   والسكربت بيتحط قبل app.js عشان يبقى جاهز قبل ما الصفحة ترسم. */
+const SESSION_V2_PATHS = new Set(["/sessions/flamingo-adel/"]);
+function sessionV2Assets(html, path) {
+  if (!SESSION_V2_PATHS.has(path)) return html;
+  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261228"></head>');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-20261228"></script><script defer src="/assets/js/app.js');
+  return out;
+}
+
 function htmlResponse(html) {
   return new Response(html, {
     headers: {
@@ -220,5 +230,5 @@ export async function handleSeo(request, env, url, ctx) {
     const panelPlaces = await loadPanelPlaces(env).catch(() => []);
     if (panelPlaces.length) withData = withData.replace("</head>", placesScript(panelPlaces) + "</head>");
   }
-  return htmlResponse(await withPrerendered(withData, path, env, url));
+  return htmlResponse(sessionV2Assets(await withPrerendered(withData, path, env, url), path));
 }
