@@ -1436,6 +1436,7 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .rate-heart:active{transform:scale(.94)}
 .rate-heart.is-mine{background:#b0434a;color:#fff}
 .card-v2 .rate-heart,.vertical-card .rate-heart{top:8px;left:8px}
+.rate-heart::after{content:"";position:absolute;left:-9px;right:-9px;top:-9px;bottom:-9px}
 .pg-card .rate-heart{top:10px;left:10px}
 .home .place-square .ps-shot{position:relative}
 .home .place-square .rate-heart{bottom:8px;left:8px}
