@@ -963,7 +963,7 @@ export default {
     }
     if (
       url.pathname === "/api/requests" ||
-      url.pathname === "/api/admin/requests" ||
+      url.pathname.startsWith("/api/admin/requests") ||
       url.pathname === "/api/admin/mail" ||
       url.pathname === "/api/admin/mail/test"
     ) {
