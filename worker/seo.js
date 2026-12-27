@@ -95,11 +95,11 @@ function trimForRoute(html, path) {
 
 /* التصميم الجديد لصفحة الجلسة: ملفاته بتتحمّل على الصفحة اللي بيشتغل عليها بس،
    والسكربت بيتحط قبل app.js عشان يبقى جاهز قبل ما الصفحة ترسم. */
-const SESSION_V2_PATHS = new Set(["/sessions/flamingo-adel/"]);
+const SESSION_V2_PATH = /^\/sessions\/[^/]+\/$/;
 function sessionV2Assets(html, path) {
-  if (!SESSION_V2_PATHS.has(path)) return html;
-  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261228b"></head>');
-  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-20261228b"></script><script defer src="/assets/js/app.js');
+  if (!SESSION_V2_PATH.test(path)) return html;
+  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261228c"></head>');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-20261228c"></script><script defer src="/assets/js/app.js');
   return out;
 }
 
