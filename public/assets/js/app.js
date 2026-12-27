@@ -256,7 +256,7 @@ const coverV2=o=>{
   const attrs=c.tag==='a'?(' href="'+c.href+'"'+(c.blank?' target="_blank" rel="noopener"':'')):(' type="button"'+(c.data?' data-book-session="'+escapePlaceHtml(c.data)+'"':''));
   cta='<'+c.tag+attrs+' class="cv-cta cv-cta-'+c.variant+'">'+escapePlaceHtml(c.label)+'</'+c.tag+'>';
  }
- const eyebrow=o.minimal?'':'<p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"AMAKEN")+'</p>';
+ const eyebrow=o.minimal?'':'<p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"أماكن · مكان تصوير")+'</p>';
   const sub=(o.minimal?'':(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':''))+(o.minimal?'':(o.area?'<p class="'+(o.areaShort?'cv-area cv-area-f':'cv-area')+'">'+escapePlaceHtml(o.area)+'</p>':''))+(o.minimal?'':(o.areaShort?'<p class="cv-area cv-area-s">'+escapePlaceHtml(o.areaShort)+'</p>':''))+(o.minimal?'':(o.status||''))+(o.byLine?'<p class="cv-by cv-by-line">'+escapePlaceHtml(o.byLine)+'</p>':'');
  return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'"'+respAttrs(o.img,100,100)+fullAttr(o.img)+' alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'+eyebrow+'<div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+sub+'</div>'+cta+'</div></section>';
 };

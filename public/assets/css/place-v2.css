@@ -1,0 +1,267 @@
+/* صفحة المكان — نفس لغة تصميم صفحة الجلسة الجديدة (session-v2.css).
+   كل حاجة متحوّطة جوه body.place-page، فمفيش أثر على أي صفحة تانية. */
+
+body.place-page {
+  --s2-bg: #f7f5f0;
+  --s2-card: #fffdf9;
+  --s2-ink: #23211c;
+  --s2-text: #4a453c;
+  --s2-muted: #6b6250;
+  --s2-gold: #a7834d;
+  --s2-line: #e6e0d3;
+  --s2-pad: clamp(16px, 4.4vw, 40px);
+  background: var(--s2-bg);
+  color: var(--s2-ink);
+}
+
+body.place-page main { display: block; }
+
+/* ── الغلاف ─────────────────────────────────────────────────────────── */
+body.place-page .cover-v2 {
+  position: relative;
+  height: calc(100svh - var(--site-header-height, 70px));
+  min-height: 520px;
+  max-height: 880px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #141210;
+  color: #fff;
+  isolation: isolate;
+}
+body.place-page .cover-v2 .cv-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cv-pos, 50% 24%);
+}
+body.place-page .cover-v2 .cv-veil {
+  background: linear-gradient(180deg, rgba(12, 11, 9, .30) 0%, rgba(12, 11, 9, 0) 24%, rgba(12, 11, 9, .28) 56%, rgba(12, 11, 9, .88) 100%);
+}
+body.place-page .cover-v2 .cv-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s2-pad) calc(78px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+body.place-page .cover-v2 .cv-text { width: 100%; }
+body.place-page .cover-v2 .eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #e8d8b8;
+  text-shadow: none;
+}
+body.place-page .cover-v2 .cv-place { display: block; margin: 0; }
+body.place-page .cover-v2 .cv-place .pin { display: none; }
+body.place-page .cover-v2 .cv-place h1 {
+  margin: 0;
+  font-size: clamp(30px, 8.4vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .28);
+  text-wrap: balance;
+}
+body.place-page .cover-v2 .cv-area,
+body.place-page .cover-v2 .cv-area-s,
+body.place-page .cover-v2 .cv-by {
+  margin: 10px 0 0;
+  max-width: 62ch;
+  font-size: clamp(13px, 3.2vw, 15px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .88);
+  text-shadow: none;
+  white-space: normal;
+  overflow: visible;
+}
+body.place-page .cover-v2 .cv-area-f { display: block; }
+body.place-page .cover-v2 .cv-area-s { display: none; }
+body.place-page .cover-v2 .cv-cta {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+body.place-page .cover-v2 .cv-cta:hover { background: #fff; color: var(--s2-ink); }
+
+/* ── جسم الصفحة ─────────────────────────────────────────────────────── */
+body.place-page .section-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s2-pad);
+}
+body.place-page .section-heading h2,
+body.place-page .place-days h2,
+body.place-page .place-about h2,
+body.place-page .nearby-places h2 {
+  font-size: clamp(21px, 3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+body.place-page .section-heading h2 em { font-style: normal; color: var(--s2-gold); }
+
+body.place-page .place-linked-session {
+  padding-top: clamp(24px, 4vw, 40px);
+  padding-bottom: clamp(10px, 2vw, 18px);
+}
+
+/* كارت الجلسة: صورة كبيرة بحواف ١٢px زي شبكة صور صفحة الجلسة */
+body.place-page .place-session-grid { gap: 12px; }
+body.place-page .place-session-grid .card-v2 {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e8e2d6;
+}
+body.place-page .place-session-grid .card-v2 .c2-photo { aspect-ratio: 4 / 5; border-radius: 14px; }
+body.place-page .place-session-grid .card-v2 .c2-photo img { width: 100%; height: 100%; object-fit: cover; }
+body.place-page .place-session-grid .card-v2 .c2-place h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+body.place-page .place-session-grid .card-v2 .c2-by { font-size: 13px; color: rgba(255, 255, 255, .88); }
+
+/* أيام فيها مواعيد: نفس شكل شرائح المواعيد في كارت الحجز */
+body.place-page .place-days { padding-top: clamp(8px, 2vw, 14px); padding-bottom: clamp(20px, 3vw, 32px); }
+body.place-page .day-strip { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; }
+body.place-page .day-chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--s2-line);
+  border-radius: 10px;
+  background: var(--s2-card);
+  color: var(--s2-ink);
+  font-size: 13px;
+}
+body.place-page .day-chip .day-name { font-weight: 600; }
+body.place-page .day-chip .day-num { color: var(--s2-muted); font-size: 12px; }
+
+body.place-page .place-intro { padding-top: clamp(6px, 2vw, 12px); padding-bottom: clamp(18px, 3vw, 26px); }
+body.place-page .place-description {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--s2-text);
+}
+
+body.place-page .place-about {
+  padding-top: clamp(22px, 3vw, 32px);
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--s2-line);
+}
+body.place-page .place-facts { display: grid; gap: 0; margin: 14px 0 18px; }
+body.place-page .place-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid #efe9dc;
+  font-size: 13.5px;
+}
+body.place-page .place-fact-k { color: var(--s2-muted); }
+body.place-page .place-fact-v { color: var(--s2-ink); font-weight: 600; text-align: left; }
+body.place-page .place-near-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--s2-line);
+  border-radius: 999px;
+  background: var(--s2-card);
+  color: var(--s2-ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.place-page .place-near-btn:hover { border-color: var(--s2-gold); color: var(--s2-gold); }
+body.place-page .place-map-figure { margin: 18px 0 0; }
+body.place-page .place-map,
+body.place-page .venue-map {
+  border: 1px solid var(--s2-line);
+  border-radius: 20px;
+  overflow: hidden;
+  height: clamp(260px, 42vw, 420px);
+}
+
+body.place-page .nearby-places {
+  padding-top: clamp(26px, 4vw, 40px);
+  padding-bottom: clamp(34px, 5vw, 56px);
+  border-top: 1px solid var(--s2-line);
+}
+body.place-page .nearby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+body.place-page .nearby-card { text-decoration: none; color: var(--s2-ink); }
+body.place-page .nearby-card .nc-shot {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8e2d6;
+}
+body.place-page .nearby-card .nc-shot img { width: 100%; height: 100%; object-fit: cover; }
+body.place-page .nearby-card .nc-name { display: block; margin-top: 9px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+body.place-page .nearby-card .nc-km { display: block; font-size: 12.5px; color: var(--s2-muted); }
+
+@media (min-width: 760px) {
+  body.place-page .nearby-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+@media (min-width: 1000px) {
+  body.place-page .cover-v2 .cv-copy { padding-bottom: clamp(28px, 4vw, 48px); }
+  body.place-page .place-about { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+  body.place-page .place-about h2 { grid-column: 1 / -1; }
+}
+/* كارت الجلسة: عمود واحد على الموبايل، وبطاقة عريضة مش مربع صغير على الجنب */
+body.place-page .place-linked-session .sessions-grid.place-session-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+body.place-page .place-session-grid .card-v2 .c2-photo { aspect-ratio: 4 / 3; }
+@media (min-width: 760px) {
+  body.place-page .place-linked-session .sessions-grid.place-session-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.place-page .place-session-grid .card-v2 .c2-photo { aspect-ratio: 4 / 5; }
+}
+
+/* الصفوف المخفية في حقائق المكان تفضل مخفية (display:flex كان بيغلب hidden) */
+body.place-page .place-fact[hidden] { display: none; }
+
+/* الخريطة: الصندوق هو اللي بيتقوّس، والكانفس بتاع Leaflet بيملا الصندوق */
+body.place-page .place-map-wrap {
+  height: clamp(260px, 42vw, 420px);
+  border: 1px solid var(--s2-line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e9e5dc;
+}
+body.place-page .place-map-wrap .venue-map,
+body.place-page .place-map-wrap .place-map {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+/* كارت المكان القريب: صورة ونص، من غير صندوق أبيض حواليهم */
+body.place-page .nearby-card {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
