@@ -768,7 +768,7 @@ function validatePlaceSubmission(body) {
 }
 
 /* طلب انضمام لفريق أماكن: الاسم، واتساب، المناطق اللي بيصور فيها، ولينك درايف.
-   مفيش أسعار ولا باقات — الانضمام مجاني حالياً والقرار بيتاخد مع صاحب الموقع. */
+   مفيش أسعار ولا باقات في الفورم، والقرار بيتاخد مع صاحب الموقع. */
 function validateJoinSubmission(body) {
   const value = {
     personName: cleanField(body?.personName, 120),
