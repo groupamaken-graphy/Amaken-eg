@@ -1729,7 +1729,7 @@ export const SEO = {
    "path": "/sessions/flamingo-adel/",
    "type": "session",
    "title": "فلامنجو لوكيشن | جلسة تصوير محمود عادل",
-   "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور.",
+   "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo-adel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/20.webp",
@@ -1746,7 +1746,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فلامنجو لوكيشن | جلسة تصوير محمود عادل",
-     "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور.",
+     "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/",
      "inLanguage": "ar",
      "image": [

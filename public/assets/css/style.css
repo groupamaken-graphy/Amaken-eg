@@ -1679,7 +1679,7 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
    علشان الصفحة اللي تحته ما تنزلش قفزة لما الشرائح تظهر */
 .next-slots-loading{margin:0;align-self:center;color:#6b6250;font-size:13px}
 /* «إزاي بتشتغل» فوق فورم إضافة المكان: تلات خطوات وسطر واحد عن أنواع الأماكن */
-.place-how{padding:34px 0 6px}
+.place-how{padding:34px var(--gutter,5%) 6px}
 .place-how h2{font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:-.01em;margin:0 0 14px;color:#292820}
 .place-how-steps{list-style:arabic-indic;margin:0;padding-inline-start:22px;display:grid;gap:9px;max-width:640px}
 .place-how-steps li{font-size:14px;line-height:1.9;color:#4a453c}

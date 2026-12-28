@@ -160,7 +160,7 @@ async function postRequest(payload){
 /* قاعدة ٢٨ ديسمبر ٢٠٢٦ (بموافقة مسعد): زرار الحجز والباقة على الصفحات اللي بعت
    باقتها هو بس — ريحانة، فلامنجو (إبراهيم مطر)، بورتو. الباقي صفحات معلومات:
    الحجز والسعر بيتخفوا وقت التشغيل، والبيانات في الملف زي ما هي وترجع بأمر واحد. */
-const BOOKING_SESSIONS=new Set(["rehana","flamingo","porto"]);
+const BOOKING_SESSIONS=new Set(["rehana","flamingo","porto","flamingo-adel"]);
 const bookingAllowed=s=>BOOKING_SESSIONS.has(String((s&&s.id)||""));
 (function hideBookingOutsideAllowed(){
  for(const s of sessions){

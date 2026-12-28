@@ -157,7 +157,7 @@ addRoute({
 
 /* ── الجلسات ── */
 /* الحجز على صفحات بعت مسعد باقتها بس — نفس قاعدة الموقع في app.js. */
-const BOOKING_SESSIONS = new Set(['rehana', 'flamingo', 'porto']);
+const BOOKING_SESSIONS = new Set(['rehana', 'flamingo', 'porto', 'flamingo-adel']);
 const bookable = s => Boolean(s && BOOKING_SESSIONS.has(String(s.id)));
 const namePairs = {};
 for (const s of liveSessions) {
