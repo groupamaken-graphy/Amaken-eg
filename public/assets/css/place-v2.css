@@ -265,3 +265,75 @@ body.place-page .nearby-card {
   padding: 0;
   border-radius: 0;
 }
+
+/* ── أحسن وقت للتصوير (مرحلة ٢) ────────────────────────────────────────
+   الكارت ده بيظهر في صفحة المكان وصفحة الجلسة، فالشغل كله متحوّط في .place-light
+   عشان ما يلمسش أي حاجة تانية. */
+.place-light { padding-top: clamp(6px, 2vw, 14px); padding-bottom: clamp(6px, 2vw, 14px); }
+.place-light .light-card {
+  background: var(--s2-card, #fffdf9);
+  border: 1px solid var(--s2-line, #e6e0d3);
+  border-radius: 18px;
+  padding: 18px clamp(14px, 3.6vw, 22px) 16px;
+}
+.place-light .light-card .eyebrow {
+  margin: 0 0 12px;
+  color: var(--s2-gold, #a7834d);
+  letter-spacing: .16em;
+  font-size: 11px;
+}
+.place-light .light-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: #efe8da;
+  overflow: hidden;
+}
+.place-light .light-bar .lb-gold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d8b67c, #a7834d);
+}
+.place-light .light-bar .lb-now {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: #23211c;
+  border-radius: 2px;
+}
+.place-light .light-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: var(--s2-muted, #6b6250);
+}
+.place-light .light-axis b { color: var(--s2-ink, #23211c); font-weight: 600; margin-inline-start: 5px; }
+.place-light .light-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.place-light .light-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #efe9dc;
+  font-size: 13.5px;
+}
+.place-light .light-list li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.place-light .ll-k { color: var(--s2-muted, #6b6250); }
+.place-light .ll-v { color: var(--s2-ink, #23211c); font-weight: 600; }
+.place-light .ll-last .ll-v { color: var(--s2-gold, #a7834d); }
+.place-light .light-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--s2-muted, #6b6250);
+}
+@media (min-width: 900px) {
+  .place-light .light-card { padding: 22px 26px 20px; }
+  .place-light .light-list li { font-size: 14px; }
+}
