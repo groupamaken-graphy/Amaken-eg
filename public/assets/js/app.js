@@ -3711,18 +3711,19 @@ function mountContribution(root, opts){
   const isPlace=/^\/places\/[^/]+\/?$/.test(location.pathname);
   const isSession=/^\/sessions\/[^/]+\/?$/.test(location.pathname);
   if(!isPlace&&!isSession)return;
-  /* الصفحة بترسم بعد تحميل السكربت، فبنحاول كام مرة لحد ما تلاقي مكانها. */
-  let tries=0;
-  const place=()=>{
+  /* الصفحة بتعيد رسم main بعد ما السكربت يشتغل، فأي حاجة بنحقنها بدري بتتمسح.
+     فبنراقب main ونحط الفورم في آخره كل مرة يتغير، وبنسكت بعد ما الصفحة تستقر. */
+  const ensure=()=>{
     const main=document.querySelector("main");
-    if(!main)return false;
-    if(main.querySelector("#contribSection"))return true;
-    if(!main.querySelector("h1")&&tries<20)return false;
+    if(!main)return;
+    if(main.querySelector("#contribSection"))return;
+    if(!main.children.length)return;
     const holder=document.createElement("div");
     main.append(holder);
     mountContribution(holder,{path:location.pathname,title:document.title});
-    return true;
   };
-  if(place())return;
-  const timer=setInterval(()=>{ tries+=1; if(place()||tries>20)clearInterval(timer); },250);
+  const observer=new MutationObserver(()=>{ ensure(); });
+  observer.observe(document.body,{childList:true,subtree:true});
+  setTimeout(ensure,400); setTimeout(ensure,1200); setTimeout(ensure,2400);
+  setTimeout(()=>observer.disconnect(),6000);
 })();
