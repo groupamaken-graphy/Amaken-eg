@@ -1370,7 +1370,9 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   const shotList=g.items.length
    ?g.items.slice(0,3).map(session=>({photo:cardImg(session),alt:placeNameForCard(session)+" — "+g.name}))
    :(g.slug==="karem"?karemPhotos.slice(0,3).map(p=>{const src="/images/showcase/karem-ahmed/"+p.src;return {photo:src,alt:(p.caption||"Desert Rose")+" — Karem Ahmed"};}):[]);
-  const shots=shotList.map(o=>'<img src="'+escapePlaceHtml(o.photo)+'"'+respAttrs(o.photo,15,9)+' alt="'+escapePlaceHtml(o.alt)+'" loading="lazy" decoding="async" onerror="this.remove()">').join("");
+  /* صورة صغيرة واحدة بالحجم الثابت: نفس الشكل على الموبايل والديسكتوب،
+     ولو النسخة الصغيرة ناقصة بترجع للأصل بدل ما تختفي. */
+  const shots=shotList.map(o=>{const thumb=o.photo.replace(/\.webp$/i,".480.webp");return '<img src="'+escapePlaceHtml(thumb)+'" data-full="'+escapePlaceHtml(o.photo)+'" width="120" height="120" alt="'+escapePlaceHtml(o.alt)+'" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=\'\'}else{this.remove()}">';}).join("");
   return `<a class="team-card" href="${g.page}"><span class="team-photo"><img src="${cover}"${respAttrs(cover,45,30)} alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
  }).join("")}</div></section>`
   ;

@@ -4,7 +4,7 @@
 export const PRERENDER = {
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 8711,
+  "bytes": 8579,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  }
