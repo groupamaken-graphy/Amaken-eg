@@ -152,12 +152,6 @@ export const PRERENDER = {
   "dir": "",
   "heading": "إبراهيم مطر"
  },
- "/photographers/karem-ahmed/": {
-  "file": "/prerender/photographers__karem-ahmed.html",
-  "bytes": 3130,
-  "dir": "ltr",
-  "heading": "Karem Ahmed"
- },
  "/photographers/mahmoud-adel/": {
   "file": "/prerender/photographers__mahmoud-adel.html",
   "bytes": 3999,
@@ -175,12 +169,6 @@ export const PRERENDER = {
   "bytes": 12278,
   "dir": "",
   "heading": "كل الأماكن"
- },
- "/places/desert-rose-place/": {
-  "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 6235,
-  "dir": "",
-  "heading": "Desert Rose Resort"
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
