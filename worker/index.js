@@ -706,6 +706,7 @@ function validateSubmission(body) {
   if (host !== "drive.google.com" && host !== "docs.google.com") {
     return { error: "لينك الصور لازم يكون على جوجل درايف (drive.google.com)." };
   }
+  if (body?.agree !== true) return { error: "لازم توافق على نشر الصور." };
   value.driveLink = drive.toString();
   return { value: { ...value, kind: "session", details: "" } };
 }
@@ -794,7 +795,7 @@ function validateJoinSubmission(body) {
       personName: value.personName,
       whatsapp: value.whatsapp,
       driveLink: drive.toString(),
-      details: ""
+      details: cleanField(body?.details, 2000)
     }
   };
 }

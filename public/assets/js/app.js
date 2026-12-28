@@ -2486,7 +2486,12 @@ if(shareRoute==="/share"){
   const shareJoin=/[?&]join=1/.test(location.search)||location.hash==="#join";
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
   const shareHead=shareJoin
-   ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>لو انت مصور وعايز تبقى ضمن فريق أماكن، ابعت اسمك ورقم واتسابك والمناطق اللي بتصور فيها ولينك فولدر صور بجودة أصلية. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>'
+   ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك في تلات خطوات. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>'+
+    '<section class="section-wrap place-how" aria-label="إزاي تشارك شغلك"><h2>إزاي تشارك شغلك</h2><ol class="place-how-steps">'+
+    '<li>اعمل فولدر على درايف باسمك، وجواه فولدر لكل جلسة باسمها. مثال: فولدر «المصور أحمد علي» وجواه «سيشن الأزهر».</li>'+
+    '<li>شارك الفولدر: يا إما «أي حد عنده اللينك» وتحط اللينك تحت، يا إما تشاركه مع groupamaken@gmail.com وإحنا نقبله.</li>'+
+    '<li>ابعت بياناتك، وإحنا نختار المناسب وننشره على الموقع وفيسبوك وانستجرام.</li>'+
+    '</ol></section>'
    :'<section class="share-hero"><h1>شارك <em>شغلك مع أماكن</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، أو عايز تبقى ضمن فريق أماكن، ابعت بياناتك من هنا. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>';
   document.querySelector("main").innerHTML=shareHead+`
 <section class="section-wrap share-section">
@@ -2497,7 +2502,12 @@ ${shareJoin?"":'<div class="share-field"><label for="shPlace">اسم المكا�
 ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress">العنوان <span>*</span></label><input id="shAddress" name="address" maxlength="300" placeholder="الشارع والمنطقة والمحافظة"></div>'}
 <div class="share-field share-field-wide"><label for="shLocation">${shareJoin?"المناطق اللي بتصور فيها":"اللوكيشن الدقيق"} <span>*</span></label><input id="shLocation" name="location" maxlength="500"${shareJoin?"":" dir=\"ltr\""} required placeholder="${shareJoin?"مثال: المعادي، مدينة نصر، التجمع":"https://maps.app.goo.gl/..."}"><small>${shareJoin?"اكتب المناطق أو المحافظات اللي بتشتغل فيها.":"الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول."}</small></div>
 <div class="share-field"><label for="shWhatsapp">رقم الواتساب <span>*</span></label><input id="shWhatsapp" name="whatsapp" inputmode="tel" dir="ltr" maxlength="20" required placeholder="01xxxxxxxxx"><small>الرقم بيوصل لصاحب الموقع بس، ومش بيتنشر على الموقع.</small></div>
-<div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>${shareJoin?"٥ لـ ١٠ صور بجودة أصلية. الفولدر لازم يكون متاح للعرض باللينك.":"الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية."}</small></div>
+<div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>${shareJoin?"الفولدر لازم يكون متاح للعرض باللينك.":"الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية."}</small></div>
+${shareJoin?`
+<div class="share-field"><label for="shCost">التكلفة الإجمالية للجلسة</label><input id="shCost" name="cost" maxlength="120" placeholder="مثال: 3500 جنيه"><small>اختياري. بتوصلنا مع الطلب بس، ومش بتتنشر على الموقع.</small></div>
+<div class="share-field"><label for="shDays">الأيام والمواعيد الفاضية</label><input id="shDays" name="freeDays" maxlength="200" placeholder="مثال: السبت والثلاثاء بعد العصر"></div>
+<div class="share-field share-field-wide"><label for="shDetails">تفاصيل عن المكان</label><textarea id="shDetails" name="placeDetails" maxlength="600" placeholder="أي حاجة تساعدنا: المكان، الإضاءة، أحسن وقت للتصوير..."></textarea></div>
+<div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>`:""}
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
@@ -2509,7 +2519,8 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
   const shareMessage=document.querySelector("#shareMessage");
   const shareFields={
     placeName:"#shPlace",personName:"#shPerson",address:"#shAddress",
-    location:"#shLocation",whatsapp:"#shWhatsapp",driveLink:"#shDrive"
+    location:"#shLocation",whatsapp:"#shWhatsapp",driveLink:"#shDrive",
+    cost:"#shCost",freeDays:"#shDays",placeDetails:"#shDetails"
   };
   const shareValue=id=>String(document.querySelector(shareFields[id])?.value||"").trim();
   const shareDigits=value=>String(value||"").replace(/[^0-9]/g,"");
@@ -2527,6 +2538,7 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
     if(!/^(20)?0?1[0-9]{9}$/.test(phone))return "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx.";
     const drive=shareValue("driveLink");
     if(!/^https?:\/\/(drive|docs)\.google\.com\//i.test(drive))return "لينك الصور لازم يكون لينك جوجل درايف.";
+    if(shareJoin&&!(document.querySelector("#shAgree")||{}).checked)return "لازم توافق على نشر الصور.";
     return "";
   }
   shareForm.addEventListener("submit",async event=>{
@@ -2544,7 +2556,16 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
       location:shareValue("location"),
       whatsapp:shareValue("whatsapp"),
       driveLink:shareValue("driveLink"),
-      website:String(document.querySelector("#shWebsite")?.value||"")
+      website:String(document.querySelector("#shWebsite")?.value||""),
+      ...(shareJoin?{
+        agree:Boolean((document.querySelector("#shAgree")||{}).checked),
+        details:[
+          shareValue("cost")?"التكلفة الإجمالية للجلسة: "+shareValue("cost"):"",
+          shareValue("freeDays")?"الأيام والمواعيد الفاضية: "+shareValue("freeDays"):"",
+          shareValue("placeDetails")?"تفاصيل المكان: "+shareValue("placeDetails"):"",
+          "وافق على نشر الصور على موقع أماكن وفيسبوك وانستجرام"
+        ].filter(Boolean).join("\n")
+      }:{})
     };
     let data={};
     let ok=false;

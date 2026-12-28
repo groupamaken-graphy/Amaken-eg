@@ -1715,3 +1715,8 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
   .audience-band .ab-areas-row .ab-links{gap:10px 18px}
   .audience-band .ab-cols{flex:1 1 auto;margin-top:0;gap:24px;justify-content:space-between;padding-left:40px}
 }
+
+/* موافقة النشر في فورم الانضمام: صف واحد واضح، المربع على اليمين في RTL */
+.share-agree{margin-top:2px}
+.share-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.65;color:#241f17;cursor:pointer}
+.share-check input{width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;accent-color:#c9a227}
