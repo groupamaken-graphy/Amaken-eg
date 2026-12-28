@@ -114,6 +114,16 @@ function waLink(phone,text){
  return waIsMobile?("whatsapp://send?phone="+num+"&text="+body):("https://wa.me/"+num+"?text="+body);
 }
 /* شاشة النهاية: الطلب اتسجل واتبعت إيميل، والزائر بيدوس زرار واحد يبعت التفاصيل على واتساب. */
+/* اسم اللي الزائر بيكلمه على واتساب — المصور أو فريق المكان — عشان يعرف بيكلم مين
+   قبل ما يدوس. لو الاسم مش موجود، بنقول «المصور أو فريق المكان» زي الأول. */
+function bookingWhoName(){
+ const who=String((typeof bookingState!=="undefined"&&bookingState&&bookingState.photographer)||"").trim();
+ return who;
+}
+function bookingWhoTo(){
+ const who=bookingWhoName();
+ return who?("ل"+who):"للمصور أو فريق المكان";
+}
 function bookingShowDone(modal,opts){
  const form=modal.querySelector("#bookingForm");
  const done=modal.querySelector("#bookingDone");
@@ -122,7 +132,7 @@ function bookingShowDone(modal,opts){
  done.hidden=false;
  const waPhone=String((opts.wa&&opts.wa.phone)||"").replace(/[^0-9]/g,"");
  const waBtn=/^20[0-9]{10}$/.test(waPhone)
-  ?'<div class="request-done-wa"><a class="tile tile-primary" href="'+waLink(waPhone,opts.wa.text)+'" target="_blank" rel="noopener"><span class="tile-ico">'+TILE.chat+'<span class="tile-lbl">ابعت التفاصيل على واتساب</span></span></a></div>'
+  ?'<div class="request-done-wa"><a class="tile tile-primary" href="'+waLink(waPhone,opts.wa.text)+'" target="_blank" rel="noopener"><span class="tile-ico">'+TILE.chat+'<span class="tile-lbl">ابعت التفاصيل '+bookingWhoTo()+' على واتساب</span></span></a></div>'
   :'';
  done.innerHTML='<p class="request-done-title">'+escapePlaceHtml(opts.title||"وصلنا طلبك")+'</p>'
   +(opts.note?'<p class="request-done-line">'+opts.note+'</p>':'')
@@ -2162,7 +2172,7 @@ function bookingModalEl(){
       }catch{}
       bookingShowDone(modal,{
         title:"وصلنا طلبك",
-        note:"الطلب اتسجل، والتفاصيل بتروح للمصور أو فريق المكان على واتساب. رقم الطلب: "+escapePlaceHtml(refId)+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
+        note:"الطلب اتسجل، والتفاصيل بتروح "+bookingWhoTo()+" على واتساب. رقم الطلب: "+escapePlaceHtml(refId)+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
         wa:{phone:waPhone,text:lines.join("\n")}
       });
       openWhatsApp();
@@ -2201,7 +2211,7 @@ function bookingModalEl(){
       lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون","متابعة الحجز أو إلغائه من هنا: "+mineUrl);
       bookingShowDone(modal,{
         title:"تم حجز الميعاد باسمك",
-        note:(bookingState.payNote?escapePlaceHtml(bookingState.payNote):"الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.")+"<br>رقم الحجز: "+escapePlaceHtml(String(data.booking.id))+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
+        note:(bookingState.payNote?escapePlaceHtml(bookingState.payNote):"الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.")+"<br>التفاصيل بتروح "+bookingWhoTo()+" على واتساب."+"<br>رقم الحجز: "+escapePlaceHtml(String(data.booking.id))+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
         wa:{phone:bookingState.phone,text:lines.join("\n")},
         manageUrl:mineUrl
       });
@@ -2303,11 +2313,11 @@ function openBooking(config){
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
-  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الميعاد محفوظ باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
+  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الميعاد محفوظ باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
   const intro=modal.querySelector(".booking-intro");
   if(intro){
     const offer=bookingState.offer;
-    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والميعاد بيتحجز باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب.":"اكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
+    intro.textContent=(config&&config.packages&&config.packages.length)?("اختار الباقة واكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته."):offer?(offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب."):("اكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته.");
   }
   modal.hidden=false;
   modal.setAttribute("aria-hidden","false");
@@ -2332,7 +2342,7 @@ function bookingCoordsFor(place,session){
 function bookingConfigForPlace(id){
  const place=placeDirectory.find(p=>p.id===id);
  if(!place||!isPublishedPlace(place))return null;
- if(place.id==="porto-session")return {place:place.name,phone:place.phone||(place.booking&&place.booking.phone),packages:place.packages||[],perPersonExtra:true,coords:Array.isArray(place.coordinates)?place.coordinates:null};
+ if(place.id==="porto-session")return {place:place.name,phone:place.phone||(place.booking&&place.booking.phone),packages:place.packages||[],perPersonExtra:true,coords:Array.isArray(place.coordinates)?place.coordinates:null,photographer:(sessions.filter(x=>x.placeId===place.id&&isLiveSession(x)).map(sessionPhotographer)[0])||null};
  const bookable=sessions.filter(s=>s.placeId===place.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
  if(bookable.length!==1)return null;
  return bookingConfigForSession(bookable[0].id);
@@ -2363,7 +2373,7 @@ function bookingConfigForSession(id){
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone);
   if(!phone)return null;
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,payNote:(session.packagesNote)||(place&&place.payNote)||null,perPersonExtra:session.id==="porto",coords:bookingCoordsFor(place,session)};
+  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,payNote:(session.packagesNote)||(place&&place.payNote)||null,perPersonExtra:session.id==="porto",coords:bookingCoordsFor(place,session),photographer:sessionPhotographer(session)};
 }
 document.addEventListener("click",e=>{
   const sticky=e.target.closest("[data-sticky-book]");

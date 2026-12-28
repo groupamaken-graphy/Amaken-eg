@@ -2,10 +2,28 @@
 // The rendered <main> of every session and place page, captured from the site
 // itself so the worker can put real content in the HTML.
 export const PRERENDER = {
- "/photographers/": {
-  "file": "/prerender/photographers.html",
-  "bytes": 8579,
+ "/sessions/flamingo-adel/": {
+  "file": "/prerender/sessions__flamingo-adel.html",
+  "bytes": 25053,
   "dir": "",
-  "heading": "فريق تصوير اماكن"
+  "heading": "فلامنجو لوكيشن جلسة زفاف"
+ },
+ "/sessions/flamingo-team/": {
+  "file": "/prerender/sessions__flamingo-team.html",
+  "bytes": 37036,
+  "dir": "",
+  "heading": "فلامنجو لوكيشن"
+ },
+ "/sessions/porto/": {
+  "file": "/prerender/sessions__porto.html",
+  "bytes": 15438,
+  "dir": "",
+  "heading": "بورتو سيشن"
+ },
+ "/sessions/rehana/": {
+  "file": "/prerender/sessions__rehana.html",
+  "bytes": 25398,
+  "dir": "",
+  "heading": "فيلا ريحانة"
  }
 };
