@@ -423,6 +423,164 @@ async function setRequestStatus(item, status, button) {
 
 /* كل أقسام اللوحة بتتحمّل من نفس المكان، سواء دخلت من صفحة الدخول أو الصفحة اتحدّثت. */
 /* كل قسم بيتحمّل لوحده: لو قسم فشل، الباقي بيفضل شغال وقائمة الجلسات مش بتختفي. */
+/* ─────────── خطة النشر ─────────── */
+const planList = document.querySelector("#planList");
+const planMessage = document.querySelector("#planMessage");
+const addPlanForm = document.querySelector("#addPlanForm");
+let planItems = [];
+let planBusy = false;
+
+function renderPlan() {
+  if (!planList) return;
+  planList.replaceChildren();
+  if (!planItems.length) {
+    addText(planList, "p", "muted", "الخطة فاضية. ضيف أول بند من تحت، وهيظهر على الصفحة على طول.");
+    return;
+  }
+  planItems.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "section-row";
+    const main = document.createElement("div");
+    main.className = "section-row-main";
+    main.append(nameInput(item.title, "اسم البند في الخطة", input => savePlan(item, input)));
+    addText(main, "small", "row-count", item.thisWeek ? "الأسبوع ده" : "بعد كده");
+    if (item.note) addText(main, "small", "row-count", item.note);
+    if (!item.visible) addText(main, "small", "row-count", "مخفي");
+
+    const week = document.createElement("button");
+    week.type = "button";
+    week.className = "small-button secondary";
+    week.textContent = item.thisWeek ? "شيله من الأسبوع ده" : "خليه الأسبوع ده";
+    week.addEventListener("click", () => savePlan(item, null, { thisWeek: !item.thisWeek }));
+
+    const hide = document.createElement("button");
+    hide.type = "button";
+    hide.className = "small-button secondary";
+    hide.textContent = item.visible ? "إخفاء" : "إظهار";
+    hide.addEventListener("click", () => savePlan(item, null, { visible: !item.visible }));
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "small-button secondary";
+    remove.textContent = "حذف";
+    remove.addEventListener("click", () => deletePlan(item));
+
+    row.append(orderButtons(index, planItems.length, delta => movePlan(item, delta)), main, week, hide, remove);
+    planList.append(row);
+  });
+}
+
+async function savePlan(item, input, patch) {
+  if (planBusy) return;
+  const body = patch ? { ...patch } : {};
+  if (input) {
+    const title = input.value.trim();
+    if (title.length < 2) {
+      setMessage(planMessage, "اسم البند لازم يكون حرفين على الأقل.");
+      input.value = item.title;
+      return;
+    }
+    body.title = title;
+  }
+  planBusy = true;
+  setMessage(planMessage, "جارٍ الحفظ…");
+  try {
+    const data = await api("/api/admin/publish-queue/" + encodeURIComponent(item.id), {
+      method: "PUT",
+      body: JSON.stringify(body)
+    });
+    planItems = Array.isArray(data.items) ? data.items : planItems;
+    renderPlan();
+    setMessage(planMessage, "تم الحفظ.", true);
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  } finally {
+    planBusy = false;
+  }
+}
+
+async function movePlan(item, delta) {
+  if (planBusy) return;
+  const index = planItems.findIndex(entry => entry.id === item.id);
+  const target = index + delta;
+  if (index < 0 || target < 0 || target >= planItems.length) return;
+  planBusy = true;
+  const ids = planItems.map(entry => entry.id);
+  [ids[index], ids[target]] = [ids[target], ids[index]];
+  setMessage(planMessage, "جارٍ حفظ الترتيب…");
+  try {
+    const data = await api("/api/admin/publish-queue/order", { method: "PUT", body: JSON.stringify({ ids }) });
+    planItems = Array.isArray(data.items) ? data.items : planItems;
+    renderPlan();
+    setMessage(planMessage, "تم حفظ ترتيب الخطة.", true);
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  } finally {
+    planBusy = false;
+  }
+}
+
+async function deletePlan(item) {
+  if (planBusy) return;
+  const ok = window.confirm("حذف «" + item.title + "» من خطة النشر؟");
+  if (!ok) return;
+  planBusy = true;
+  setMessage(planMessage, "جارٍ الحذف…");
+  try {
+    const data = await api("/api/admin/publish-queue/" + encodeURIComponent(item.id), { method: "DELETE" });
+    planItems = Array.isArray(data.items) ? data.items : [];
+    renderPlan();
+    setMessage(planMessage, "تم حذف البند.", true);
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  } finally {
+    planBusy = false;
+  }
+}
+
+async function loadPlan() {
+  try {
+    const data = await api("/api/admin/publish-queue");
+    planItems = Array.isArray(data.items) ? data.items : [];
+    renderPlan();
+    setMessage(planMessage, "");
+  } catch (error) {
+    noteLoadFailure("خطة النشر", error);
+    setMessage(planMessage, error.message);
+  }
+}
+
+addPlanForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const titleInput = document.querySelector("#newPlanTitle");
+  const noteInput = document.querySelector("#newPlanNote");
+  const weekInput = document.querySelector("#newPlanWeek");
+  const button = addPlanForm.querySelector("button[type=submit]");
+  const title = titleInput.value.trim();
+  if (title.length < 2) {
+    setMessage(planMessage, "اكتب اسم البند (حرفين على الأقل).");
+    return;
+  }
+  if (button) button.disabled = true;
+  setMessage(planMessage, "جارٍ إضافة البند…");
+  try {
+    const data = await api("/api/admin/publish-queue", {
+      method: "POST",
+      body: JSON.stringify({ title, note: noteInput.value.trim(), thisWeek: Boolean(weekInput.checked) })
+    });
+    planItems = Array.isArray(data.items) ? data.items : planItems;
+    titleInput.value = "";
+    noteInput.value = "";
+    weekInput.checked = false;
+    renderPlan();
+    setMessage(planMessage, "تمت إضافة البند: " + title, true);
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
+
 const panelLoaders = [
   ["الجلسات", loadSessions],
   ["الأقسام", loadSections],
@@ -431,6 +589,7 @@ const panelLoaders = [
   ["طلبات المشاركة", loadSubmissions],
   ["الإحصاءات", loadStats],
   ["تقرير الحجوزات", loadReport],
+  ["خطة النشر", loadPlan],
   ["الحجوزات", loadBookings],
   ["النسخ الاحتياطية", loadBackups],
   ["فحص الموقع", loadLiveCheck],

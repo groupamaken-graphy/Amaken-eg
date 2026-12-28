@@ -3848,6 +3848,14 @@ export const SEO = {
    "description": "عندك مكان تصوير وعايزه يظهر على أماكن؟ ابعت الاسم والعنوان والسعة والصور، وفريق أماكن يراجع الطلب قبل النشر.",
    "image": "https://ph.groupamaken.workers.dev/images/share/invite-venues.jpg",
    "jsonld": []
+  },
+  "/publish-plan/": {
+   "path": "/publish-plan/",
+   "type": "page",
+   "title": "خطة النشر | Amaken",
+   "description": "ترتيب اللي جاي على أماكن: الأماكن والجلسات اللي بتنزل الأسبوع ده، واللي بعدها. الترتيب بس، من غير تواريخ.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
+   "jsonld": []
   }
  },
  "sitemap": [
@@ -3896,6 +3904,7 @@ export const SEO = {
   "/photographers/mahmoud-adel/",
   "/photographers/porto-session/",
   "/add-place/",
+  "/publish-plan/",
   "/share/"
  ]
 };

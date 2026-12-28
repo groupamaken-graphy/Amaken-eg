@@ -705,6 +705,20 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .share-message.error{border-color:#e2b7b0;background:#fdf3f1;color:#96402f}
 .share-message.success{border-color:#bcd7b6;background:#f2f8ef;color:#356a36}
 .share-message.pending{border-color:#e2d6c2;background:#fbf7f0;color:#80643b}
+.share-message a{color:inherit;font-weight:700;text-decoration:underline}
+.plan-section{padding-top:34px;padding-bottom:64px;max-width:760px}
+.plan-loading{margin:0;color:#6b6459;font-size:14px}
+.plan-group{margin:0 0 28px}
+.plan-group h2{font-size:17px;font-weight:600;margin:0 0 12px;color:#2b2620}
+.plan-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid #e7e1d6;border-radius:12px;background:#fff}
+.plan-num{flex:0 0 28px;height:28px;border-radius:50%;background:#f1ece1;color:#8a6a2f;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.plan-body{min-width:0}
+.plan-title{margin:0;font-size:15px;line-height:1.8;color:#2b2620}
+.plan-note{margin:4px 0 0;font-size:12.5px;line-height:1.8;color:#6b6459}
+.plan-empty{margin:0;padding:22px 18px;border:1px dashed #ddd5c6;border-radius:12px;background:#fbf9f5;color:#6b6459;font-size:14px;line-height:1.9}
+.plan-foot{margin:26px 0 0;font-size:13px;line-height:1.9;color:#6b6459}
+.plan-foot a{color:#8a6a2f;font-weight:700;text-decoration:none}
 @media(max-width:720px){
  .share-hero{padding:56px 6% 26px}
  .share-form{padding:22px}

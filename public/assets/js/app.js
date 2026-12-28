@@ -2623,6 +2623,35 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlaceSheet();})
   setTimeout(poll,1200);
 })();
 
+/* ─────────── «خطة النشر»: ترتيب اللي جاي، من غير تواريخ ─────────── */
+const planRoute=path.replace(/\/+$/,"");
+if(planRoute==="/publish-plan"){
+  setPageTitle("/publish-plan/","خطة النشر | Amaken");
+  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>خطة <em>النشر</em></h1><p>ده ترتيب اللي جاي على أماكن: اللي فوق بينزل الأول، واللي بعده بيمشي وراه. مفيش تواريخ مكتوبة، الترتيب هو اللي بيقول.</p></section>
+<section class="section-wrap plan-section" id="planSection"><p class="plan-loading">جارٍ تحميل الخطة…</p></section>`;
+  (async()=>{
+    let data=null;
+    try{
+      const response=await fetch("/api/publish-queue",{credentials:"same-origin",cache:"no-store"});
+      if(response.ok)data=await response.json();
+    }catch{}
+    const section=document.querySelector("#planSection");
+    if(!section)return;
+    const week=(data&&Array.isArray(data.week))?data.week:[];
+    const next=(data&&Array.isArray(data.next))?data.next:[];
+    if(!week.length&&!next.length){
+      section.innerHTML='<p class="plan-empty">مفيش حاجة متجدولة دلوقتي. أول مكان أو جلسة جديدة هتتعلن هنا، وترتيبها هيبان في الصفحة دي.</p>';
+      return;
+    }
+    let n=0;
+    const group=(title,items)=>items.length?('<section class="plan-group"><h2>'+title+'</h2><ol class="plan-list">'+items.map(item=>{
+      n+=1;
+      return '<li class="plan-item"><span class="plan-num">'+n+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p>'+(item.note?'<p class="plan-note">'+escapePlaceHtml(item.note)+'</p>':'')+'</div></li>';
+    }).join("")+'</ol></section>'):"";
+    section.innerHTML=group("بينزل الأسبوع ده",week)+group("وبعدها",next)+'<p class="plan-foot">الترتيب بيتغيّر لما نوافق على طلبات جديدة. عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
+  })();
+}
+
 /* ─────────── «شارك بجلساتك»: submission form ─────────── */
 const shareRoute=path.replace(/\/+$/,"");
 if(shareRoute==="/share"){
@@ -2670,10 +2699,17 @@ ${shareJoin?`
   };
   const shareValue=id=>String(document.querySelector(shareFields[id])?.value||"").trim();
   const shareDigits=value=>String(value||"").replace(/[^0-9]/g,"");
-  function shareSay(text,tone){
+  function shareSay(text,tone,linkLabel){
     shareMessage.hidden=false;
     shareMessage.textContent=text;
     shareMessage.className="share-message"+(tone?" "+tone:"");
+    if(linkLabel){
+      shareMessage.append(" ");
+      const link=document.createElement("a");
+      link.href="/publish-plan/";
+      link.textContent=linkLabel;
+      shareMessage.append(link);
+    }
   }
   function shareCheck(){
     if(!shareJoin&&shareValue("placeName").length<2)return "اكتب اسم المكان.";
@@ -2731,7 +2767,7 @@ ${shareJoin?`
       button.disabled=false;
     }
     if(!ok)return;
-    shareSay(shareJoin?"وصلنا طلبك. فريق أماكن هيراجع شغلك قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.":"وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.","success");
+    shareSay(shareJoin?"وصلنا طلبك. فريق أماكن هيراجع شغلك قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.\nطلبك اتسجل في قايمة المراجعة، وتقدر تشوف ترتيب النشر هنا:":"وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.\nطلبك اتسجل في قايمة المراجعة، وتقدر تشوف ترتيب النشر هنا:","success","خطة النشر");
   });
 }
 
@@ -2792,10 +2828,17 @@ if(placeAddRoute==="/add-place"){
   const placeMessage=document.querySelector("#placeMessage");
   const placeValue=selector=>String(document.querySelector(selector)?.value||"").trim();
   const placeDigits=value=>String(value||"").replace(/[^0-9]/g,"");
-  function placeSay(text,tone){
+  function placeSay(text,tone,linkLabel){
     placeMessage.hidden=false;
     placeMessage.textContent=text;
     placeMessage.className="share-message"+(tone?" "+tone:"");
+    if(linkLabel){
+      placeMessage.append(" ");
+      const link=document.createElement("a");
+      link.href="/publish-plan/";
+      link.textContent=linkLabel;
+      placeMessage.append(link);
+    }
   }
   function placeCheck(){
     if(placeValue("#plName").length<2)return "اكتب اسم المكان.";
@@ -2857,7 +2900,7 @@ if(placeAddRoute==="/add-place"){
       button.disabled=false;
     }
     if(!ok)return;
-    placeSay("وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.","done");
+    placeSay("وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.\nطلبك اتسجل في قايمة المراجعة، وتقدر تشوف ترتيب النشر هنا:","success","خطة النشر");
     placeForm.reset();
   });
 }

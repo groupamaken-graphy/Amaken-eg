@@ -460,6 +460,16 @@ addRoute({
   jsonld: []
 });
 
+/* ── صفحة خطة النشر (الترتيب اللي جاي) ── */
+addRoute({
+  path: '/publish-plan/',
+  type: 'page',
+  title: 'خطة النشر | Amaken',
+  description: clip('ترتيب اللي جاي على أماكن: الأماكن والجلسات اللي بتنزل الأسبوع ده، واللي بعدها. الترتيب بس، من غير تواريخ.', 160),
+  image: abs(homeCover),
+  jsonld: []
+});
+
 const order = ['home', 'session', 'place', 'photographer', 'page'];
 sitemap.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : order.indexOf(routes[a].type) - order.indexOf(routes[b].type) || a.localeCompare(b)));
 

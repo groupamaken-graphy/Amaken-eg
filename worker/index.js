@@ -7,6 +7,7 @@ import { handleLiveCheckApi } from "./live-check.js";
 import { handleBlocksApi } from "./calendar-blocks.js";
 import { recordEvent, statsSummary } from "./stats.js";
 import { bookingReport } from "./reports.js";
+import { handlePublishPlanApi } from "./publish-plan.js";
 import { handleRatingsApi } from "./ratings.js";
 import { handleRequestsApi, retryPendingRequests, recordAndSendRequest } from "./requests.js";
 
@@ -1099,6 +1100,13 @@ export default {
         return json(await bookingReport(env, month));
       } catch {
         return json({ error: "تعذر قراءة تقرير الحجوزات. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/publish-queue" || url.pathname === "/api/admin/publish-queue" || url.pathname.startsWith("/api/admin/publish-queue/")) {
+      try {
+        return await handlePublishPlanApi(request, env, { validSession, sameOrigin });
+      } catch {
+        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
     if (url.pathname === "/api/admin/stats") {

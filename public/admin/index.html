@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=23">
-<script defer src="/admin/admin.js?v=23"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=24">
+<script defer src="/admin/admin.js?v=24"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -63,6 +63,27 @@
       <p class="muted">كل حجز جاي من الموقع، لكل مكان ولكل مصور، ومؤكد منهم كام. بيتحسب بتوقيت القاهرة، والحجز بيتحسب على الشهر اللي اتطلب فيه.</p>
       <p class="message" id="reportMessage" role="status" aria-live="polite"></p>
       <div class="stats-grid" id="reportGrid"><p class="muted">جارٍ تحميل الحجوزات…</p></div>
+    </section>
+
+    <section class="panel requests-panel" aria-labelledby="planTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">PUBLISHING</p><h2 id="planTitle">خطة النشر</h2></div>
+        <a class="small-button" href="/publish-plan/" target="_blank" rel="noopener">شوف الصفحة</a>
+      </div>
+      <p class="muted">اللي بيظهر على صفحة «خطة النشر» للناس، بالترتيب ده بالظبط. علّم «الأسبوع ده» على اللي بينزل دلوقتي، والباقي بيظهر تحت «وبعدها». مفيش تواريخ بتظهر لأي حد، الترتيب هو اللي بيقول.</p>
+      <p class="message" id="planMessage" role="status" aria-live="polite"></p>
+      <div class="section-list" id="planList"><p class="muted">جارٍ تحميل الخطة…</p></div>
+      <form class="inline-add" id="addPlanForm">
+        <label for="newPlanTitle">بند جديد في الخطة</label>
+        <div class="inline-add-row">
+          <input id="newPlanTitle" maxlength="60" placeholder="مثال: فيلا ريحانة — جلسة إبراهيم مطر" required>
+          <input id="newPlanNote" maxlength="40" placeholder="ملاحظة قصيرة (اختياري)">
+        </div>
+        <div class="inline-add-row">
+          <label class="hours-enabled"><input type="checkbox" id="newPlanWeek"> بينزل الأسبوع ده</label>
+          <button type="submit">إضافة بند +</button>
+        </div>
+      </form>
     </section>
 
     <section class="panel requests-panel" aria-labelledby="requestsTitle">
