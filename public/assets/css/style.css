@@ -1873,3 +1873,6 @@ main .s2-bar.is-hidden{display:none}
 /* لينك واتساب أبيض واضح على الأخضر (كان بيورث لون رسالة النجاح الغامق) */
 .share-message .contrib-wa-link,.share-message a.contrib-wa-link{color:#fff;text-decoration:none;font-weight:600}
 .share-message .contrib-wa-link:hover,.share-message a.contrib-wa-link:hover{color:#fff;background:#186240}
+/* الخانات التلاتة بعرض متساوي فعلاً (minmax بيمنع الخانة الطويلة إنها توسّع) */
+.contrib-role-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:400px){.contrib-role-opt{font-size:11px;padding:10px 3px;gap:3px}.contrib-role-opt input{width:12px;height:12px}}
