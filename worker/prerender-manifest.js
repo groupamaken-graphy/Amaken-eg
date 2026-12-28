@@ -4,7 +4,7 @@
 export const PRERENDER = {
  "/sessions/al-azhar-park/": {
   "file": "/prerender/sessions__al-azhar-park.html",
-  "bytes": 9118,
+  "bytes": 12322,
   "dir": "",
   "heading": "حديقة الأزهر"
  },
@@ -88,7 +88,7 @@ export const PRERENDER = {
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 11337,
+  "bytes": 16826,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -121,5 +121,17 @@ export const PRERENDER = {
   "bytes": 30334,
   "dir": "",
   "heading": "فيلا الوزير"
+ },
+ "/places/al-azhar-park-place/": {
+  "file": "/prerender/places__al-azhar-park-place.html",
+  "bytes": 8056,
+  "dir": "",
+  "heading": "حديقة الأزهر"
+ },
+ "/places/porto-session/": {
+  "file": "/prerender/places__porto-session.html",
+  "bytes": 10661,
+  "dir": "",
+  "heading": "بورتو سيشن"
  }
 };

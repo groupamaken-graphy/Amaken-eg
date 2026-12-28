@@ -1626,13 +1626,13 @@ export const SEO = {
    "description": "13 صورة داخل بورتو سيشن. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/porto.jpg",
    "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/porto/09.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/07.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/08.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/porto/09.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/10.webp"
    ],
    "jsonld": [
@@ -1646,32 +1646,32 @@ export const SEO = {
      "image": [
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/09.webp",
        "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 1"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
        "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 2"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
        "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 3"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
        "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 4"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/07.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
        "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 5"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/08.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/07.webp",
        "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 6"
       }
      ],
@@ -2380,10 +2380,10 @@ export const SEO = {
    "image": "https://ph.groupamaken.workers.dev/images/share/porto.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/porto/09.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp"
+    "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp"
    ],
    "jsonld": [
     {
@@ -2401,22 +2401,22 @@ export const SEO = {
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/09.webp",
        "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 2"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
        "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 3"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
        "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 4"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
        "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 5"
       }
      ],
