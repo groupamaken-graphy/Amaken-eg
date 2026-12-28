@@ -3904,7 +3904,7 @@ function mountContribution(root, opts){
    صفحات كريم بس — الخمس جلسات وصفحته وصفحة البورتفوليو — بيتحوّل إطارها لإنجليزي
    كامل: اللغة والاتجاه، القوايم، الفوتر، الشرائط، وكل ليبل عربي جوه الصفحة.
    أي صفحة تانية على الموقع بتفضل عربي زي ما هي، من غير أي لمس. */
-const KAREM_EN_ROUTE=/^\/(sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)|photographers\/karem-ahmed)(\/|$)/;
+const KAREM_EN_ROUTE=/^\/(sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)|places\/desert-rose-place|photographers\/karem-ahmed)(\/|$)/;
 const KAREM_EN_TEXT=[
  ["أماكن وحكايات","Places & stories"],
  ["أماكن التصوير","Places"],
@@ -3947,7 +3947,27 @@ const KAREM_EN_TEXT=[
  ["عارض صور الألبوم","Photo viewer"],
  ["إغلاق","Close"],
  ["الصورة السابقة","Previous photo"],
- ["الصورة التالية","Next photo"]
+ ["الصورة التالية","Next photo"],
+ ["عن المكان","About the place"],
+ ["حقائق المكان","Place facts"],
+ ["نوع المكان","Type of place"],
+ ["المنطقة","Area"],
+ ["جلسات مصورة هنا","Sessions shot here"],
+ ["مصورون صوروا هنا","Photographers who shot here"],
+ ["الحجز","Booking"],
+ ["متاح من الموقع","Available on the site"],
+ ["اقتراح تعديل عن المكان","Suggest an edit for this place"],
+ ["قريب مني","Near me"],
+ ["جلسات التصوير في","Photo sessions at"],
+ ["صور من","Photographs from"],
+ ["موقع المكان","Where it is"],
+ ["مكان تصوير","Photography place"],
+ ["الموقع قيد التأكيد","Location being confirmed"],
+ ["احجز موعد","Book a session"],
+ ["شوف الجلسات","See the sessions"],
+ ["عن الجلسة","About the session"],
+ ["تفاصيل الجلسة","Session details"],
+ ["صور المكان","Photographs of the place"]
 ];
 const karemEnMap=new Map(KAREM_EN_TEXT);
 const karemClean=value=>String(value??"").replace(/[\u2066-\u2069\u200e\u200f]/g,"").replace(/\s+/g," ").trim();

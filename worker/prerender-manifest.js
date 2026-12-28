@@ -178,7 +178,7 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 6571,
+  "bytes": 6235,
   "dir": "",
   "heading": "Desert Rose Resort"
  },

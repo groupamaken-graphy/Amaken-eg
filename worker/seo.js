@@ -201,7 +201,7 @@ async function shortLinkResponse(env, url, path) {
    صفحات كريم بس بتتقدم من السيرفر بإطار إنجليزي: اللغة والاتجاه، والقوايم
    والفوتر اللي جايين من الهيكل الثابت. باقي الموقع بيقدم عربي زي ما هو.
    نفس الخريطة اللي في app.js بتحوّل النصوص اللي بترسم بعد التحميل. */
-const KAREM_EN_ROUTES = /^\/(sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)|photographers\/karem-ahmed)(\/|$)/;
+const KAREM_EN_ROUTES = /^\/(sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)|places\/desert-rose-place|photographers\/karem-ahmed)(\/|$)/;
 const KAREM_EN_SHELL = [
   ["أماكن وحكايات", "Places & stories"],
   ["أماكن التصوير", "Places"],
@@ -229,6 +229,14 @@ function karemEnglishShell(html, path) {
   let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
   for (const [ar, en] of KAREM_EN_SHELL) out = out.split(">" + ar + "<").join(">" + en + "<");
   for (const [ar, en] of KAREM_EN_AREAS) out = out.split(">" + ar + "<").join(">" + en + "<");
+  out = out.replace(/<title>[\s\S]*?<\/title>/, (tag) => {
+    const text = tag
+      .replace(" | جلسة تصوير ", " | Photo session by ")
+      .replace(" | جلسات التصوير", " | Photographer | Amaken")
+      .replace(" | مكان تصوير في البحر الأحمر", ", Hurghada | Amaken")
+      .replace(" | مكان تصوير", " | Amaken");
+    return text;
+  });
   return out;
 }
 
