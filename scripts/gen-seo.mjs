@@ -237,11 +237,13 @@ for (const p of places) {
   const linked = liveSessions.filter(s => s.placeId === p.id);
   const cat = p.category || '';
   const region = regionOf(p.area);
-  const placePhotos = placePhotoCount[p.folder || p.id] || photos.length;
+  const placeFolders = [...new Set(linked.map(folder))];
+  const placePhotos = placeFolders.reduce((sum, f) => sum + (placePhotoCount[f] || 0), 0)
+    || placePhotoCount[p.folder || p.id] || photos.length;
   const description = clip(
     `${photoWord(placePhotos)} داخل ${name}` +
     `${linked.length ? ' من ' + sessionWord(linked.length) : ''}. ` +
-    `شوف المكان${linked.some(bookable) ? ' والمواعيد المتاحة للحجز' : ''}.`, 165);
+    'شوف المكان.', 165);
   const geo = Array.isArray(p.coordinates) && p.coordinates.every(Number.isFinite) ? p.coordinates : null;
   addRoute({
     path,
@@ -291,7 +293,7 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
   if (!cover) continue;
   const description = clip(mine.length
     ? `${sessionWord(mine.length)} في ${placeWord(minePlaces.length)}${minePlaces.length ? ': ' + minePlaces.slice(0, 3).join('، ') + (minePlaces.length > 3 ? ' وغيره' : '') : ''}. ` +
-      `${minePhotos ? photoWord(minePhotos) + ' تشوفها' + (mine.some(bookable) ? ' وتحجز موعدك.' : '.') : 'شوف الأعمال' + (mine.some(bookable) ? ' والمواعيد المتاحة.' : '.')}`
+      `${minePhotos ? photoWord(minePhotos) + ' تشوفها.' : 'شوف الأعمال.'}`
     : `صفحة المصور ${pg.name} على أماكن: جلسات تصوير وأماكن تصوير في مصر.`, 165);
   addRoute({
     path,
