@@ -2621,7 +2621,30 @@ if(placeAddRoute==="/add-place"){
 <div class="share-field share-field-wide"><label for="plAddress">العنوان <span>*</span></label><input id="plAddress" name="address" maxlength="300" required placeholder="الشارع والمنطقة والمحافظة"></div>
 <div class="share-field share-field-wide"><label for="plLocation">اللوكيشن على جوجل ماب <span>*</span></label><input id="plLocation" name="location" maxlength="500" dir="ltr" required placeholder="https://maps.app.goo.gl/..."><small>الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول.</small></div>
 <div class="share-field"><label for="plFees">الرسوم <span>*</span></label><input id="plFees" name="fees" maxlength="120" required placeholder="مثال: 1500 جنيه للجلسة"><small>لو الرسوم بتختلف حسب اليوم أو عدد الساعات، اكتبها في العروض تحت.</small></div>
-<div class="share-field"><label for="plCapacity">عدد الأفراد أو السعة <span>*</span></label><input id="plCapacity" name="capacity" maxlength="120" required placeholder="مثال: 20 فرد"></div>
+${cap}
+<div class="share-field share-field-wide share-facts">
+<label class="share-facts-title">حقائق المكان <small>بتساعد الزوار يقرروا من غير ما يسألوا</small></label>
+<div class="share-chip-row" role="radiogroup" aria-label="داخلي ولا خارجي"><span class="share-chip-q">داخلي ولا خارجي؟</span>
+<label class="share-chip"><input type="radio" name="indoor" value="داخلي"><span>داخلي</span></label>
+<label class="share-chip"><input type="radio" name="indoor" value="خارجي"><span>خارجي</span></label>
+<label class="share-chip"><input type="radio" name="indoor" value="داخلي وخارجي"><span>الاتنين</span></label>
+</div>
+<div class="share-chip-row" role="radiogroup" aria-label="حمام وغرفة تجهيز"><span class="share-chip-q">فيه حمام وغرفة تجهيز؟</span>
+<label class="share-chip"><input type="radio" name="bathroom" value="فيه"><span>فيه</span></label>
+<label class="share-chip"><input type="radio" name="bathroom" value="مفيش"><span>مفيش</span></label>
+<label class="share-chip"><input type="radio" name="bathroom" value="مش متأكد"><span>مش متأكد</span></label>
+</div>
+<div class="share-chip-row" role="radiogroup" aria-label="تكييف"><span class="share-chip-q">فيه تكييف؟</span>
+<label class="share-chip"><input type="radio" name="ac" value="فيه"><span>فيه</span></label>
+<label class="share-chip"><input type="radio" name="ac" value="مفيش"><span>مفيش</span></label>
+<label class="share-chip"><input type="radio" name="ac" value="مش متأكد"><span>مش متأكد</span></label>
+</div>
+<div class="share-chip-row" role="radiogroup" aria-label="موقف"><span class="share-chip-q">فيه موقف عربيات؟</span>
+<label class="share-chip"><input type="radio" name="parking" value="فيه"><span>فيه</span></label>
+<label class="share-chip"><input type="radio" name="parking" value="مفيش"><span>مفيش</span></label>
+<label class="share-chip"><input type="radio" name="parking" value="مش متأكد"><span>مش متأكد</span></label>
+</div>
+</div>
 <div class="share-field"><label for="plHours">أوقات العمل والمتاح</label><input id="plHours" name="hours" maxlength="200" placeholder="مثال: كل يوم من 10ص لـ 8م، أو حسب الحجز"></div>
 <div class="share-field"><label for="plPhotos">لينك صور المكان</label><input id="plPhotos" name="photos" dir="ltr" maxlength="500" placeholder="https://drive.google.com/..."><small>فولدر درايف أو لينك صور. لو مفيش، ابعتها على واتساب بعد الطلب.</small></div>
 <div class="share-field share-field-wide"><label for="plRooms">تفاصيل الغرف أو المساحات</label><textarea id="plRooms" name="rooms" maxlength="800" placeholder="مثال: 3 غرف، صالة كبيرة، حديقة، حمام للعرايس..."></textarea></div>
@@ -2675,6 +2698,10 @@ if(placeAddRoute==="/add-place"){
       fees:placeValue("#plFees"),
       capacity:placeValue("#plCapacity"),
       hours:placeValue("#plHours"),
+      indoor:document.querySelector('input[name="indoor"]:checked')?.value||"",
+      bathroom:document.querySelector('input[name="bathroom"]:checked')?.value||"",
+      ac:document.querySelector('input[name="ac"]:checked')?.value||"",
+      parking:document.querySelector('input[name="parking"]:checked')?.value||"",
       photos:placeValue("#plPhotos"),
       rooms:placeValue("#plRooms"),
       offers:placeValue("#plOffers"),

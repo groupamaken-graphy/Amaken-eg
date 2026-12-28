@@ -342,6 +342,10 @@ function renderRequests() {
       factRow(facts, "الرسوم", details.fees || "");
       factRow(facts, "السعة", details.capacity || "");
       factRow(facts, "أوقات العمل", details.hours || "");
+      factRow(facts, "داخلي / خارجي", details.indoor || "");
+      factRow(facts, "حمام وغرفة تجهيز", details.bathroom || "");
+      factRow(facts, "تكييف", details.ac || "");
+      factRow(facts, "موقف", details.parking || "");
       factRow(facts, "الغرف / المساحات", details.rooms || "");
       factRow(facts, "عروض المكان", details.offers || "");
       factRow(facts, "تفاصيل تانية", details.notes || "");

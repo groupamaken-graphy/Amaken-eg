@@ -723,6 +723,10 @@ function validatePlaceSubmission(body) {
     fees: cleanField(body?.fees, 120),
     capacity: cleanField(body?.capacity, 120),
     hours: cleanField(body?.hours, 200),
+    indoor: cleanField(body?.indoor, 30),
+    bathroom: cleanField(body?.bathroom, 30),
+    ac: cleanField(body?.ac, 30),
+    parking: cleanField(body?.parking, 30),
     rooms: cleanField(body?.rooms, 800),
     offers: cleanField(body?.offers, 1200),
     notes: cleanField(body?.notes, 800),
@@ -749,6 +753,10 @@ function validatePlaceSubmission(body) {
     fees: value.fees,
     capacity: value.capacity,
     hours: value.hours,
+    indoor: value.indoor,
+    bathroom: value.bathroom,
+    ac: value.ac,
+    parking: value.parking,
     rooms: value.rooms,
     offers: value.offers,
     notes: value.notes
@@ -841,11 +849,31 @@ async function createSubmission(request, env) {
   }
 
   /* الطلب بيتبعت كمان على إيميل صاحب الموقع، زي كل الطلبات التانية. */
+  /* حقائق المكان بتتبعت سطور مفهومة، مش JSON خام. */
+  let detailsText = value.details || "";
+  if (value.kind === "place") {
+    try {
+      const d = JSON.parse(value.details || "{}");
+      detailsText = [
+        d.category ? "نوع المكان: " + d.category : "",
+        d.fees ? "الرسوم: " + d.fees : "",
+        d.capacity ? "السعة: " + d.capacity : "",
+        d.hours ? "أوقات العمل: " + d.hours : "",
+        d.indoor ? "داخلي ولا خارجي: " + d.indoor : "",
+        d.bathroom ? "حمام وغرفة تجهيز: " + d.bathroom : "",
+        d.ac ? "تكييف: " + d.ac : "",
+        d.parking ? "موقف: " + d.parking : "",
+        d.rooms ? "الغرف: " + d.rooms : "",
+        d.offers ? "العروض: " + d.offers : "",
+        d.notes ? "تفاصيل تانية: " + d.notes : ""
+      ].filter(Boolean).join("\n");
+    } catch {}
+  }
   const mailNotes = [
     value.address ? "العنوان: " + value.address : "",
     value.location ? "اللوكيشن: " + value.location : "",
     value.driveLink ? "درايف: " + value.driveLink : "",
-    value.details ? "تفاصيل: " + value.details : ""
+    detailsText ? "تفاصيل: " + detailsText : ""
   ].filter(Boolean).join("\n");
   await recordAndSendRequest(env, {
     kind: value.kind === "place" ? "place-add" : (value.kind === "photographer" ? "photographer" : "share"),

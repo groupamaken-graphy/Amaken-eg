@@ -1720,3 +1720,14 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .share-agree{margin-top:2px}
 .share-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.65;color:#241f17;cursor:pointer}
 .share-check input{width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;accent-color:#c9a227}
+
+/* حقائق المكان في فورم إضافة المكان: صفوف اختيار كبيرة تتنقر بالإصبع */
+.share-facts{border-top:1px solid #e7dfcd;padding-top:14px}
+.share-facts-title{display:block;font-size:14px;font-weight:700;color:#241f17;margin-bottom:2px}
+.share-facts-title small{display:block;font-weight:400;font-size:12.5px;color:#6b6250;margin-top:2px}
+.share-chip-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.share-chip-q{flex:1 0 100%;font-size:13.5px;color:#3f3a31}
+.share-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #d9cfb9;border-radius:999px;background:#fffdf8;font-size:14px;color:#241f17;cursor:pointer}
+.share-chip input{position:absolute;opacity:0;pointer-events:none}
+.share-chip:has(input:checked){background:#241f17;border-color:#241f17;color:#fbf7ee}
+.share-chip:has(input:focus-visible){outline:2px solid #c9a227;outline-offset:2px}
