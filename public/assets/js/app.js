@@ -652,6 +652,14 @@ const PLACE_INTROS={
  "villa-wazir-place":"فيلا على كورنيش النيل في سقيل. مدخلها أبيض، وجواها سلم رخام، والفيلا بتبان كاملة في لقطة واسعة في النهار.",
 };
 const placeIntroFor=id=>PLACE_INTROS[String(id||"")]||"";
+/* حقائق المكان العملية (مرحلة ١ من دراسة المواقع المرجعية). بنكتب هنا اللي متأكد
+   منه بس، واللي مش متأكد منه ما بيتكتبش خالص بدل ما يتخمّن. مواعيد المكان من
+   كلام مسعد نفسه عن المكان (٢٤ ديسمبر ٢٠٢٦). */
+const PLACE_FACTS={
+ "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل"},
+ "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر"}
+};
+const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 
 const isPublishedPlace=p=>p?.published===true;
 const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="02.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.webp";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
@@ -1175,6 +1183,13 @@ if(placeMatch){
     const facts=[];
     const kindLabel=kindAr(p.kind||"");
     if(kindLabel)facts.push(["نوع المكان",kindLabel]);
+    const extra=placeFactsFor(p.id);
+    if(extra.hours)facts.push(["مواعيد المكان",extra.hours]);
+    if(extra.capacity)facts.push(["السعة",extra.capacity]);
+    if(extra.bathroom)facts.push(["حمام وغرفة تجهيز",extra.bathroom]);
+    if(extra.ac)facts.push(["تكييف",extra.ac]);
+    if(extra.parking)facts.push(["موقف",extra.parking]);
+    if(extra.indoor)facts.push(["داخلي ولا خارجي",extra.indoor]);
     const parts=String(p.area||"").split("،").map(x=>x.replace(/\s*\d{5,7}\s*$/,"").trim()).filter(Boolean);
     const district=parts.filter(x=>!/^محافظة/.test(x)).pop()||"";
     const region=district.replace(/^قسم\s+/,"");
