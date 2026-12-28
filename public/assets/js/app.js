@@ -657,7 +657,9 @@ const placeIntroFor=id=>PLACE_INTROS[String(id||"")]||"";
    كلام مسعد نفسه عن المكان (٢٤ ديسمبر ٢٠٢٦). */
 const PLACE_FACTS={
  "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل"},
- "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر"}
+ "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر"},
+ /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس (كلام مسعد، ٢٧ ديسمبر). */
+ "mosheer-place":{days:"الخميس والجمعة"}
 };
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 
@@ -1185,6 +1187,7 @@ if(placeMatch){
     if(kindLabel)facts.push(["نوع المكان",kindLabel]);
     const extra=placeFactsFor(p.id);
     if(extra.hours)facts.push(["مواعيد المكان",extra.hours]);
+    if(extra.days)facts.push(["أيام التصوير",extra.days]);
     if(extra.capacity)facts.push(["السعة",extra.capacity]);
     if(extra.bathroom)facts.push(["حمام وغرفة تجهيز",extra.bathroom]);
     if(extra.ac)facts.push(["تكييف",extra.ac]);
