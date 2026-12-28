@@ -146,7 +146,7 @@ addRoute({
   type: 'home',
   title: 'أماكن | دليل أماكن التصوير في مصر',
   description: clip('دليل أماكن التصوير في مصر: صور جلسات حقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.', 160),
-  image: abs(homeCover),
+  image: abs(shareImage('home') || shareImage('flamingo-adel') || homeCover),
   jsonld: [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Amaken', alternateName: 'أماكن', url: BASE + '/', inLanguage: 'ar', description: 'دليل أماكن التصوير والجلسات في مصر.' },
     { '@context': 'https://schema.org', '@type': 'Organization', name: 'Amaken', alternateName: 'أماكن', url: BASE + '/', logo: abs(homeCover) }
@@ -175,7 +175,9 @@ for (const s of liveSessions) {
   const photoCount = placePhotoCount[folder(s)] || (s.photoFiles || []).length || photos.length;
   const category = cat;
   const path = `/sessions/${s.id}/`;
-  const description = clip(`جلسة تصوير ${who}${category ? ' في ' + category : ''}: ${photoWord(photoCount)} من جلسة حقيقية. ${bookable(s) ? 'شوف الصور واحجز موعدك.' : 'شوف الصور.'}`, 165);
+  const kindPhrase = /زفاف/.test(variant) ? 'من جلسة عروسين' : '';
+  const variantPhrase = !kindPhrase && variant ? `، ${variant}` : '';
+  const description = clip(`${photoWord(photoCount)}${kindPhrase ? ' ' + kindPhrase : ''} داخل ${baseName}${variantPhrase}. شوف الصور${bookable(s) ? ' والمواعيد المتاحة للحجز' : ''}.`, 165);
   const geo = Array.isArray((place && place.coordinates) || s.coordinates) && ((place && place.coordinates) || s.coordinates).every(Number.isFinite)
     ? (place && place.coordinates) || s.coordinates : null;
   const about = {
@@ -235,14 +237,14 @@ for (const p of places) {
   const region = regionOf(p.area);
   const placePhotos = placePhotoCount[p.folder || p.id] || photos.length;
   const description = clip(
-    `${cat || 'مكان تصوير'}${region ? ' في ' + region : ''}: ${photoWord(placePhotos)}` +
+    `${photoWord(placePhotos)} داخل ${name}` +
     `${linked.length ? ' من ' + sessionWord(linked.length) : ''}. ` +
     `شوف المكان${linked.some(bookable) ? ' والمواعيد المتاحة للحجز' : ''}.`, 165);
   const geo = Array.isArray(p.coordinates) && p.coordinates.every(Number.isFinite) ? p.coordinates : null;
   addRoute({
     path,
     type: 'place',
-    title: `${name} | ${cat || 'مكان تصوير'}`,
+    title: `${name} | مكان تصوير${region ? ' في ' + region : ''}`,
     description,
     /* صورة المشاركة لازم تكون JPG: واتساب مش بيعرض WebP في المعاينة. */
     image: abs(shareImage(p.id) || (linked[0] && shareImage(linked[0].id)) || photos[0]),
@@ -287,14 +289,14 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
   if (!cover) continue;
   const description = clip(mine.length
     ? `${sessionWord(mine.length)} في ${placeWord(minePlaces.length)}${minePlaces.length ? ': ' + minePlaces.slice(0, 3).join('، ') + (minePlaces.length > 3 ? ' وغيره' : '') : ''}. ` +
-      `${minePhotos ? photoWord(minePhotos) + ' تشوفها وتختار موعدك.' : 'شوف الأعمال والمواعيد المتاحة.'}`
+      `${minePhotos ? photoWord(minePhotos) + ' تشوفها' + (mine.some(bookable) ? ' وتحجز موعدك.' : '.') : 'شوف الأعمال' + (mine.some(bookable) ? ' والمواعيد المتاحة.' : '.')}`
     : `صفحة المصور ${pg.name} على أماكن: جلسات تصوير وأماكن تصوير في مصر.`, 165);
   addRoute({
     path,
     type: 'photographer',
     title: `${pg.name} | جلسات التصوير`,
     description,
-    image: abs(cover),
+    image: abs(mine.map(x => shareImage(x.id)).find(Boolean) || cover),
     jsonld: [
       {
         '@context': 'https://schema.org',
@@ -417,7 +419,7 @@ if (karemCover) {
     type: 'session',
     title: 'Karem Ahmed | The Desert Rose Portfolio',
     description: clip('A curated portfolio by Karem Ahmed, photographed at Desert Rose Resort in Hurghada on the Red Sea. Editorial wedding and family sessions on the lagoon.', 165),
-    image: abs(karemCover),
+    image: abs(shareImage('karem-ahmed') || karemCover),
     jsonld: [
       {
         '@context': 'https://schema.org',
