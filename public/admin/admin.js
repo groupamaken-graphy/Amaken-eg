@@ -1452,8 +1452,9 @@ function renderLiveCheck(check) {
 }
 
 const LIVE_CHECK_ROUTES = ["/", "/places/", "/sessions/", "/sessions/rehana/", "/sessions/flamingo/", "/sessions/mosheer/", "/photographers/ibrahim-matar/", "/about/", "/faq/", "/areas/"];
-const LIVE_CHECK_BOOKING_ON = ["/sessions/rehana/", "/sessions/flamingo/", "/sessions/porto/"];
-const LIVE_CHECK_BOOKING_OFF = ["/sessions/villa/", "/sessions/qasr/", "/sessions/plaza/"];
+/* صفحات الجلسات اللي بيتأكد إن زرار الحجز فيها صح أو غلط — القرار بيتحسب من البيانات
+   نفسها (باقة ظاهرة + مواعيد متاحة فعلًا)، مش من قايمة مكتوبة بإيد. */
+const LIVE_CHECK_SESSIONS = ["/sessions/rehana/", "/sessions/flamingo/", "/sessions/mosheer/", "/sessions/porto/", "/sessions/villa/", "/sessions/qasr/", "/sessions/plaza/"];
 
 async function liveCheckFetch(path) {
   const response = await fetch(path + (path.includes("?") ? "&" : "?") + "livecheck=" + Date.now(), { credentials: "same-origin", cache: "no-store" });
@@ -1478,16 +1479,26 @@ async function performLiveCheck() {
       problems.push(route + " مش بيفتح.");
     }
   }
-  for (const route of LIVE_CHECK_BOOKING_ON) {
+  /* زرار الحجز مسموح بس لما الصفحة تعرض باقة ومواعيدها قابلة للحجز فعلًا.
+     الحالتين بيتقروا من الصفحة نفسها ومن واجهة المواعيد، فالفحص بيمشي مع الموقع. */
+  for (const route of LIVE_CHECK_SESSIONS) {
     try {
       const { text } = await liveCheckFetch(route);
-      if (!/data-book-session/.test(text)) problems.push(route + " المفروض فيه زرار حجز ومفيش.");
-    } catch {}
-  }
-  for (const route of LIVE_CHECK_BOOKING_OFF) {
-    try {
-      const { text } = await liveCheckFetch(route);
-      if (/data-book-session/.test(text)) problems.push(route + " فيه زرار حجز ومش المفروض.");
+      const hasPackage = /class="s2-price"|class="s2-pkg-price"|class="package-price"/.test(text);
+      const id = route.replace(/^\/sessions\//, "").replace(/\/$/, "");
+      const probe = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10);
+      let hasHours = false;
+      try {
+        const response = await fetch("/api/bookings/availability?session=" + encodeURIComponent(id) + "&date=" + probe, { credentials: "same-origin", cache: "no-store" });
+        const data = response.ok ? await response.json() : null;
+        hasHours = Array.isArray(data?.slots) && data.slots.length > 0;
+      } catch {}
+      const wantsButton = hasPackage && hasHours;
+      const hasButton = /data-book-session/.test(text);
+      if (wantsButton && !hasButton) problems.push(route + " فيه باقة ومواعيد المفروض يبقى فيها زرار حجز ومفيش.");
+      if (!wantsButton && hasButton) {
+        problems.push(route + " فيه زرار حجز من غير " + (hasPackage ? "مواعيد متاحة" : "باقة معروضة") + ".");
+      }
     } catch {}
   }
   try {
