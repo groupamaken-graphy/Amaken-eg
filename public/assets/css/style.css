@@ -1731,3 +1731,6 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .share-chip input{position:absolute;opacity:0;pointer-events:none}
 .share-chip:has(input:checked){background:#241f17;border-color:#241f17;color:#fbf7ee}
 .share-chip:has(input:focus-visible){outline:2px solid #c9a227;outline-offset:2px}
+
+/* قاعدة الـ٢٤ ساعة: سطر واضح عند الزرار، مش دفين في الكلام */
+.booking-rule{margin:14px 0 4px;padding:10px 12px;border:1px solid #e2d7bf;border-radius:8px;background:#fdf9ef;font-size:13px;line-height:1.75;color:#3f3a31}

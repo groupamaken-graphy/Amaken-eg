@@ -2078,6 +2078,7 @@ function bookingModalEl(){
 <label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
 </div>
 <p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
+<p class="booking-rule">الميعاد بيتحفظ باسمك ٢٤ ساعة. لو العربون ما اتحولش خلال ٢٤ ساعة، الحجز بيتلغي لوحده والميعاد بيرجع للناس.</p>
 <div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">ابعت الطلب</span></span></button></div>
 <p class="booking-note">مفيش دفع على الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
 </form>`;
@@ -2479,7 +2480,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlaceSheet();})
         const data=await response.json().catch(()=>null);
         if(data&&data.booking){
           const b=data.booking;
-          return openResult("تم حجز الميعاد باسمك","الميعاد محفوظ باسمك ٢٤ ساعة (حجز مبدئي)، وهنكلمك على رقمك لتأكيد العربون.<br>رقم الحجز: "+escapePlaceHtml(String(b.id||pending.id)),location.origin+"/booking/?id="+encodeURIComponent(b.id||pending.id));
+          return openResult("تم حجز الميعاد باسمك","الميعاد محفوظ باسمك ٢٤ ساعة. لو العربون ما اتحولش خلال ٢٤ ساعة، الحجز بيتلغي لوحده والميعاد بيرجع للناس.<br>رقم الحجز: "+escapePlaceHtml(String(b.id||pending.id)),location.origin+"/booking/?id="+encodeURIComponent(b.id||pending.id));
         }
       }
       if(response.status===404&&tries>=6){
