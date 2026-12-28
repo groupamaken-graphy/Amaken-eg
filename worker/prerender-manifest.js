@@ -259,5 +259,17 @@ export const PRERENDER = {
   "bytes": 5805,
   "dir": "",
   "heading": "Pink Dress at Desert Rose"
+ },
+ "/photographers/karem-ahmed/": {
+  "file": "/prerender/photographers__karem-ahmed.html",
+  "bytes": 8623,
+  "dir": "ltr",
+  "heading": "Karem Ahmed"
+ },
+ "/places/desert-rose-place/": {
+  "file": "/prerender/places__desert-rose-place.html",
+  "bytes": 12251,
+  "dir": "",
+  "heading": "Desert Rose Resort"
  }
 };
