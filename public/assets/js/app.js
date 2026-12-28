@@ -1233,6 +1233,7 @@ async function initializePlaceViews() {
     renderPlacesMap();
   }
   if (/^\/places\/?$/.test(path)) renderAllPlacesPage();
+  renderBandAreas();
   const placeMatch=location.pathname.match(/^\/places\/([^/]+)\/?$/);
 if(placeMatch){
  const p=placeDirectory.find(x=>x.id===placeMatch[1]&&isPublishedPlace(x));
@@ -1298,7 +1299,7 @@ if(placeMatch){
     if(linked.length)facts.push(["جلسات مصورة هنا",linked.length+(linked.length===1?" جلسة":" جلسات")]);
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
-    const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">في حاجة ناقصة أو غلط؟ اقترح تعديل</button><button type="button" class="place-suggest-link" data-contrib-open="owner">صاحب المكان؟ ابعتلنا عرضك أو صورك</button></p>';
+    const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">اقتراح تعديل عن المكان</button></p>';
     if(!facts.length)return suggestRow;
     /* المسافة منك: سطر بيظهر بس بعد ما الزاير يدوس «قريب مني». لو رفض الإذن
        مفيش أي سطر ومفيش أي بديل فاضي. */
@@ -1922,8 +1923,6 @@ function bookingCalendarRender(modal,monthKey,state){
    +(!state.loading&&available.size?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
 }
-  renderBandAreas();
-
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
   if(!box||!bookingState.sessionId)return;
@@ -2673,8 +2672,7 @@ function submitWaLink(lines){
       title:document.title,
       sheet:true,
       initialOwner:mode==="owner",
-      owner:false,
-      lead:mode==="owner"?"عندك عرض أو صور للمكان؟ ابعتها لنا هنا.":"في حاجة ناقصة أو غلط في المكان؟ اكتبها لنا هنا."
+      owner:true
     });
     el.classList.add("is-open");
     document.body.classList.add("map-sheet-open");
@@ -3739,7 +3737,7 @@ async function applyWeekFilter(root){
 function mountContribution(root, opts){
   if(!root)return;
   const o=opts||{};
-  const OWNER_LINE="صاحب المكان؟ ابعتلنا عرضك أو صورك من هنا";
+  const OWNER_LINE="مسؤول المكان؟ ابعتلنا عرض أو صور";
   const OWNER_BACK="رجوع لمعلومة عن المكان";
   const inner=
     (o.lead?'<p class="contrib-lead">'+o.lead+'</p>':'')+
