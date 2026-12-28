@@ -1298,7 +1298,7 @@ if(placeMatch){
     if(linked.length)facts.push(["جلسات مصورة هنا",linked.length+(linked.length===1?" جلسة":" جلسات")]);
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
-    const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">في حاجة ناقصة أو غلط؟ اقترح تعديل</button><span class="place-suggest-dot" aria-hidden="true">·</span><button type="button" class="place-suggest-link" data-contrib-open="owner">صاحب المكان؟ ابعتلنا عرضك أو صورك</button></p>';
+    const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">في حاجة ناقصة أو غلط؟ اقترح تعديل</button><button type="button" class="place-suggest-link" data-contrib-open="owner">صاحب المكان؟ ابعتلنا عرضك أو صورك</button></p>';
     if(!facts.length)return suggestRow;
     /* المسافة منك: سطر بيظهر بس بعد ما الزاير يدوس «قريب مني». لو رفض الإذن
        مفيش أي سطر ومفيش أي بديل فاضي. */
@@ -1514,6 +1514,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
  document.querySelector("main").innerHTML=
   coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"فريق تصوير اماكن",eyebrow:"أماكن · مصورون",area:groups.length+" مصورين وفرق تصوير بيصوّروا على أماكن."})
   +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
+  +`<nav class="ph-quick section-wrap" aria-label="جلسات المصورين"><a class="text-link" href="/photographers/ibrahim-matar/">جلسات إبراهيم مطر <span>←</span></a><a class="text-link" href="/photographers/mahmoud-adel/">جلسات محمود عادل <span>←</span></a></nav>`
   +`<section class="section-wrap team-block" id="photographers"><div class="section-heading"><div><h2>المصورون</h2><p class="team-lede">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div><div class="team-grid">${groups.map(g=>{
   const cover=phCover(g.page.split("/")[2]);
   const places=new Set(g.items.map(x=>x.placeId||x.id)).size;

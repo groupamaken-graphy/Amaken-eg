@@ -118,25 +118,25 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 10979,
+  "bytes": 10919,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 8515,
+  "bytes": 8455,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 7880,
+  "bytes": 7820,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 8461,
+  "bytes": 8762,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  },
@@ -178,31 +178,31 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 6939,
+  "bytes": 6879,
   "dir": "",
   "heading": "Desert Rose Resort"
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 12611,
+  "bytes": 12551,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 8038,
+  "bytes": 7978,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 8140,
+  "bytes": 8080,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/places/madinaty-place/": {
   "file": "/prerender/places__madinaty-place.html",
-  "bytes": 7925,
+  "bytes": 7865,
   "dir": "",
   "heading": "مدينتي"
  },
@@ -220,7 +220,7 @@ export const PRERENDER = {
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 8101,
+  "bytes": 8041,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
@@ -232,7 +232,7 @@ export const PRERENDER = {
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 9315,
+  "bytes": 9255,
   "dir": "",
   "heading": "فيلا الوزير"
  },

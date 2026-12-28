@@ -1582,8 +1582,9 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 }
 
 /* اللينكات الهادية تحت حقائق المكان: اقترح تعديل + صاحب المكان */
+.ph-quick{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:4px;padding-bottom:0}
 .place-suggest{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:12.5px;line-height:1.9;color:#8a8275}
-.place-suggest-dot{color:#c3bbab}
+.place-suggest-link + .place-suggest-link::before{content:"·";margin:0 6px;color:#c3bbab}
 .place-suggest-link{font:inherit;font-size:12.5px;line-height:1.9;color:#8a8275;background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-align:start}
 .place-suggest-link:hover,.place-suggest-link:focus-visible{color:#2b2620}
 /* شيت المشاركة: نفس شيت الخريطة، بفورم جواه */
@@ -1597,6 +1598,7 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .audience-band .ab-line{column-gap:9px;row-gap:2px;font-size:12px;justify-content:center;text-align:center}
 .audience-band .ab-line a{font-size:12px}
 .audience-band .ab-dot{display:none}
+.audience-band .ab-line a + a::before{content:"·";margin:0 6px;color:#c3bbab}
 .audience-band .ab-kicker{margin-inline-end:2px}
 }
 /* الأسئلة الشائعة: أكورديون سؤال واحد مفتوح */
