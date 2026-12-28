@@ -3778,8 +3778,8 @@ function mountContribution(root, opts){
     '<form class="share-form" id="contribForm" novalidate>'+
     (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
     '<div class="share-field share-field-wide"><label for="cnBody">التفاصيل <span>*</span></label><textarea id="cnBody" maxlength="800" rows="4" placeholder="اكتب المعلومة أو التصحيح بالتفصيل"></textarea></div>'+
-    '<div class="share-field"><label for="cnName">اسمك (اختياري)</label><input id="cnName" maxlength="60"></div>'+
-    '<div class="share-field"><label for="cnContact">وسيلة تواصل (اختياري)</label><input id="cnContact" maxlength="60" placeholder="رقم أو إيميل — بيوصل للإدارة بس"></div>'+
+    '<div class="share-field"><label for="cnName">اسمك <span>*</span></label><input id="cnName" maxlength="60" autocomplete="name"><p class="field-error" id="cnNameError" role="alert" hidden></p></div>'+
+    '<div class="share-field"><label for="cnContact">رقم التليفون <span>*</span></label><input id="cnContact" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx" autocomplete="tel"><p class="field-error" id="cnContactError" role="alert" hidden></p></div>'+
     '<div id="contribOwnerFields" hidden>'+
     '<div class="share-field"><label for="cnPrice">سعر العرض (اختياري)</label><input id="cnPrice" maxlength="40" placeholder="مثال: 1500 جنيه للجلسة"></div>'+
     '<div class="share-field share-field-wide"><label for="cnPhotos">لينك الصور على درايف (اختياري)</label><input id="cnPhotos" dir="ltr" maxlength="300" placeholder="https://drive.google.com/..."></div>'+
@@ -3800,6 +3800,11 @@ function mountContribution(root, opts){
     if(ownerBtn)ownerBtn.textContent=on?OWNER_BACK:OWNER_LINE;
   };
   if(ownerBtn)ownerBtn.addEventListener("click",()=>setOwner(!ownerMode));
+  ["#cnName","#cnContact"].forEach(sel=>{
+    const field=root.querySelector(sel);
+    const err=root.querySelector(sel+"Error");
+    if(field&&err)field.addEventListener("input",()=>{err.hidden=true;err.textContent="";});
+  });
   setOwner(ownerMode);
   form.addEventListener("submit",async event=>{
     event.preventDefault();
@@ -3808,6 +3813,25 @@ function mountContribution(root, opts){
     const price=ownerMode?String(root.querySelector("#cnPrice").value||"").trim():"";
     const photos=ownerMode?String(root.querySelector("#cnPhotos").value||"").trim():"";
     if(o.askPlace&&place.length<2)return say("اكتب اسم المكان.","error");
+    const nameValue=String(root.querySelector("#cnName").value||"").trim();
+    const phoneValue=String(root.querySelector("#cnContact").value||"").trim();
+    const nameError=root.querySelector("#cnNameError");
+    const phoneError=root.querySelector("#cnContactError");
+    const showFieldError=(el,text)=>{
+      if(!el)return;
+      el.hidden=!text; el.textContent=text||"";
+      const field=el.previousElementSibling;
+      if(field&&field.tagName==="INPUT")field.setAttribute("aria-invalid",text?"true":"false");
+    };
+    const phoneDigits=phoneValue.replace(/[\s\-()]/g,"");
+    const phoneOk=/^01\d{9}$/.test(phoneDigits)||/^\+20\d{10}$/.test(phoneDigits)||/^0020\d{10}$/.test(phoneDigits);
+    showFieldError(nameError,nameValue.length<2?"اكتب اسمك (حرفين على الأقل).":"");
+    showFieldError(phoneError,phoneOk?"":"اكتب رقم تليفون مصري صحيح زي 01012345678.");
+    if(nameValue.length<2||!phoneOk){
+      const firstBad=nameValue.length<2?root.querySelector("#cnName"):root.querySelector("#cnContact");
+      if(firstBad&&firstBad.focus)firstBad.focus({preventScroll:true});
+      return;
+    }
     if(body.length<10)return say("اكتب التفاصيل (١٠ حروف على الأقل).","error");
     if(ownerMode&&!price&&!photos)return say("اكتب سعر العرض أو لينك الصور — واحد منهم على الأقل.","error");
     if(ownerMode&&photos&&!/^https:\/\/(drive|docs)\.google\.com\//i.test(photos))return say("لينك الصور لازم يكون لينك جوجل درايف يبدأ بـ https://.","error");
@@ -3823,8 +3847,8 @@ function mountContribution(root, opts){
         body,
         price,
         driveLink:photos,
-        name:String(root.querySelector("#cnName").value||"").trim(),
-        contact:String(root.querySelector("#cnContact").value||"").trim()
+        name:nameValue,
+        contact:phoneValue
       })});
       let data={};
       try{ data=await response.json(); }catch{}

@@ -88,6 +88,11 @@ async function createContribution(request, env, { sameOrigin }) {
   const contact = clean(body?.contact, 60);
   const place = clean(body?.place, 120);
 
+  /* الاسم ورقم التليفون بقوا إلزاميين بقراره: أي حد بيقترح تعديل لازم يقول اسمه ورقم مصري صحيح. */
+  const phoneDigits = String(contact || "").replace(/[\s\-()]/g, "");
+  const phoneOk = /^01\d{9}$/.test(phoneDigits) || /^\+20\d{10}$/.test(phoneDigits) || /^0020\d{10}$/.test(phoneDigits);
+  if (name.length < 2) return json({ error: "اكتب اسمك (حرفين على الأقل)." }, 400);
+  if (!phoneOk) return json({ error: "اكتب رقم تليفون مصري صحيح زي 01012345678." }, 400);
   if (text.length < 10) return json({ error: "اكتب المعلومة أو التصحيح (١٠ حروف على الأقل)." }, 400);
   if (kind === "offer" && !price) return json({ error: "اكتب سعر العرض." }, 400);
   if (kind === "owner" && !price && !driveLink) return json({ error: "اكتب سعر العرض أو لينك الصور — واحد منهم على الأقل." }, 400);
