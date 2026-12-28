@@ -1922,6 +1922,8 @@ function bookingCalendarRender(modal,monthKey,state){
    +(!state.loading&&available.size?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
 }
+  renderBandAreas();
+
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
   if(!box||!bookingState.sessionId)return;
@@ -3213,6 +3215,35 @@ document.addEventListener("click",async event=>{
  }
  window.prompt("انسخ لينك الصفحة:",url);
 });
+
+/* باند الفوتر: المناطق بتتحسب من الأماكن المنشورة، أعلى خمسة بس، والباقي بيروح على «كل المناطق».
+   لو ظهرت منطقة سادسة بتزاحم على الخمسة بعدد أماكنها، ومابتضيفش سطر جديد للباند. */
+const AREA_PAGES=[
+ {slug:"maadi",label:"المعادي",match:/المعادي/},
+ {slug:"nasr-city",label:"مدينة نصر",match:/مدينة نصر/},
+ {slug:"giza",label:"الجيزة",match:/الجيزة/}
+];
+function bandTopAreas(){
+ const list=AREA_PAGES.map(a=>({slug:a.slug,label:a.label,n:0}));
+ const all=typeof placeDirectory!=="undefined"&&Array.isArray(placeDirectory)?placeDirectory:[];
+ all.forEach(place=>{
+  if(typeof isPublishedPlace==="function"&&!isPublishedPlace(place))return;
+  const text=String(place&&place.area||"");
+  const hit=AREA_PAGES.find(a=>a.match.test(text));
+  if(hit)list.find(x=>x.slug===hit.slug).n++;
+ });
+ return list.filter(a=>a.n>0).sort((a,b)=>b.n-a.n).slice(0,5);
+}
+function renderBandAreas(){
+ const line=document.querySelector(".audience-band .ab-areas");
+ if(!line)return;
+ const top=bandTopAreas();
+ if(!top.length)return;
+ const dot='<span class="ab-dot" aria-hidden="true">·</span>';
+ line.innerHTML='<span class="ab-kicker">أماكن حسب المنطقة</span>'
+  +top.map(a=>'<a href="/areas/'+a.slug+'/">'+a.label+'</a>').join(dot)+dot+'<a href="/areas/">كل المناطق</a>';
+}
+window.amakenBandTopAreas=bandTopAreas;
 
 function placeRegionOf(place){
  const text=String(place&&place.area||"");
