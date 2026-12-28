@@ -169,7 +169,10 @@ const bookingAllowed=s=>BOOKING_SESSIONS.has(String((s&&s.id)||""));
   s.packages=[];s.packagesLead=null;s.packagesNote=null;s.packagesFoot=null;
   s.heroBookBar=false;s.heroBook=false;
  }
+ /* المكان بيفضل شايل باقته لو فيه جلسة مسموح لها بالحجز (زي بورتو). */
+ const allowedPlaces=new Set(sessions.filter(bookingAllowed).map(s=>s.placeId).filter(Boolean));
  for(const p of placeDirectory||[]){
+  if(allowedPlaces.has(p.id))continue;
   p.packages=[];p.booking=null;
   if(p.fees&&p.fees.book)p.fees.book=null;
  }
