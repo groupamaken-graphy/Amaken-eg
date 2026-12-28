@@ -3,6 +3,7 @@
 // no third-party script and no paid service. Bots and link-preview fetchers are
 // ignored so the numbers reflect people.
 import { SEO } from "./seo-data.js";
+import { PLACES, SESSION_BOOKING } from "./booking-map.js";
 
 let schemaReady = false;
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python-requests|axios|scrapy/i;
@@ -94,7 +95,19 @@ export async function statsSummary(env, days) {
     env.DB.prepare("SELECT detail, SUM(n) AS n FROM site_events WHERE day >= ? AND name = 'book' GROUP BY detail").bind(since).all().catch(() => ({ results: [] })),
     env.DB.prepare("SELECT id, place_id, photographer FROM site_sessions").all().catch(() => ({ results: [] }))
   ]);
-  const sessionMap = new Map((sessionRows.results || []).map(row => [String(row.id), { place: String(row.place_id || ""), who: String(row.photographer || "") }]));
+  /* أسماء المكان والمصور بتيجي من كتالوج الحجز نفسه (نفس اللي الموقع بيستخدمه)،
+     والجدول بيكمّله لو فيه صفوف — عشان اللوحة تعرض أسماء مش أرقام جلسات. */
+  const placeNames = new Map(PLACES.map(place => [String(place.id), String(place.name || "")]));
+  const sessionMap = new Map();
+  for (const [id, cfg] of Object.entries(SESSION_BOOKING)) {
+    sessionMap.set(id, { place: String(cfg.place || ""), who: String(cfg.photographerName || "") });
+  }
+  for (const row of (sessionRows.results || [])) {
+    const id = String(row.id || "");
+    const known = sessionMap.get(id) || {};
+    sessionMap.set(id, { place: String(row.place_id || known.place || ""), who: String(row.photographer || known.who || "") });
+  }
+  const placeLabel = key => placeNames.get(key) || key;
   const byPlace = new Map();
   const byShooter = new Map();
   const bump = (map, key, field, n) => {
@@ -115,7 +128,10 @@ export async function statsSummary(env, days) {
     bump(byPlace, place, "clicks", n);
     if (who) bump(byShooter, who, "clicks", n);
   }
-  const finish = map => [...map.values()].sort((a, b) => (b.bookings - a.bookings) || (b.clicks - a.clicks)).slice(0, 20);
+  const finish = map => [...map.values()]
+    .map(item => ({ place: item.place === item.who && !placeNames.has(item.place) ? item.place : placeLabel(item.place), who: item.who, bookings: item.bookings, clicks: item.clicks }))
+    .sort((a, b) => (b.bookings - a.bookings) || (b.clicks - a.clicks))
+    .slice(0, 20);
 
   return {
     days: span,
