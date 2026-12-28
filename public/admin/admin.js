@@ -457,13 +457,24 @@ function renderContributions() {
     body.textContent = item.body;
     const meta = document.createElement("p");
     meta.className = "row-count";
-    meta.textContent = [
-      item.price ? "السعر: " + item.price : "",
-      item.driveLink ? "الصور: " + item.driveLink : "",
-      item.name ? "الاسم: " + item.name : "",
-      item.contact ? "التواصل: " + item.contact : "",
-      item.pagePath
-    ].filter(Boolean).join(" · ");
+    const addPart = (label, value, ltr) => {
+      if (!value) return;
+      if (meta.childNodes.length) meta.append(" · ");
+      if (label) meta.append(label);
+      if (ltr) {
+        const bdi = document.createElement("bdi");
+        bdi.dir = "ltr";
+        bdi.textContent = value;
+        meta.append(bdi);
+      } else {
+        meta.append(value);
+      }
+    };
+    addPart("السعر: ", item.price, false);
+    addPart("الصور: ", item.driveLink, true);
+    addPart("الاسم: ", item.name, false);
+    addPart("التواصل: ", item.contact, true);
+    addPart("", item.pagePath, true);
     const actions = document.createElement("div");
     actions.className = "place-row-actions";
     [["approved", "موافقة"], ["rejected", "رفض"], ["pending", "رجّع للانتظار"]].forEach(([status, label]) => {
