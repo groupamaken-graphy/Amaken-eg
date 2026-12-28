@@ -411,6 +411,101 @@ try{const kept=JSON.parse(sessionStorage.getItem("amakenNear")||"null");if(kept&
 /* «المفضلة»: الكروت اللي الزائر داس عليها قلب على الجهاز ده. مفيش حسابات، فالجهاز هو الهوية. */
 let savedOnly=false;
 const arDigits=n=>String(Math.round(n)).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+
+/* مرحلة ٢: أحسن وقت للتصوير في كل مكان.
+   اللي مسعد قاله بنفسه عن مواعيد المكان بيتكتب هنا كأرقام (فتح وقفل)، والباقي
+   بيتحسب من الشمس. اللي مش معروف ما بنخترعوش: مفيش اتجاه واجهات مسجّل. */
+const PLACE_LIGHT={
+ "flamingo-location":{open:12,close:20},
+ "rehana-place":{open:12,close:17},
+ "loaloa-hotel-place":{note:"صور المكان كلها بالليل: واجهة مضيئة، وفسقية بانعكاس النور، وفناء بنور معلق. الليل جزء من شكل المكان هنا، والأنسب بعد الغروب."},
+ "porto-session":{note:"فيه لقطات ليل: برج الساعة بينوّر بعد الغروب، والنيل وراه."},
+ "mosheer-place":{note:"الجلسات جوه القاعة، فالنور الطبيعي مش شرط، والوقت متاح طول ما المكان فاتح."}
+};
+
+/* شمس المكان: الشروق بنفس معادلة الغروب اللي فوق، بس بالسالب على زاوية الساعة. */
+function sunriseUtc(date,lat,lon){
+  const rad=Math.PI/180;
+  const startOfYear=Date.UTC(date.getFullYear(),0,1);
+  const doy=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-startOfYear)/86400000)+1;
+  const g=2*Math.PI/365*(doy-1+0.5);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const cosHa=Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(decl))-Math.tan(lat*rad)*Math.tan(decl);
+  if(!(cosHa>=-1&&cosHa<=1))return null;
+  const ha=Math.acos(cosHa)/rad;
+  const minutes=720-4*(lon+ha)-eq;
+  const t=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())+minutes*60000);
+  return isNaN(t.getTime())?null:t;
+}
+/* دقايق اليوم بتوقيت القاهرة، عشان نقارن مواعيد المكان بالشمس. */
+function lightCairoMinutes(value){
+  try{
+    const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(value);
+    const hour=Number((parts.find(p=>p.type==="hour")||{}).value)%24;
+    const minute=Number((parts.find(p=>p.type==="minute")||{}).value);
+    return hour*60+minute;
+  }catch{return NaN;}
+}
+const lightDigits=value=>String(value).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+function lightPeriod(minutes){
+  const hour=Math.floor(Math.round(minutes)/60)%24;
+  return hour<12?"صباحًا":(hour<14?"ظهرًا":(hour<17?"عصرًا":"مساءً"));
+}
+/* الساعة بالعربي: نفس اللاحقة للنافذة كلها، و«١٢ الضهر» من غير دقايق لما تكون صفر. */
+function lightClockLabel(minutes,period,dropZeroMinutes){
+  const total=Math.round(minutes);
+  const hour=Math.floor(total/60)%24,minute=total%60;
+  const suffix=period||lightPeriod(total);
+  const clock=(dropZeroMinutes&&minute===0)?String(hour%12||12):((hour%12||12)+":"+String(minute).padStart(2,"0"));
+  /* الأرقام معزولة LTR، وإلا النقطتين بتقلب الساعة في السطر العربي (٥:٠٢ تطلع ٠٢:٥). */
+  return "\u2066"+lightDigits(clock)+"\u2069"+" "+suffix;
+}
+/* الكارت اللي بيقول للزائر أحسن ساعة يصوّر فيها النهاردة، وإمتى الضوء بيخلص. */
+function placeLightMarkup(place){
+  const coords=place&&Array.isArray(place.coordinates)?place.coordinates:null;
+  if(!coords||coords.length!==2)return "";
+  const lat=Number(coords[0]),lon=Number(coords[1]);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon))return "";
+  const today=new Date();
+  const rise=sunriseUtc(today,lat,lon),set=sunsetUtc(today,lat,lon);
+  if(!rise||!set)return "";
+  const riseMin=lightCairoMinutes(rise),setMin=lightCairoMinutes(set);
+  if(!Number.isFinite(riseMin)||!Number.isFinite(setMin)||setMin-riseMin<60)return "";
+  const cfg=PLACE_LIGHT[String(place.id)]||{};
+  let windows=[{key:"الصبح",start:riseMin,end:riseMin+60},{key:"قبل الغروب",start:setMin-60,end:setMin}];
+  const notes=[];
+  if(Number.isFinite(cfg.open)&&Number.isFinite(cfg.close)){
+    const openMin=cfg.open*60,closeMin=cfg.close*60;
+    const openText=lightClockLabel(openMin,null,true),closeText=lightClockLabel(closeMin,null,true);
+    windows=windows.map(w=>{
+      const start=Math.max(w.start,openMin),end=Math.min(w.end,closeMin);
+      if(end-start<20){
+        notes.push(w.key==="الصبح"?"المكان بيفتح "+openText+"، فضوء الصبح مش متاح.":"المكان بيقفل "+closeText+"، فمفيش ضوء قبل الغروب جوه مواعيده.");
+        return null;
+      }
+      return {key:w.key,start,end};
+    }).filter(Boolean);
+  }
+  const pct=minutes=>Math.max(0,Math.min(100,((minutes-riseMin)/(setMin-riseMin))*100));
+  const segments=windows.map(w=>'<span class="lb-gold" style="inset-inline-start:'+pct(w.start).toFixed(2)+'%;width:'+Math.max(1.6,pct(w.end)-pct(w.start)).toFixed(2)+'%"></span>').join("");
+  const nowMin=lightCairoMinutes(new Date());
+  const nowMark=(Number.isFinite(nowMin)&&nowMin>riseMin&&nowMin<setMin)?'<span class="lb-now" style="inset-inline-start:'+pct(nowMin).toFixed(2)+'%"></span>':"";
+  const rows=windows.map(w=>{
+    const period=lightPeriod(w.end);
+    return '<li><span class="ll-k">أحسن ضوء '+(w.key==="الصبح"?"الصبح":"قبل الغروب")+'</span><span class="ll-v">من '+lightClockLabel(w.start,period)+" لـ "+lightClockLabel(w.end,period)+'</span></li>';
+  }).join("");
+  if(!windows.length)notes.unshift("النهاردة مفيش ضوء طبيعي جوه مواعيد المكان.");
+  if(cfg.note)notes.push(cfg.note);
+  notes.push("محسوبة لمكان التصوير النهاردة، وبتتغير مع الفصول.");
+  return '<section class="section-wrap place-light" aria-label="أحسن وقت للتصوير"><div class="light-card"><p class="eyebrow">أحسن وقت للتصوير</p>'
+   +'<div class="light-bar" role="img" aria-label="نافذة الضوء الحلو من '+lightClockLabel(riseMin)+' لـ '+lightClockLabel(setMin)+'">'+segments+nowMark+'</div>'
+   +'<div class="light-axis"><span>الشروق <b>'+lightClockLabel(riseMin)+'</b></span><span>الغروب <b>'+lightClockLabel(setMin)+'</b></span></div>'
+   +'<ul class="light-list">'+rows+'<li class="ll-last"><span class="ll-k">آخر ضوء طبيعي</span><span class="ll-v">'+lightClockLabel(setMin)+'</span></li></ul>'
+   +notes.map(note=>'<p class="light-note">'+escapePlaceHtml(note)+'</p>').join("")
+   +'</div></section>';
+}
+
 const placeCoords=place=>{
  const c=place&&place.coordinates;
  if(Array.isArray(c)&&c.length>=2){
@@ -662,17 +757,6 @@ const PLACE_FACTS={
  "mosheer-place":{days:"الخميس والجمعة"}
 };
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
-/* مرحلة ٢: أحسن وقت للتصوير في كل مكان.
-   اللي مسعد قاله بنفسه عن مواعيد المكان بيتكتب هنا كأرقام (فتح وقفل)، والباقي
-   بيتحسب من الشمس. اللي مش معروف ما بنخترعوش: مفيش اتجاه واجهات مسجّل. */
-const PLACE_LIGHT={
- "flamingo-location":{open:12,close:20},
- "rehana-place":{open:12,close:17},
- "loaloa-hotel-place":{note:"صور المكان كلها بالليل: واجهة مضيئة، وفسقية بانعكاس النور، وفناء بنور معلق. الليل جزء من شكل المكان هنا، والأنسب بعد الغروب."},
- "porto-session":{note:"فيه لقطات ليل: برج الساعة بينوّر بعد الغروب، والنيل وراه."},
- "mosheer-place":{note:"الجلسات جوه القاعة، فالنور الطبيعي مش شرط، والوقت متاح طول ما المكان فاتح."}
-};
-
 const isPublishedPlace=p=>p?.published===true;
 const placeHeroFiles={"porto-session":"15.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="02.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.webp";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0294.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
 /* Rollout (owner said "عممه", 21 Dec 2026): every place and every session with photos gets the v2 cover + card.
@@ -1790,88 +1874,6 @@ function renderBookingSunset(modal){
     ?'<b>Sunset '+escapePlaceHtml(label)+': '+escapePlaceHtml(time)+'</b><span>Last natural light at this place. After that you need lighting.</span>'
     :'<b>الغروب '+escapePlaceHtml(label)+': '+escapePlaceHtml(time)+'</b><span>آخر ضوء طبيعي في المكان ده، وده اللي بعده بيحتاج إضاءة.</span>';
   box.hidden=false;
-}
-/* شمس المكان: الشروق بنفس معادلة الغروب اللي فوق، بس بالسالب على زاوية الساعة. */
-function sunriseUtc(date,lat,lon){
-  const rad=Math.PI/180;
-  const startOfYear=Date.UTC(date.getFullYear(),0,1);
-  const doy=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-startOfYear)/86400000)+1;
-  const g=2*Math.PI/365*(doy-1+0.5);
-  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
-  const decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
-  const cosHa=Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(decl))-Math.tan(lat*rad)*Math.tan(decl);
-  if(!(cosHa>=-1&&cosHa<=1))return null;
-  const ha=Math.acos(cosHa)/rad;
-  const minutes=720-4*(lon+ha)-eq;
-  const t=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())+minutes*60000);
-  return isNaN(t.getTime())?null:t;
-}
-/* دقايق اليوم بتوقيت القاهرة، عشان نقارن مواعيد المكان بالشمس. */
-function lightCairoMinutes(value){
-  try{
-    const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(value);
-    const hour=Number((parts.find(p=>p.type==="hour")||{}).value)%24;
-    const minute=Number((parts.find(p=>p.type==="minute")||{}).value);
-    return hour*60+minute;
-  }catch{return NaN;}
-}
-const lightDigits=value=>String(value).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
-function lightPeriod(minutes){
-  const hour=Math.floor(Math.round(minutes)/60)%24;
-  return hour<12?"صباحًا":(hour<14?"ظهرًا":(hour<17?"عصرًا":"مساءً"));
-}
-/* الساعة بالعربي: نفس اللاحقة للنافذة كلها، و«١٢ الضهر» من غير دقايق لما تكون صفر. */
-function lightClockLabel(minutes,period,dropZeroMinutes){
-  const total=Math.round(minutes);
-  const hour=Math.floor(total/60)%24,minute=total%60;
-  const suffix=period||lightPeriod(total);
-  const clock=(dropZeroMinutes&&minute===0)?String(hour%12||12):((hour%12||12)+":"+String(minute).padStart(2,"0"));
-  /* الأرقام معزولة LTR، وإلا النقطتين بتقلب الساعة في السطر العربي (٥:٠٢ تطلع ٠٢:٥). */
-  return "\u2066"+lightDigits(clock)+"\u2069"+" "+suffix;
-}
-/* الكارت اللي بيقول للزائر أحسن ساعة يصوّر فيها النهاردة، وإمتى الضوء بيخلص. */
-function placeLightMarkup(place){
-  const coords=place&&Array.isArray(place.coordinates)?place.coordinates:null;
-  if(!coords||coords.length!==2)return "";
-  const lat=Number(coords[0]),lon=Number(coords[1]);
-  if(!Number.isFinite(lat)||!Number.isFinite(lon))return "";
-  const today=new Date();
-  const rise=sunriseUtc(today,lat,lon),set=sunsetUtc(today,lat,lon);
-  if(!rise||!set)return "";
-  const riseMin=lightCairoMinutes(rise),setMin=lightCairoMinutes(set);
-  if(!Number.isFinite(riseMin)||!Number.isFinite(setMin)||setMin-riseMin<60)return "";
-  const cfg=PLACE_LIGHT[String(place.id)]||{};
-  let windows=[{key:"الصبح",start:riseMin,end:riseMin+60},{key:"قبل الغروب",start:setMin-60,end:setMin}];
-  const notes=[];
-  if(Number.isFinite(cfg.open)&&Number.isFinite(cfg.close)){
-    const openMin=cfg.open*60,closeMin=cfg.close*60;
-    const openText=lightClockLabel(openMin,null,true),closeText=lightClockLabel(closeMin,null,true);
-    windows=windows.map(w=>{
-      const start=Math.max(w.start,openMin),end=Math.min(w.end,closeMin);
-      if(end-start<20){
-        notes.push(w.key==="الصبح"?"المكان بيفتح "+openText+"، فضوء الصبح مش متاح.":"المكان بيقفل "+closeText+"، فمفيش ضوء قبل الغروب جوه مواعيده.");
-        return null;
-      }
-      return {key:w.key,start,end};
-    }).filter(Boolean);
-  }
-  const pct=minutes=>Math.max(0,Math.min(100,((minutes-riseMin)/(setMin-riseMin))*100));
-  const segments=windows.map(w=>'<span class="lb-gold" style="inset-inline-start:'+pct(w.start).toFixed(2)+'%;width:'+Math.max(1.6,pct(w.end)-pct(w.start)).toFixed(2)+'%"></span>').join("");
-  const nowMin=lightCairoMinutes(new Date());
-  const nowMark=(Number.isFinite(nowMin)&&nowMin>riseMin&&nowMin<setMin)?'<span class="lb-now" style="inset-inline-start:'+pct(nowMin).toFixed(2)+'%"></span>':"";
-  const rows=windows.map(w=>{
-    const period=lightPeriod(w.end);
-    return '<li><span class="ll-k">أحسن ضوء '+(w.key==="الصبح"?"الصبح":"قبل الغروب")+'</span><span class="ll-v">من '+lightClockLabel(w.start,period)+" لـ "+lightClockLabel(w.end,period)+'</span></li>';
-  }).join("");
-  if(!windows.length)notes.unshift("النهاردة مفيش ضوء طبيعي جوه مواعيد المكان.");
-  if(cfg.note)notes.push(cfg.note);
-  notes.push("محسوبة لمكان التصوير النهاردة، وبتتغير مع الفصول.");
-  return '<section class="section-wrap place-light" aria-label="أحسن وقت للتصوير"><div class="light-card"><p class="eyebrow">أحسن وقت للتصوير</p>'
-   +'<div class="light-bar" role="img" aria-label="نافذة الضوء الحلو من '+lightClockLabel(riseMin)+' لـ '+lightClockLabel(setMin)+'">'+segments+nowMark+'</div>'
-   +'<div class="light-axis"><span>الشروق <b>'+lightClockLabel(riseMin)+'</b></span><span>الغروب <b>'+lightClockLabel(setMin)+'</b></span></div>'
-   +'<ul class="light-list">'+rows+'<li class="ll-last"><span class="ll-k">آخر ضوء طبيعي</span><span class="ll-v">'+lightClockLabel(setMin)+'</span></li></ul>'
-   +notes.map(note=>'<p class="light-note">'+escapePlaceHtml(note)+'</p>').join("")
-   +'</div></section>';
 }
 function bookingFillDateSelects(modal){
   const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
