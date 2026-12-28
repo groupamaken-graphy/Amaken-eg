@@ -1702,7 +1702,11 @@ async function performLiveCheck() {
   /* مفيش لينك جوّه الموقع بيروح على ٤٠٤: بنجمع لينكات الجلسات والأماكن من الصفحات
      اللي فحصناها ونجرب كل واحد منهم. */
   const internalLinks = new Set();
-  for (const html of Object.values(fetchedKarem)) {
+  const linkPages = { ...fetchedKarem };
+  for (const route of ["/", "/places/", "/sessions/", "/photographers/"]) {
+    try { const { text } = await liveCheckFetch(route); linkPages[route] = text; } catch {}
+  }
+  for (const html of Object.values(linkPages)) {
     for (const href of (html || "").match(/href="\/(sessions|places)\/[a-z0-9-]+\/"/g) || []) {
       internalLinks.add(href.slice(6, -1));
     }
