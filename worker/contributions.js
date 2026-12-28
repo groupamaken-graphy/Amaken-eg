@@ -34,6 +34,7 @@ export async function ensureContributionsTable(env) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
+  await env.DB.prepare("ALTER TABLE contributions ADD COLUMN place TEXT NOT NULL DEFAULT ''").run().catch(() => {});
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_contributions_status_time ON contributions (status, created_at DESC)").run().catch(() => {});
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_contributions_ip_time ON contributions (ip_hash, created_at)").run().catch(() => {});
   ready = true;
@@ -41,21 +42,33 @@ export async function ensureContributionsTable(env) {
 
 const clean = (value, max) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 
-const rowToContribution = row => ({
+const rowToContribution = row => {
+  let body = String(row.body || "");
+  let place = String(row.place || "");
+  if (!place) {
+    const m = body.match(/^المكان:\s*([^\n]+)\n?/);
+    if (m) {
+      place = m[1].trim();
+      body = body.slice(m[0].length);
+    }
+  }
+  return {
   id: String(row.id || ""),
+  place,
   pagePath: String(row.page_path || ""),
   pageTitle: String(row.page_title || ""),
   kind: String(row.kind || ""),
-  body: String(row.body || ""),
+  body,
   price: String(row.price || ""),
   driveLink: String(row.drive_link || ""),
   name: String(row.name || ""),
   contact: String(row.contact || ""),
   status: String(row.status || ""),
   createdAt: String(row.created_at || "")
-});
+  };
+};
 
-const COLUMNS = "id, page_path, page_title, kind, body, price, drive_link, name, contact, status, created_at";
+const COLUMNS = "id, place, page_path, page_title, kind, body, price, drive_link, name, contact, status, created_at";
 
 async function hashIp(ip) {
   if (!ip) return "";
@@ -80,6 +93,7 @@ async function createContribution(request, env, { sameOrigin }) {
   const driveLink = clean(body?.driveLink, 300);
   const name = clean(body?.name, 60);
   const contact = clean(body?.contact, 60);
+  const place = clean(body?.place, 120);
 
   if (text.length < 10) return json({ error: "اكتب المعلومة أو التصحيح (١٠ حروف على الأقل)." }, 400);
   if (kind === "offer" && !price) return json({ error: "اكتب سعر العرض." }, 400);
@@ -102,8 +116,8 @@ async function createContribution(request, env, { sameOrigin }) {
 
   const id = "cn-" + crypto.randomUUID().replace(/-/g, "").slice(0, 20);
   await env.DB.prepare(
-    "INSERT INTO contributions (id, page_path, page_title, kind, body, price, drive_link, name, contact, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(id, pagePath, pageTitle, kind, text, price, driveLink, name, contact, ipHash).run();
+    "INSERT INTO contributions (id, place, page_path, page_title, kind, body, price, drive_link, name, contact, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, place, pagePath, pageTitle, kind, text, price, driveLink, name, contact, ipHash).run();
   return json({ ok: true, id }, 201);
 }
 

@@ -450,7 +450,8 @@ function renderContributions() {
     row.className = "request-row";
     const head = document.createElement("div");
     head.className = "request-head";
-    addText(head, "b", "", (CONTRIB_KIND_LABEL[item.kind] || item.kind) + " — " + (item.pageTitle || item.pagePath));
+    const where = item.place || item.pageTitle || item.pagePath;
+    addText(head, "b", "", (CONTRIB_KIND_LABEL[item.kind] || item.kind) + (where ? " — " + where : ""));
     addText(head, "small", "row-count", item.status === "pending" ? "في الانتظار" : item.status === "approved" ? "تمت الموافقة" : "مرفوض");
     const body = document.createElement("p");
     body.className = "request-body";
@@ -474,7 +475,7 @@ function renderContributions() {
     addPart("الصور: ", item.driveLink, true);
     addPart("الاسم: ", item.name, false);
     addPart("التواصل: ", item.contact, true);
-    addPart("", item.pagePath, true);
+    if (!item.place) addPart("", item.pagePath, true);
     const actions = document.createElement("div");
     actions.className = "place-row-actions";
     [["approved", "موافقة"], ["rejected", "رفض"], ["pending", "رجّع للانتظار"]].forEach(([status, label]) => {

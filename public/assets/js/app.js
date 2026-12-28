@@ -3688,7 +3688,8 @@ function mountContribution(root, opts){
         pagePath:o.path||location.pathname,
         pageTitle:o.title||document.title,
         kind,
-        body:place?("المكان: "+place+"\n"+body):body,
+        place,
+        body,
         price, driveLink:photos,
         name:String(root.querySelector("#cnName").value||"").trim(),
         contact:String(root.querySelector("#cnContact").value||"").trim()
