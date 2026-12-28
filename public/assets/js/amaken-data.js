@@ -80,7 +80,7 @@ window.AMAKEN_DATA.placeSearchAliases={
 };
 window.AMAKEN_DATA.SESSION_OWN_FOLDER={wazir:"villa-wazir",villa:"villa",qasr:"qasr",madinaty:"madinaty","maadi-island":"maadi-island"};
 window.AMAKEN_DATA.FOLDER_PICKS={
- "al-azhar-park":{cover:"7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",card:"7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",pos:"center 45%"},
+ "al-azhar-park":{cover:"IMG-20220511-WA0027.webp",card:"IMG-20220511-WA0027.webp",pos:"center 40%"},
  "desert-rose":{cover:"02.webp",card:"01.webp",pos:"center 45%"},
  flamingo:{cover:"01.webp",card:"34.webp",pos:"center 45%"},
  "flamingo-adel":{cover:"20.webp",card:"08.webp",pos:"center 40%"},
