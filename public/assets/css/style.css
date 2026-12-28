@@ -1817,3 +1817,15 @@ main .s2-bar.is-hidden{display:none}
 .audience-band .ab-areas h3.ab-kicker,.audience-band .ab-col h3{line-height:1.35}
 .audience-band .ab-cols{margin-top:6px}
 }
+
+/* أعمدة الفوتر: شبكة صفوف متطابقة، كل صف فيه اكتشف قصاده شارك */
+.audience-band .ab-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:0;align-items:center}
+.audience-band .ab-cols .ab-head{margin:0 0 2px;font-size:12.5px;color:#8a8275;font-weight:600;line-height:1.35}
+.audience-band .ab-cols a{display:inline-flex;align-items:center;min-height:27px;font-size:13px;color:#241f17;text-decoration:none;border-bottom:1px solid #ded7c7;justify-self:start;padding-bottom:1px}
+.audience-band .ab-cols a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
+.audience-band .ab-cols .ab-cell-empty{display:block}
+@media(max-width:720px){
+.audience-band .ab-cols{column-gap:16px}
+.audience-band .ab-cols a{min-height:40px;font-size:12.5px;padding:0}
+.audience-band .ab-cols .ab-head{font-size:12px;margin:0}
+}
