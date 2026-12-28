@@ -1603,7 +1603,7 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .audience-band .ab-line{column-gap:9px;row-gap:2px;font-size:12px;justify-content:center;text-align:center}
 .audience-band .ab-line a{font-size:12px}
 .audience-band .ab-dot{display:none}
-.audience-band .ab-areas a + a::before{content:"·";margin:0 6px;color:#c3bbab}
+.audience-band .ab-areas a + a::before{content:"·";margin:0 5px;color:#c3bbab}
 .audience-band .ab-kicker{margin-inline-end:2px}
 }
 /* الأسئلة الشائعة: أكورديون سؤال واحد مفتوح */
@@ -1742,6 +1742,7 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .audience-band .ab-line a{display:inline;min-height:0;padding:0 0 1px;font-size:13px;color:#241f17;text-decoration:none;border-bottom:1px solid #ded7c7}
 .audience-band .ab-line a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
 .audience-band .ab-dot{color:#c0b8a7}
+.audience-band .ab-areas a + a::before{content:"·";margin:0 6px;color:#c3bbab}
 .audience-band .ab-line-more{font-size:12.5px}
 .audience-band .ab-line-more a{font-size:12.5px;color:#5c564b}
 @media (max-width:720px){

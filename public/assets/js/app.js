@@ -3237,9 +3237,8 @@ function renderBandAreas(){
  if(!line)return;
  const top=bandTopAreas();
  if(!top.length)return;
- const dot='<span class="ab-dot" aria-hidden="true">·</span>';
  line.innerHTML='<span class="ab-kicker">أماكن حسب المنطقة</span>'
-  +top.map(a=>'<a href="/areas/'+a.slug+'/">'+a.label+'</a>').join(dot)+dot+'<a href="/areas/">كل المناطق</a>';
+  +top.map(a=>'<a href="/areas/'+a.slug+'/">'+a.label+'</a>').join('')+'<a href="/areas/">كل المناطق</a>';
 }
 window.amakenBandTopAreas=bandTopAreas;
 
