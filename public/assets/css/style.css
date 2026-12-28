@@ -1685,7 +1685,7 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .place-how-steps li{font-size:14px;line-height:1.9;color:#4a453c}
 .place-how-steps li::marker{color:#a7834d;font-weight:700}
 .place-how-line{margin:14px 0 0;font-size:13.5px;line-height:1.9;color:#6b6250;max-width:640px}
-@media(max-width:720px){.place-how{padding:26px 0 4px}.place-how-steps li{font-size:13.5px}}
+@media(max-width:720px){.place-how{padding:26px var(--gutter,5%) 4px}.place-how-steps li{font-size:13.5px}}
 
 
 /* ── شريط اللينكات فوق الفوتر: صفّين قصيرين بدل قائمة طويلة ─────────────── */
