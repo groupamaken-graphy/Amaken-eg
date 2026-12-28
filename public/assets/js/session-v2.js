@@ -143,10 +143,50 @@
         '<div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div>' +
       '</div>' : "";
 
+    /* ── شرح خطوات الحجز وأسئلة سريعة (٣ جلسات بس: ريحانة، فلامنجو، بورتو) ──
+       رقم واتساب الطلبات نفسه اللي في app.js (SUBMIT_WHATSAPP) — لو اتغير، يتغير هنا كمان. */
+    var WA_PHONE = "201065234640";
+    var HOW_IDS = { rehana: 1, flamingo: 1, porto: 1 };
+    var howBlock = "";
+    if (HOW_IDS[s.id]) {
+      var steps = [
+        ["اختار الميعاد", "المواعيد الفاضية ظاهرة على الصفحة وبتتحدّث أول بأول."],
+        ["احجز وأكّد العربون", "الميعاد بيتحفظ باسمك ٢٤ ساعة، ولو العربون ما اتحولش بيرجع للناس."],
+        ["استلم صورك", "التسليم على رابط جوجل درايف، والمدة مكتوبة في الباقة اللي فوق."]
+      ];
+      var questions = [
+        ["إزاي أحجز؟", "من زرار «احجز ميعادك»: تختار اليوم والميعاد، وتكتب اسمك ورقمك، والحجز بيوصل للمصور نفسه من غير وسيط."],
+        ["الميعاد بيتحفظ لمدة قد إيه؟", "٢٤ ساعة باسمك لحد ما العربون يتأكد. لو ما اتحولش، الميعاد بيرجع للناس."],
+        ["الصور بتوصل إمتى؟", "على رابط جوجل درايف، والمدة مكتوبة في الباقة اللي فوق."],
+        ["أقدر أأجل أو ألغي؟", "كلّمنا على واتساب من الزرار اللي تحت وهنظبطها معاك."]
+      ];
+      var CHEV = '<svg class="s2-chev" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      howBlock = '<section class="s2-how" aria-labelledby="s2HowTitle">' +
+          '<h2 class="s2-how-title" id="s2HowTitle">إزاي الحجز بيمشي؟</h2>' +
+          '<ol class="s2-steps">' + steps.map(function (step, i) {
+            return '<li><span class="s2-step-n" aria-hidden="true">' + (i + 1) + '</span>' +
+              '<div><b>' + esc(step[0]) + '</b><p>' + esc(step[1]) + '</p></div></li>';
+          }).join("") + '</ol>' +
+        '</section>' +
+        '<section class="s2-faq" aria-label="أسئلة عن الحجز">' +
+          questions.map(function (qa, i) {
+            var id = "s2Faq" + (i + 1);
+            return '<div class="s2-faq-item">' +
+              '<h3><button type="button" class="s2-q" aria-expanded="false" aria-controls="' + id + '">' +
+                '<span>' + esc(qa[0]) + '</span>' + CHEV +
+              '</button></h3>' +
+              '<div class="s2-a" id="' + id + '" hidden><p>' + esc(qa[1]) + '</p></div>' +
+            '</div>';
+          }).join("") +
+        '</section>' +
+        '<a class="s2-wa" href="https://wa.me/' + WA_PHONE + '" target="_blank" rel="noopener">كلّمنا على واتساب</a>';
+    }
+
     var bookCard = '<aside class="s2-book" id="s2Book">' +
       packagesHtml + slots +
       '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
       '<p class="s2-fine">الحجز بيوصل للمصور نفسه، من غير وسيط.</p>' +
+      howBlock +
       '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
     '</aside>';
 
@@ -225,6 +265,17 @@
     main.innerHTML = markup(s, h);
     return true;
   }
+
+  /* الأسئلة بتفتح في مكانها — مستمع واحد على مستوى الصفحة عشان يفضل شغال
+     مهما الصفحة اتعاد رسمها. */
+  document.addEventListener("click", function (event) {
+    var btn = event.target && event.target.closest ? event.target.closest(".s2-q") : null;
+    if (!btn) return;
+    var open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", open ? "false" : "true");
+    var panel = document.getElementById(btn.getAttribute("aria-controls") || "");
+    if (panel) panel.hidden = open;
+  });
 
   window.AmakenSessionV2 = { covers: covers, markup: markup, render: render, excluded: EXCLUDED };
 })();

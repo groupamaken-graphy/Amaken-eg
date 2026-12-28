@@ -392,6 +392,103 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   color: var(--s2-gold);
 }
 
+/* ── خطوات الحجز والأسئلة السريعة (تحت الباقات) ─────────────────────── */
+.s2-how {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #ece7db;
+}
+.s2-how-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #241f17;
+}
+.s2-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.s2-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.s2-step-n {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #f1ece1;
+  color: #8a6d1f;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.s2-steps b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #241f17;
+  margin-bottom: 2px;
+}
+.s2-steps p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #6f6b60;
+}
+.s2-faq {
+  margin-top: 20px;
+  padding-top: 6px;
+  border-top: 1px solid #ece7db;
+}
+.s2-faq-item { border-bottom: 1px solid #f1ede3; }
+.s2-faq-item h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+.s2-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  background: none;
+  border: 0;
+  padding: 12px 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #241f17;
+  text-align: start;
+  cursor: pointer;
+}
+.s2-q:focus-visible { outline: 2px solid rgba(167, 131, 77, .55); outline-offset: 2px; }
+.s2-chev { flex: 0 0 auto; color: #8a8578; transition: transform .18s ease; }
+.s2-q[aria-expanded="true"] .s2-chev { transform: rotate(180deg); }
+.s2-a { padding: 0 0 13px; }
+.s2-a p { margin: 0; font-size: 12.5px; line-height: 1.8; color: #6f6b60; }
+.s2-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid #d9cfb8;
+  border-radius: 999px;
+  background: #fffdf8;
+  color: #292820;
+  font: 700 14px "Cairo", sans-serif;
+  text-decoration: none;
+}
+.s2-wa:hover { background: #f7f2e8; }
+.s2-wa:focus-visible { outline: 3px solid rgba(167, 131, 77, .55); outline-offset: 2px; }
+
 /* ── شريط الحجز الثابت على الموبايل ─────────────────────────────────── */
 .s2-bar {
   position: fixed;
