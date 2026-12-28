@@ -917,17 +917,21 @@ function reportName(value) {
   return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
-function reportTable(title, rows, emptyText) {
+function reportList(title, rows, emptyText) {
   if (!rows || !rows.length) return '<h3 class="stat-heading">' + title + '</h3><p class="muted">' + emptyText + '</p>';
-  return '<h3 class="stat-heading">' + title + '</h3>'
-    + '<table class="stat-table"><thead><tr><th>الاسم</th><th>الكل</th><th>مؤكد</th><th>مبدئي</th><th>انتهى</th><th>ملغي</th></tr></thead><tbody>'
-    + rows.map(row => '<tr><td>' + reportName(row.name) + '</td>'
-      + '<td class="stat-num">' + row.all + '</td>'
-      + '<td class="stat-num">' + row.confirmed + '</td>'
-      + '<td class="stat-num">' + row.pending + '</td>'
-      + '<td class="stat-num">' + row.expired + '</td>'
-      + '<td class="stat-num">' + row.cancelled + '</td></tr>').join('')
-    + '</tbody></table>';
+  const items = rows.map(row => {
+    const parts = [];
+    if (row.confirmed) parts.push('مؤكد ' + row.confirmed);
+    if (row.pending) parts.push('مبدئي ' + row.pending);
+    if (row.expired) parts.push('انتهى ' + row.expired);
+    if (row.cancelled) parts.push('ملغي ' + row.cancelled);
+    return '<div class="report-row">'
+      + '<span class="rr-name">' + reportName(row.name) + '</span>'
+      + '<span class="rr-total">' + row.all + '</span>'
+      + '<span class="rr-break">' + (parts.length ? parts.join(' · ') : 'مفيش تفاصيل') + '</span>'
+      + '</div>';
+  }).join('');
+  return '<h3 class="stat-heading">' + title + '</h3><div class="report-list">' + items + '</div>';
 }
 
 function renderReport(data) {
@@ -943,8 +947,8 @@ function renderReport(data) {
     + '</div>';
   const empty = 'مفيش حجوزات من الموقع في الشهر ده.';
   grid.innerHTML = cards
-    + reportTable("الأماكن", data.places, empty)
-    + reportTable("المصورون", data.photographers, empty)
+    + reportList("الأماكن", data.places, empty)
+    + reportList("المصورون", data.photographers, empty)
     + '<p class="muted">' + reportName(data.counted || "") + '</p>';
 }
 
