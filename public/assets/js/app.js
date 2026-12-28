@@ -2705,7 +2705,8 @@ function submitWaLink(lines){
       title:document.title,
       sheet:true,
       initialOwner:mode==="owner",
-      owner:true
+      owner:true,
+      placeName:(document.querySelector(".cv-copy h1")||{}).textContent||document.title
     });
     el.classList.add("is-open");
     document.body.classList.add("map-sheet-open");
@@ -3869,7 +3870,22 @@ function mountContribution(root, opts){
       if(!response.ok)return say(data.error||"مقدرناش نسجل المشاركة. جرّب تاني.","error");
       form.reset();
       setOwner(!!o.initialOwner);
+      /* المشاركة بتتسجل في اللوحة زي ما هي، وبعدها بنفتح واتساب بوت أماكن برسالة قصيرة
+         فيها اسم المكان — عشان اللي بعت ياخد رد فوري بدل السكوت. */
+      const roleLabel={ "place-owner":"مسؤول المكان", "photographer":"مصور", "past-experience":"تجربة سابقة" }[roleValue]||"";
+      const placeName=String(o.placeName||"").trim();
+      const waText="اقتراح تعديل على "+(placeName||"مكان على أماكن")+(roleLabel?" — "+roleLabel:"");
+      const waUrl="https://wa.me/201065234640?text="+encodeURIComponent(waText);
       say("وصلتنا مشاركتك، وفريق أماكن هيراجعها قبل ما تتنشر.","success");
+      const link=document.createElement("a");
+      link.className="contrib-wa-link";
+      link.href=waUrl;
+      link.target="_blank";
+      link.rel="noopener";
+      link.textContent="كمّل على واتساب";
+      message.append(" ");
+      message.append(link);
+      try{ window.open(waUrl,"_blank","noopener"); }catch{}
     }catch{
       say("النت قطع والمشاركة مجابتش. جرّب تاني.","error");
     }finally{
