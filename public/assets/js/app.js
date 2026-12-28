@@ -2656,7 +2656,7 @@ ${shareJoin?`
 <div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>`:""}
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
+<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وفريق أماكن بيراجعه قبل النشر.</p></div>
 <p class="share-message" id="shareMessage" role="alert" aria-live="polite" hidden></p>
 </form>
 </section>`;
@@ -2731,7 +2731,7 @@ ${shareJoin?`
       button.disabled=false;
     }
     if(!ok)return;
-    shareSay(shareJoin?"وصلنا طلبك. هنراجع شغلك ونكلمك على واتساب لو محتاجين أي حاجة.":"وصلنا طلبك واتسجل. هنراجعه ونكلمك على الرقم اللي كتبته لو محتاجين أي حاجة.","success");
+    shareSay(shareJoin?"وصلنا طلبك. فريق أماكن هيراجع شغلك قبل النشر.":"وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.","success");
   });
 }
 
@@ -2777,13 +2777,13 @@ if(placeAddRoute==="/add-place"){
 </div>
 </div>
 <div class="share-field"><label for="plHours">أوقات العمل والمتاح</label><input id="plHours" name="hours" maxlength="200" placeholder="مثال: كل يوم من 10ص لـ 8م، أو حسب الحجز"></div>
-<div class="share-field"><label for="plPhotos">لينك صور المكان</label><input id="plPhotos" name="photos" dir="ltr" maxlength="500" placeholder="https://drive.google.com/..."><small>فولدر درايف أو لينك صور. لو مفيش، ابعتها على واتساب بعد الطلب.</small></div>
+<div class="share-field"><label for="plPhotos">لينك صور المكان</label><input id="plPhotos" name="photos" dir="ltr" maxlength="500" placeholder="https://drive.google.com/..."><small>فولدر درايف أو لينك صور. لو مفيش، سيبها فاضية وفريق أماكن يطلبها منك.</small></div>
 <div class="share-field share-field-wide"><label for="plRooms">تفاصيل الغرف أو المساحات</label><textarea id="plRooms" name="rooms" maxlength="800" placeholder="مثال: 3 غرف، صالة كبيرة، حديقة، حمام للعرايس..."></textarea></div>
 <div class="share-field share-field-wide"><label for="plOffers">عروض أو باقات المكان</label><textarea id="plOffers" name="offers" maxlength="1200" placeholder="اكتب كل العروض اللي عندك: باقة ساعتين، خصم أيام الأسبوع، سعر الساعة الزيادة..."></textarea></div>
 <div class="share-field share-field-wide"><label for="plNotes">أي تفاصيل تانية</label><textarea id="plNotes" name="notes" maxlength="800" placeholder="حاجات مهمة: موقف، مدخل، كهربا، تجهيزات، مسؤول التصوير..."></textarea></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="plWebsite">موقعك</label><input id="plWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.pin}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
+<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.pin}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وفريق أماكن بيراجعه قبل النشر.</p></div>
 <p class="share-message" id="placeMessage" role="alert" aria-live="polite" hidden></p>
 </form>
 </section>`;
@@ -2857,7 +2857,7 @@ if(placeAddRoute==="/add-place"){
       button.disabled=false;
     }
     if(!ok)return;
-    placeSay("وصلنا طلبك واتسجل. هنراجعه ونكلمك على الرقم اللي كتبته لو محتاجين أي حاجة.","done");
+    placeSay("وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.","done");
     placeForm.reset();
   });
 }
