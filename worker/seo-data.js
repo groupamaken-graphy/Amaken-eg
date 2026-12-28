@@ -1942,7 +1942,7 @@ export const SEO = {
    "type": "session",
    "title": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر",
    "description": "49 صورة داخل فيلا الوزير، يناير. شوف الصور والمواعيد المتاحة للحجز.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/villa-wazir-2.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp",
@@ -2048,7 +2048,7 @@ export const SEO = {
    "type": "session",
    "title": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو",
    "description": "33 صورة داخل فلامنجو لوكيشن، الكابينة. شوف الصور والمواعيد المتاحة للحجز.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/flamingo-team-2.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/02.webp",
@@ -2320,7 +2320,7 @@ export const SEO = {
    "type": "place",
    "title": "Desert Rose Resort | مكان تصوير في البحر الأحمر",
    "description": "صورة واحدة داخل Desert Rose Resort. شوف المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/desert-rose-place.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp"
    ],
@@ -3476,7 +3476,7 @@ export const SEO = {
    "type": "photographer",
    "title": "Karem Ahmed | جلسات التصوير",
    "description": "صفحة المصور Karem Ahmed على أماكن: جلسات تصوير وأماكن تصوير في مصر.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/02.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/karem-ahmed.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -3514,7 +3514,7 @@ export const SEO = {
    "type": "session",
    "title": "جلسات التصوير في مصر | أماكن",
    "description": "كل جلسات التصوير في مكان واحد: 20 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -3655,7 +3655,7 @@ export const SEO = {
    "type": "place",
    "title": "دليل أماكن التصوير في مصر",
    "description": "كل أماكن التصوير في صفحة واحدة: 14 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -3760,7 +3760,7 @@ export const SEO = {
    "type": "photographer",
    "title": "فريق تصوير أماكن | المصورين",
    "description": "فريق تصوير أماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed. تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
      "@context": "https://schema.org",
@@ -3838,7 +3838,7 @@ export const SEO = {
    "type": "page",
    "title": "شارك بجلساتك | Amaken",
    "description": "لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعت بيانات المكان والصور وفريق أماكن يراجع الطلب قبل النشر.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": []
   },
   "/add-place/": {
@@ -3846,7 +3846,7 @@ export const SEO = {
    "type": "page",
    "title": "اضافة مكان | Amaken",
    "description": "عندك مكان تصوير وعايزه يظهر على أماكن؟ ابعت الاسم والعنوان والرسوم والسعة وتفاصيل الغرف والعروض، وفريق أماكن يراجع الطلب قبل النشر.",
-   "image": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": []
   }
  },

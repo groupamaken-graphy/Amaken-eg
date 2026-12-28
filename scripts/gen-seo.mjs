@@ -132,6 +132,8 @@ const routes = {};
 const sitemap = [];
 
 function addRoute(route) {
+  /* واتساب مش بيعرض WebP في المعاينة: أي صورة مشاركة لازم تكون JPG. */
+  if (route.image && !/\.(jpe?g|png)$/i.test(route.image)) route.image = abs(shareImage('home') || '');
   routes[route.path] = route;
   if (!route.noindex) sitemap.push(route.path);
 }
@@ -296,7 +298,7 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
     type: 'photographer',
     title: `${pg.name} | جلسات التصوير`,
     description,
-    image: abs(mine.map(x => shareImage(x.id)).find(Boolean) || cover),
+    image: abs(shareImage(slug) || mine.map(x => shareImage(x.id)).find(Boolean) || cover),
     jsonld: [
       {
         '@context': 'https://schema.org',
