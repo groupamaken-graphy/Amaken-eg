@@ -2511,6 +2511,7 @@ if(placeAddRoute==="/add-place"){
   /* طلبات الأماكن بتروح لصاحب أماكن على الإيميل — مفيش رقم بيتفتح ولا واتساب. */
   document.title="اضافة مكان | Amaken";
   document.querySelector("main").innerHTML=`<section class="share-hero"><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p></section>
+<section class="section-wrap place-how" aria-label="إزاي بتشتغل"><h2>إزاي بتشتغل</h2><ol class="place-how-steps"><li>تبعت بيانات المكان وصوره من الفورم.</li><li>نراجعها ونتأكد من الصور والإحداثيات.</li><li>صفحة المكان تتنشر على الموقع، وتبعتلك لينكها.</li></ol><p class="place-how-line">ينفع فيلا، حديقة، قاعة، مكان مفتوح، أو أي مكان بيتصوّر فيه.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="placeForm" novalidate>
 <div class="share-grid">
