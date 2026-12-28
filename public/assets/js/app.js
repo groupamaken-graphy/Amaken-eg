@@ -2293,11 +2293,11 @@ function openBooking(config){
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
-  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
+  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الميعاد محفوظ باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
   const intro=modal.querySelector(".booking-intro");
   if(intro){
     const offer=bookingState.offer;
-    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك. الطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والطلب بيوصل للمصور أو فريق المكان على واتساب.":"اكتب بياناتك، والطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
+    intro.textContent=(config&&config.packages&&config.packages.length)?"اختار الباقة واكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.":offer?offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والميعاد بيتحجز باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب.":"اكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
   }
   modal.hidden=false;
   modal.setAttribute("aria-hidden","false");
