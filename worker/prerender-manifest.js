@@ -4,13 +4,13 @@
 export const PRERENDER = {
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 23108,
+  "bytes": 26134,
   "dir": "",
   "heading": "فلامنجو لوكيشن جلسة زفاف"
  },
  "/sessions/flamingo-team-2/": {
   "file": "/prerender/sessions__flamingo-team-2.html",
-  "bytes": 22005,
+  "bytes": 22782,
   "dir": "",
   "heading": "فلامنجو لوكيشن الكابينة"
  },
@@ -118,7 +118,7 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 10661,
+  "bytes": 10599,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -133,5 +133,113 @@ export const PRERENDER = {
   "bytes": 7500,
   "dir": "",
   "heading": "فيلا ريحانة"
+ },
+ "/photographers/": {
+  "file": "/prerender/photographers.html",
+  "bytes": 8461,
+  "dir": "",
+  "heading": "فريق تصوير اماكن"
+ },
+ "/photographers/flamingo-team/": {
+  "file": "/prerender/photographers__flamingo-team.html",
+  "bytes": 2707,
+  "dir": "",
+  "heading": "فريق فلامنجو"
+ },
+ "/photographers/ibrahim-matar/": {
+  "file": "/prerender/photographers__ibrahim-matar.html",
+  "bytes": 16727,
+  "dir": "",
+  "heading": "إبراهيم مطر"
+ },
+ "/photographers/karem-ahmed/": {
+  "file": "/prerender/photographers__karem-ahmed.html",
+  "bytes": 2143,
+  "dir": "ltr",
+  "heading": "Karem Ahmed"
+ },
+ "/photographers/mahmoud-adel/": {
+  "file": "/prerender/photographers__mahmoud-adel.html",
+  "bytes": 3999,
+  "dir": "",
+  "heading": "محمود عادل"
+ },
+ "/photographers/porto-session/": {
+  "file": "/prerender/photographers__porto-session.html",
+  "bytes": 2657,
+  "dir": "",
+  "heading": "فريق بورتو سيشن"
+ },
+ "/places/": {
+  "file": "/prerender/places.html",
+  "bytes": 12066,
+  "dir": "",
+  "heading": "كل الأماكن"
+ },
+ "/places/desert-rose-place/": {
+  "file": "/prerender/places__desert-rose-place.html",
+  "bytes": 6559,
+  "dir": "",
+  "heading": "Desert Rose Resort"
+ },
+ "/places/flamingo-location/": {
+  "file": "/prerender/places__flamingo-location.html",
+  "bytes": 12231,
+  "dir": "",
+  "heading": "فلامنجو لوكيشن"
+ },
+ "/places/laura-place/": {
+  "file": "/prerender/places__laura-place.html",
+  "bytes": 7658,
+  "dir": "",
+  "heading": "قاعة لورا"
+ },
+ "/places/maadi-island-place/": {
+  "file": "/prerender/places__maadi-island-place.html",
+  "bytes": 7760,
+  "dir": "",
+  "heading": "جزيرة المعادي"
+ },
+ "/places/madinaty-place/": {
+  "file": "/prerender/places__madinaty-place.html",
+  "bytes": 7545,
+  "dir": "",
+  "heading": "مدينتي"
+ },
+ "/places/mosheer-place/": {
+  "file": "/prerender/places__mosheer-place.html",
+  "bytes": 12015,
+  "dir": "",
+  "heading": "مسجد المشير"
+ },
+ "/places/plaza-place/": {
+  "file": "/prerender/places__plaza-place.html",
+  "bytes": 7580,
+  "dir": "",
+  "heading": "بلازا لوكيشن"
+ },
+ "/places/qasr-place/": {
+  "file": "/prerender/places__qasr-place.html",
+  "bytes": 7721,
+  "dir": "",
+  "heading": "لوكيشن القصر"
+ },
+ "/places/villa-location/": {
+  "file": "/prerender/places__villa-location.html",
+  "bytes": 7527,
+  "dir": "",
+  "heading": "لوكيشن الفيلا"
+ },
+ "/places/villa-wazir-place/": {
+  "file": "/prerender/places__villa-wazir-place.html",
+  "bytes": 8935,
+  "dir": "",
+  "heading": "فيلا الوزير"
+ },
+ "/sessions/": {
+  "file": "/prerender/sessions.html",
+  "bytes": 25792,
+  "dir": "",
+  "heading": "كل الجلسات"
  }
 };
