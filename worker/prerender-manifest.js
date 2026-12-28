@@ -121,5 +121,17 @@ export const PRERENDER = {
   "bytes": 10661,
   "dir": "",
   "heading": "بورتو سيشن"
+ },
+ "/places/loaloa-hotel-place/": {
+  "file": "/prerender/places__loaloa-hotel-place.html",
+  "bytes": 8135,
+  "dir": "",
+  "heading": "فندق اللؤلؤة"
+ },
+ "/places/rehana-place/": {
+  "file": "/prerender/places__rehana-place.html",
+  "bytes": 7500,
+  "dir": "",
+  "heading": "فيلا ريحانة"
  }
 };
