@@ -74,6 +74,14 @@ const AREAS = [
   }
 ];
 
+/* غلاف كل منطقة: صورة من صور الموقع نفسه، اختارها البصر على الشاشة.
+   لو الملف مش موجود، الصفحة بتطلع من غير غلاف خالص — مفيش صورة بديلة ضعيفة. */
+const AREA_COVER = {
+  maadi: { src: '/images/sessions/maadi-island/cover.webp', pos: 'center 42%', alt: 'جلسة تصوير على كورنيش المعادي والنيل' },
+  'nasr-city': { src: '/images/sessions/moshir-tantawy/EMP_3383%20copy.webp', pos: 'center 40%', alt: 'جلسة تصوير في مسجد المشير طنطاوي بمدينة نصر' },
+  giza: { src: '/images/sessions/villa/cover.webp', pos: 'center 45%', alt: 'جلسة تصوير في لوكيشن فيلا بالجيزة' }
+};
+
 const published = places.filter(p => p.published);
 const publishedSessions = sessions.filter(s => !s.hidden);
 
@@ -121,6 +129,16 @@ const mapScript = list => {
     + '}catch(e){var el=document.getElementById("areaMap");if(el)el.style.display="none";}})();</script>';
 };
 
+/* تلات سطور لكل منطقة: كلها من بيانات الموقع — أعداد ونوع الأماكن وأسماء المصورين.
+   مفيش جملة تسويقية ومفيش رقم من عندنا. */
+const arabicList = list => {
+  const items = list.filter(Boolean);
+  if (items.length <= 1) return items.join('');
+  return items.slice(0, -1).join('، ') + '، و' + items[items.length - 1];
+};
+const placeCount = n => n + (n === 1 ? ' مكان' : ' أماكن');
+const sessionCount = n => n + (n === 1 ? ' جلسة مصورة' : ' جلسات مصورة');
+
 const esc = value => String(value == null ? '' : value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -141,12 +159,35 @@ const extraStyle = `<style>
 .area-card p{margin:0;font-size:13px;color:#6b6459}
 .area-list{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 .area-list a{padding:9px 16px;border-radius:999px;border:1px solid #d9cfb8;color:#8a6a2f;text-decoration:none;font-size:14px}
+.area-hero{min-height:340px;margin-bottom:4px}
+.area-hero .cv-place h1{font-size:clamp(23px,3.4vw,42px)}
+.area-lines{list-style:none;margin:20px 0 0;padding:0}
+.area-lines li{position:relative;padding-inline-start:17px;margin:0 0 5px;font-size:15px;line-height:1.95;color:#3f3a33}
+.area-lines li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:5px;height:5px;border-radius:50%;background:#A7834D}
+@media (max-width:720px){.area-hero{min-height:270px}.area-lines{margin-top:16px}.area-lines li{font-size:14px}}
 </style>`;
 
 const built = [];
 for (const area of AREAS) {
   const inArea = published.filter(p => area.match.test(p.area || '') || area.match.test(p.name || ''));
   if (inArea.length < 2) continue;
+  const areaSessions = inArea.flatMap(p => sessionsOfPlace(p.id));
+  const photographers = [...new Set(areaSessions.map(s => s.photographer).filter(Boolean))];
+  const lines = [];
+  lines.push(placeCount(inArea.length) + (areaSessions.length ? ' و' + sessionCount(areaSessions.length) : '') + ' في ' + area.name + '.');
+  lines.push('الأماكن: ' + arabicList(inArea.map(p => p.name)) + '.');
+  if (photographers.length) lines.push('مصورون: ' + arabicList(photographers) + '.');
+  const cover = AREA_COVER[area.slug];
+  const heroImg = cover && exists(decodeURIComponent(cover.src)) ? cover : null;
+  const hero = heroImg
+    ? '<section class="cover-v2 area-hero" style="--cv-pos:' + heroImg.pos + '">'
+      + '<img class="cv-img" src="' + heroImg.src + '" alt="' + esc(heroImg.alt) + '" loading="eager" fetchpriority="high" decoding="async">'
+      + '<span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'
+      + '<p class="eyebrow">أماكن · منطقة</p>'
+      + '<div class="cv-place"><h1>أماكن تصوير في ' + esc(area.name) + '</h1></div>'
+      + '<p class="cv-area">' + esc(area.lead) + '</p>'
+      + '</div></div></section>'
+    : '<main class="about-page"><h1>أماكن تصوير في ' + esc(area.name) + '</h1><p class="about-lead">' + esc(area.lead) + '</p>';
   const cards = inArea.map(p => {
     const cover = coverOf(p);
     const count = sessionsOfPlace(p.id).length;
@@ -160,7 +201,9 @@ for (const area of AREAS) {
     .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://ph.groupamaken.workers.dev/areas/' + area.slug + '/">')
     .replace('</head>', style + extraStyle + LEAFLET_HEAD + '\n</head>')
     + '\n' + header
-    + '\n<main class="about-page">\n<h1>أماكن تصوير في ' + esc(area.name) + '</h1>\n<p class="about-lead">' + esc(area.lead) + '</p>\n'
+    + '\n' + hero + '\n'
+    + (heroImg ? '<main class="about-page">\n' : '')
+    + '<ul class="area-lines">' + lines.map(line => '<li>' + esc(line) + '</li>').join('') + '</ul>\n'
     + '<div id="areaMap" class="area-map" role="application" aria-label="خريطة أماكن ' + esc(area.name) + '"></div>\n'
     + '<h2 class="sr-only">الأماكن والجلسات في ' + esc(area.name) + '</h2>\n'
     + '<div class="area-grid">' + cards + '</div>\n'
@@ -175,7 +218,9 @@ for (const area of AREAS) {
 // صفحة فهرس المناطق
 const indexCards = built.map(b => {
   const area = AREAS.find(a => a.slug === b.slug);
-  return '<a class="area-card" href="/areas/' + b.slug + '/"><div class="area-body"><h3>' + esc(area.name) + '</h3><p>' + b.places + ' أماكن</p></div></a>';
+  const cover = AREA_COVER[b.slug];
+  const img = cover && exists(decodeURIComponent(cover.src)) ? '<img src="' + cover.src + '" alt="' + esc(cover.alt) + '" loading="lazy" decoding="async">' : '';
+  return '<a class="area-card" href="/areas/' + b.slug + '/">' + img + '<div class="area-body"><h3>' + esc(area.name) + '</h3><p>' + b.places + ' أماكن</p></div></a>';
 }).join('');
 const indexPage = head
   .replace(/<title>[\s\S]*?<\/title>/, '<title>أماكن التصوير حسب المنطقة | Amaken</title>')

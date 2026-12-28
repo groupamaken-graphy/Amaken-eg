@@ -9,7 +9,7 @@
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="/assets/css/style.css?v=site533-20261226"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script defer src="/assets/js/karem-showcase.js?v=site533-20261226"></script><script defer src="/assets/js/amaken-data.js?v=site533-20261226"></script><script defer src="/assets/js/amaken-search.js?v=site533-20261226"></script><script defer src="/assets/js/image-sizes.js?v=site533-20261226"></script><script defer src="/assets/js/app.js?v=site533-20261226"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="/assets/css/style.css?v=site534-20261226"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script defer src="/assets/js/karem-showcase.js?v=site534-20261226"></script><script defer src="/assets/js/amaken-data.js?v=site534-20261226"></script><script defer src="/assets/js/amaken-search.js?v=site534-20261226"></script><script defer src="/assets/js/image-sizes.js?v=site534-20261226"></script><script defer src="/assets/js/app.js?v=site534-20261226"></script>
 <style>
 .notfound{padding:40px 0 56px}
 .notfound h1,.notfound-line,.notfound-links{max-width:760px;margin-left:auto;margin-right:auto;padding:0 20px;text-align:center}
@@ -75,6 +75,12 @@
 .area-card p{margin:0;font-size:13px;color:#6b6459}
 .area-list{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 .area-list a{padding:9px 16px;border-radius:999px;border:1px solid #d9cfb8;color:#8a6a2f;text-decoration:none;font-size:14px}
+.area-hero{min-height:340px;margin-bottom:4px}
+.area-hero .cv-place h1{font-size:clamp(23px,3.4vw,42px)}
+.area-lines{list-style:none;margin:20px 0 0;padding:0}
+.area-lines li{position:relative;padding-inline-start:17px;margin:0 0 5px;font-size:15px;line-height:1.95;color:#3f3a33}
+.area-lines li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:5px;height:5px;border-radius:50%;background:#A7834D}
+@media (max-width:720px){.area-hero{min-height:270px}.area-lines{margin-top:16px}.area-lines li{font-size:14px}}
 </style>
 </head>
 <body>
@@ -87,10 +93,9 @@
 <h1>أماكن التصوير حسب المنطقة</h1>
 <p class="about-lead">اختار المنطقة اللي بتدور فيها، وشوف الأماكن والجلسات اللي فيها.</p>
 <h2 class="sr-only">المناطق</h2>
-<div class="area-grid"><a class="area-card" href="/areas/maadi/"><div class="area-body"><h3>المعادي</h3><p>3 أماكن</p></div></a><a class="area-card" href="/areas/nasr-city/"><div class="area-body"><h3>مدينة نصر</h3><p>2 أماكن</p></div></a><a class="area-card" href="/areas/giza/"><div class="area-body"><h3>الجيزة وأوسيم</h3><p>4 أماكن</p></div></a></div>
-
+<div class="area-grid"><a class="area-card" href="/areas/maadi/"><img src="/images/sessions/maadi-island/cover.webp" alt="جلسة تصوير على كورنيش المعادي والنيل" loading="lazy" decoding="async"><div class="area-body"><h3>المعادي</h3><p>3 أماكن</p></div></a><a class="area-card" href="/areas/nasr-city/"><img src="/images/sessions/moshir-tantawy/EMP_3383%20copy.webp" alt="جلسة تصوير في مسجد المشير طنطاوي بمدينة نصر" loading="lazy" decoding="async"><div class="area-body"><h3>مدينة نصر</h3><p>2 أماكن</p></div></a><a class="area-card" href="/areas/giza/"><img src="/images/sessions/villa/cover.webp" alt="جلسة تصوير في لوكيشن فيلا بالجيزة" loading="lazy" decoding="async"><div class="area-body"><h3>الجيزة وأوسيم</h3><p>4 أماكن</p></div></a></div>
+<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/about/">عن المشروع</a></div>
 </main>
-<section class="audience-band" aria-label="روابط الموقع"><div class="ab-inner"><div class="ab-areas"><h3 class="ab-kicker">أماكن حسب المنطقة</h3><p class="ab-line"><a href="/areas/maadi/">المعادي</a><span class="ab-dot" aria-hidden="true">·</span><a href="/areas/nasr-city/">مدينة نصر</a><span class="ab-dot" aria-hidden="true">·</span><a href="/areas/giza/">الجيزة</a><span class="ab-dot" aria-hidden="true">·</span><a href="/areas/">كل المناطق</a></p></div><div class="ab-cols"><h3 class="ab-head">اكتشف</h3><h3 class="ab-head">شارك</h3><a href="/places/">كل الأماكن</a><a href="/add-place/">إضافة مكان</a><a href="/photographers/">فريق التصوير</a><a href="/share/?join=1">انضم لفريق التصوير</a><a href="/sessions/">كل الجلسات</a><a href="/publish-plan/">خطة النشر</a><span class="ab-cell-empty" aria-hidden="true"></span><a href="/suggest/">اقتراح تعديل</a></div></div></section>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><span class="footer-legal">© AMAKEN</span></footer>
 </body>
 </html>
