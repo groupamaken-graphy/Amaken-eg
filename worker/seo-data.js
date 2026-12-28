@@ -34,7 +34,7 @@ export const SEO = {
    "path": "/sessions/mosheer/",
    "type": "session",
    "title": "مسجد المشير | جلسة تصوير إبراهيم مطر",
-   "description": "32 صورة داخل مسجد المشير. شوف الصور.",
+   "description": "32 صورة داخل مسجد المشير. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
@@ -51,7 +51,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير | جلسة تصوير إبراهيم مطر",
-     "description": "32 صورة داخل مسجد المشير. شوف الصور.",
+     "description": "32 صورة داخل مسجد المشير. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer/",
      "inLanguage": "ar",
      "image": [
@@ -140,7 +140,7 @@ export const SEO = {
    "path": "/sessions/mosheer-2/",
    "type": "session",
    "title": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر",
-   "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور.",
+   "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-2.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
@@ -157,7 +157,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر",
-     "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور.",
+     "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-2/",
      "inLanguage": "ar",
      "image": [
@@ -246,7 +246,7 @@ export const SEO = {
    "path": "/sessions/mosheer-3/",
    "type": "session",
    "title": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر",
-   "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور.",
+   "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-3.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
@@ -263,7 +263,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر",
-     "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور.",
+     "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-3/",
      "inLanguage": "ar",
      "image": [
@@ -352,7 +352,7 @@ export const SEO = {
    "path": "/sessions/mosheer-4/",
    "type": "session",
    "title": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر",
-   "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور.",
+   "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-4.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
@@ -369,7 +369,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر",
-     "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور.",
+     "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-4/",
      "inLanguage": "ar",
      "image": [

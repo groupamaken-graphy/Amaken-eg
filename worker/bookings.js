@@ -90,7 +90,19 @@ const SESSION_HOURS_SEED = [
     gapMin: 30,
     stepMin: 120,
     note: "الخميس والجمعة والاثنين بس. ميعادين: 1:30 و3:30 العصر."
-  }
+  },
+  /* مسجد المشير — جلسات إبراهيم مطر الأربعة: الخميس والجمعة بس، ساعة و3 ساعة،
+     مدة الجلسة ساعتين (كلام مسعد، ٢٧ ديسمبر ٢٠٢٦). */
+  ...["mosheer", "mosheer-2", "mosheer-3", "mosheer-4"].map(sessionId => ({
+    sessionId,
+    days: "4,5",
+    openMin: 13 * 60,
+    closeMin: 17 * 60,
+    durationMin: 120,
+    gapMin: 0,
+    stepMin: 120,
+    note: "الخميس والجمعة بس. ميعادين: 1 و3 العصر، ومدة الجلسة ساعتين."
+  }))
 ];
 
 const BOOKING_STATUSES = new Set(["pending", "confirmed", "cancelled", "expired"]);
