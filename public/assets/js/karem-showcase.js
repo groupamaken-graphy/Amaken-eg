@@ -17,7 +17,6 @@ window.KAREM_SHOWCASE={
 {src:"29.webp",w:2048,h:1360,caption:"Under the pergola",spot:"Garden path"},
 {src:"15.webp",w:1800,h:1201,caption:"The dancer",spot:"Beach"},
 {src:"16.webp",w:1800,h:1196,caption:"Polka dots",spot:"Lawn"},
-{src:"17.webp",w:1200,h:800,caption:"Evening walk",spot:"Lagoon edge"},
 {src:"18.webp",w:1440,h:956,caption:"The family, in colour",spot:"Bougainvillea"},
 {src:"20.webp",w:1000,h:1500,caption:"Against the wall",spot:"Villa walk"},
 {src:"30.webp",w:2048,h:1360,caption:"The long walk",spot:"Gardens"},
