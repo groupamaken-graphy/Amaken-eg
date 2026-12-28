@@ -1861,3 +1861,15 @@ main .s2-bar.is-hidden{display:none}
 /* لينك واتساب بعد الإرسال */
 .contrib-wa-link{display:inline-block;margin-top:6px;padding:9px 16px;border-radius:10px;background:#1f7a4d;color:#fff;font-size:13px;font-weight:600;text-decoration:none;min-height:40px;line-height:22px}
 .contrib-wa-link:hover{background:#186240}
+
+/* الصفة: شريط مقسّم من تلات خانات متساوية، الراديو في أول خانة، والاختيار واضح */
+.contrib-role-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #e2d6c2;border-radius:12px;overflow:hidden;background:#fff}
+.contrib-role-opt{border:0;border-radius:0;border-inline-end:1px solid #e2d6c2;justify-content:center;gap:6px;padding:10px 6px;min-height:46px;font-size:12.5px;background:transparent;white-space:nowrap}
+.contrib-role-opt:last-child{border-inline-end:0}
+.contrib-role-opt input{flex:0 0 auto;width:15px;height:15px}
+.contrib-role-opt span{line-height:1.4}
+.contrib-role-opt:has(input:checked){background:#f7f1e6;color:#8a6a2f;font-weight:600;box-shadow:inset 0 0 0 1px #a7834d}
+@media(max-width:400px){.contrib-role-opt{font-size:11.5px;gap:4px;padding:10px 4px}.contrib-role-opt input{width:13px;height:13px}}
+/* لينك واتساب أبيض واضح على الأخضر (كان بيورث لون رسالة النجاح الغامق) */
+.share-message .contrib-wa-link,.share-message a.contrib-wa-link{color:#fff;text-decoration:none;font-weight:600}
+.share-message .contrib-wa-link:hover,.share-message a.contrib-wa-link:hover{color:#fff;background:#186240}
