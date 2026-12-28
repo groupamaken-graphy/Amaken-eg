@@ -8,7 +8,7 @@ export const SEO = {
    "path": "/",
    "type": "home",
    "title": "أماكن | دليل أماكن التصوير في مصر",
-   "description": "دليل أماكن التصوير في مصر: صور جلسات حقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.",
+   "description": "دليل أماكن التصوير في مصر: صور جلسات حقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، وشوف صور كل جلسة.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
@@ -34,7 +34,7 @@ export const SEO = {
    "path": "/sessions/mosheer/",
    "type": "session",
    "title": "مسجد المشير | جلسة تصوير إبراهيم مطر",
-   "description": "32 صورة داخل مسجد المشير. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "32 صورة داخل مسجد المشير. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
@@ -51,7 +51,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير | جلسة تصوير إبراهيم مطر",
-     "description": "32 صورة داخل مسجد المشير. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "32 صورة داخل مسجد المشير. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer/",
      "inLanguage": "ar",
      "image": [
@@ -140,7 +140,7 @@ export const SEO = {
    "path": "/sessions/mosheer-2/",
    "type": "session",
    "title": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر",
-   "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-2.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
@@ -157,7 +157,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر",
-     "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "37 صورة داخل مسجد المشير، الغروب. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-2/",
      "inLanguage": "ar",
      "image": [
@@ -246,7 +246,7 @@ export const SEO = {
    "path": "/sessions/mosheer-3/",
    "type": "session",
    "title": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر",
-   "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-3.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
@@ -263,7 +263,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر",
-     "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "34 صورة داخل مسجد المشير، النهار. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-3/",
      "inLanguage": "ar",
      "image": [
@@ -352,7 +352,7 @@ export const SEO = {
    "path": "/sessions/mosheer-4/",
    "type": "session",
    "title": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر",
-   "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-4.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
@@ -369,7 +369,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر",
-     "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "52 صورة داخل مسجد المشير، الليل. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-4/",
      "inLanguage": "ar",
      "image": [
@@ -458,7 +458,7 @@ export const SEO = {
    "path": "/sessions/flamingo/",
    "type": "session",
    "title": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر",
-   "description": "45 صورة داخل فلامنجو لوكيشن. شوف الصور.",
+   "description": "45 صورة داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
@@ -475,7 +475,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر",
-     "description": "45 صورة داخل فلامنجو لوكيشن. شوف الصور.",
+     "description": "45 صورة داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo/",
      "inLanguage": "ar",
      "image": [
@@ -670,7 +670,7 @@ export const SEO = {
    "path": "/sessions/laura/",
    "type": "session",
    "title": "قاعة لورا | جلسة تصوير إبراهيم مطر",
-   "description": "28 صورة داخل قاعة لورا. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "28 صورة داخل قاعة لورا. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/laura.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
@@ -687,7 +687,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "قاعة لورا | جلسة تصوير إبراهيم مطر",
-     "description": "28 صورة داخل قاعة لورا. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "28 صورة داخل قاعة لورا. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/laura/",
      "inLanguage": "ar",
      "image": [
@@ -776,7 +776,7 @@ export const SEO = {
    "path": "/sessions/plaza/",
    "type": "session",
    "title": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر",
-   "description": "28 صورة داخل بلازا لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "28 صورة داخل بلازا لوكيشن. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/plaza.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
@@ -793,7 +793,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر",
-     "description": "28 صورة داخل بلازا لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "28 صورة داخل بلازا لوكيشن. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/plaza/",
      "inLanguage": "ar",
      "image": [
@@ -882,7 +882,7 @@ export const SEO = {
    "path": "/sessions/qasr/",
    "type": "session",
    "title": "لوكيشن القصر | جلسة تصوير إبراهيم مطر",
-   "description": "24 صورة داخل لوكيشن القصر. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "24 صورة داخل لوكيشن القصر. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
@@ -899,7 +899,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "لوكيشن القصر | جلسة تصوير إبراهيم مطر",
-     "description": "24 صورة داخل لوكيشن القصر. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "24 صورة داخل لوكيشن القصر. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/qasr/",
      "inLanguage": "ar",
      "image": [
@@ -988,7 +988,7 @@ export const SEO = {
    "path": "/sessions/villa/",
    "type": "session",
    "title": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر",
-   "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/villa.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
@@ -1005,7 +1005,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر",
-     "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/villa/",
      "inLanguage": "ar",
      "image": [
@@ -1094,7 +1094,7 @@ export const SEO = {
    "path": "/sessions/madinaty/",
    "type": "session",
    "title": "مدينتي | جلسة تصوير إبراهيم مطر",
-   "description": "23 صورة داخل مدينتي. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "23 صورة داخل مدينتي. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/madinaty.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
@@ -1111,7 +1111,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "مدينتي | جلسة تصوير إبراهيم مطر",
-     "description": "23 صورة داخل مدينتي. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "23 صورة داخل مدينتي. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/madinaty/",
      "inLanguage": "ar",
      "image": [
@@ -1200,7 +1200,7 @@ export const SEO = {
    "path": "/sessions/maadi-island/",
    "type": "session",
    "title": "جزيرة المعادي | جلسة تصوير إبراهيم مطر",
-   "description": "17 صورة داخل جزيرة المعادي. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "17 صورة داخل جزيرة المعادي. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/maadi-island.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
@@ -1217,7 +1217,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "جزيرة المعادي | جلسة تصوير إبراهيم مطر",
-     "description": "17 صورة داخل جزيرة المعادي. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "17 صورة داخل جزيرة المعادي. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/maadi-island/",
      "inLanguage": "ar",
      "image": [
@@ -1306,7 +1306,7 @@ export const SEO = {
    "path": "/sessions/wazir/",
    "type": "session",
    "title": "فيلا الوزير | جلسة تصوير إبراهيم مطر",
-   "description": "51 صورة داخل فيلا الوزير. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "51 صورة داخل فيلا الوزير. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/wazir.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
@@ -1323,7 +1323,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فيلا الوزير | جلسة تصوير إبراهيم مطر",
-     "description": "51 صورة داخل فيلا الوزير. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "51 صورة داخل فيلا الوزير. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/wazir/",
      "inLanguage": "ar",
      "image": [
@@ -1412,7 +1412,7 @@ export const SEO = {
    "path": "/sessions/loaloa-hotel/",
    "type": "session",
    "title": "فندق اللؤلؤة | جلسة تصوير محمود عادل",
-   "description": "7 صور داخل فندق اللؤلؤة. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "7 صور داخل فندق اللؤلؤة. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
@@ -1428,7 +1428,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فندق اللؤلؤة | جلسة تصوير محمود عادل",
-     "description": "7 صور داخل فندق اللؤلؤة. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "7 صور داخل فندق اللؤلؤة. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/loaloa-hotel/",
      "inLanguage": "ar",
      "image": [
@@ -1517,7 +1517,7 @@ export const SEO = {
    "path": "/sessions/al-azhar-park/",
    "type": "session",
    "title": "حديقة الأزهر | جلسة تصوير محمود عادل",
-   "description": "11 صورة داخل حديقة الأزهر. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "11 صورة داخل حديقة الأزهر. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
@@ -1534,7 +1534,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "حديقة الأزهر | جلسة تصوير محمود عادل",
-     "description": "11 صورة داخل حديقة الأزهر. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "11 صورة داخل حديقة الأزهر. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/",
      "inLanguage": "ar",
      "image": [
@@ -1623,7 +1623,7 @@ export const SEO = {
    "path": "/sessions/porto/",
    "type": "session",
    "title": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن",
-   "description": "13 صورة داخل بورتو سيشن. شوف الصور.",
+   "description": "13 صورة داخل بورتو سيشن. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/porto.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
@@ -1640,7 +1640,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن",
-     "description": "13 صورة داخل بورتو سيشن. شوف الصور.",
+     "description": "13 صورة داخل بورتو سيشن. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/porto/",
      "inLanguage": "ar",
      "image": [
@@ -1729,7 +1729,7 @@ export const SEO = {
    "path": "/sessions/flamingo-adel/",
    "type": "session",
    "title": "فلامنجو لوكيشن | جلسة تصوير محمود عادل",
-   "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo-adel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/20.webp",
@@ -1746,7 +1746,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فلامنجو لوكيشن | جلسة تصوير محمود عادل",
-     "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "35 صورة من جلسة عروسين داخل فلامنجو لوكيشن. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/",
      "inLanguage": "ar",
      "image": [
@@ -1835,7 +1835,7 @@ export const SEO = {
    "path": "/sessions/flamingo-team/",
    "type": "session",
    "title": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو",
-   "description": "58 صورة داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "58 صورة داخل فلامنجو لوكيشن. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo-team.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
@@ -1852,7 +1852,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو",
-     "description": "58 صورة داخل فلامنجو لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "58 صورة داخل فلامنجو لوكيشن. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/",
      "inLanguage": "ar",
      "image": [
@@ -1941,7 +1941,7 @@ export const SEO = {
    "path": "/sessions/villa-wazir-2/",
    "type": "session",
    "title": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر",
-   "description": "49 صورة داخل فيلا الوزير، يناير. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "49 صورة داخل فيلا الوزير، يناير. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/villa-wazir-2.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
@@ -1958,7 +1958,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر",
-     "description": "49 صورة داخل فيلا الوزير، يناير. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "49 صورة داخل فيلا الوزير، يناير. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/",
      "inLanguage": "ar",
      "image": [
@@ -2047,7 +2047,7 @@ export const SEO = {
    "path": "/sessions/flamingo-team-2/",
    "type": "session",
    "title": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو",
-   "description": "33 صورة داخل فلامنجو لوكيشن، الكابينة. شوف الصور والمواعيد المتاحة للحجز.",
+   "description": "33 صورة داخل فلامنجو لوكيشن، الكابينة. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo-team-2.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
@@ -2064,7 +2064,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو",
-     "description": "33 صورة داخل فلامنجو لوكيشن، الكابينة. شوف الصور والمواعيد المتاحة للحجز.",
+     "description": "33 صورة داخل فلامنجو لوكيشن، الكابينة. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/",
      "inLanguage": "ar",
      "image": [

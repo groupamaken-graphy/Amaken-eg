@@ -147,7 +147,7 @@ addRoute({
   path: '/',
   type: 'home',
   title: 'أماكن | دليل أماكن التصوير في مصر',
-  description: clip('دليل أماكن التصوير في مصر: صور جلسات حقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.', 160),
+  description: clip('دليل أماكن التصوير في مصر: صور جلسات حقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، وشوف صور كل جلسة.', 160),
   image: abs(shareImage('home') || shareImage('flamingo-adel') || homeCover),
   jsonld: [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Amaken', alternateName: 'أماكن', url: BASE + '/', inLanguage: 'ar', description: 'دليل أماكن التصوير والجلسات في مصر.' },
@@ -156,7 +156,9 @@ addRoute({
 });
 
 /* ── الجلسات ── */
-const bookable = s => Boolean(s && s.booking && s.booking.phone);
+/* الحجز على صفحات بعت مسعد باقتها بس — نفس قاعدة الموقع في app.js. */
+const BOOKING_SESSIONS = new Set(['rehana', 'flamingo', 'porto']);
+const bookable = s => Boolean(s && BOOKING_SESSIONS.has(String(s.id)));
 const namePairs = {};
 for (const s of liveSessions) {
   const pl = placeById.get(s.placeId);
