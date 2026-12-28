@@ -395,7 +395,7 @@ addRoute({
   path: '/photographers/',
   type: 'photographer',
   title: 'فريق تصوير أماكن | المصورين',
-  description: clip(`فريق تصوير أماكن: ${photographersIndex.map(p => p.name).join('، ')}. تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.`, 165),
+  description: clip(`فريق تصوير أماكن: ${photographersIndex.map(p => p.name).join('، ')}. تصفح جلسات كل مصور وأماكن التصوير في مصر، واختار اللي يناسبك.`, 165),
   image: abs(photographersIndex.find(p => p.cover)?.cover || ''),
   jsonld: [
     {

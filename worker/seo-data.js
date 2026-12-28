@@ -3759,7 +3759,7 @@ export const SEO = {
    "path": "/photographers/",
    "type": "photographer",
    "title": "فريق تصوير أماكن | المصورين",
-   "description": "فريق تصوير أماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed. تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
+   "description": "فريق تصوير أماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed. تصفح جلسات كل مصور وأماكن التصوير في مصر، واختار اللي يناسبك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
