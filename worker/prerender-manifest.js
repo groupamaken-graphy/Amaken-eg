@@ -7,17 +7,5 @@ export const PRERENDER = {
   "bytes": 8849,
   "dir": "",
   "heading": "فريق تصوير اماكن"
- },
- "/places/": {
-  "file": "/prerender/places.html",
-  "bytes": 13024,
-  "dir": "",
-  "heading": "كل الأماكن"
- },
- "/sessions/": {
-  "file": "/prerender/sessions.html",
-  "bytes": 27171,
-  "dir": "",
-  "heading": "كل الجلسات"
  }
 };
