@@ -62,6 +62,9 @@ const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFol
 const KIND_AR={"ARCHITECTURE & ELEGANCE":"عمارة وأناقة","ARCHITECTURE":"عمارة","CLASSIC LOCATION":"مكان كلاسيكي","EVENT VENUE":"مكان مناسبات","HISTORIC LANDMARK":"معلم تاريخي","HOTEL LOCATION":"فندق","LUXURY VILLA":"فيلا فاخرة","OPEN AIR LOCATION":"مكان مفتوح","OPEN AIR":"مكان مفتوح","PALACE LOCATION":"قصر","PANORAMIC VENUE":"مكان بانورامي","PARK LOCATION":"حديقة","PHOTOGRAPHY LOCATION":"مكان تصوير","PHOTOGRAPHY SESSION":"جلسة تصوير","PRIVATE VILLA":"فيلا خاصة","RESORT LOCATION":"منتجع","RIVERSIDE LOCATION":"على النيل","URBAN LOCATION":"مكان حضري","VILLA LOCATION":"فيلا","VILLA SESSION":"جلسة فيلا"};
 /* أقصر اسم للمنطقة: areaShort لو موجود، وإلا آخر جزء من العنوان من غير رقم.
    بيستخدم في كارت المكان وتحت اسم المكان. */
+function placeKindLabel(place){
+ return kindAr(place&&place.kind||"").replace(/^جلسة\s+/,"");
+}
 function placeShortArea(place){
  const direct=String(place&&place.areaShort||"").trim();
  if(direct)return direct;
@@ -1287,7 +1290,7 @@ if(placeMatch){
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   /* هيرو المكان: صورة أكبر على الموبايل، والاسم والمنطقة تحته، وزرار واحد يودّي على الجلسات */
   const heroCta=linkedSessions.length?{tag:"a",href:"#sessions",label:"شوف الجلسات ("+linkedSessions.length+")",variant:"outline"}:null;
-  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:kindAr(p.kind||""),area:safePlaceArea,areaShort:safePlaceArea,cta:heroCta}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
+  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:placeKindLabel(p),area:"",areaShort:placeShortArea(p),cta:heroCta}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
   /* حقائق المكان: حاجات من بياناتنا نفسها، مش كلام تسويقي. */
   const placeFactsMarkup=(()=>{
     const facts=[];
@@ -3295,7 +3298,7 @@ function renderAllPlacesPage(){
   const p=entry.place, cols=entry.cols;
   const image=placeCardCover(p), thumb=thumbOf(image);
   const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
-  const region=escapePlaceHtml([kindAr(p.kind||""),placeShortArea(p)].filter(Boolean).join(" · "));
+  const region=escapePlaceHtml([placeKindLabel(p),placeShortArea(p)].filter(Boolean).join(" · "));
   const pos=cols<=3?"center 36%":"center 42%";
   /* الصور الصغيرة والمتوسطة بتاخد النسخة المصغّرة، والكارت الافتتاحي بس بياخد الأصل */
   const src=index===0?(image||thumb):(thumb||image);
