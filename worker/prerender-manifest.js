@@ -208,13 +208,13 @@ export const PRERENDER = {
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 12395,
+  "bytes": 12335,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/places/plaza-place/": {
   "file": "/prerender/places__plaza-place.html",
-  "bytes": 7960,
+  "bytes": 7900,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
@@ -226,7 +226,7 @@ export const PRERENDER = {
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 7907,
+  "bytes": 7847,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
