@@ -1811,3 +1811,9 @@ main .s2-bar.is-hidden{display:none}
 .audience-band .ab-col{gap:2px}
 .audience-band .ab-col h3{font-size:12px;margin:0}
 }
+@media(max-width:720px){
+.audience-band{padding:10px 0 10px}
+.audience-band .ab-inner{gap:4px}
+.audience-band .ab-areas h3.ab-kicker,.audience-band .ab-col h3{line-height:1.35}
+.audience-band .ab-cols{margin-top:6px}
+}
