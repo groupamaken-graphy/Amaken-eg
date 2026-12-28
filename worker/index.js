@@ -6,6 +6,7 @@ import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
 import { handleBlocksApi } from "./calendar-blocks.js";
 import { recordEvent, statsSummary } from "./stats.js";
+import { bookingReport } from "./reports.js";
 import { handleRatingsApi } from "./ratings.js";
 import { handleRequestsApi, retryPendingRequests, recordAndSendRequest } from "./requests.js";
 
@@ -1088,6 +1089,16 @@ export default {
         return await handleBackupApi(request, env, { validSession, sameOrigin });
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/admin/booking-report") {
+      const session = await validSession(request, env);
+      if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+      try {
+        const month = new URL(request.url).searchParams.get("month");
+        return json(await bookingReport(env, month));
+      } catch {
+        return json({ error: "تعذر قراءة تقرير الحجوزات. حاول لاحقًا." }, 500);
       }
     }
     if (url.pathname === "/api/admin/stats") {

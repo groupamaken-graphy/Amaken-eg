@@ -430,6 +430,7 @@ const panelLoaders = [
   ["الأماكن", loadPlaces],
   ["طلبات المشاركة", loadSubmissions],
   ["الإحصاءات", loadStats],
+  ["تقرير الحجوزات", loadReport],
   ["الحجوزات", loadBookings],
   ["النسخ الاحتياطية", loadBackups],
   ["فحص الموقع", loadLiveCheck],
@@ -908,6 +909,71 @@ document.addEventListener("click", event => {
   loadStats(Number(button.dataset.days) || 30);
 });
 
+
+/* ─────────── تقرير الحجوزات: لكل مكان ولكل مصور ─────────── */
+let reportMonths = { current: "", previous: "" };
+
+function reportName(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+function reportTable(title, rows, emptyText) {
+  if (!rows || !rows.length) return '<h3 class="stat-heading">' + title + '</h3><p class="muted">' + emptyText + '</p>';
+  return '<h3 class="stat-heading">' + title + '</h3>'
+    + '<table class="stat-table"><thead><tr><th>الاسم</th><th>الكل</th><th>مؤكد</th><th>مبدئي</th><th>انتهى</th><th>ملغي</th></tr></thead><tbody>'
+    + rows.map(row => '<tr><td>' + reportName(row.name) + '</td>'
+      + '<td class="stat-num">' + row.all + '</td>'
+      + '<td class="stat-num">' + row.confirmed + '</td>'
+      + '<td class="stat-num">' + row.pending + '</td>'
+      + '<td class="stat-num">' + row.expired + '</td>'
+      + '<td class="stat-num">' + row.cancelled + '</td></tr>').join('')
+    + '</tbody></table>';
+}
+
+function renderReport(data) {
+  const grid = document.querySelector("#reportGrid");
+  if (!grid) return;
+  reportMonths = { current: data.current || "", previous: data.previous || "" };
+  const totals = data.totals || { all: 0, confirmed: 0, pending: 0, expired: 0, cancelled: 0 };
+  const cards = '<div class="stat-cards">'
+    + '<div class="stat-card"><small>حجوزات ' + reportName(data.label || "") + '</small><b>' + totals.all + '</b></div>'
+    + '<div class="stat-card"><small>مؤكد</small><b>' + totals.confirmed + '</b></div>'
+    + '<div class="stat-card"><small>مبدئي</small><b>' + totals.pending + '</b></div>'
+    + '<div class="stat-card"><small>انتهى وقته</small><b>' + totals.expired + '</b></div>'
+    + '</div>';
+  const empty = 'مفيش حجوزات من الموقع في الشهر ده.';
+  grid.innerHTML = cards
+    + reportTable("الأماكن", data.places, empty)
+    + reportTable("المصورون", data.photographers, empty)
+    + '<p class="muted">' + reportName(data.counted || "") + '</p>';
+}
+
+async function loadReport(month) {
+  const grid = document.querySelector("#reportGrid");
+  const message = document.querySelector("#reportMessage");
+  if (!grid) return;
+  try {
+    const query = month ? "?month=" + encodeURIComponent(month) : "";
+    const response = await fetch("/api/admin/booking-report" + query, { credentials: "same-origin", cache: "no-store" });
+    if (!response.ok) throw new Error("تعذر تحميل تقرير الحجوزات.");
+    renderReport(await response.json());
+    if (message) message.textContent = "";
+  } catch (error) {
+    noteLoadFailure("تقرير الحجوزات", error);
+    if (message) {
+      message.className = "message";
+      message.textContent = error.message;
+    }
+  }
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("#reportRange [data-month]");
+  if (!button) return;
+  document.querySelectorAll("#reportRange [data-month]").forEach(other => other.classList.toggle("is-on", other === button));
+  const wanted = button.dataset.month === "previous" ? reportMonths.previous : reportMonths.current;
+  loadReport(wanted);
+});
 
 /* ─────────── الحجوزات: مبدئي / مؤكد / ملغي ─────────── */
 const BOOKING_STATUS_LABELS = {

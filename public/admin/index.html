@@ -52,6 +52,19 @@
       <div class="stats-grid" id="statsGrid"><p class="muted">جارٍ تحميل الأرقام…</p></div>
     </section>
 
+    <section class="panel report-panel" aria-labelledby="reportTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">BOOKINGS</p><h2 id="reportTitle">حجوزات الموقع</h2></div>
+        <div class="stats-range" id="reportRange">
+          <button type="button" class="secondary is-on" data-month="current">الشهر ده</button>
+          <button type="button" class="secondary" data-month="previous">الشهر اللي فات</button>
+        </div>
+      </div>
+      <p class="muted">كل حجز جاي من الموقع، لكل مكان ولكل مصور، ومؤكد منهم كام. بيتحسب بتوقيت القاهرة، والحجز بيتحسب على الشهر اللي اتطلب فيه.</p>
+      <p class="message" id="reportMessage" role="status" aria-live="polite"></p>
+      <div class="stats-grid" id="reportGrid"><p class="muted">جارٍ تحميل الحجوزات…</p></div>
+    </section>
+
     <section class="panel requests-panel" aria-labelledby="requestsTitle">
       <div class="section-head">
         <div><p class="eyebrow">SUBMISSIONS</p><h2 id="requestsTitle">طلبات المشاركة</h2></div>
