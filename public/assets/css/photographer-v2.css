@@ -254,41 +254,49 @@ body.photographer-page .hero.hero-slider .hs-dots button.is-on::after { backgrou
 }
 
 
-/* ── كارت الانضمام لفريق أماكن: عرض كامل في آخر الشبكة ─────────────── */
+/* ── دعوة الانضمام لفريق أماكن: شريط تحريري في آخر الشبكة ───────────── */
 body.photographer-page .team-join {
   grid-column: 1 / -1;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 14px;
-  margin-top: 6px;
-  padding: 18px 18px;
-  border: 1px solid var(--s2-line);
-  border-radius: 14px;
-  background: var(--s2-card);
+  gap: 18px;
+  margin-top: 14px;
+  padding: 26px 0 4px;
+  border-top: 1px solid var(--s2-line);
   text-decoration: none;
   color: var(--s2-ink);
-  transition: border-color .18s ease, transform .18s ease;
 }
-body.photographer-page .team-join:hover { border-color: var(--s2-gold); transform: translateY(-1px); }
 body.photographer-page .team-join .team-join-copy { display: block; min-width: 0; }
-body.photographer-page .team-join .team-join-copy b { display: block; font-size: clamp(15px, 4vw, 18px); font-weight: 700; letter-spacing: -.01em; }
-body.photographer-page .team-join .team-join-copy i { display: block; margin-top: 4px; font-style: normal; font-size: 12.5px; line-height: 1.7; color: var(--s2-muted); }
+body.photographer-page .team-join .team-join-copy b {
+  display: block;
+  font-size: clamp(21px, 5.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+body.photographer-page .team-join .team-join-copy i {
+  display: block;
+  margin-top: 7px;
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--s2-muted);
+}
 body.photographer-page .team-join .team-join-btn {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: var(--s2-ink);
-  color: #fff;
-  font-size: 13.5px;
+  gap: 8px;
+  padding-bottom: 4px;
+  font-size: 14px;
   font-weight: 700;
+  color: var(--s2-ink);
   white-space: nowrap;
+  border-bottom: 1px solid var(--s2-gold);
 }
+body.photographer-page .team-join .tj-arrow { color: var(--s2-gold); transition: transform .18s ease; }
+body.photographer-page .team-join:hover .tj-arrow { transform: translateX(-4px); }
 @media (max-width: 480px) {
-  body.photographer-page .team-join { flex-direction: column; align-items: stretch; text-align: start; }
-  body.photographer-page .team-join .team-join-btn { width: 100%; }
+  body.photographer-page .team-join { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
