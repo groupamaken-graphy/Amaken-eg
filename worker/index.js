@@ -648,7 +648,7 @@ function submissionRow(row) {
     placeName: row.place_name,
     address: row.address,
     location: row.location,
-    kind: row.kind === "place" ? "place" : "session",
+    kind: row.kind === "place" ? "place" : (row.kind === "photographer" ? "photographer" : "session"),
     personName: row.person_name,
     whatsapp: row.whatsapp,
     driveLink: row.drive_link,
