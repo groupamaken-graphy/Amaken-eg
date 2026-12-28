@@ -250,7 +250,7 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-family-sunset/": {
   "file": "/prerender/sessions__desert-rose-family-sunset.html",
-  "bytes": 5764,
+  "bytes": 7195,
   "dir": "",
   "heading": "Family at Sunset, Desert Rose"
  },
