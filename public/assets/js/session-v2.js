@@ -185,7 +185,7 @@
     var bookCard = '<aside class="s2-book" id="s2Book">' +
       packagesHtml + slots +
       '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
-      '<p class="s2-fine">الحجز بيوصل للمصور نفسه، من غير وسيط.</p>' +
+      '<p class="s2-fine">من غير دفع على الموقع · الميعاد بيتحجز باسمك · الحجز بيوصل للمصور نفسه</p>' +
       howBlock +
       '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
     '</aside>';
@@ -231,6 +231,7 @@
     var bar = '<div class="s2-bar">' +
       '<div class="s2-bar-price">' + barPrice + '</div>' +
       '<button type="button" class="s2-cta s2-cta-bar"' + bookAttrs + '>' + ctaLabel + '</button>' +
+      '<p class="s2-fine">من غير دفع على الموقع · الميعاد بيتحجز باسمك · الحجز بيوصل للمصور نفسه</p>' +
     '</div>';
 
     var lightbox = '<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم">' +

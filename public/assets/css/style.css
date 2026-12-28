@@ -1829,3 +1829,8 @@ main .s2-bar.is-hidden{display:none}
 .audience-band .ab-cols a{min-height:40px;font-size:12.5px;padding:0}
 .audience-band .ab-cols .ab-head{font-size:12px;margin:0}
 }
+
+/* سطر الثقة تحت زرار الحجز */
+.book-trust{margin:10px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 7px;font-size:12px;line-height:1.8;color:#8a8275;text-align:center}
+.book-trust-dot{color:#c3bbab}
+@media(max-width:720px){.book-trust{font-size:11.5px;margin-top:8px}}
