@@ -262,6 +262,19 @@ placeForm.addEventListener("submit", async event => {
 
 
 /* ─────────── طلبات المشاركة ─────────── */
+/* مسح نهائي لمرفوض — بيظهر على المرفوض بس، وبعد تأكيد. */
+async function deleteRejectedRow(kind, item, button, after) {
+  const label = kind === "contribution" ? "طلب المساهمة" : "طلب المشاركة";
+  if (!window.confirm("تمسح " + label + " نهائيًا؟ الخطوة دي مش بترجع.")) return;
+  if (button) button.disabled = true;
+  try {
+    await api("/api/admin/" + (kind === "contribution" ? "contributions/" : "submissions/") + encodeURIComponent(item.id), { method: "DELETE" });
+    await after();
+  } catch (error) {
+    window.alert(error.message);
+    if (button) button.disabled = false;
+  }
+}
 const STATUS_LABELS = { pending: "قيد المراجعة", approved: "تمت الموافقة", rejected: "مرفوض" };
 
 function safeHref(value) {
@@ -377,6 +390,14 @@ function renderRequests() {
       reset.textContent = "إرجاع لقيد المراجعة";
       reset.addEventListener("click", () => setRequestStatus(item, "pending", reset));
       actions.append(reset);
+      if (item.status === "rejected") {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "small-button danger";
+        del.textContent = "مسح";
+        del.addEventListener("click", () => deleteRejectedRow("submission", item, del, loadSubmissions));
+        actions.append(del);
+      }
     }
 
     card.append(main, actions);
@@ -490,6 +511,14 @@ function renderContributions() {
       btn.addEventListener("click", () => setContributionStatus(item, status, btn));
       actions.append(btn);
     });
+    if (item.status === "rejected") {
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "small-button danger";
+      del.textContent = "مسح";
+      del.addEventListener("click", () => deleteRejectedRow("contribution", item, del, loadContributions));
+      actions.append(del);
+    }
     row.append(head, body, meta, actions);
     contribList.append(row);
   });

@@ -915,8 +915,18 @@ async function handleSubmissionsApi(request, env) {
 
   const match = url.pathname.match(/^\/api\/admin\/submissions\/(sub-[a-f0-9]{24})$/);
   if (!match) return json({ error: "الطلب غير موجود." }, 404);
-  if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
+  if (request.method !== "PUT" && request.method !== "DELETE") return json({ error: "الطريقة غير مدعومة." }, 405);
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+
+  /* مسح نهائي للمرفوض بس. الطلب في الانتظار أو الموافق عليه مايتحذفش أبدًا. */
+  if (request.method === "DELETE") {
+    const current = await env.DB.prepare("SELECT status FROM submissions WHERE id = ? LIMIT 1").bind(match[1]).first();
+    if (!current) return json({ error: "الطلب غير موجود." }, 404);
+    if (current.status !== "rejected") return json({ error: "ينفع تمسح الطلبات المرفوضة بس." }, 409);
+    const removed = await env.DB.prepare("DELETE FROM submissions WHERE id = ? AND status = 'rejected'").bind(match[1]).run();
+    if ((removed.meta?.changes || 0) !== 1) return json({ error: "الطلب غير موجود." }, 404);
+    return json({ ok: true, deleted: match[1] });
+  }
 
   let body;
   try { body = await request.json(); } catch { return json({ error: "بيانات الطلب غير صحيحة." }, 400); }

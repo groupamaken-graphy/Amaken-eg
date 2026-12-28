@@ -149,8 +149,18 @@ export async function handleContributionsApi(request, env, { validSession, sameO
 
   const match = url.pathname.match(/^\/api\/admin\/contributions\/(cn-[A-Za-z0-9]{1,32})$/);
   if (!match) return json({ error: "الطلب غير موجود." }, 404);
-  if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
+  if (request.method !== "PUT" && request.method !== "DELETE") return json({ error: "الطريقة غير مدعومة." }, 405);
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+
+  /* مسح نهائي للمرفوض بس — الانتظار والموافقة عليهم محميين. */
+  if (request.method === "DELETE") {
+    const current = await env.DB.prepare("SELECT status FROM contributions WHERE id = ? LIMIT 1").bind(match[1]).first();
+    if (!current) return json({ error: "الطلب غير موجود." }, 404);
+    if (current.status !== "rejected") return json({ error: "ينفع تمسح الطلبات المرفوضة بس." }, 409);
+    const removed = await env.DB.prepare("DELETE FROM contributions WHERE id = ? AND status = 'rejected'").bind(match[1]).run();
+    if ((removed.meta?.changes || 0) !== 1) return json({ error: "الطلب غير موجود." }, 404);
+    return json({ ok: true, deleted: match[1] });
+  }
 
   let body = {};
   try { body = await request.json(); } catch { return json({ error: "بيانات الطلب غير صحيحة." }, 400); }
