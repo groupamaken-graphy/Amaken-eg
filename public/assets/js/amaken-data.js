@@ -95,7 +95,7 @@ window.AMAKEN_DATA.FOLDER_PICKS={
  "moshir-tantawy":{cover:"EMP_3383 copy.webp",card:"EMP_3387 copy.webp",pos:"center 40%"},
  panorama:{cover:"01.webp",card:"02.webp",pos:"center 40%"},
  plaza:{cover:"01.webp",card:"02.webp",pos:"center 40%"},
- porto:{cover:"02.webp",card:"03.webp",pos:"center 45%"},
+ porto:{cover:"09.webp",card:"09.webp",pos:"center 32%"},
  qasr:{cover:"01.webp",card:"03.webp",pos:"center 40%"},
  rehana:{cover:"01.webp",card:"02.webp",pos:"center 40%"},
  villa:{cover:"02.webp",card:"01.webp",pos:"center 45%"},
