@@ -540,15 +540,46 @@ async function deletePlan(item) {
 
 async function loadPlan() {
   try {
-    const data = await api("/api/admin/publish-queue");
-    planItems = Array.isArray(data.items) ? data.items : [];
+    const [queue, settings] = await Promise.all([
+      api("/api/admin/publish-queue"),
+      api("/api/admin/plan-settings")
+    ]);
+    planItems = Array.isArray(queue.items) ? queue.items : [];
     renderPlan();
+    const s = settings.settings || {};
+    const siteInput = document.querySelector("#planSitePerWeek");
+    const mediaInput = document.querySelector("#planMediaPerWeek");
+    const startInput = document.querySelector("#planMediaStart");
+    if (siteInput && s.sitePerWeek) siteInput.value = s.sitePerWeek;
+    if (mediaInput && s.mediaPerWeek) mediaInput.value = s.mediaPerWeek;
+    if (startInput && s.mediaStart) startInput.value = s.mediaStart;
+    const line = document.querySelector("#planQueueLine");
+    const count = Array.isArray(settings.queue) ? settings.queue.length : 0;
+    if (line) line.textContent = count ? "في القايمة دلوقتي " + count + " مشاركة، أولها: " + settings.queue[0].place : "القايمة فاضية دلوقتي.";
     setMessage(planMessage, "");
   } catch (error) {
     noteLoadFailure("خطة النشر", error);
     setMessage(planMessage, error.message);
   }
 }
+
+document.querySelector("#planSettingsForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const site = Number(document.querySelector("#planSitePerWeek").value);
+  const media = Number(document.querySelector("#planMediaPerWeek").value);
+  const start = document.querySelector("#planMediaStart").value;
+  setMessage(planMessage, "جارٍ حفظ الإعدادات…");
+  try {
+    const data = await api("/api/admin/plan-settings", {
+      method: "PUT",
+      body: JSON.stringify({ sitePerWeek: site, mediaPerWeek: media, mediaStart: start })
+    });
+    setMessage(planMessage, "تم حفظ إعدادات النشر.", true);
+    await loadPlan();
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  }
+});
 
 addPlanForm?.addEventListener("submit", async event => {
   event.preventDefault();

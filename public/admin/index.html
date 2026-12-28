@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=24">
-<script defer src="/admin/admin.js?v=24"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=25">
+<script defer src="/admin/admin.js?v=25"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -72,6 +72,18 @@
       </div>
       <p class="muted">اللي بيظهر على صفحة «خطة النشر» للناس، بالترتيب ده بالظبط. علّم «الأسبوع ده» على اللي بينزل دلوقتي، والباقي بيظهر تحت «وبعدها». مفيش تواريخ بتظهر لأي حد، الترتيب هو اللي بيقول.</p>
       <p class="message" id="planMessage" role="status" aria-live="polite"></p>
+      <form class="inline-add" id="planSettingsForm">
+        <label>إعدادات النشر</label>
+        <div class="inline-add-row">
+          <label>جلسات الموقع في الأسبوع<input id="planSitePerWeek" type="number" min="1" max="20" step="1" value="3"></label>
+          <label>جلسات الميديا في الأسبوع<input id="planMediaPerWeek" type="number" min="1" max="20" step="1" value="1"></label>
+        </div>
+        <div class="inline-add-row">
+          <label>بداية النشر على الميديا<input id="planMediaStart" type="date" value="2027-01-09"></label>
+          <button type="submit">حفظ الإعدادات</button>
+        </div>
+        <p class="muted" id="planQueueLine"></p>
+      </form>
       <div class="section-list" id="planList"><p class="muted">جارٍ تحميل الخطة…</p></div>
       <form class="inline-add" id="addPlanForm">
         <label for="newPlanTitle">بند جديد في الخطة</label>

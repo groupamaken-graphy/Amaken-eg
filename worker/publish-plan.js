@@ -51,12 +51,16 @@ async function allItems(env) {
 
 /* اللي بيظهر للناس: المخفي مش بيطلع، والبند الفاضي مش بيطلع. */
 export async function publicPlan(env) {
-  if (!env?.DB) return { week: [], next: [] };
+  if (!env?.DB) return { week: [], next: [], queue: [], settings: DEFAULT_SETTINGS };
   const rows = (await allItems(env)).filter(item => item.visible && item.title);
   const strip = item => ({ id: item.id, title: item.title, note: item.note });
+  const settings = await planSettings(env);
+  const queue = await submissionQueue(env, settings);
   return {
     week: rows.filter(item => item.thisWeek).map(strip),
-    next: rows.filter(item => !item.thisWeek).map(strip)
+    next: rows.filter(item => !item.thisWeek).map(strip),
+    queue,
+    settings
   };
 }
 
@@ -65,6 +69,66 @@ async function reorder(env, ids) {
     env.DB.prepare("UPDATE publish_queue SET position = ?, updated_at = datetime('now') WHERE id = ?").bind(index, id)
   );
   if (statements.length) await env.DB.batch(statements);
+}
+
+/* إعدادات الخط: كام جلسة بتنزل على الموقع في الأسبوع، وكام واحدة على الميديا،
+   وامتى بدأ النشر على الميديا. أرقام بتتعدل من اللوحة، مش مكتوبة في الكود. */
+const DEFAULT_SETTINGS = { sitePerWeek: 3, mediaPerWeek: 1, mediaStart: "2027-01-09" };
+
+export async function planSettings(env) {
+  await ensurePlanSchema(env);
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS plan_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL DEFAULT '')"
+  ).run().catch(() => {});
+  const { results } = await env.DB.prepare("SELECT key, value FROM plan_settings").all();
+  const out = { ...DEFAULT_SETTINGS };
+  for (const row of results || []) {
+    const n = Number(row.value);
+    if (row.key === "sitePerWeek" && Number.isFinite(n) && n > 0) out.sitePerWeek = Math.min(20, Math.round(n));
+    else if (row.key === "mediaPerWeek" && Number.isFinite(n) && n > 0) out.mediaPerWeek = Math.min(20, Math.round(n));
+    else if (row.key === "mediaStart" && /^\d{4}-\d{2}-\d{2}$/.test(String(row.value))) out.mediaStart = String(row.value);
+  }
+  return out;
+}
+
+export async function savePlanSettings(env, body) {
+  const current = await planSettings(env);
+  const next = { ...current };
+  const site = Number(body?.sitePerWeek);
+  const media = Number(body?.mediaPerWeek);
+  if (Number.isFinite(site) && site > 0) next.sitePerWeek = Math.min(20, Math.round(site));
+  if (Number.isFinite(media) && media > 0) next.mediaPerWeek = Math.min(20, Math.round(media));
+  if (typeof body?.mediaStart === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.mediaStart)) next.mediaStart = body.mediaStart;
+  for (const [key, value] of Object.entries(next)) {
+    await env.DB.prepare(
+      "INSERT INTO plan_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+    ).bind(key, String(value)).run();
+  }
+  return next;
+}
+
+/* القايمة الحقيقية: كل طلب مشاركة اتسجل في اللوحة، بالترتيب اللي وصل بيه.
+   اللي اترفض مش بيدخل. الترتيب بالأسبقية في الإرسال، واللي بيشارك بيشوف دوره. */
+export async function submissionQueue(env, settings) {
+  const { results } = await env.DB.prepare(
+    "SELECT id, kind, place_name, person_name, status, created_at FROM submissions " +
+    "WHERE status IN ('pending','approved') ORDER BY created_at ASC, rowid ASC LIMIT 200"
+  ).all().catch(() => ({ results: [] }));
+  const rows = results || [];
+  return rows.map((row, index) => {
+    const position = index + 1;
+    return {
+      id: String(row.id || ""),
+      place: String(row.place_name || ""),
+      person: String(row.person_name || ""),
+      kind: String(row.kind || ""),
+      status: String(row.status || ""),
+      submitted: String(row.created_at || ""),
+      position,
+      siteAfter: position - 1,
+      mediaWeeks: Math.ceil(position / settings.mediaPerWeek)
+    };
+  });
 }
 
 export async function handlePublishPlanApi(request, env, { validSession, sameOrigin }) {
@@ -80,6 +144,16 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
 
   const session = await validSession(request, env);
   if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
+
+  if (path === "/api/admin/plan-settings") {
+    if (request.method === "GET") return json({ settings: await planSettings(env), queue: await submissionQueue(env, await planSettings(env)) });
+    if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const settings = await savePlanSettings(env, body);
+    return json({ ok: true, settings, queue: await submissionQueue(env, settings) });
+  }
 
   if (path === "/api/admin/publish-queue") {
     if (request.method === "GET") return json({ items: await allItems(env) });

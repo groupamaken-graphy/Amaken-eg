@@ -2649,7 +2649,17 @@ if(planRoute==="/publish-plan"){
     if(!section)return;
     const week=(data&&Array.isArray(data.week))?data.week:[];
     const next=(data&&Array.isArray(data.next))?data.next:[];
-    if(!week.length&&!next.length){
+    const queue=(data&&Array.isArray(data.queue))?data.queue:[];
+    const settings=(data&&data.settings)||{sitePerWeek:3,mediaPerWeek:1};
+    /* القايمة الحقيقية: كل مشاركة واصلة بالترتيب. الرقم تقديري وبيمشي لو دخل حد قبل الدور. */
+    const queueHtml=queue.length
+      ? '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><ol class="plan-list">'+queue.map(item=>{
+          const site=item.siteAfter<=0?'دورها دلوقتي':'بعد '+item.siteAfter+' مشاركة';
+          const media=item.mediaWeeks<=1?'الأسبوع الأول بعد بداية النشر':'بعد '+item.mediaWeeks+' أسابيع';
+          return '<li class="plan-item"><span class="plan-num">'+item.position+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.place||'طلب مشاركة')+'</p><p class="plan-note">'+escapePlaceHtml(item.person||'')+(item.person?' · ':'')+'على الموقع: '+site+' · على الميديا: '+media+'</p></div></li>';
+        }).join('')+'</ol><p class="plan-foot">الترتيب بالأسبقية: اللي بيبعت الأول بياخد الدور الأول، وكل طلب جديد بيتحط في آخر القايمة لوحده. الأرقام دي تقديرية وبتتغير لو دخل حد قبل دورك، والموقع بينشر أسرع من الميديا.</p></section>'
+      : '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><p class="plan-empty">مفيش مشاركات في القايمة دلوقتي. أول طلب يوصل من مصور أو مسؤول مكان بيتحط في آخر القايمة على طول.</p></section>';
+    if(!week.length&&!next.length&&!queue.length){
       section.innerHTML='<p class="plan-empty">مفيش حاجة متجدولة دلوقتي. أول مكان أو جلسة جديدة هتتعلن هنا، وترتيبها هيبان في الصفحة دي.</p>';
       return;
     }
@@ -2658,7 +2668,7 @@ if(planRoute==="/publish-plan"){
       n+=1;
       return '<li class="plan-item"><span class="plan-num">'+n+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p>'+(item.note?'<p class="plan-note">'+escapePlaceHtml(item.note)+'</p>':'')+'</div></li>';
     }).join("")+'</ol></section>'):"";
-    section.innerHTML=group("بينزل الأسبوع ده",week)+group("وبعدها",next)+'<p class="plan-foot">الترتيب بيتغيّر لما نوافق على طلبات جديدة. عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
+    section.innerHTML=queueHtml+group("بينزل الأسبوع ده",week)+group("وبعدها",next)+'<p class="plan-foot">عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
   })();
 }
 
