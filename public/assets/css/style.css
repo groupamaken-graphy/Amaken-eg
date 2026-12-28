@@ -1885,7 +1885,7 @@ main .s2-bar.is-hidden{display:none}
 @media(max-width:720px){.card-v2 .c2-fit{font-size:10.5px;gap:4px;margin-top:5px}.card-v2 .c2-fit-t{font-size:10px;padding:2px 7px}}
 
 /* صفحة كريم: صورة من ورا الكواليس — هو شغال، مش بورتريه، فالتعليق بيقول كده. */
-.ks-bts-section{margin-top:8px}
+.ks-bts-section{margin-top:8px;margin-bottom:30px}
 .ks-bts{margin:14px 0 0;max-width:640px}
 .ks-bts img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #e7e1d5}
 .ks-bts figcaption{margin:10px 0 0;font-size:13.5px;line-height:1.8;color:#6b6459}
