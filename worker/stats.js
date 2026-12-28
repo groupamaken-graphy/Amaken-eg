@@ -86,9 +86,41 @@ export async function statsSummary(env, days) {
     env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM page_views WHERE day = ?").bind(today()).first()
   ]);
 
+  /* عدّاد الحجز لكل مكان ولكل مصور: حجوزات حقيقية من جدول bookings،
+     وكليكات زرار الحجز من site_events (detail = رقم الجلسة أو المكان). */
+  const [byPlaceRows, byShooterRows, bookClicks, sessionRows] = await Promise.all([
+    env.DB.prepare("SELECT place, COUNT(*) AS n FROM bookings WHERE date(created_at) >= ? GROUP BY place ORDER BY n DESC LIMIT 40").bind(since).all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT photographer_name AS who, COUNT(*) AS n FROM bookings WHERE date(created_at) >= ? GROUP BY photographer_name ORDER BY n DESC LIMIT 40").bind(since).all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT detail, SUM(n) AS n FROM site_events WHERE day >= ? AND name = 'book' GROUP BY detail").bind(since).all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT id, place_id, photographer FROM site_sessions").all().catch(() => ({ results: [] }))
+  ]);
+  const sessionMap = new Map((sessionRows.results || []).map(row => [String(row.id), { place: String(row.place_id || ""), who: String(row.photographer || "") }]));
+  const byPlace = new Map();
+  const byShooter = new Map();
+  const bump = (map, key, field, n) => {
+    if (!key) return;
+    const item = map.get(key) || { place: key, who: key, bookings: 0, clicks: 0 };
+    item[field] += n;
+    map.set(key, item);
+  };
+  for (const row of (byPlaceRows.results || [])) bump(byPlace, String(row.place || ""), "bookings", Number(row.n) || 0);
+  for (const row of (byShooterRows.results || [])) bump(byShooter, String(row.who || ""), "bookings", Number(row.n) || 0);
+  for (const row of (bookClicks.results || [])) {
+    const detail = String(row.detail || "");
+    const n = Number(row.n) || 0;
+    if (!detail) continue;
+    const session = sessionMap.get(detail);
+    const place = session ? session.place : detail;
+    const who = session ? session.who : "";
+    bump(byPlace, place, "clicks", n);
+    if (who) bump(byShooter, who, "clicks", n);
+  }
+  const finish = map => [...map.values()].sort((a, b) => (b.bookings - a.bookings) || (b.clicks - a.clicks)).slice(0, 20);
+
   return {
     days: span,
     since,
+    bookingCounters: { places: finish(byPlace), photographers: finish(byShooter) },
     total: Number(totalRow?.n) || 0,
     today: Number(todayRow?.n) || 0,
     series: (series.results || []).map(row => ({ day: row.day, n: Number(row.n) || 0 })),

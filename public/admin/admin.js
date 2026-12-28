@@ -1196,8 +1196,16 @@ function renderStats(data) {
       + data.events.map(event => '<tr><td>' + event.label + (event.detail ? ' · ' + event.detail : '') + '</td><td class="stat-num">' + event.n + '</td></tr>').join('')
       + '</tbody></table>'
     : '<p class="muted">لسه مفيش ضغطات متسجلة.</p>';
+  const counters = data.bookingCounters || { places: [], photographers: [] };
+  const counterTable = (rows, firstHead, empty) => rows.length
+    ? '<table class="stat-table"><thead><tr><th>' + firstHead + '</th><th>حجوزات</th><th>ضغطات الحجز</th></tr></thead><tbody>'
+      + rows.map(row => '<tr><td>' + row.place + '</td><td class="stat-num">' + row.bookings + '</td><td class="stat-num">' + row.clicks + '</td></tr>').join('')
+      + '</tbody></table>'
+    : '<p class="muted">' + empty + '</p>';
   grid.innerHTML = cards
     + '<h3 class="stat-heading">أكتر الصفحات زيارة</h3>' + pages
+    + '<h3 class="stat-heading">الحجز لكل مكان</h3>' + counterTable(counters.places, 'المكان', 'لسه مفيش حجوزات ولا ضغطات حجز في المدة دي.')
+    + '<h3 class="stat-heading">الحجز لكل مصور</h3>' + counterTable(counters.photographers, 'المصور', 'لسه مفيش حجوزات مرتبطة بمصور في المدة دي.')
     + '<h3 class="stat-heading">الحجز والمشاركة</h3>' + events;
 }
 
