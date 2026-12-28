@@ -1446,13 +1446,15 @@ if(match){const s=sessions.find(x=>x.id===match[1]);if(s&&!isLiveSession(s)){doc
 
 /* رسالة المشاركة: بتتبني من بيانات الجلسة نفسها، عشان اللي يستقبل اللينك
    يعرف المكان والمصور من غير ما يفتح. */
-function sessionShareMessage(placeLabel,photographerLabel,url){
+function sessionShareMessage(placeLabel,photographerLabel,url,routePath){
+ const meta=shareMeta(routePath||location.pathname);
+ if(meta&&meta.d)return meta.d+"\n"+url;
  const place=String(placeLabel||"").trim();
  const who=String(photographerLabel||"").trim();
  let head="جلسة تصوير";
  if(place)head+=" في "+place;
  if(who)head+=" مع "+who;
- return head+" — صور حقيقية من الجلسة على أماكن\n"+url;
+ return head+"\n"+url;
 }
 
 /* مشاركة الجلسة: واتساب وفيسبوك ونسخ الرابط. المعاينة بتطلع بصورة المكان واسمه
@@ -1493,7 +1495,7 @@ const sessionFooterStrip=(()=>{
  const footerPlace=getSessionPlace(s);
  const placeLabel=publicCopy(placeDisplayName((footerPlace||{}).name||s.name));
  const photographerLabel=publicCopy(sessionPhotographer(s));
- const shareText=sessionShareMessage(placeLabel,photographerLabel,shareUrl);
+ const shareText=sessionShareMessage(placeLabel,photographerLabel,shareUrl,"/sessions/"+s.id+"/");
  /* شريط المربعات اتشال بقراره (٢٦ ديسمبر): مفيش صف مربعات آخر الصفحة.
     اللي كان فيه بقى لينكات نصّية في شريط اللينكات فوق الفوتر، والمشاركة لينك نصّي
     بنفس اللينك القصير /s/<id>. */
@@ -2804,8 +2806,8 @@ const applyBandShare=()=>{
  const isHome=location.pathname==="/"||location.pathname==="";
  let url="",title="";
  if(ctx&&ctx.url){url=ctx.url;title=ctx.title||"";}
- else if(!isHome&&canon){url=canon;title=here?here+" — أماكن":"أماكن — أماكن وحكايات";}
- else {url=location.origin+"/";title="أماكن — أماكن وحكايات";}
+ else if(!isHome&&canon){url=canon;title=(shareMeta(location.pathname)||{}).t||here||"أماكن";}
+ else {url=location.origin+"/";title=(shareMeta("/")||{}).t||"أماكن";}
  bandShare.dataset.nativeShare=url;
  bandShare.dataset.shareTitle=title;
  const bandRow=document.querySelector(".audience-band .ab-links:not(.ab-areas)");
