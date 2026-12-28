@@ -2085,7 +2085,7 @@ function bookingModalEl(){
   modal.id="bookingModal";
   modal.hidden=true;
   modal.setAttribute("aria-hidden","true");
-  modal.innerHTML=`<form class="booking-box booking-box-wide" id="bookingForm" novalidate>
+  modal.innerHTML=`<form class="booking-box booking-box-wide" id="bookingForm"${BOOKING_EN?' dir="ltr" lang="en"':''} novalidate>
 <button type="button" class="close-modal" aria-label="إغلاق">×</button>
 <p class="eyebrow">${bx("احجز جلستك","BOOK A SESSION")}</p>
 <h2>${bx("حجز موعد","Book a session")}</h2>

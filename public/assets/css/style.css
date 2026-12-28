@@ -1737,3 +1737,13 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 
 /* الشريط الثابت بيسيب مكانه لزرار الكارت وهو باين */
 main .s2-bar.is-hidden{display:none}
+
+/* فورم الحجز الإنجليزي (صفحات كريم): اتجاه لاتيني ومحاذاة شمال */
+.booking-box[dir="ltr"]{text-align:left}
+.booking-box[dir="ltr"] label{text-align:left}
+.booking-box[dir="ltr"] .booking-error,
+.booking-box[dir="ltr"] .booking-note,
+.booking-box[dir="ltr"] .booking-rule,
+.booking-box[dir="ltr"] .booking-intro,
+.booking-box[dir="ltr"] .booking-sunset{text-align:left}
+.booking-box[dir="ltr"] .tile-row{justify-content:flex-start}
