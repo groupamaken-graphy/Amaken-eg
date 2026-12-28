@@ -160,7 +160,7 @@ async function postRequest(payload){
 /* قاعدة ٢٨ ديسمبر ٢٠٢٦ (بموافقة مسعد): زرار الحجز والباقة على الصفحات اللي بعت
    باقتها هو بس — ريحانة، فلامنجو (إبراهيم مطر)، بورتو. الباقي صفحات معلومات:
    الحجز والسعر بيتخفوا وقت التشغيل، والبيانات في الملف زي ما هي وترجع بأمر واحد. */
-const BOOKING_SESSIONS=new Set(["rehana","flamingo","porto","flamingo-adel","mosheer","mosheer-2","mosheer-3","mosheer-4"]);
+const BOOKING_SESSIONS=new Set(["rehana","flamingo","porto","flamingo-adel","mosheer","mosheer-2","mosheer-3","mosheer-4","loaloa-hotel","al-azhar-park","maadi-island","plaza","villa"]);
 const bookingAllowed=s=>BOOKING_SESSIONS.has(String((s&&s.id)||""));
 (function hideBookingOutsideAllowed(){
  for(const s of sessions){
@@ -2426,7 +2426,7 @@ function bookingConfigForSession(id){
   const phone=(session.booking&&session.booking.phone)||session.phone||legacyBookingPhone(session)||(place&&place.phone);
   if(!phone)return null;
   const packages=(session.packages&&session.packages.length)?session.packages:((place&&place.packages)||[]);
-  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,payNote:(session.packagesNote)||(place&&place.payNote)||null,perPersonExtra:session.id==="porto"||/^mosheer(-[234])?$/.test(String(session.id)),coords:bookingCoordsFor(place,session),photographer:sessionPhotographer(session)};
+  return {place:place?place.name:session.area,session:session.name,sessionId:session.id,phone:phone,packages:packages,offer:session.offer||null,payNote:(session.packagesNote)||(place&&place.payNote)||null,perPersonExtra:session.id==="porto"||/الفرد الإضافي/.test(String(session.packagesFoot||"")),coords:bookingCoordsFor(place,session),photographer:sessionPhotographer(session)};
 }
 document.addEventListener("click",e=>{
   const sticky=e.target.closest("[data-sticky-book]");

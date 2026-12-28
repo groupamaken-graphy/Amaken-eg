@@ -776,7 +776,7 @@ export const SEO = {
    "path": "/sessions/plaza/",
    "type": "session",
    "title": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر",
-   "description": "28 صورة داخل بلازا لوكيشن. شوف الصور.",
+   "description": "28 صورة داخل بلازا لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/plaza.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
@@ -793,7 +793,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر",
-     "description": "28 صورة داخل بلازا لوكيشن. شوف الصور.",
+     "description": "28 صورة داخل بلازا لوكيشن. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/plaza/",
      "inLanguage": "ar",
      "image": [
@@ -988,7 +988,7 @@ export const SEO = {
    "path": "/sessions/villa/",
    "type": "session",
    "title": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر",
-   "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور.",
+   "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/villa.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
@@ -1005,7 +1005,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر",
-     "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور.",
+     "description": "48 صورة داخل لوكيشن الفيلا. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/villa/",
      "inLanguage": "ar",
      "image": [
@@ -1200,7 +1200,7 @@ export const SEO = {
    "path": "/sessions/maadi-island/",
    "type": "session",
    "title": "جزيرة المعادي | جلسة تصوير إبراهيم مطر",
-   "description": "17 صورة داخل جزيرة المعادي. شوف الصور.",
+   "description": "17 صورة داخل جزيرة المعادي. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/maadi-island.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
@@ -1217,7 +1217,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "جزيرة المعادي | جلسة تصوير إبراهيم مطر",
-     "description": "17 صورة داخل جزيرة المعادي. شوف الصور.",
+     "description": "17 صورة داخل جزيرة المعادي. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/maadi-island/",
      "inLanguage": "ar",
      "image": [
@@ -1412,7 +1412,7 @@ export const SEO = {
    "path": "/sessions/loaloa-hotel/",
    "type": "session",
    "title": "فندق اللؤلؤة | جلسة تصوير محمود عادل",
-   "description": "7 صور داخل فندق اللؤلؤة. شوف الصور.",
+   "description": "7 صور داخل فندق اللؤلؤة. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
@@ -1428,7 +1428,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "فندق اللؤلؤة | جلسة تصوير محمود عادل",
-     "description": "7 صور داخل فندق اللؤلؤة. شوف الصور.",
+     "description": "7 صور داخل فندق اللؤلؤة. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/loaloa-hotel/",
      "inLanguage": "ar",
      "image": [
@@ -1517,7 +1517,7 @@ export const SEO = {
    "path": "/sessions/al-azhar-park/",
    "type": "session",
    "title": "حديقة الأزهر | جلسة تصوير محمود عادل",
-   "description": "11 صورة داخل حديقة الأزهر. شوف الصور.",
+   "description": "11 صورة داخل حديقة الأزهر. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
@@ -1534,7 +1534,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "حديقة الأزهر | جلسة تصوير محمود عادل",
-     "description": "11 صورة داخل حديقة الأزهر. شوف الصور.",
+     "description": "11 صورة داخل حديقة الأزهر. شوف الصور والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/",
      "inLanguage": "ar",
      "image": [
