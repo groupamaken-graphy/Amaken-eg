@@ -8,11 +8,6 @@ let ready = false;
 
 export async function ensurePlanSchema(env) {
   if (ready) return;
-  try {
-    await env.DB.prepare("SELECT 1 FROM publish_queue LIMIT 1").first();
-    ready = true;
-    return;
-  } catch {}
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS publish_queue (
       id TEXT PRIMARY KEY,
