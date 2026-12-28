@@ -444,9 +444,9 @@ if (karemCover) {
 addRoute({
   path: '/share/',
   type: 'page',
-  title: 'شارك بجلساتك | Amaken',
-  description: clip('لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعت بيانات المكان والصور وفريق أماكن يراجع الطلب قبل النشر.', 160),
-  image: abs(homeCover),
+  title: 'صور شغلك على أماكن | Amaken',
+  description: clip('لو انت مصور وعندك جلسة في مكان حقيقي، ابعت المكان والصور، وفريق أماكن يراجع الطلب قبل النشر، وشغلك يوصل لناس بتدور على مكان ومصور.', 160),
+  image: abs(shareImage('invite-photographers') || homeCover),
   jsonld: []
 });
 
@@ -454,9 +454,9 @@ addRoute({
 addRoute({
   path: '/add-place/',
   type: 'page',
-  title: 'اضافة مكان | Amaken',
-  description: clip('عندك مكان تصوير وعايزه يظهر على أماكن؟ ابعت الاسم والعنوان والرسوم والسعة وتفاصيل الغرف والعروض، وفريق أماكن يراجع الطلب قبل النشر.', 160),
-  image: abs(homeCover),
+  title: 'مكانك يظهر على أماكن | Amaken',
+  description: clip('عندك مكان تصوير وعايزه يظهر على أماكن؟ ابعت الاسم والعنوان والسعة والصور، وفريق أماكن يراجع الطلب قبل النشر.', 160),
+  image: abs(shareImage('invite-venues') || homeCover),
   jsonld: []
 });
 

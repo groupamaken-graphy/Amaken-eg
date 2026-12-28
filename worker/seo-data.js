@@ -3836,17 +3836,17 @@ export const SEO = {
   "/share/": {
    "path": "/share/",
    "type": "page",
-   "title": "شارك بجلساتك | Amaken",
-   "description": "لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعت بيانات المكان والصور وفريق أماكن يراجع الطلب قبل النشر.",
-   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
+   "title": "صور شغلك على أماكن | Amaken",
+   "description": "لو انت مصور وعندك جلسة في مكان حقيقي، ابعت المكان والصور، وفريق أماكن يراجع الطلب قبل النشر، وشغلك يوصل لناس بتدور على مكان ومصور.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/invite-photographers.jpg",
    "jsonld": []
   },
   "/add-place/": {
    "path": "/add-place/",
    "type": "page",
-   "title": "اضافة مكان | Amaken",
-   "description": "عندك مكان تصوير وعايزه يظهر على أماكن؟ ابعت الاسم والعنوان والرسوم والسعة وتفاصيل الغرف والعروض، وفريق أماكن يراجع الطلب قبل النشر.",
-   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
+   "title": "مكانك يظهر على أماكن | Amaken",
+   "description": "عندك مكان تصوير وعايزه يظهر على أماكن؟ ابعت الاسم والعنوان والسعة والصور، وفريق أماكن يراجع الطلب قبل النشر.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/invite-venues.jpg",
    "jsonld": []
   }
  },
