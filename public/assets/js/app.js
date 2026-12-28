@@ -2621,7 +2621,7 @@ if(placeAddRoute==="/add-place"){
 <div class="share-field share-field-wide"><label for="plAddress">العنوان <span>*</span></label><input id="plAddress" name="address" maxlength="300" required placeholder="الشارع والمنطقة والمحافظة"></div>
 <div class="share-field share-field-wide"><label for="plLocation">اللوكيشن على جوجل ماب <span>*</span></label><input id="plLocation" name="location" maxlength="500" dir="ltr" required placeholder="https://maps.app.goo.gl/..."><small>الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول.</small></div>
 <div class="share-field"><label for="plFees">الرسوم <span>*</span></label><input id="plFees" name="fees" maxlength="120" required placeholder="مثال: 1500 جنيه للجلسة"><small>لو الرسوم بتختلف حسب اليوم أو عدد الساعات، اكتبها في العروض تحت.</small></div>
-${cap}
+<div class="share-field"><label for="plCapacity">عدد الأفراد أو السعة <span>*</span></label><input id="plCapacity" name="capacity" maxlength="120" required placeholder="مثال: 20 فرد"></div>
 <div class="share-field share-field-wide share-facts">
 <label class="share-facts-title">حقائق المكان <small>بتساعد الزوار يقرروا من غير ما يسألوا</small></label>
 <div class="share-chip-row" role="radiogroup" aria-label="داخلي ولا خارجي"><span class="share-chip-q">داخلي ولا خارجي؟</span>
