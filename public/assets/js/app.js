@@ -1298,13 +1298,14 @@ if(placeMatch){
     if(linked.length)facts.push(["جلسات مصورة هنا",linked.length+(linked.length===1?" جلسة":" جلسات")]);
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
-    if(!facts.length)return "";
+    const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">في حاجة ناقصة أو غلط؟ اقترح تعديل</button><span class="place-suggest-dot" aria-hidden="true">·</span><button type="button" class="place-suggest-link" data-contrib-open="owner">صاحب المكان؟ ابعتلنا عرضك أو صورك</button></p>';
+    if(!facts.length)return suggestRow;
     /* المسافة منك: سطر بيظهر بس بعد ما الزاير يدوس «قريب مني». لو رفض الإذن
        مفيش أي سطر ومفيش أي بديل فاضي. */
     const km=placeDistance(p);
     const distRow='<div class="place-fact place-fact-dist" data-dist-fact="'+escapePlaceHtml(p.id)+'"'+(km===null?" hidden":"")+'><span class="place-fact-k">المسافة منك</span><span class="place-fact-v">'+(km===null?"":distanceLabel(km))+'</span></div>';
     const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
-    return '<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+nearBtn;
+    return '<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+suggestRow+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{
@@ -2633,6 +2634,63 @@ function submitWaLink(lines){
   return "https://wa.me/"+SUBMIT_WHATSAPP+"?text="+encodeURIComponent(text);
 }
 
+/* ─────────── شيت المشاركة: «اقترح تعديل» و«صاحب المكان؟» — نفس نمط شيت الخريطة ─────────── */
+(function contributionSheet(){
+  let lastTrigger=null;
+  const ensure=()=>{
+    let el=document.getElementById("contribSheet");
+    if(el)return el;
+    el=document.createElement("div");
+    el.id="contribSheet";
+    el.className="map-sheet contrib-sheet";
+    el.setAttribute("role","dialog");
+    el.setAttribute("aria-modal","true");
+    el.setAttribute("aria-label","شارك معلومة عن المكان");
+    el.innerHTML='<div class="map-sheet-backdrop" data-contrib-close></div>'+
+      '<div class="map-sheet-card contrib-sheet-card">'+
+      '<button type="button" class="map-sheet-close" data-contrib-close aria-label="إغلاق">×</button>'+
+      '<div class="map-sheet-body contrib-sheet-body" id="contribSheetBody"></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener("click",e=>{ if(e.target.closest("[data-contrib-close]")){ e.preventDefault(); close(); } });
+    return el;
+  };
+  const close=()=>{
+    const el=document.getElementById("contribSheet");
+    if(!el)return;
+    el.classList.remove("is-open");
+    document.body.classList.remove("map-sheet-open");
+    if(lastTrigger&&document.contains(lastTrigger))lastTrigger.focus();
+  };
+  const open=(mode,trigger)=>{
+    const el=ensure();
+    const body=el.querySelector("#contribSheetBody");
+    lastTrigger=trigger||null;
+    mountContribution(body,{
+      path:location.pathname,
+      title:document.title,
+      sheet:true,
+      initialOwner:mode==="owner",
+      owner:false,
+      lead:mode==="owner"?"عندك عرض أو صور للمكان؟ ابعتها لنا هنا.":"في حاجة ناقصة أو غلط في المكان؟ اكتبها لنا هنا."
+    });
+    el.classList.add("is-open");
+    document.body.classList.add("map-sheet-open");
+    const first=el.querySelector(".contrib-sheet-body input,.contrib-sheet-body textarea");
+    if(first&&first.focus)first.focus({preventScroll:true});
+  };
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-contrib-open]");
+    if(!btn)return;
+    e.preventDefault();
+    open(btn.getAttribute("data-contrib-open")||"visitor",btn);
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape")return;
+    const el=document.getElementById("contribSheet");
+    if(el&&el.classList.contains("is-open")){ e.preventDefault(); close(); }
+  });
+})();
+
 /* ─────────── «عندك معلومة عن المكان؟»: صفحة مستقلة لمكان مش على الموقع ─────────── */
 const suggestRoute=path.replace(/\/+$/,"");
 if(suggestRoute==="/suggest"){
@@ -3649,17 +3707,10 @@ async function applyWeekFilter(root){
 function mountContribution(root, opts){
   if(!root)return;
   const o=opts||{};
-  const VISITOR_HEADING="عندك معلومة عن المكان؟";
-  const OWNER_HEADING="عندك عرض أو صور للمكان؟";
   const OWNER_LINE="صاحب المكان؟ ابعتلنا عرضك أو صورك من هنا";
   const OWNER_BACK="رجوع لمعلومة عن المكان";
-  const CHEV='<svg class="contrib-chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const accordion=o.noHeading?false:true;
-  const head=accordion
-    ? '<h2 class="contrib-toggle-h"><button type="button" class="contrib-toggle" id="contribToggle" aria-expanded="false" aria-controls="contribPanel"><span class="contrib-toggle-title" id="contribTitleText">'+VISITOR_HEADING+'</span>'+CHEV+'</button></h2>'
-    : '';
   const inner=
-    '<p class="contrib-lead">'+(o.lead||"لو فيه معلومة ناقصة، أو حاجة محتاجة تصحيح — اكتبها هنا. بنراجع كل حاجة قبل ما تتنشر.")+'</p>'+
+    (o.lead?'<p class="contrib-lead">'+o.lead+'</p>':'')+
     (o.owner===false?'':'<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">'+OWNER_LINE+'</button></p>')+
     '<form class="share-form" id="contribForm" novalidate>'+
     (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
@@ -3673,30 +3724,20 @@ function mountContribution(root, opts){
     '</div>'+
     '<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+(typeof TILE!=="undefined"?TILE.chat:"")+'<span class="tile-lbl">ابعت المشاركة</span></span></button></div><p class="share-note">الاسم ووسيلة التواصل بيوصلوا للإدارة بس، ومش بيتنشروا على الموقع.</p></div>'+
     '<p class="share-message" id="contribMessage" role="alert" aria-live="polite" hidden></p></form>';
-  root.innerHTML='<section class="section-wrap contrib-section'+(accordion?" contrib-accordion":"")+'" id="contribSection">'+head+
-    (accordion?'<div class="contrib-panel" id="contribPanel" hidden>'+inner+'</div>':inner)+
-    '</section>';
+  root.innerHTML='<section class="section-wrap contrib-section'+(o.sheet?" contrib-section-sheet":"")+'" id="contribSection">'+inner+'</section>';
   const form=root.querySelector("#contribForm");
   const message=root.querySelector("#contribMessage");
   const say=(text,tone)=>{ message.hidden=false; message.className="share-message"+(tone?" "+tone:""); message.textContent=text; };
   const ownerBtn=root.querySelector("#contribOwner");
   const ownerFields=root.querySelector("#contribOwnerFields");
-  const titleEl=root.querySelector("#contribTitleText");
-  const toggle=root.querySelector("#contribToggle");
-  const panel=root.querySelector("#contribPanel");
-  let ownerMode=false;
+  let ownerMode=!!o.initialOwner;
   const setOwner=(on)=>{
     ownerMode=on;
     if(ownerFields)ownerFields.hidden=!on;
     if(ownerBtn)ownerBtn.textContent=on?OWNER_BACK:OWNER_LINE;
   };
   if(ownerBtn)ownerBtn.addEventListener("click",()=>setOwner(!ownerMode));
-  if(toggle&&panel)toggle.addEventListener("click",()=>{
-    const open=toggle.getAttribute("aria-expanded")==="true";
-    toggle.setAttribute("aria-expanded",open?"false":"true");
-    panel.hidden=open;
-    if(open)setOwner(false);
-  });
+  setOwner(ownerMode);
   form.addEventListener("submit",async event=>{
     event.preventDefault();
     const body=String(root.querySelector("#cnBody").value||"").trim();
@@ -3726,6 +3767,7 @@ function mountContribution(root, opts){
       try{ data=await response.json(); }catch{}
       if(!response.ok)return say(data.error||"مقدرناش نسجل المشاركة. جرّب تاني.","error");
       form.reset();
+      setOwner(!!o.initialOwner);
       say("وصلتنا مشاركتك، وفريق أماكن هيراجعها قبل ما تتنشر.","success");
     }catch{
       say("النت قطع والمشاركة مجابتش. جرّب تاني.","error");
@@ -3735,23 +3777,3 @@ function mountContribution(root, opts){
   });
 }
 
-/* حقن الفورم في آخر صفحات الأماكن بس، بعد ما الصفحة ترسم. */
-(function contributionOnPage(){
-  const isPlace=/^\/places\/[^/]+\/?$/.test(location.pathname);
-  if(!isPlace)return;
-  /* الصفحة بتعيد رسم main بعد ما السكربت يشتغل، فأي حاجة بنحقنها بدري بتتمسح.
-     فبنراقب main ونحط الفورم في آخره كل مرة يتغير، وبنسكت بعد ما الصفحة تستقر. */
-  const ensure=()=>{
-    const main=document.querySelector("main");
-    if(!main)return;
-    if(main.querySelector("#contribSection"))return;
-    if(!main.children.length)return;
-    const holder=document.createElement("div");
-    main.append(holder);
-    mountContribution(holder,{path:location.pathname,title:document.title});
-  };
-  const observer=new MutationObserver(()=>{ ensure(); });
-  observer.observe(document.body,{childList:true,subtree:true});
-  setTimeout(ensure,400); setTimeout(ensure,1200); setTimeout(ensure,2400);
-  setTimeout(()=>observer.disconnect(),6000);
-})();

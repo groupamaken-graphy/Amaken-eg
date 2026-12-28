@@ -1581,6 +1581,20 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .audience-band a,.audience-band button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:4px 2px}
 }
 
+/* اللينكات الهادية تحت حقائق المكان: اقترح تعديل + صاحب المكان */
+.place-suggest{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:12.5px;line-height:1.9;color:#8a8275}
+.place-suggest-dot{color:#c3bbab}
+.place-suggest-link{font:inherit;font-size:12.5px;line-height:1.9;color:#8a8275;background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-align:start}
+.place-suggest-link:hover,.place-suggest-link:focus-visible{color:#2b2620}
+/* شيت المشاركة: نفس شيت الخريطة، بفورم جواه */
+.contrib-sheet-card{max-height:88vh;display:flex;flex-direction:column}
+.contrib-sheet-body{padding:20px 18px 26px;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:start}
+.contrib-section-sheet{max-width:none;padding:0;margin:0}
+.contrib-section-sheet .share-form{margin-top:4px}
+/* باند الفوتر المسطح: اللينكات سطر واحد صغير، مش أزرار ٤٤ بكسل */
+@media(max-width:720px){
+.audience-band .ab-inner .ab-line a{display:inline;min-height:0;padding:0}
+}
 /* الأسئلة الشائعة: أكورديون سؤال واحد مفتوح */
 .faq-list{margin-top:22px;border-top:1px solid #e6e0d1}
 .faq-item{border-bottom:1px solid #e6e0d1}
@@ -1766,15 +1780,7 @@ main .s2-bar.is-hidden{display:none}
 .contrib-owner-btn{font:inherit;font-size:12.5px;line-height:1.6;color:#8a8275;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .contrib-owner-btn:hover,.contrib-owner-btn:focus-visible{color:#2b2620}
 .contrib-owner-hint{margin:0 0 14px;color:#8a8275;font-size:12px;line-height:1.7}
-.contrib-accordion{padding-top:26px;padding-bottom:26px}
-.contrib-toggle-h{margin:0;font-size:inherit}
-.contrib-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:#fff;border:1px solid #e7e1d6;border-radius:14px;padding:15px 16px;font:inherit;font-size:16px;font-weight:600;color:#2b2620;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
-.contrib-toggle:hover{border-color:#d9d1c2}
-.contrib-toggle:focus-visible{outline:2px solid #a7834d;outline-offset:2px}
-.contrib-chevron{flex:0 0 auto;color:#8a8275;transition:transform .18s ease}
-.contrib-toggle[aria-expanded="true"] .contrib-chevron{transform:rotate(180deg)}
-.contrib-panel{margin-top:20px}
-.share-form [hidden]{display:none!important}
+.contrib-section .share-form [hidden],.contrib-sheet-body .share-form [hidden]{display:none!important}
 .contrib-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .contrib-kind{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #e2d6c2;border-radius:999px;background:#fff;font-size:13px;color:#5e5a50;cursor:pointer}
 .contrib-kind input{accent-color:#a7834d;margin:0}
