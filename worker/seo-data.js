@@ -7,8 +7,8 @@ export const SEO = {
   "/": {
    "path": "/",
    "type": "home",
-   "title": "Amaken | أماكن تصوير وجلسات تصوير في مصر",
-   "description": "أماكن — دليل أماكن التصوير في مصر: شاهد صور الأماكن والجلسات الحقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.",
+   "title": "أماكن | دليل أماكن التصوير في مصر",
+   "description": "دليل أماكن التصوير في مصر: صور جلسات حقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
    "jsonld": [
     {
@@ -33,8 +33,8 @@ export const SEO = {
   "/sessions/mosheer/": {
    "path": "/sessions/mosheer/",
    "type": "session",
-   "title": "مسجد المشير | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 32 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "مسجد المشير | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 32 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
@@ -50,40 +50,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "مسجد المشير — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 32 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "مسجد المشير | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 32 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "مسجد المشير | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "مسجد المشير | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "مسجد المشير | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "مسجد المشير | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3393 copy.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "مسجد المشير | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3395 copy.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "مسجد المشير | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -139,8 +139,8 @@ export const SEO = {
   "/sessions/mosheer-2/": {
    "path": "/sessions/mosheer-2/",
    "type": "session",
-   "title": "مسجد المشير | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 37 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 37 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-2.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
@@ -156,40 +156,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "مسجد المشير — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 37 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 37 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-2/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/02.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/03.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/04.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/05.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/06.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "مسجد المشير، الغروب | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -198,7 +198,7 @@ export const SEO = {
      },
      "about": {
       "@type": "Place",
-      "name": "مسجد المشير",
+      "name": "مسجد المشير، الغروب",
       "address": {
        "@type": "PostalAddress",
        "streetAddress": "محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة",
@@ -229,7 +229,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 2,
-       "name": "مسجد المشير",
+       "name": "مسجد المشير، الغروب",
        "item": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
       },
       {
@@ -245,8 +245,8 @@ export const SEO = {
   "/sessions/mosheer-3/": {
    "path": "/sessions/mosheer-3/",
    "type": "session",
-   "title": "مسجد المشير | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 34 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 34 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-3.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
@@ -262,40 +262,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "مسجد المشير — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 34 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 34 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-3/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/01.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/02.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/03.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/04.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/05.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-3/06.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "مسجد المشير، النهار | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -304,7 +304,7 @@ export const SEO = {
      },
      "about": {
       "@type": "Place",
-      "name": "مسجد المشير",
+      "name": "مسجد المشير، النهار",
       "address": {
        "@type": "PostalAddress",
        "streetAddress": "محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة",
@@ -335,7 +335,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 2,
-       "name": "مسجد المشير",
+       "name": "مسجد المشير، النهار",
        "item": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
       },
       {
@@ -351,8 +351,8 @@ export const SEO = {
   "/sessions/mosheer-4/": {
    "path": "/sessions/mosheer-4/",
    "type": "session",
-   "title": "مسجد المشير | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 52 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 52 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer-4.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
@@ -368,40 +368,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "مسجد المشير — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير مسجد المشير مع المصور إبراهيم مطر في محور المشير طنطاوي — 52 صورة داخل مسجد المشير (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 52 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/mosheer-4/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/01.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/02.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/03.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/04.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/05.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-4/06.webp",
-       "caption": "مسجد المشير — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "مسجد المشير، الليل | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -410,7 +410,7 @@ export const SEO = {
      },
      "about": {
       "@type": "Place",
-      "name": "مسجد المشير",
+      "name": "مسجد المشير، الليل",
       "address": {
        "@type": "PostalAddress",
        "streetAddress": "محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة",
@@ -441,7 +441,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 2,
-       "name": "مسجد المشير",
+       "name": "مسجد المشير، الليل",
        "item": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
       },
       {
@@ -457,8 +457,8 @@ export const SEO = {
   "/sessions/flamingo/": {
    "path": "/sessions/flamingo/",
    "type": "session",
-   "title": "فلامنجو لوكيشن | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير فلامنجو لوكيشن مع المصور إبراهيم مطر في شارع سعد سليم — شبرا — 45 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 45 صورة من جلسة حقيقية. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
@@ -474,40 +474,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير فلامنجو لوكيشن مع المصور إبراهيم مطر في شارع سعد سليم — شبرا — 45 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 45 صورة من جلسة حقيقية. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/01.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/02.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/03.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/04.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/05.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -563,8 +563,8 @@ export const SEO = {
   "/sessions/rehana/": {
    "path": "/sessions/rehana/",
    "type": "session",
-   "title": "فيلا ريحانة | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير فيلا ريحانة مع المصور إبراهيم مطر في Harraneya Sakkara — 36 صورة داخل فيلا ريحانة (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فيلا ريحانة | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 36 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/rehana.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
@@ -580,40 +580,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فيلا ريحانة — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير فيلا ريحانة مع المصور إبراهيم مطر في Harraneya Sakkara — 36 صورة داخل فيلا ريحانة (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فيلا ريحانة | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 36 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/rehana/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
-       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
-       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
-       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
-       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
-       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/05.webp",
-       "caption": "فيلا ريحانة — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -669,8 +669,8 @@ export const SEO = {
   "/sessions/laura/": {
    "path": "/sessions/laura/",
    "type": "session",
-   "title": "قاعة لورا | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير قاعة لورا مع المصور إبراهيم مطر في ممرات داخل الهيئة العربية — 28 صورة داخل قاعة لورا (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "قاعة لورا | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 28 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/laura.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
@@ -686,40 +686,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "قاعة لورا — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير قاعة لورا مع المصور إبراهيم مطر في ممرات داخل الهيئة العربية — 28 صورة داخل قاعة لورا (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "قاعة لورا | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 28 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/laura/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
-       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "قاعة لورا | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
-       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "قاعة لورا | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
-       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "قاعة لورا | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp",
-       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "قاعة لورا | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/04.webp",
-       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "قاعة لورا | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/05.webp",
-       "caption": "قاعة لورا — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "قاعة لورا | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -775,8 +775,8 @@ export const SEO = {
   "/sessions/plaza/": {
    "path": "/sessions/plaza/",
    "type": "session",
-   "title": "بلازا لوكيشن | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير بلازا لوكيشن مع المصور إبراهيم مطر في داخل حديقة — 28 صورة داخل بلازا لوكيشن (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في أماكن مفتوحة: 28 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/plaza.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
@@ -792,40 +792,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير بلازا لوكيشن مع المصور إبراهيم مطر في داخل حديقة — 28 صورة داخل بلازا لوكيشن (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في أماكن مفتوحة: 28 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/plaza/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
-       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/01.webp",
-       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/02.webp",
-       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/03.webp",
-       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/04.webp",
-       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/05.webp",
-       "caption": "بلازا لوكيشن — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "بلازا لوكيشن | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -881,8 +881,8 @@ export const SEO = {
   "/sessions/qasr/": {
    "path": "/sessions/qasr/",
    "type": "session",
-   "title": "لوكيشن القصر | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير لوكيشن القصر مع المصور إبراهيم مطر في محور المهندس شريف إسماعيل — 24 صورة داخل لوكيشن القصر (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "لوكيشن القصر | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 24 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
@@ -898,40 +898,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "لوكيشن القصر — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير لوكيشن القصر مع المصور إبراهيم مطر في محور المهندس شريف إسماعيل — 24 صورة داخل لوكيشن القصر (قاعات ومعمار). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "لوكيشن القصر | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في قاعات ومعمار: 24 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/qasr/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
-       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/04.webp",
-       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/05.webp",
-       "caption": "لوكيشن القصر — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -987,8 +987,8 @@ export const SEO = {
   "/sessions/villa/": {
    "path": "/sessions/villa/",
    "type": "session",
-   "title": "لوكيشن الفيلا | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير لوكيشن الفيلا مع المصور إبراهيم مطر في أبو رواش — 48 صورة داخل لوكيشن الفيلا (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 48 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/villa.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
@@ -1004,40 +1004,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير لوكيشن الفيلا مع المصور إبراهيم مطر في أبو رواش — 48 صورة داخل لوكيشن الفيلا (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 48 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/villa/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
-       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/01.webp",
-       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/02.webp",
-       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/03.webp",
-       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/04.webp",
-       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/05.webp",
-       "caption": "لوكيشن الفيلا — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "لوكيشن الفيلا | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -1093,8 +1093,8 @@ export const SEO = {
   "/sessions/madinaty/": {
    "path": "/sessions/madinaty/",
    "type": "session",
-   "title": "مدينتي | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير مدينتي مع المصور إبراهيم مطر في مدخل — 23 صورة داخل مدينتي (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "مدينتي | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في أماكن مفتوحة: 23 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/madinaty.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
@@ -1110,40 +1110,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "مدينتي — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير مدينتي مع المصور إبراهيم مطر في مدخل — 23 صورة داخل مدينتي (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "مدينتي | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في أماكن مفتوحة: 23 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/madinaty/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
-       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "مدينتي | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
-       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "مدينتي | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/02.webp",
-       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "مدينتي | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/03.webp",
-       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "مدينتي | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/04.webp",
-       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "مدينتي | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/05.webp",
-       "caption": "مدينتي — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "مدينتي | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -1199,8 +1199,8 @@ export const SEO = {
   "/sessions/maadi-island/": {
    "path": "/sessions/maadi-island/",
    "type": "session",
-   "title": "جزيرة المعادي | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير جزيرة المعادي مع المصور إبراهيم مطر في كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — 17 صورة داخل جزيرة المعادي (أماكن مفتوحة). تصفح الصور واحجز جل…",
+   "title": "جزيرة المعادي | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في أماكن مفتوحة: 17 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/maadi-island.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
@@ -1216,40 +1216,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "جزيرة المعادي — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير جزيرة المعادي مع المصور إبراهيم مطر في كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — 17 صورة داخل جزيرة المعادي (أماكن مفتوحة). تصفح الصور واحجز جل…",
+     "name": "جزيرة المعادي | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في أماكن مفتوحة: 17 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/maadi-island/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
-       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "جزيرة المعادي | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/01.webp",
-       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "جزيرة المعادي | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/02.webp",
-       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "جزيرة المعادي | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/03.webp",
-       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "جزيرة المعادي | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/04.webp",
-       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "جزيرة المعادي | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/05.webp",
-       "caption": "جزيرة المعادي — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "جزيرة المعادي | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -1305,8 +1305,8 @@ export const SEO = {
   "/sessions/wazir/": {
    "path": "/sessions/wazir/",
    "type": "session",
-   "title": "فيلا الوزير | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير فيلا الوزير مع المصور إبراهيم مطر في كورنيش النيل — 51 صورة داخل فيلا الوزير (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فيلا الوزير | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 51 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/wazir.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
@@ -1322,40 +1322,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فيلا الوزير — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير فيلا الوزير مع المصور إبراهيم مطر في كورنيش النيل — 51 صورة داخل فيلا الوزير (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فيلا الوزير | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 51 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/wazir/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "فيلا الوزير | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "فيلا الوزير | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "فيلا الوزير | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "فيلا الوزير | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/05.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "فيلا الوزير | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/06.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "فيلا الوزير | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -1411,8 +1411,8 @@ export const SEO = {
   "/sessions/loaloa-hotel/": {
    "path": "/sessions/loaloa-hotel/",
    "type": "session",
-   "title": "فندق اللؤلؤة | محمود عادل — Amaken",
-   "description": "جلسة تصوير فندق اللؤلؤة مع المصور محمود عادل في كورنيش النيل — 7 صور داخل فندق اللؤلؤة (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فندق اللؤلؤة | جلسة تصوير محمود عادل",
+   "description": "جلسة تصوير محمود عادل في أماكن مفتوحة: 7 صور من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
@@ -1427,40 +1427,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فندق اللؤلؤة — جلسة تصوير محمود عادل",
-     "description": "جلسة تصوير فندق اللؤلؤة مع المصور محمود عادل في كورنيش النيل — 7 صور داخل فندق اللؤلؤة (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فندق اللؤلؤة | جلسة تصوير محمود عادل",
+     "description": "جلسة تصوير محمود عادل في أماكن مفتوحة: 7 صور من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/loaloa-hotel/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
-       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 1"
+       "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
-       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 2"
+       "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
-       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 3"
+       "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp",
-       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 4"
+       "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0297.webp",
-       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 5"
+       "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
-       "caption": "فندق اللؤلؤة — جلسة تصوير محمود عادل — صورة 6"
+       "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 6"
       }
      ],
      "author": {
@@ -1516,8 +1516,8 @@ export const SEO = {
   "/sessions/al-azhar-park/": {
    "path": "/sessions/al-azhar-park/",
    "type": "session",
-   "title": "حديقة الأزهر | محمود عادل — Amaken",
-   "description": "جلسة تصوير حديقة الأزهر مع المصور محمود عادل في صلاح سالم — 11 صورة داخل حديقة الأزهر (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "حديقة الأزهر | جلسة تصوير محمود عادل",
+   "description": "جلسة تصوير محمود عادل في أماكن مفتوحة: 11 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
@@ -1533,40 +1533,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "حديقة الأزهر — جلسة تصوير محمود عادل",
-     "description": "جلسة تصوير حديقة الأزهر مع المصور محمود عادل في صلاح سالم — 11 صورة داخل حديقة الأزهر (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "حديقة الأزهر | جلسة تصوير محمود عادل",
+     "description": "جلسة تصوير محمود عادل في أماكن مفتوحة: 11 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 1"
+       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 2"
+       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 3"
+       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
-       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 4"
+       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0022.webp",
-       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 5"
+       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0023.jpg",
-       "caption": "حديقة الأزهر — جلسة تصوير محمود عادل — صورة 6"
+       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 6"
       }
      ],
      "author": {
@@ -1622,8 +1622,8 @@ export const SEO = {
   "/sessions/porto/": {
    "path": "/sessions/porto/",
    "type": "session",
-   "title": "بورتو سيشن | فريق بورتو سيشن — Amaken",
-   "description": "جلسة تصوير بورتو سيشن مع المصور فريق بورتو سيشن في كورنيش النيل المعادي — 13 صورة داخل بورتو سيشن (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن",
+   "description": "جلسة تصوير فريق بورتو سيشن في أماكن مفتوحة: 13 صورة من جلسة حقيقية. شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/porto.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
@@ -1639,40 +1639,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن",
-     "description": "جلسة تصوير بورتو سيشن مع المصور فريق بورتو سيشن في كورنيش النيل المعادي — 13 صورة داخل بورتو سيشن (أماكن مفتوحة). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن",
+     "description": "جلسة تصوير فريق بورتو سيشن في أماكن مفتوحة: 13 صورة من جلسة حقيقية. شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/porto/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
-       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 1"
+       "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
-       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 2"
+       "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
-       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 3"
+       "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
-       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 4"
+       "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/07.webp",
-       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 5"
+       "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/08.webp",
-       "caption": "بورتو سيشن — جلسة تصوير فريق بورتو سيشن — صورة 6"
+       "caption": "بورتو سيشن | جلسة تصوير فريق بورتو سيشن | صورة 6"
       }
      ],
      "author": {
@@ -1728,8 +1728,8 @@ export const SEO = {
   "/sessions/flamingo-adel/": {
    "path": "/sessions/flamingo-adel/",
    "type": "session",
-   "title": "فلامنجو لوكيشن | محمود عادل — Amaken",
-   "description": "جلسة تصوير فلامنجو لوكيشن مع المصور محمود عادل في شارع سعد سليم — شبرا — 35 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فلامنجو لوكيشن | جلسة تصوير محمود عادل",
+   "description": "جلسة تصوير محمود عادل في فيلات وحدائق: 35 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo-adel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/20.webp",
@@ -1745,40 +1745,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فلامنجو لوكيشن — جلسة تصوير محمود عادل",
-     "description": "جلسة تصوير فلامنجو لوكيشن مع المصور محمود عادل في شارع سعد سليم — شبرا — 35 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فلامنجو لوكيشن | جلسة تصوير محمود عادل",
+     "description": "جلسة تصوير محمود عادل في فيلات وحدائق: 35 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/20.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 1"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير محمود عادل | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/08.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 2"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير محمود عادل | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/10.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 3"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير محمود عادل | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/11.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 4"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير محمود عادل | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/35.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 5"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير محمود عادل | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-adel/12.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير محمود عادل — صورة 6"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير محمود عادل | صورة 6"
       }
      ],
      "author": {
@@ -1834,8 +1834,8 @@ export const SEO = {
   "/sessions/flamingo-team/": {
    "path": "/sessions/flamingo-team/",
    "type": "session",
-   "title": "فلامنجو لوكيشن | فريق فلامنجو — Amaken",
-   "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 58 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو",
+   "description": "جلسة تصوير فريق فلامنجو في فيلات وحدائق: 58 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo-team.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
@@ -1851,40 +1851,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو",
-     "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 58 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو",
+     "description": "جلسة تصوير فريق فلامنجو في فيلات وحدائق: 58 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 1"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/01.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 2"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/02.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 3"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/03.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 4"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/04.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 5"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/05.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 6"
+       "caption": "فلامنجو لوكيشن | جلسة تصوير فريق فلامنجو | صورة 6"
       }
      ],
      "author": {
@@ -1940,8 +1940,8 @@ export const SEO = {
   "/sessions/villa-wazir-2/": {
    "path": "/sessions/villa-wazir-2/",
    "type": "session",
-   "title": "فيلا الوزير | إبراهيم مطر — Amaken",
-   "description": "جلسة تصوير فيلا الوزير مع المصور إبراهيم مطر في كورنيش النيل — 49 صورة داخل فيلا الوزير (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر",
+   "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 49 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
@@ -1957,40 +1957,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فيلا الوزير — جلسة تصوير إبراهيم مطر",
-     "description": "جلسة تصوير فيلا الوزير مع المصور إبراهيم مطر في كورنيش النيل — 49 صورة داخل فيلا الوزير (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر",
+     "description": "جلسة تصوير إبراهيم مطر في فيلات وحدائق: 49 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 1"
+       "caption": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 2"
+       "caption": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/02.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 3"
+       "caption": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/03.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 4"
+       "caption": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/04.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 5"
+       "caption": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/06.webp",
-       "caption": "فيلا الوزير — جلسة تصوير إبراهيم مطر — صورة 6"
+       "caption": "فيلا الوزير، يناير | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -1999,7 +1999,7 @@ export const SEO = {
      },
      "about": {
       "@type": "Place",
-      "name": "فيلا الوزير",
+      "name": "فيلا الوزير، يناير",
       "address": {
        "@type": "PostalAddress",
        "streetAddress": "كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة",
@@ -2030,7 +2030,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 2,
-       "name": "فيلا الوزير",
+       "name": "فيلا الوزير، يناير",
        "item": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/"
       },
       {
@@ -2046,8 +2046,8 @@ export const SEO = {
   "/sessions/flamingo-team-2/": {
    "path": "/sessions/flamingo-team-2/",
    "type": "session",
-   "title": "فلامنجو لوكيشن | فريق فلامنجو — Amaken",
-   "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 33 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+   "title": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو",
+   "description": "جلسة تصوير فريق فلامنجو في فيلات وحدائق: 33 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
@@ -2063,40 +2063,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو",
-     "description": "جلسة تصوير فلامنجو لوكيشن مع المصور فريق فلامنجو في شارع سعد سليم — شبرا — 33 صورة داخل فلامنجو لوكيشن (فيلات وحدائق). تصفح الصور واحجز جلسة تصويرك من أماكن.",
+     "name": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو",
+     "description": "جلسة تصوير فريق فلامنجو في فيلات وحدائق: 33 صورة من جلسة حقيقية. شوف الصور واحجز موعدك.",
      "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/01.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 1"
+       "caption": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/02.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 2"
+       "caption": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/03.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 3"
+       "caption": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/04.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 4"
+       "caption": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/05.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 5"
+       "caption": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team-2/06.webp",
-       "caption": "فلامنجو لوكيشن — جلسة تصوير فريق فلامنجو — صورة 6"
+       "caption": "فلامنجو لوكيشن، الكابينة | جلسة تصوير فريق فلامنجو | صورة 6"
       }
      ],
      "author": {
@@ -2105,7 +2105,7 @@ export const SEO = {
      },
      "about": {
       "@type": "Place",
-      "name": "فلامنجو لوكيشن",
+      "name": "فلامنجو لوكيشن، الكابينة",
       "address": {
        "@type": "PostalAddress",
        "streetAddress": "شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة",
@@ -2136,7 +2136,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 2,
-       "name": "فلامنجو لوكيشن",
+       "name": "فلامنجو لوكيشن، الكابينة",
        "item": "https://ph.groupamaken.workers.dev/places/flamingo-location/"
       },
       {
@@ -2152,8 +2152,8 @@ export const SEO = {
   "/places/loaloa-hotel-place/": {
    "path": "/places/loaloa-hotel-place/",
    "type": "place",
-   "title": "فندق اللؤلؤة | أماكن التصوير — Amaken",
-   "description": "مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل. جلسة واحدة داخل المكان.",
+   "title": "فندق اللؤلؤة | أماكن مفتوحة",
+   "description": "أماكن مفتوحة في القاهرة: 7 صور من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
@@ -2167,34 +2167,34 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فندق اللؤلؤة",
-     "description": "مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل. جلسة واحدة داخل المكان.",
+     "description": "أماكن مفتوحة في القاهرة: 7 صور من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/loaloa-hotel-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
-       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 1"
+       "caption": "فندق اللؤلؤة، كورنيش النيل | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
-       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 2"
+       "caption": "فندق اللؤلؤة، كورنيش النيل | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
-       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 3"
+       "caption": "فندق اللؤلؤة، كورنيش النيل | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
-       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 4"
+       "caption": "فندق اللؤلؤة، كورنيش النيل | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp",
-       "caption": "فندق اللؤلؤة — كورنيش النيل — صورة 5"
+       "caption": "فندق اللؤلؤة، كورنيش النيل | صورة 5"
       }
      ],
      "address": {
@@ -2238,8 +2238,8 @@ export const SEO = {
   "/places/al-azhar-park-place/": {
    "path": "/places/al-azhar-park-place/",
    "type": "place",
-   "title": "حديقة الأزهر | أماكن التصوير — Amaken",
-   "description": "حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل. جلسة واحدة داخل المكان.",
+   "title": "حديقة الأزهر | أماكن مفتوحة",
+   "description": "أماكن مفتوحة في القاهرة: 11 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
@@ -2252,29 +2252,29 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "حديقة الأزهر",
-     "description": "حديقة الأزهر من أماكن التصوير المفتوحة بالقاهرة. الصور المعروضة من جلسة المصور محمود عادل. جلسة واحدة داخل المكان.",
+     "description": "أماكن مفتوحة في القاهرة: 11 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-       "caption": "حديقة الأزهر — صلاح سالم — صورة 1"
+       "caption": "حديقة الأزهر، صلاح سالم | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-       "caption": "حديقة الأزهر — صلاح سالم — صورة 2"
+       "caption": "حديقة الأزهر، صلاح سالم | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-       "caption": "حديقة الأزهر — صلاح سالم — صورة 3"
+       "caption": "حديقة الأزهر، صلاح سالم | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
-       "caption": "حديقة الأزهر — صلاح سالم — صورة 4"
+       "caption": "حديقة الأزهر، صلاح سالم | صورة 4"
       }
      ],
      "address": {
@@ -2318,8 +2318,8 @@ export const SEO = {
   "/places/desert-rose-place/": {
    "path": "/places/desert-rose-place/",
    "type": "place",
-   "title": "Desert Rose Resort | أماكن التصوير — Amaken",
-   "description": "منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed.",
+   "title": "Desert Rose Resort | فيلات وحدائق",
+   "description": "فيلات وحدائق في البحر الأحمر: صورة واحدة. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp"
@@ -2329,14 +2329,14 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "Desert Rose Resort",
-     "description": "منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed.",
+     "description": "فيلات وحدائق في البحر الأحمر: صورة واحدة. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/desert-rose-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp",
-       "caption": "Desert Rose Resort — طريق القرى (فيلدج رود) — صورة 1"
+       "caption": "Desert Rose Resort، طريق القرى (فيلدج رود) | صورة 1"
       }
      ],
      "address": {
@@ -2375,8 +2375,8 @@ export const SEO = {
   "/places/porto-session/": {
    "path": "/places/porto-session/",
    "type": "place",
-   "title": "بورتو سيشن | أماكن التصوير — Amaken",
-   "description": "بورتو سيشن (Session Porto) لوكيشن تصوير على كورنيش النيل في المعادي، أمام أكاديمية طيبة. فيوهات النيل وديكورات خاصة — برج على شكل إيفل، حروف LOVE، برج ساعة، بوابات…",
+   "title": "بورتو سيشن | أماكن مفتوحة",
+   "description": "أماكن مفتوحة في القاهرة: 13 صورة من جلسة واحدة. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/porto.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
@@ -2390,34 +2390,34 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "بورتو سيشن",
-     "description": "بورتو سيشن (Session Porto) لوكيشن تصوير على كورنيش النيل في المعادي، أمام أكاديمية طيبة. فيوهات النيل وديكورات خاصة — برج على شكل إيفل، حروف LOVE، برج ساعة، بوابات…",
+     "description": "أماكن مفتوحة في القاهرة: 13 صورة من جلسة واحدة. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/porto-session/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
-       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 1"
+       "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
-       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 2"
+       "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/03.webp",
-       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 3"
+       "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/04.webp",
-       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 4"
+       "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/porto/05.webp",
-       "caption": "بورتو سيشن — كورنيش النيل المعادي — صورة 5"
+       "caption": "بورتو سيشن، كورنيش النيل المعادي | صورة 5"
       }
      ],
      "address": {
@@ -2461,8 +2461,8 @@ export const SEO = {
   "/places/flamingo-location/": {
    "path": "/places/flamingo-location/",
    "type": "place",
-   "title": "فلامنجو لوكيشن | أماكن التصوير — Amaken",
-   "description": "موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات. 4 جلسات داخل المكان.",
+   "title": "فلامنجو لوكيشن | فيلات وحدائق",
+   "description": "فيلات وحدائق في القاهرة: 45 صورة من 4 جلسات. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
@@ -2477,34 +2477,34 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فلامنجو لوكيشن",
-     "description": "موقع تصوير في منطقة شبرا، بالقرب من نادي إسكو والمظلات. 4 جلسات داخل المكان.",
+     "description": "فيلات وحدائق في القاهرة: 45 صورة من 4 جلسات. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/flamingo-location/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
-       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 1"
+       "caption": "فلامنجو لوكيشن، شارع سعد سليم أمام نادي اسكو – المظلات | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/34.webp",
-       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 2"
+       "caption": "فلامنجو لوكيشن، شارع سعد سليم أمام نادي اسكو – المظلات | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/01.webp",
-       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 3"
+       "caption": "فلامنجو لوكيشن، شارع سعد سليم أمام نادي اسكو – المظلات | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/02.webp",
-       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 4"
+       "caption": "فلامنجو لوكيشن، شارع سعد سليم أمام نادي اسكو – المظلات | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/flamingo/03.webp",
-       "caption": "فلامنجو لوكيشن — شارع سعد سليم أمام نادي اسكو – المظلات — صورة 5"
+       "caption": "فلامنجو لوكيشن، شارع سعد سليم أمام نادي اسكو – المظلات | صورة 5"
       }
      ],
      "address": {
@@ -2560,8 +2560,8 @@ export const SEO = {
   "/places/villa-wazir-place/": {
    "path": "/places/villa-wazir-place/",
    "type": "place",
-   "title": "فيلا الوزير | أماكن التصوير — Amaken",
-   "description": "فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم. جلستين داخل المكان.",
+   "title": "فيلا الوزير | فيلات وحدائق",
+   "description": "فيلات وحدائق في الجيزة: 51 صورة من جلستين. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/wazir.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
@@ -2576,34 +2576,34 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فيلا الوزير",
-     "description": "فيلا تقع على كورنيش النيل بمنطقة سقيل في مركز أوسيم. جلستين داخل المكان.",
+     "description": "فيلات وحدائق في الجيزة: 51 صورة من جلستين. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
-       "caption": "فيلا الوزير — كورنيش النيل — صورة 1"
+       "caption": "فيلا الوزير، كورنيش النيل | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
-       "caption": "فيلا الوزير — كورنيش النيل — صورة 2"
+       "caption": "فيلا الوزير، كورنيش النيل | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
-       "caption": "فيلا الوزير — كورنيش النيل — صورة 3"
+       "caption": "فيلا الوزير، كورنيش النيل | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
-       "caption": "فيلا الوزير — كورنيش النيل — صورة 4"
+       "caption": "فيلا الوزير، كورنيش النيل | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp",
-       "caption": "فيلا الوزير — كورنيش النيل — صورة 5"
+       "caption": "فيلا الوزير، كورنيش النيل | صورة 5"
       }
      ],
      "address": {
@@ -2651,8 +2651,8 @@ export const SEO = {
   "/places/rehana-place/": {
    "path": "/places/rehana-place/",
    "type": "place",
-   "title": "فيلا ريحانة | أماكن التصوير — Amaken",
-   "description": "مكان تصوير فيلا ريحانة في Harraneya Sakkara — صور جلسات حقيقية وأماكن تصوير في مصر على أماكن. جلسة واحدة داخل المكان.",
+   "title": "فيلا ريحانة | فيلات وحدائق",
+   "description": "فيلات وحدائق في الجيزة: 36 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/rehana.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
@@ -2666,34 +2666,34 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فيلا ريحانة",
-     "description": "مكان تصوير فيلا ريحانة في Harraneya Sakkara — صور جلسات حقيقية وأماكن تصوير في مصر على أماكن. جلسة واحدة داخل المكان.",
+     "description": "فيلات وحدائق في الجيزة: 36 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/rehana-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
-       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 1"
+       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
-       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 2"
+       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
-       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 3"
+       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
-       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 4"
+       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
-       "caption": "فيلا ريحانة — Harraneya Sakkara — صورة 5"
+       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 5"
       }
      ],
      "address": {
@@ -2737,8 +2737,8 @@ export const SEO = {
   "/places/madinaty-place/": {
    "path": "/places/madinaty-place/",
    "type": "place",
-   "title": "مدينتي | أماكن التصوير — Amaken",
-   "description": "موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة. جلسة واحدة داخل المكان.",
+   "title": "مدينتي | أماكن مفتوحة",
+   "description": "أماكن مفتوحة في القاهرة: 23 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/madinaty.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
@@ -2751,29 +2751,29 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "مدينتي",
-     "description": "موقع في مدينتي، بالقرب من المدخل الأول بالقاهرة الجديدة. جلسة واحدة داخل المكان.",
+     "description": "أماكن مفتوحة في القاهرة: 23 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/madinaty-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
-       "caption": "مدينتي — مدخل  — صورة 1"
+       "caption": "مدينتي، مدخل  | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
-       "caption": "مدينتي — مدخل  — صورة 2"
+       "caption": "مدينتي، مدخل  | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/02.webp",
-       "caption": "مدينتي — مدخل  — صورة 3"
+       "caption": "مدينتي، مدخل  | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/03.webp",
-       "caption": "مدينتي — مدخل  — صورة 4"
+       "caption": "مدينتي، مدخل  | صورة 4"
       }
      ],
      "address": {
@@ -2817,8 +2817,8 @@ export const SEO = {
   "/places/maadi-island-place/": {
    "path": "/places/maadi-island-place/",
    "type": "place",
-   "title": "جزيرة المعادي | أماكن التصوير — Amaken",
-   "description": "وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة. جلسة واحدة داخل المكان.",
+   "title": "جزيرة المعادي | أماكن مفتوحة",
+   "description": "أماكن مفتوحة في القاهرة: 17 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/maadi-island.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
@@ -2831,29 +2831,29 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "جزيرة المعادي",
-     "description": "وجهة مفتوحة على كورنيش المعادي، أمام مستشفى المعادي للقوات المسلحة. جلسة واحدة داخل المكان.",
+     "description": "أماكن مفتوحة في القاهرة: 17 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/maadi-island-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
-       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 1"
+       "caption": "جزيرة المعادي، كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/01.webp",
-       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 2"
+       "caption": "جزيرة المعادي، كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/02.webp",
-       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 3"
+       "caption": "جزيرة المعادي، كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/03.webp",
-       "caption": "جزيرة المعادي — كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة — صورة 4"
+       "caption": "جزيرة المعادي، كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة | صورة 4"
       }
      ],
      "address": {
@@ -2897,8 +2897,8 @@ export const SEO = {
   "/places/qasr-place/": {
    "path": "/places/qasr-place/",
    "type": "place",
-   "title": "لوكيشن القصر | أماكن التصوير — Amaken",
-   "description": "موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة. جلسة واحدة داخل المكان.",
+   "title": "لوكيشن القصر | قاعات ومعمار",
+   "description": "قاعات ومعمار في الجيزة: 24 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
@@ -2911,29 +2911,29 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "لوكيشن القصر",
-     "description": "موقع تصوير بمنطقة برك الخيام في بولاق الدكرور بمحافظة الجيزة. جلسة واحدة داخل المكان.",
+     "description": "قاعات ومعمار في الجيزة: 24 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/qasr-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 1"
+       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 2"
+       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 3"
+       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
-       "caption": "لوكيشن القصر — محور المهندس شريف إسماعيل — صورة 4"
+       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 4"
       }
      ],
      "address": {
@@ -2977,8 +2977,8 @@ export const SEO = {
   "/places/mosheer-place/": {
    "path": "/places/mosheer-place/",
    "type": "place",
-   "title": "مسجد المشير | أماكن التصوير — Amaken",
-   "description": "معلم معماري على محور المشير طنطاوي بمدينة نصر. 4 جلسات داخل المكان.",
+   "title": "مسجد المشير | قاعات ومعمار",
+   "description": "قاعات ومعمار في القاهرة: 32 صورة من 4 جلسات. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
@@ -2993,34 +2993,34 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "مسجد المشير",
-     "description": "معلم معماري على محور المشير طنطاوي بمدينة نصر. 4 جلسات داخل المكان.",
+     "description": "قاعات ومعمار في القاهرة: 32 صورة من 4 جلسات. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/mosheer-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
-       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 1"
+       "caption": "مسجد المشير، محور المشير طنطاوي | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3387 copy.webp",
-       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 2"
+       "caption": "مسجد المشير، محور المشير طنطاوي | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3388 copy.webp",
-       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 3"
+       "caption": "مسجد المشير، محور المشير طنطاوي | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3389 copy.webp",
-       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 4"
+       "caption": "مسجد المشير، محور المشير طنطاوي | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy-2/01.webp",
-       "caption": "مسجد المشير — محور المشير طنطاوي — صورة 5"
+       "caption": "مسجد المشير، محور المشير طنطاوي | صورة 5"
       }
      ],
      "address": {
@@ -3076,8 +3076,8 @@ export const SEO = {
   "/places/laura-place/": {
    "path": "/places/laura-place/",
    "type": "place",
-   "title": "قاعة لورا | أماكن التصوير — Amaken",
-   "description": "قاعة تقع بمنطقة شيراتون المطار بالقاهرة. جلسة واحدة داخل المكان.",
+   "title": "قاعة لورا | قاعات ومعمار",
+   "description": "قاعات ومعمار في القاهرة: 28 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/laura.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
@@ -3090,29 +3090,29 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "قاعة لورا",
-     "description": "قاعة تقع بمنطقة شيراتون المطار بالقاهرة. جلسة واحدة داخل المكان.",
+     "description": "قاعات ومعمار في القاهرة: 28 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/laura-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
-       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 1"
+       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
-       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 2"
+       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
-       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 3"
+       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp",
-       "caption": "قاعة لورا — ممرات داخل الهيئة العربية — صورة 4"
+       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 4"
       }
      ],
      "address": {
@@ -3156,8 +3156,8 @@ export const SEO = {
   "/places/plaza-place/": {
    "path": "/places/plaza-place/",
    "type": "place",
-   "title": "بلازا لوكيشن | أماكن التصوير — Amaken",
-   "description": "موقع تصوير داخل حديقة بالحي السابع في مدينة نصر. جلسة واحدة داخل المكان.",
+   "title": "بلازا لوكيشن | أماكن مفتوحة",
+   "description": "أماكن مفتوحة في القاهرة: 28 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/plaza.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
@@ -3170,29 +3170,29 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "بلازا لوكيشن",
-     "description": "موقع تصوير داخل حديقة بالحي السابع في مدينة نصر. جلسة واحدة داخل المكان.",
+     "description": "أماكن مفتوحة في القاهرة: 28 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/plaza-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
-       "caption": "بلازا لوكيشن — داخل حديقة — صورة 1"
+       "caption": "بلازا لوكيشن، داخل حديقة | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/01.webp",
-       "caption": "بلازا لوكيشن — داخل حديقة — صورة 2"
+       "caption": "بلازا لوكيشن، داخل حديقة | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/02.webp",
-       "caption": "بلازا لوكيشن — داخل حديقة — صورة 3"
+       "caption": "بلازا لوكيشن، داخل حديقة | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/plaza/03.webp",
-       "caption": "بلازا لوكيشن — داخل حديقة — صورة 4"
+       "caption": "بلازا لوكيشن، داخل حديقة | صورة 4"
       }
      ],
      "address": {
@@ -3236,8 +3236,8 @@ export const SEO = {
   "/places/villa-location/": {
    "path": "/places/villa-location/",
    "type": "place",
-   "title": "لوكيشن الفيلا | أماكن التصوير — Amaken",
-   "description": "فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة. جلسة واحدة داخل المكان.",
+   "title": "لوكيشن الفيلا | فيلات وحدائق",
+   "description": "فيلات وحدائق في الجيزة: 48 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/villa.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
@@ -3250,29 +3250,29 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "لوكيشن الفيلا",
-     "description": "فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة. جلسة واحدة داخل المكان.",
+     "description": "فيلات وحدائق في الجيزة: 48 صورة من جلسة واحدة. شوف المكان والمواعيد المتاحة للحجز.",
      "url": "https://ph.groupamaken.workers.dev/places/villa-location/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
-       "caption": "لوكيشن الفيلا — أبو رواش — صورة 1"
+       "caption": "لوكيشن الفيلا، أبو رواش | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/01.webp",
-       "caption": "لوكيشن الفيلا — أبو رواش — صورة 2"
+       "caption": "لوكيشن الفيلا، أبو رواش | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/02.webp",
-       "caption": "لوكيشن الفيلا — أبو رواش — صورة 3"
+       "caption": "لوكيشن الفيلا، أبو رواش | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa/03.webp",
-       "caption": "لوكيشن الفيلا — أبو رواش — صورة 4"
+       "caption": "لوكيشن الفيلا، أبو رواش | صورة 4"
       }
      ],
      "address": {
@@ -3316,8 +3316,8 @@ export const SEO = {
   "/photographers/mahmoud-adel/": {
    "path": "/photographers/mahmoud-adel/",
    "type": "photographer",
-   "title": "محمود عادل | Amaken",
-   "description": "جلسات تصوير محمود عادل على أماكن: فندق اللؤلؤة، حديقة الأزهر، فلامنجو لوكيشن. شاهد الصور والأماكن واحجز جلسة تصويرك.",
+   "title": "محمود عادل | جلسات التصوير",
+   "description": "3 جلسات في 3 أماكن: فندق اللؤلؤة، حديقة الأزهر، فلامنجو لوكيشن. 53 صورة تشوفها وتختار موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
    "jsonld": [
     {
@@ -3355,8 +3355,8 @@ export const SEO = {
   "/photographers/ibrahim-matar/": {
    "path": "/photographers/ibrahim-matar/",
    "type": "photographer",
-   "title": "إبراهيم مطر | Amaken",
-   "description": "جلسات تصوير إبراهيم مطر على أماكن: مسجد المشير، فلامنجو لوكيشن، فيلا ريحانة، قاعة لورا. شاهد الصور والأماكن واحجز جلسة تصويرك.",
+   "title": "إبراهيم مطر | جلسات التصوير",
+   "description": "14 جلسة في 10 أماكن: مسجد المشير، فلامنجو لوكيشن، فيلا ريحانة وغيره. 504 صورة تشوفها وتختار موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
    "jsonld": [
     {
@@ -3394,8 +3394,8 @@ export const SEO = {
   "/photographers/porto-session/": {
    "path": "/photographers/porto-session/",
    "type": "photographer",
-   "title": "فريق بورتو سيشن | Amaken",
-   "description": "جلسات تصوير فريق بورتو سيشن على أماكن: بورتو سيشن. شاهد الصور والأماكن واحجز جلسة تصويرك.",
+   "title": "فريق بورتو سيشن | جلسات التصوير",
+   "description": "جلسة واحدة في مكان واحد: بورتو سيشن. 13 صورة تشوفها وتختار موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/porto/02.webp",
    "jsonld": [
     {
@@ -3434,8 +3434,8 @@ export const SEO = {
   "/photographers/flamingo-team/": {
    "path": "/photographers/flamingo-team/",
    "type": "photographer",
-   "title": "فريق فلامنجو | Amaken",
-   "description": "جلسات تصوير فريق فلامنجو على أماكن: فلامنجو لوكيشن. شاهد الصور والأماكن واحجز جلسة تصويرك.",
+   "title": "فريق فلامنجو | جلسات التصوير",
+   "description": "جلستين في مكان واحد: فلامنجو لوكيشن. 91 صورة تشوفها وتختار موعدك.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/flamingo-team/36.webp",
    "jsonld": [
     {
@@ -3474,8 +3474,8 @@ export const SEO = {
   "/photographers/karem-ahmed/": {
    "path": "/photographers/karem-ahmed/",
    "type": "photographer",
-   "title": "Karem Ahmed | Amaken",
-   "description": "صفحة المصور Karem Ahmed على أماكن — أماكن تصوير وجلسات في مصر.",
+   "title": "Karem Ahmed | جلسات التصوير",
+   "description": "صفحة المصور Karem Ahmed على أماكن: جلسات تصوير وأماكن تصوير في مصر.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/02.webp",
    "jsonld": [
     {
@@ -3512,8 +3512,8 @@ export const SEO = {
   "/sessions/": {
    "path": "/sessions/",
    "type": "session",
-   "title": "كل الجلسات | أماكن تصوير في مصر — Amaken",
-   "description": "كل جلسات التصوير على أماكن في مكان واحد: 20 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
+   "title": "جلسات التصوير في مصر | أماكن",
+   "description": "كل جلسات التصوير في مكان واحد: 20 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
    "jsonld": [
     {
@@ -3653,8 +3653,8 @@ export const SEO = {
   "/places/": {
    "path": "/places/",
    "type": "place",
-   "title": "كل أماكن التصوير | أماكن تصوير في مصر — Amaken",
-   "description": "كل أماكن التصوير على أماكن في صفحة واحدة: 14 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
+   "title": "دليل أماكن التصوير في مصر",
+   "description": "كل أماكن التصوير في صفحة واحدة: 14 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
    "jsonld": [
     {
@@ -3758,8 +3758,8 @@ export const SEO = {
   "/photographers/": {
    "path": "/photographers/",
    "type": "photographer",
-   "title": "فريق تصوير اماكن | Amaken",
-   "description": "فريق تصوير اماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
+   "title": "فريق تصوير أماكن | المصورين",
+   "description": "فريق تصوير أماكن: محمود عادل، إبراهيم مطر، فريق بورتو سيشن، فريق فلامنجو، Karem Ahmed. تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.",
    "image": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
    "jsonld": [
     {
@@ -3809,7 +3809,7 @@ export const SEO = {
   "/photographers/karem-ahmed/showcase/": {
    "path": "/photographers/karem-ahmed/showcase/",
    "type": "session",
-   "title": "The Desert Rose Portfolio — Karem Ahmed | Amaken",
+   "title": "Karem Ahmed | The Desert Rose Portfolio",
    "description": "A curated portfolio by Karem Ahmed, photographed at Desert Rose Resort in Hurghada on the Red Sea. Editorial wedding and family sessions on the lagoon.",
    "image": "https://ph.groupamaken.workers.dev/images/showcase/karem-ahmed/cover.webp",
    "jsonld": [

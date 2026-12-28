@@ -59,6 +59,14 @@ const shareImage = id => {
   return fs.existsSync(file) ? `/images/share/${id}.jpg` : '';
 };
 
+const noDash = v => String(v ?? '').replace(/\s*[\u2014\u2013]\s*/g, '، ').replace(/\s{2,}/g, ' ').trim();
+const regionOf = text => {
+  const t = String(text || '');
+  if (/البحر الأحمر|الغردقة/.test(t)) return 'البحر الأحمر';
+  if (/الجيزة/.test(t)) return 'الجيزة';
+  if (/القاهرة|المعادي|مدينة نصر|حلوان|التجمع|مصر الجديدة|شبرا/.test(t)) return 'القاهرة';
+  return '';
+};
 const folder = s => s.imageFolder || s.id;
 const exists = p => {
   if (!p) return false;
@@ -113,6 +121,7 @@ const placePhotosOf = (p, max = 6) => {
 const abs = p => (p && /^https?:/.test(p) ? p : BASE + p);
 const photoWord = n => (n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n >= 3 && n <= 10 ? `${n} صور` : `${n} صورة`);
 const sessionWord = n => (n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n >= 3 && n <= 10 ? `${n} جلسات` : `${n} جلسة`);
+const placeWord = n => (n === 1 ? 'مكان واحد' : n === 2 ? 'مكانين' : n >= 3 && n <= 10 ? `${n} أماكن` : `${n} مكان`);
 const photographerWord = n => (n === 1 ? 'مصور واحد' : n === 2 ? 'مصورين' : n >= 3 && n <= 10 ? `${n} مصورين` : `${n} مصور`);
 const clip = (v, n) => {
   const t = String(v || '').replace(/\s+/g, ' ').trim();
@@ -135,8 +144,8 @@ const homeCover = firstExisting([
 addRoute({
   path: '/',
   type: 'home',
-  title: 'Amaken | أماكن تصوير وجلسات تصوير في مصر',
-  description: clip('أماكن — دليل أماكن التصوير في مصر: شاهد صور الأماكن والجلسات الحقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.', 160),
+  title: 'أماكن | دليل أماكن التصوير في مصر',
+  description: clip('دليل أماكن التصوير في مصر: صور جلسات حقيقية لمصورين محترفين، تصفح حسب المكان والمنطقة، واحجز جلسة تصويرك.', 160),
   image: abs(homeCover),
   jsonld: [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Amaken', alternateName: 'أماكن', url: BASE + '/', inLanguage: 'ar', description: 'دليل أماكن التصوير والجلسات في مصر.' },
@@ -145,18 +154,28 @@ addRoute({
 });
 
 /* ── الجلسات ── */
+const bookable = s => Boolean(s && s.booking && s.booking.phone);
+const namePairs = {};
+for (const s of liveSessions) {
+  const pl = placeById.get(s.placeId);
+  const key = noDash(displayName(pl ? pl.name : s.name)) + '|' + noDash(photographerOf(s));
+  namePairs[key] = (namePairs[key] || 0) + 1;
+}
 for (const s of liveSessions) {
   const place = placeById.get(s.placeId);
-  const name = displayName(place ? place.name : s.name);
+  const baseName = noDash(displayName(place ? place.name : s.name));
+  const who = noDash(photographerOf(s));
+  const ownName = noDash(displayName(s.name));
+  const variant = ownName.startsWith(baseName) ? ownName.slice(baseName.length).replace(/^[\s،|]+/, '') : '';
+  const name = variant && namePairs[baseName + '|' + who] > 1 ? `${baseName}، ${variant}` : baseName;
   const area = cleanAddress((place && place.area) || s.area);
-  const areaShort = (place && place.areaShort) || (area.split(/[،,]/)[0] || '').trim();
-  const who = photographerOf(s);
+  const cat = (place && place.category) || s.category || '';
   const photos = photosOf(s, 8);
   if (!photos.length) continue;
   const photoCount = placePhotoCount[folder(s)] || (s.photoFiles || []).length || photos.length;
-  const category = (place && place.category) || s.category || '';
+  const category = cat;
   const path = `/sessions/${s.id}/`;
-  const description = clip(`جلسة تصوير ${name} مع المصور ${who}${areaShort ? ' في ' + areaShort : ''} — ${photoWord(photoCount)} داخل ${name}${category ? ' (' + category + ')' : ''}. تصفح الصور واحجز جلسة تصويرك من أماكن.`, 165);
+  const description = clip(`جلسة تصوير ${who}${category ? ' في ' + category : ''}: ${photoWord(photoCount)} من جلسة حقيقية. ${bookable(s) ? 'شوف الصور واحجز موعدك.' : 'شوف الصور.'}`, 165);
   const geo = Array.isArray((place && place.coordinates) || s.coordinates) && ((place && place.coordinates) || s.coordinates).every(Number.isFinite)
     ? (place && place.coordinates) || s.coordinates : null;
   const about = {
@@ -168,7 +187,7 @@ for (const s of liveSessions) {
   addRoute({
     path,
     type: 'session',
-    title: `${name} | ${who} — Amaken`,
+    title: `${name} | جلسة تصوير ${who}`,
     description,
     image: abs(shareImage(s.id) || photos[0]),
     images: photos.map(abs),
@@ -176,14 +195,14 @@ for (const s of liveSessions) {
       {
         '@context': 'https://schema.org',
         '@type': 'ImageGallery',
-        name: `${name} — جلسة تصوير ${who}`,
+        name: `${name} | جلسة تصوير ${who}`,
         description,
         url: BASE + path,
         inLanguage: 'ar',
         image: photos.slice(0, 6).map((photo, index) => ({
           '@type': 'ImageObject',
           contentUrl: abs(photo),
-          caption: `${name} — جلسة تصوير ${who} — صورة ${index + 1}`
+          caption: `${name} | جلسة تصوير ${who} | صورة ${index + 1}`
         })),
         author: { '@type': 'Person', name: who },
         about,
@@ -207,18 +226,23 @@ function isPublishedPlace(p) { return p && p.published === true && !isHidden(p.i
 for (const p of places) {
   if (!isPublishedPlace(p)) continue;
   const photos = placePhotosOf(p, 6);
-  const name = displayName(p.name);
+  const name = noDash(displayName(p.name));
   const area = cleanAddress(p.area);
   if (!photos.length) continue;
   const path = `/places/${p.id}/`;
   const linked = liveSessions.filter(s => s.placeId === p.id);
-  const base = p.description || `مكان تصوير ${name}${area ? ' في ' + area.split(/[،,]/)[0] : ''} — صور جلسات حقيقية وأماكن تصوير في مصر على أماكن.`;
-  const description = clip(linked.length ? `${base} ${sessionWord(linked.length)} داخل المكان.` : base, 165);
+  const cat = p.category || '';
+  const region = regionOf(p.area);
+  const placePhotos = placePhotoCount[p.folder || p.id] || photos.length;
+  const description = clip(
+    `${cat || 'مكان تصوير'}${region ? ' في ' + region : ''}: ${photoWord(placePhotos)}` +
+    `${linked.length ? ' من ' + sessionWord(linked.length) : ''}. ` +
+    `شوف المكان${linked.some(bookable) ? ' والمواعيد المتاحة للحجز' : ''}.`, 165);
   const geo = Array.isArray(p.coordinates) && p.coordinates.every(Number.isFinite) ? p.coordinates : null;
   addRoute({
     path,
     type: 'place',
-    title: `${name} | أماكن التصوير — Amaken`,
+    title: `${name} | ${cat || 'مكان تصوير'}`,
     description,
     /* صورة المشاركة لازم تكون JPG: واتساب مش بيعرض WebP في المعاينة. */
     image: abs(shareImage(p.id) || (linked[0] && shareImage(linked[0].id)) || photos[0]),
@@ -234,7 +258,7 @@ for (const p of places) {
         image: photos.slice(0, 5).map((photo, index) => ({
           '@type': 'ImageObject',
           contentUrl: abs(photo),
-          caption: `${name}${area ? ' — ' + area.split(/[،,]/)[0] : ''} — صورة ${index + 1}`
+          caption: `${name}${area ? '، ' + area.split(/[،,]/)[0] : ''} | صورة ${index + 1}`
         })),
         ...(area ? { address: { '@type': 'PostalAddress', streetAddress: area, addressCountry: 'EG' } } : {}),
         ...(geo ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {}),
@@ -257,16 +281,18 @@ for (const p of places) {
 for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
   const path = `/photographers/${slug}/`;
   const mine = liveSessions.filter(s => photographerOf(s) === pg.name);
-  const places = [...new Set(mine.map(s => displayName((placeById.get(s.placeId) || {}).name || s.name)))];
+  const minePlaces = [...new Set(mine.map(s => noDash(displayName((placeById.get(s.placeId) || {}).name || s.name))))];
+  const minePhotos = [...new Set(mine.map(folder))].reduce((sum, f) => sum + (placePhotoCount[f] || 0), 0);
   const cover = firstExisting([pg.cover, ...mine.map(coverOf)]);
   if (!cover) continue;
   const description = clip(mine.length
-    ? `جلسات تصوير ${pg.name} على أماكن${places.length ? ': ' + places.slice(0, 4).join('، ') : ''}. شاهد الصور والأماكن واحجز جلسة تصويرك.`
-    : `صفحة المصور ${pg.name} على أماكن — أماكن تصوير وجلسات في مصر.`, 165);
+    ? `${sessionWord(mine.length)} في ${placeWord(minePlaces.length)}${minePlaces.length ? ': ' + minePlaces.slice(0, 3).join('، ') + (minePlaces.length > 3 ? ' وغيره' : '') : ''}. ` +
+      `${minePhotos ? photoWord(minePhotos) + ' تشوفها وتختار موعدك.' : 'شوف الأعمال والمواعيد المتاحة.'}`
+    : `صفحة المصور ${pg.name} على أماكن: جلسات تصوير وأماكن تصوير في مصر.`, 165);
   addRoute({
     path,
     type: 'photographer',
-    title: `${pg.name} | Amaken`,
+    title: `${pg.name} | جلسات التصوير`,
     description,
     image: abs(cover),
     jsonld: [
@@ -302,8 +328,8 @@ const allPhotographers = [...new Set(allSessions.map(photographerOf))];
 addRoute({
   path: '/sessions/',
   type: 'session',
-  title: 'كل الجلسات | أماكن تصوير في مصر — Amaken',
-  description: clip(`كل جلسات التصوير على أماكن في مكان واحد: ${sessionWord(allSessions.length)} في ${allPlaceNames.length} مكان مع ${photographerWord(allPhotographers.length)}. فلتر بالمصور أو المحافظة وشوف الصور.`, 165),
+  title: 'جلسات التصوير في مصر | أماكن',
+  description: clip(`كل جلسات التصوير في مكان واحد: ${sessionWord(allSessions.length)} في ${placeWord(allPlaceNames.length)} مع ${photographerWord(allPhotographers.length)}. فلتر بالمصور أو المحافظة وشوف الصور.`, 165),
   image: abs(allSessions.map(coverOf).find(Boolean) || homeCover),
   jsonld: [
     {
@@ -332,12 +358,11 @@ const placeRegionOf = place => {
   return 'غير محدد';
 };
 const placeRegions = [...new Set(indexPlaces.map(placeRegionOf))].filter(r => r !== 'غير محدد');
-const placeWord = n => (n === 1 ? 'مكان واحد' : n === 2 ? 'مكانين' : n >= 3 && n <= 10 ? `${n} أماكن` : `${n} مكان`);
 addRoute({
   path: '/places/',
   type: 'place',
-  title: 'كل أماكن التصوير | أماكن تصوير في مصر — Amaken',
-  description: clip(`كل أماكن التصوير على أماكن في صفحة واحدة: ${placeWord(indexPlaces.length)} في ${placeRegions.join('، ')}. افتح صفحة المكان وشوف جلساته وصوره.`, 165),
+  title: 'دليل أماكن التصوير في مصر',
+  description: clip(`كل أماكن التصوير في صفحة واحدة: ${placeWord(indexPlaces.length)} في ${placeRegions.join('، ')}. افتح صفحة المكان وشوف جلساته وصوره.`, 165),
   image: abs(indexPlaces.map(placeCoverOf).find(Boolean) || homeCover),
   jsonld: [
     {
@@ -363,8 +388,8 @@ const photographersIndex = Object.entries(PHOTOGRAPHER_PAGES).map(([slug, pg]) =
 addRoute({
   path: '/photographers/',
   type: 'photographer',
-  title: 'فريق تصوير اماكن | Amaken',
-  description: clip(`فريق تصوير اماكن: ${photographersIndex.map(p => p.name).join('، ')} — تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.`, 165),
+  title: 'فريق تصوير أماكن | المصورين',
+  description: clip(`فريق تصوير أماكن: ${photographersIndex.map(p => p.name).join('، ')}. تصفح جلسات كل مصور وأماكن التصوير في مصر، واحجز موعدك مع المصور المناسب.`, 165),
   image: abs(photographersIndex.find(p => p.cover)?.cover || ''),
   jsonld: [
     {
@@ -390,7 +415,7 @@ if (karemCover) {
   addRoute({
     path,
     type: 'session',
-    title: 'The Desert Rose Portfolio — Karem Ahmed | Amaken',
+    title: 'Karem Ahmed | The Desert Rose Portfolio',
     description: clip('A curated portfolio by Karem Ahmed, photographed at Desert Rose Resort in Hurghada on the Red Sea. Editorial wedding and family sessions on the lagoon.', 165),
     image: abs(karemCover),
     jsonld: [
