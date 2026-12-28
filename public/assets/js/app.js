@@ -4000,4 +4000,14 @@ function translateKaremPage(){
 translateKaremPage();
 setTimeout(translateKaremPage,400);
 setTimeout(translateKaremPage,1500);
+/* القوايم وسطر المناطق في الفوتر بيترسموا تاني بعد التحميل (وقت التمرير أو تغيير
+   المقاس)، فبنعيد الترجمة كل ما حاجة في الصفحة تتغير. الترجمة مش بتلمس النص
+   الإنجليزي، فالحلقة بتقف لوحدها. */
+if(KAREM_EN_ROUTE.test(location.pathname)){
+ let karemTimer=0;
+ new MutationObserver(()=>{
+  clearTimeout(karemTimer);
+  karemTimer=setTimeout(translateKaremPage,60);
+ }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
 
