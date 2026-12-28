@@ -19,7 +19,7 @@
       "/share/*",
       "/add-place/*",
       "/publish-plan/*",
-      "/api/publish-queue",
+      "/api/plan",
       "/api/hit",
       "/api/ratings",
         "/api/bookings",

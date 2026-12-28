@@ -1102,7 +1102,7 @@ export default {
         return json({ error: "تعذر قراءة تقرير الحجوزات. حاول لاحقًا." }, 500);
       }
     }
-    if (url.pathname === "/api/publish-queue" || url.pathname === "/api/admin/publish-queue" || url.pathname.startsWith("/api/admin/publish-queue/")) {
+    if (url.pathname === "/api/plan" || url.pathname === "/api/admin/publish-queue" || url.pathname.startsWith("/api/admin/publish-queue/")) {
       try {
         return await handlePublishPlanApi(request, env, { validSession, sameOrigin });
       } catch {

@@ -73,7 +73,7 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
   const path = url.pathname;
 
   /* القراءة العامة للصفحة: من غير تسجيل دخول. */
-  if (path === "/api/publish-queue") {
+  if (path === "/api/plan") {
     if (request.method !== "GET") return json({ error: "الطريقة غير مدعومة." }, 405);
     return json(await publicPlan(env));
   }

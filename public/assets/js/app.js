@@ -2642,7 +2642,7 @@ if(planRoute==="/publish-plan"){
   (async()=>{
     let data=null;
     try{
-      const response=await fetch("/api/publish-queue",{credentials:"same-origin",cache:"no-store"});
+      const response=await fetch("/api/plan",{credentials:"same-origin",cache:"no-store"});
       if(response.ok)data=await response.json();
     }catch{}
     const section=document.querySelector("#planSection");
