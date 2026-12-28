@@ -1480,7 +1480,7 @@ const sessionFooterStrip=(()=>{
  ]):"";
  const sessionSlotsMarkup='<section class="section-wrap session-slots" id="sessionSlots" data-session="'+escapePlaceHtml(s.id)+'" hidden><h2>أقرب مواعيد فاضية</h2><div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div><p class="slots-note">المواعيد دي فاضية دلوقتي. الميعاد بيتحجز باسمك لحد ما يتأكد، ولو حد خده قبلك مش هتقدر تكمّل.</p></section>';
  /* تلات خطوات تحت زرار الحجز: الزائر الجديد بيسأل «أعمل إيه دلوقتي» قبل ما يدوس. */
- const bookStepsMarkup=s=>(s.heroBookBar||legacyBookingPhone(s))?'<section class="section-wrap book-steps" aria-label="إزاي تحجز"><h2>إزاي تحجز</h2><ol><li><span>١</span>اختار اليوم والميعاد من التقويم</li><li><span>٢</span>اكتب اسمك ورقم تليفونك</li><li><span>٣</span>ابعت التفاصيل على واتساب من زرار التأكيد واتفق على العربون</li></ol></section>':"";
+ const bookStepsMarkup=s=>(s.heroBookBar||legacyBookingPhone(s))?'<section class="section-wrap book-steps" aria-label="إزاي تحجز"><h2>إزاي تحجز</h2><ol><li><span>١</span>اختار اليوم والميعاد من التقويم</li><li><span>٢</span>اكتب اسمك ورقم تليفونك</li><li><span>٣</span>التفاصيل بتوصل للمصور على واتساب، وتتفقوا على العربون</li></ol></section>':"";
  const heroBookMarkup=s.heroBookBar?'<div class="book-bar-wrap book-bar-hero"><button type="button" class="book-bar book-bar-session" data-book-session="'+escapePlaceHtml(s.id)+'">'+TILE.calendar+'<span>احجز جلستك الآن</span></button></div>':"";
  /* عدّاد حجوزات حقيقي: سطر صغير جنب زرار الحجز، وبيختفي خالص لو مفيش ولا حجز. */
  const bookedLineMarkup='<p class="session-booked" id="sessionBooked" data-session="'+escapePlaceHtml(s.id)+'" hidden></p>';
@@ -1992,7 +1992,7 @@ function bookingModalEl(){
 <button type="button" class="close-modal" aria-label="إغلاق">×</button>
 <p class="eyebrow">احجز جلستك</p>
 <h2>حجز موعد</h2>
-<p class="booking-intro">اختار الباقة واكتب بياناتك، والطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
+<p class="booking-intro">اختار الباقة واكتب بياناتك، والميعاد بيتحجز باسمك على الموقع، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
 <p class="booking-sunset" id="bookingSunset" hidden></p>
@@ -2007,7 +2007,7 @@ function bookingModalEl(){
 </div>
 <p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
 <div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">ابعت الطلب</span></span></button></div>
-<p class="booking-note">مفيش دفع على الموقع. الطلب بيوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
+<p class="booking-note">مفيش دفع على الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
 </form>`;
   document.body.appendChild(modal);
 
