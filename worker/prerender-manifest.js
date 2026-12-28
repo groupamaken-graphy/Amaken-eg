@@ -118,19 +118,19 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 10731,
+  "bytes": 10415,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 8022,
+  "bytes": 7602,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 7491,
+  "bytes": 7207,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -172,55 +172,55 @@ export const PRERENDER = {
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 12048,
+  "bytes": 11446,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 7540,
+  "bytes": 7224,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 7694,
+  "bytes": 7322,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/places/madinaty-place/": {
   "file": "/prerender/places__madinaty-place.html",
-  "bytes": 7551,
+  "bytes": 7211,
   "dir": "",
   "heading": "مدينتي"
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 12535,
+  "bytes": 11183,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/places/plaza-place/": {
   "file": "/prerender/places__plaza-place.html",
-  "bytes": 7556,
+  "bytes": 7240,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 7580,
+  "bytes": 7272,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 7536,
+  "bytes": 7220,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 8899,
+  "bytes": 8397,
   "dir": "",
   "heading": "فيلا الوزير"
  },
