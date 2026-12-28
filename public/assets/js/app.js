@@ -4019,6 +4019,16 @@ function translateKaremPage(){
    const done=karemEnglish(el.getAttribute("aria-label"));
    if(done!==null)el.setAttribute("aria-label",done);
  });
+ /* عنوان التاب إنجليزي كمان: setPageTitle بيرجّعه عربي بعد التحميل. */
+ const karemTitle=(()=>{
+  const m=location.pathname.match(/^\/sessions\/(desert-rose-[a-z-]+)\/?$/);
+  if(m){const s=sessions.find(x=>x.id===m[1]);return s?(publicCopy(s.name)+" | Karem Ahmed | Amaken"):null;}
+  if(/^\/places\/desert-rose-place\/?$/.test(location.pathname))return "Desert Rose Resort, Hurghada | Amaken";
+  if(/^\/photographers\/karem-ahmed\/showcase\/?$/.test(location.pathname))return "The Desert Rose Portfolio | Karem Ahmed | Amaken";
+  if(/^\/photographers\/karem-ahmed\/?$/.test(location.pathname))return "Karem Ahmed | Photographer | Amaken";
+  return null;
+ })();
+ if(karemTitle&&document.title!==karemTitle)document.title=karemTitle;
 }
 translateKaremPage();
 setTimeout(translateKaremPage,400);
