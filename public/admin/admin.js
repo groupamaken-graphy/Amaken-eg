@@ -558,46 +558,156 @@ const planList = document.querySelector("#planList");
 const planMessage = document.querySelector("#planMessage");
 const addPlanForm = document.querySelector("#addPlanForm");
 let planItems = [];
+let planGroups = [];
 let planBusy = false;
 
 function renderPlan() {
   if (!planList) return;
   planList.replaceChildren();
-  if (!planItems.length) {
-    addText(planList, "p", "muted", "الخطة فاضية. ضيف أول بند من تحت، وهيظهر على الصفحة على طول.");
+  if (!planGroups.length) {
+    addText(planList, "p", "muted", "مفيش مجموعات. ضيف مجموعة من تحت.");
     return;
   }
-  planItems.forEach((item, index) => {
-    const row = document.createElement("div");
-    row.className = "section-row";
-    const main = document.createElement("div");
-    main.className = "section-row-main";
-    main.append(nameInput(item.title, "اسم البند في الخطة", input => savePlan(item, input)));
-    addText(main, "small", "row-count", item.thisWeek ? "الأسبوع ده" : "بعد كده");
-    if (item.note) addText(main, "small", "row-count", item.note);
-    if (!item.visible) addText(main, "small", "row-count", "مخفي");
+  planGroups.forEach(group => {
+    const items = planItems.filter(item => (item.groupKey || "site") === group.key);
+    const box = document.createElement("section");
+    box.className = "plan-group";
+    const head = document.createElement("div");
+    head.className = "plan-group-head";
+    addText(head, "h3", "", group.label);
+    addText(head, "small", "row-count", items.length + " بند · " + items.filter(i => i.published).length + " اتنشر");
+    if (planGroups.length > 1) {
+      const drop = document.createElement("button");
+      drop.type = "button";
+      drop.className = "small-button secondary";
+      drop.textContent = "مسح المجموعة";
+      drop.addEventListener("click", () => deleteGroup(group));
+      head.append(drop);
+    }
+    box.append(head);
 
-    const week = document.createElement("button");
-    week.type = "button";
-    week.className = "small-button secondary";
-    week.textContent = item.thisWeek ? "شيله من الأسبوع ده" : "خليه الأسبوع ده";
-    week.addEventListener("click", () => savePlan(item, null, { thisWeek: !item.thisWeek }));
+    if (!items.length) addText(box, "p", "muted", "المجموعة فاضية. ضيف أول بند من تحت.");
 
-    const hide = document.createElement("button");
-    hide.type = "button";
-    hide.className = "small-button secondary";
-    hide.textContent = item.visible ? "إخفاء" : "إظهار";
-    hide.addEventListener("click", () => savePlan(item, null, { visible: !item.visible }));
+    items.forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "section-row";
+      const main = document.createElement("div");
+      main.className = "section-row-main";
+      main.append(nameInput(item.title, "نص البند", input => savePlan(item, input)));
+      if (item.note) addText(main, "small", "row-count", item.note);
+      addText(main, "small", "row-count", item.published ? "اتنشر" : (item.thisWeek ? "الأسبوع ده" : "بعد كده"));
 
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "small-button secondary";
-    remove.textContent = "حذف";
-    remove.addEventListener("click", () => deletePlan(item));
+      const done = document.createElement("button");
+      done.type = "button";
+      done.className = "small-button" + (item.published ? "" : " secondary");
+      done.textContent = item.published ? "رجّعه للطابور" : "اتنشر";
+      done.addEventListener("click", () => savePlan(item, null, { published: !item.published }));
 
-    row.append(orderButtons(index, planItems.length, delta => movePlan(item, delta)), main, week, hide, remove);
-    planList.append(row);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "small-button danger";
+      remove.textContent = "حذف";
+      remove.addEventListener("click", () => deletePlan(item));
+
+      row.append(orderButtons(index, items.length, delta => movePlan(item, delta, group.key)), main, done, remove);
+      box.append(row);
+    });
+
+    const addRow = document.createElement("form");
+    addRow.className = "plan-add";
+    const input = document.createElement("input");
+    input.placeholder = "بند جديد في «" + group.label + "»";
+    input.maxLength = 60;
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "small-button";
+    submit.textContent = "إضافة";
+    addRow.append(input, submit);
+    addRow.addEventListener("submit", event => {
+      event.preventDefault();
+      addPlanItem(group.key, input.value.trim(), input);
+    });
+    box.append(addRow);
+    planList.append(box);
   });
+
+  /* إضافة مجموعة جديدة من غير كود */
+  const groupForm = document.createElement("form");
+  groupForm.className = "plan-add plan-add-group";
+  const groupInput = document.createElement("input");
+  groupInput.placeholder = "مجموعة جديدة (مثال: منشورات إنستجرام)";
+  groupInput.maxLength = 40;
+  const groupSubmit = document.createElement("button");
+  groupSubmit.type = "submit";
+  groupSubmit.className = "small-button secondary";
+  groupSubmit.textContent = "ضيف مجموعة";
+  groupForm.append(groupInput, groupSubmit);
+  groupForm.addEventListener("submit", event => {
+    event.preventDefault();
+    addPlanGroup(groupInput.value.trim(), groupInput);
+  });
+  planList.append(groupForm);
+}
+
+async function addPlanItem(groupKey, title, input) {
+  if (planBusy) return;
+  if (title.length < 2) {
+    setMessage(planMessage, "نص البند لازم يكون حرفين على الأقل.");
+    return;
+  }
+  planBusy = true;
+  setMessage(planMessage, "جارٍ الإضافة…");
+  try {
+    const data = await api("/api/admin/publish-queue", { method: "POST", body: JSON.stringify({ title, groupKey }) });
+    planItems = Array.isArray(data.items) ? data.items : planItems;
+    if (Array.isArray(data.groups)) planGroups = data.groups;
+    if (input) input.value = "";
+    renderPlan();
+    setMessage(planMessage, "اتضاف.", true);
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  } finally {
+    planBusy = false;
+  }
+}
+
+async function addPlanGroup(label, input) {
+  if (planBusy) return;
+  if (label.length < 2) {
+    setMessage(planMessage, "اسم المجموعة لازم يكون حرفين على الأقل.");
+    return;
+  }
+  planBusy = true;
+  setMessage(planMessage, "جارٍ إضافة المجموعة…");
+  try {
+    const data = await api("/api/admin/publish-groups", { method: "POST", body: JSON.stringify({ label }) });
+    if (Array.isArray(data.groups)) planGroups = data.groups;
+    if (Array.isArray(data.items)) planItems = data.items;
+    if (input) input.value = "";
+    renderPlan();
+    setMessage(planMessage, "اتضافت المجموعة.", true);
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  } finally {
+    planBusy = false;
+  }
+}
+
+async function deleteGroup(group) {
+  if (planBusy) return;
+  if (!window.confirm("تمسح مجموعة «" + group.label + "»؟")) return;
+  planBusy = true;
+  try {
+    const data = await api("/api/admin/publish-groups/" + encodeURIComponent(group.key), { method: "DELETE" });
+    if (Array.isArray(data.groups)) planGroups = data.groups;
+    if (Array.isArray(data.items)) planItems = data.items;
+    renderPlan();
+    setMessage(planMessage, "اتمسحت المجموعة.", true);
+  } catch (error) {
+    setMessage(planMessage, error.message);
+  } finally {
+    planBusy = false;
+  }
 }
 
 async function savePlan(item, input, patch) {
@@ -629,17 +739,18 @@ async function savePlan(item, input, patch) {
   }
 }
 
-async function movePlan(item, delta) {
+async function movePlan(item, delta, groupKey) {
   if (planBusy) return;
-  const index = planItems.findIndex(entry => entry.id === item.id);
+  const inGroup = planItems.filter(entry => (entry.groupKey || "site") === (groupKey || item.groupKey || "site"));
+  const index = inGroup.findIndex(entry => entry.id === item.id);
   const target = index + delta;
-  if (index < 0 || target < 0 || target >= planItems.length) return;
+  if (index < 0 || target < 0 || target >= inGroup.length) return;
   planBusy = true;
-  const ids = planItems.map(entry => entry.id);
+  const ids = inGroup.map(entry => entry.id);
   [ids[index], ids[target]] = [ids[target], ids[index]];
   setMessage(planMessage, "جارٍ حفظ الترتيب…");
   try {
-    const data = await api("/api/admin/publish-queue/order", { method: "PUT", body: JSON.stringify({ ids }) });
+    const data = await api("/api/admin/publish-queue/order", { method: "PUT", body: JSON.stringify({ ids, groupKey: groupKey || item.groupKey || "site" }) });
     planItems = Array.isArray(data.items) ? data.items : planItems;
     renderPlan();
     setMessage(planMessage, "تم حفظ ترتيب الخطة.", true);
@@ -675,6 +786,7 @@ async function loadPlan() {
       api("/api/admin/plan-settings")
     ]);
     planItems = Array.isArray(queue.items) ? queue.items : [];
+    planGroups = Array.isArray(queue.groups) && queue.groups.length ? queue.groups : [{ key: "site", label: "منشورات الموقع" }];
     renderPlan();
     const s = settings.settings || {};
     const siteInput = document.querySelector("#planSitePerWeek");

@@ -219,3 +219,11 @@ a.small-button:hover{background:#96713e}
 /* زرار المسح النهائي — للمرفوض بس */
 .small-button.danger{border-color:#e2b7b0;color:#96402f;background:#fdf3f1}
 .small-button.danger:hover{background:#f8e6e2}
+/* خطة النشر: مجموعات مرتّبة */
+.plan-group{border:1px solid #e7e1d6;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffdf8}
+.plan-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.plan-group-head h3{margin:0;font-size:15px}
+.plan-group .section-row{align-items:center}
+.plan-add{display:flex;gap:8px;margin-top:10px}
+.plan-add input{flex:1;min-height:40px;padding:8px 12px;border:1px solid #e2d6c2;border-radius:10px;font:inherit;font-size:13px}
+.plan-add-group{margin-top:6px;padding-top:10px;border-top:1px dashed #e7e1d6}

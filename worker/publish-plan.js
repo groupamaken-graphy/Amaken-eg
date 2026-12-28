@@ -26,6 +26,20 @@ export async function ensurePlanSchema(env) {
     )
   `).run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_publish_queue_pos ON publish_queue (position)").run().catch(() => {});
+  /* مجموعات النشر: الموقع والميديا، وأي مجموعة تانية تتضاف من اللوحة من غير كود. */
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS publish_groups (
+      key TEXT PRIMARY KEY,
+      label TEXT NOT NULL DEFAULT '',
+      position INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run().catch(() => {});
+  for (const [key, label, position] of [["site", "منشورات الموقع", 0], ["media", "منشورات الميديا", 1]]) {
+    await env.DB.prepare("INSERT OR IGNORE INTO publish_groups (key, label, position) VALUES (?, ?, ?)").bind(key, label, position).run().catch(() => {});
+  }
+  await env.DB.prepare("ALTER TABLE publish_queue ADD COLUMN group_key TEXT NOT NULL DEFAULT 'site'").run().catch(() => {});
+  await env.DB.prepare("ALTER TABLE publish_queue ADD COLUMN published INTEGER NOT NULL DEFAULT 0").run().catch(() => {});
   ready = true;
 }
 
@@ -38,13 +52,21 @@ const rowToItem = row => ({
   note: String(row.note || ""),
   thisWeek: Number(row.this_week) === 1,
   visible: Number(row.visible) === 1,
+  published: Number(row.published) === 1,
+  groupKey: String(row.group_key || "site"),
   position: Number(row.position) || 0
 });
+
+export async function allGroups(env) {
+  await ensurePlanSchema(env);
+  const { results } = await env.DB.prepare("SELECT key, label, position FROM publish_groups ORDER BY position, created_at").all();
+  return (results || []).map(row => ({ key: String(row.key), label: String(row.label || row.key), position: Number(row.position) || 0 }));
+}
 
 async function allItems(env) {
   await ensurePlanSchema(env);
   const { results } = await env.DB.prepare(
-    "SELECT id, title, note, this_week, visible, position FROM publish_queue ORDER BY position, created_at"
+    "SELECT id, title, note, this_week, visible, published, group_key, position FROM publish_queue ORDER BY position, created_at"
   ).all();
   return (results || []).map(rowToItem);
 }
@@ -52,7 +74,7 @@ async function allItems(env) {
 /* اللي بيظهر للناس: المخفي مش بيطلع، والبند الفاضي مش بيطلع. */
 export async function publicPlan(env) {
   if (!env?.DB) return { week: [], next: [], queue: [], settings: DEFAULT_SETTINGS };
-  const rows = (await allItems(env)).filter(item => item.visible && item.title);
+  const rows = (await allItems(env)).filter(item => item.visible && item.title && !item.published);
   const strip = item => ({ id: item.id, title: item.title, note: item.note });
   const settings = await planSettings(env);
   const queue = await submissionQueue(env, settings);
@@ -156,7 +178,7 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
   }
 
   if (path === "/api/admin/publish-queue") {
-    if (request.method === "GET") return json({ items: await allItems(env) });
+    if (request.method === "GET") return json({ items: await allItems(env), groups: await allGroups(env) });
     if (request.method !== "POST") return json({ error: "الطريقة غير مدعومة." }, 405);
     if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
     let body = {};
@@ -165,13 +187,15 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
     if (title.length < 2) return json({ error: "اسم البند مطلوب (حرفين على الأقل)." }, 400);
     const note = clean(body?.note, 40);
     const thisWeek = body?.thisWeek ? 1 : 0;
-    const max = await env.DB.prepare("SELECT COALESCE(MAX(position), -1) AS m FROM publish_queue").first();
+    const groups = await allGroups(env);
+    const groupKey = groups.some(g => g.key === String(body?.groupKey || "")) ? String(body.groupKey) : groups[0]?.key || "site";
+    const max = await env.DB.prepare("SELECT COALESCE(MAX(position), -1) AS m FROM publish_queue WHERE group_key = ?").bind(groupKey).first();
     const position = (Number(max?.m) || 0) + 1;
     const id = newId();
     await env.DB.prepare(
-      "INSERT INTO publish_queue (id, title, note, this_week, visible, position) VALUES (?, ?, ?, ?, 1, ?)"
-    ).bind(id, title, note, thisWeek, position).run();
-    return json({ ok: true, items: await allItems(env) }, 201);
+      "INSERT INTO publish_queue (id, title, note, this_week, visible, position, group_key) VALUES (?, ?, ?, ?, 1, ?, ?)"
+    ).bind(id, title, note, thisWeek, position, groupKey).run();
+    return json({ ok: true, items: await allItems(env), groups: await allGroups(env) }, 201);
   }
 
   if (path === "/api/admin/publish-queue/order" && request.method === "PUT") {
@@ -179,13 +203,42 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
     let body = {};
     try { body = await request.json(); } catch {}
     const ids = Array.isArray(body?.ids) ? body.ids.filter(id => typeof id === "string") : [];
-    const current = (await allItems(env)).map(item => item.id);
+    const groupKey = typeof body?.groupKey === "string" && body.groupKey ? body.groupKey : "";
+    const all = await allItems(env);
+    const current = all.filter(item => !groupKey || item.groupKey === groupKey).map(item => item.id);
     const complete = ids.length === current.length &&
       new Set(ids).size === current.length &&
       ids.every(id => current.includes(id));
     if (!complete) return json({ error: "ترتيب الخطة غير مكتمل. أعد تحميل الصفحة وحاول تاني." }, 400);
     await reorder(env, ids);
     return json({ ok: true, items: await allItems(env) });
+  }
+
+  if (path === "/api/admin/publish-groups") {
+    if (request.method === "GET") return json({ groups: await allGroups(env), items: await allItems(env) });
+    if (request.method !== "POST") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const label = clean(body?.label, 40);
+    if (label.length < 2) return json({ error: "اسم المجموعة مطلوب (حرفين على الأقل)." }, 400);
+    const groups = await allGroups(env);
+    const key = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    await env.DB.prepare("INSERT INTO publish_groups (key, label, position) VALUES (?, ?, ?)").bind(key, label, groups.length).run();
+    return json({ ok: true, groups: await allGroups(env), items: await allItems(env) }, 201);
+  }
+
+  const groupMatch = path.match(/^\/api\/admin\/publish-groups\/([A-Za-z0-9_-]{1,32})$/);
+  if (groupMatch) {
+    if (request.method !== "DELETE") return json({ error: "الطريقة غير مدعومة." }, 405);
+    if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+    const key = groupMatch[1];
+    const used = (await allItems(env)).filter(item => item.groupKey === key).length;
+    if (used) return json({ error: "المجموعة فيها " + used + " بند. انقلهم أو امسحهم الأول." }, 409);
+    const groups = await allGroups(env);
+    if (groups.length <= 1) return json({ error: "مايصحش تمسح آخر مجموعة." }, 409);
+    await env.DB.prepare("DELETE FROM publish_groups WHERE key = ?").bind(key).run();
+    return json({ ok: true, groups: await allGroups(env), items: await allItems(env) });
   }
 
   const match = path.match(/^\/api\/admin\/publish-queue\/([A-Za-z0-9_-]{1,48})$/);
@@ -208,10 +261,16 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
       const note = body?.note === undefined ? row.note : clean(body.note, 40);
       const thisWeek = body?.thisWeek === undefined ? (row.thisWeek ? 1 : 0) : (body.thisWeek ? 1 : 0);
       const visible = body?.visible === undefined ? (row.visible ? 1 : 0) : (body.visible ? 1 : 0);
+      const published = body?.published === undefined ? (row.published ? 1 : 0) : (body.published ? 1 : 0);
+      let groupKey = row.groupKey;
+      if (typeof body?.groupKey === "string" && body.groupKey) {
+        const groups = await allGroups(env);
+        if (groups.some(g => g.key === body.groupKey)) groupKey = body.groupKey;
+      }
       await env.DB.prepare(
-        "UPDATE publish_queue SET title = ?, note = ?, this_week = ?, visible = ?, updated_at = datetime('now') WHERE id = ?"
-      ).bind(title, note, thisWeek, visible, id).run();
-      return json({ ok: true, items: await allItems(env) });
+        "UPDATE publish_queue SET title = ?, note = ?, this_week = ?, visible = ?, published = ?, group_key = ?, updated_at = datetime('now') WHERE id = ?"
+      ).bind(title, note, thisWeek, visible, published, groupKey, id).run();
+      return json({ ok: true, items: await allItems(env), groups: await allGroups(env) });
     }
 
     return json({ error: "الطريقة غير مدعومة." }, 405);
