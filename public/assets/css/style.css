@@ -1889,3 +1889,7 @@ main .s2-bar.is-hidden{display:none}
 .ks-bts{margin:14px 0 0;max-width:640px}
 .ks-bts img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #e7e1d5}
 .ks-bts figcaption{margin:10px 0 0;font-size:13.5px;line-height:1.8;color:#6b6459}
+
+/* صفحة كريم: قايمة جلساته في ديزرت روز */
+.ks-sessions-h{margin:6px 0 16px;font-size:clamp(18px,2.4vw,26px);font-weight:600;color:#221f19}
+.ks-sessions-note{margin:16px 0 0;font-size:14px}

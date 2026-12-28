@@ -196,6 +196,42 @@ async function shortLinkResponse(env, url, path) {
   return new Response(body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
 
+
+/* ── كل ما يخص كريم بالإنجليزية ─────────────────────────────────────────────
+   صفحات كريم بس بتتقدم من السيرفر بإطار إنجليزي: اللغة والاتجاه، والقوايم
+   والفوتر اللي جايين من الهيكل الثابت. باقي الموقع بيقدم عربي زي ما هو.
+   نفس الخريطة اللي في app.js بتحوّل النصوص اللي بترسم بعد التحميل. */
+const KAREM_EN_ROUTES = /^\/(sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)|photographers\/karem-ahmed)(\/|$)/;
+const KAREM_EN_SHELL = [
+  ["أماكن وحكايات", "Places & stories"],
+  ["أماكن التصوير", "Places"],
+  ["كل الأماكن", "All places"],
+  ["عن المشروع", "About"],
+  ["أسئلة شائعة", "FAQ"],
+  ["أماكن حسب المنطقة", "Places by area"],
+  ["كل المناطق", "All areas"],
+  ["اكتشف", "Discover"],
+  ["شارك", "Share"],
+  ["إضافة مكان", "Add a place"],
+  ["فريق التصوير", "Photographers"],
+  ["انضم لفريق التصوير", "Join the team"],
+  ["كل الجلسات", "All sessions"],
+  ["خطة النشر", "Publishing plan"],
+  ["اقتراح تعديل", "Suggest an edit"],
+  ["أماكن تستحق أن تُحكى.", "Places worth telling."],
+  ["التنقل الرئيسي", "Main navigation"],
+  ["قائمة التنقل", "Menu"],
+  ["روابط الموقع", "Site links"]
+];
+const KAREM_EN_AREAS = [["المعادي", "Maadi"], ["مدينة نصر", "Nasr City"], ["الجيزة", "Giza"]];
+function karemEnglishShell(html, path) {
+  if (!KAREM_EN_ROUTES.test(path)) return html;
+  let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
+  for (const [ar, en] of KAREM_EN_SHELL) out = out.split(">" + ar + "<").join(">" + en + "<");
+  for (const [ar, en] of KAREM_EN_AREAS) out = out.split(">" + ar + "<").join(">" + en + "<");
+  return out;
+}
+
 export async function handleSeo(request, env, url, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   if (url.pathname === "/sitemap.xml") return sitemapResponse(url.origin, env);
@@ -240,5 +276,6 @@ export async function handleSeo(request, env, url, ctx) {
     const panelPlaces = await loadPanelPlaces(env).catch(() => []);
     if (panelPlaces.length) withData = withData.replace("</head>", placesScript(panelPlaces) + "</head>");
   }
-  return htmlResponse(sessionV2Assets(await withPrerendered(withData, path, env, url), path));
+  const served = karemEnglishShell(await withPrerendered(withData, path, env, url), path);
+  return htmlResponse(sessionV2Assets(served, path));
 }
