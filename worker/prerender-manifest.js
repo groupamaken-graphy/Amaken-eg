@@ -244,31 +244,31 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-couples/": {
   "file": "/prerender/sessions__desert-rose-couples.html",
-  "bytes": 7227,
+  "bytes": 6757,
   "dir": "",
   "heading": "Couples on the Lagoon at Desert Rose"
  },
  "/sessions/desert-rose-family-sunset/": {
   "file": "/prerender/sessions__desert-rose-family-sunset.html",
-  "bytes": 6208,
+  "bytes": 5764,
   "dir": "",
   "heading": "Family at Sunset, Desert Rose"
  },
  "/sessions/desert-rose-family/": {
   "file": "/prerender/sessions__desert-rose-family.html",
-  "bytes": 6083,
+  "bytes": 5639,
   "dir": "",
   "heading": "The Family at Desert Rose"
  },
  "/sessions/desert-rose-mother-and-son/": {
   "file": "/prerender/sessions__desert-rose-mother-and-son.html",
-  "bytes": 7984,
+  "bytes": 7501,
   "dir": "",
   "heading": "Mother and Son at Desert Rose"
  },
  "/sessions/desert-rose-pink-dress/": {
   "file": "/prerender/sessions__desert-rose-pink-dress.html",
-  "bytes": 7958,
+  "bytes": 7475,
   "dir": "",
   "heading": "Pink Dress at Desert Rose"
  }

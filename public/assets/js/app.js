@@ -3897,3 +3897,107 @@ function mountContribution(root, opts){
   });
 }
 
+/* ── كل ما يخص كريم بالإنجليزية (قرار مسعد، ٢٩ ديسمبر) ───────────────────────
+   صفحات كريم بس — الخمس جلسات وصفحته وصفحة البورتفوليو — بيتحوّل إطارها لإنجليزي
+   كامل: اللغة والاتجاه، القوايم، الفوتر، الشرائط، وكل ليبل عربي جوه الصفحة.
+   أي صفحة تانية على الموقع بتفضل عربي زي ما هي، من غير أي لمس. */
+const KAREM_EN_ROUTE=/^\/(sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)|photographers\/karem-ahmed)(\/|$)/;
+const KAREM_EN_TEXT=[
+ ["أماكن وحكايات","Places & stories"],
+ ["أماكن التصوير","Places"],
+ ["كل الأماكن","All places"],
+ ["عن المشروع","About"],
+ ["أسئلة شائعة","FAQ"],
+ ["أماكن حسب المنطقة","Places by area"],
+ ["المعادي","Maadi"],
+ ["مدينة نصر","Nasr City"],
+ ["الجيزة","Giza"],
+ ["كل المناطق","All areas"],
+ ["اكتشف","Discover"],
+ ["شارك","Share"],
+ ["إضافة مكان","Add a place"],
+ ["فريق التصوير","Photographers"],
+ ["انضم لفريق التصوير","Join the team"],
+ ["كل الجلسات","All sessions"],
+ ["خطة النشر","Publishing plan"],
+ ["اقتراح تعديل","Suggest an edit"],
+ ["أماكن تستحق أن تُحكى.","Places worth telling."],
+ ["أماكن · جلسة تصوير","AMAKEN · PHOTO SESSION"],
+ ["أحسن وقت للتصوير","Best time to shoot"],
+ ["الشروق","Sunrise"],
+ ["الغروب","Sunset"],
+ ["أحسن ضوء الصبح","Best morning light"],
+ ["أحسن ضوء قبل الغروب","Best light before sunset"],
+ ["آخر ضوء طبيعي","Last natural light"],
+ ["محسوبة لمكان التصوير النهاردة، وبتتغير مع الفصول.","Calculated for this location today, and it shifts with the seasons."],
+ ["صور من الجلسة","Photographs from the session"],
+ ["المكان","The place"],
+ ["المصور","The photographer"],
+ ["الاتجاهات على خرائط جوجل","Directions on Google Maps"],
+ ["صفحة المكان","The place page"],
+ ["اسحب يمينًا أو يسارًا للتنقل بين الصور","Swipe left or right to move between photos"],
+ ["طريق القرى (فيلدج رود)، الغردقة، محافظة البحر الأحمر","Desert Rose Resort, Village Road, Hurghada, Red Sea"],
+ ["التنقل الرئيسي","Main navigation"],
+ ["قائمة التنقل","Menu"],
+ ["المكان والمصور","The place and the photographer"],
+ ["روابط الموقع","Site links"],
+ ["عارض صور الألبوم","Photo viewer"],
+ ["إغلاق","Close"],
+ ["الصورة السابقة","Previous photo"],
+ ["الصورة التالية","Next photo"]
+];
+const karemEnMap=new Map(KAREM_EN_TEXT);
+const karemClean=value=>String(value??"").replace(/[\u2066-\u2069\u200e\u200f]/g,"").replace(/\s+/g," ").trim();
+const karemDigits=value=>String(value).replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660));
+function karemEnglish(value){
+ const raw=String(value??"");
+ const t=karemClean(raw);
+ if(!t||!/[\u0600-\u06FF]/.test(t))return null;
+ if(karemEnMap.has(t))return karemEnMap.get(t);
+ let m;
+ if((m=t.match(/^(\d+)\s*صورة$/)))return m[1]+" photographs";
+ if((m=t.match(/^(\d+)\s*صور$/)))return m[1]+" photographs";
+ if((m=t.match(/^تصوير\s+(.+)$/)))return "Photographed by "+m[1];
+ if((m=t.match(/^(\d+)\s*جلسات لـ\s*(.+?)\s*على أماكن$/)))return m[1]+" sessions by "+m[2]+" on Amaken";
+ if((m=t.match(/^كل جلسات\s+(.+)$/)))return "All of "+m[1]+"'s sessions";
+ if((m=t.match(/^من\s+(.+?)\s+لـ\s+(.+)$/)))return "From "+karemClock(m[1])+" to "+karemClock(m[2]);
+ if((m=t.match(/^نافذة الضوء الحلو من\s+(.+?)\s+لـ\s+(.+)$/)))return "Golden light window from "+karemClock(m[1])+" to "+karemClock(m[2]);
+ if((m=t.match(/^افتح الصورة\s+(\d+)\s+من\s+(\d+)$/)))return "Open photo "+m[1]+" of "+m[2];
+ if(/^[\u0660-\u0669\d]{1,2}:[\u0660-\u0669\d]{2}\s*(صباحًا|عصرًا|مساءً|ظهرًا)$/.test(t))return karemClock(t);
+ return null;
+}
+function karemClock(value){
+ const t=karemClean(value);
+ const m=t.match(/^([\u0660-\u0669\d]{1,2}):([\u0660-\u0669\d]{2})\s*(صباحًا|عصرًا|مساءً|ظهرًا)?$/);
+ if(!m)return t;
+ let hour=Number(karemDigits(m[1]));
+ const min=m[2].replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660));
+ let suffix="";
+ if(m[3]==="عصرًا"||m[3]==="مساءً")suffix="PM";
+ else if(m[3]==="صباحًا")suffix="AM";
+ else if(m[3]==="ظهرًا")suffix="PM";
+ if(suffix==="PM"&&hour>12)hour-=12;
+ if(suffix==="AM"&&hour===12)hour=12;
+ return hour+":"+min+(suffix?" "+suffix:"");
+}
+function translateKaremPage(){
+ if(!KAREM_EN_ROUTE.test(location.pathname))return;
+ document.documentElement.lang="en";
+ document.documentElement.dir="ltr";
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ let node;
+ while((node=walker.nextNode()))nodes.push(node);
+ for(const textNode of nodes){
+   const done=karemEnglish(textNode.textContent);
+   if(done!==null)textNode.textContent=done;
+ }
+ document.querySelectorAll("[aria-label]").forEach(el=>{
+   const done=karemEnglish(el.getAttribute("aria-label"));
+   if(done!==null)el.setAttribute("aria-label",done);
+ });
+}
+translateKaremPage();
+setTimeout(translateKaremPage,400);
+setTimeout(translateKaremPage,1500);
+
