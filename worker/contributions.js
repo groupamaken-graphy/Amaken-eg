@@ -4,7 +4,7 @@
 
 import { json } from "./http.js";
 
-const KINDS = new Set(["info", "fix", "offer", "photos"]);
+const KINDS = new Set(["info", "fix", "offer", "photos", "owner"]);
 const STATUSES = new Set(["pending", "approved", "rejected"]);
 const MAX_PER_HOUR = 8;
 
@@ -82,7 +82,7 @@ async function createContribution(request, env, { sameOrigin }) {
   const pagePath = clean(body?.pagePath, 120);
   const pageTitle = clean(body?.pageTitle, 120);
   const text = clean(body?.body, 800);
-  const price = kind === "offer" ? clean(body?.price, 40) : "";
+  const price = (kind === "offer" || kind === "owner") ? clean(body?.price, 40) : "";
   const driveLink = clean(body?.driveLink, 300);
   const name = clean(body?.name, 60);
   const contact = clean(body?.contact, 60);
@@ -90,10 +90,9 @@ async function createContribution(request, env, { sameOrigin }) {
 
   if (text.length < 10) return json({ error: "اكتب المعلومة أو التصحيح (١٠ حروف على الأقل)." }, 400);
   if (kind === "offer" && !price) return json({ error: "اكتب سعر العرض." }, 400);
-  if (kind === "photos") {
-    if (!/^https:\/\/(drive|docs)\.google\.com\//i.test(driveLink)) {
-      return json({ error: "لينك الصور لازم يكون لينك جوجل درايف يبدأ بـ https://." }, 400);
-    }
+  if (kind === "owner" && !price && !driveLink) return json({ error: "اكتب سعر العرض أو لينك الصور — واحد منهم على الأقل." }, 400);
+  if ((kind === "photos" || (kind === "owner" && driveLink)) && !/^https:\/\/(drive|docs)\.google\.com\//i.test(driveLink)) {
+    return json({ error: "لينك الصور لازم يكون لينك جوجل درايف يبدأ بـ https://." }, 400);
   }
 
   const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "";

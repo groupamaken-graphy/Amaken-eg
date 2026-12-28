@@ -430,7 +430,7 @@ const contribBadge = document.querySelector("#contribBadge");
 let contribItems = [];
 let contribBusy = false;
 
-const CONTRIB_KIND_LABEL = { info: "معلومة ناقصة", fix: "تصحيح", offer: "عرض جديد", photos: "صور جديدة" };
+const CONTRIB_KIND_LABEL = { info: "معلومة ناقصة", fix: "تصحيح", offer: "عرض جديد", photos: "صور جديدة", owner: "عرض أو صور" };
 
 function renderContributions() {
   if (!contribList) return;

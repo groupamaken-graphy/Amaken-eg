@@ -2638,7 +2638,7 @@ const suggestRoute=path.replace(/\/+$/,"");
 if(suggestRoute==="/suggest"){
   setPageTitle("/suggest/","عندك معلومة عن المكان؟ | Amaken");
   document.querySelector("main").innerHTML='<section class="share-hero"><h1>عندك <em>معلومة عن المكان؟</em></h1><p>لو انت صاحب مكان أو مسؤول عنه، أو عندك معلومة عن مكان لسه مش على أماكن — اكتبها هنا. بنراجع كل حاجة قبل النشر، ومفيش حاجة بتتنشر لوحدها.</p></section><div id="suggestMount"></div>';
-  mountContribution(document.querySelector("#suggestMount"),{path:"/suggest/",title:"عندك معلومة عن المكان؟",askPlace:true,noHeading:true,lead:"اكتب اسم المكان وتفاصيل المعلومة أو التصحيح. لو المكان لسه مش على أماكن، بنراجعه ونضيفه لو مناسب."});
+  mountContribution(document.querySelector("#suggestMount"),{path:"/suggest/",title:"عندك معلومة عن المكان؟",askPlace:true,noHeading:true,owner:false,lead:"اكتب اسم المكان وتفاصيل المعلومة أو التصحيح. لو المكان لسه مش على أماكن، بنراجعه ونضيفه لو مناسب."});
 }
 
 /* ─────────── «خطة النشر»: ترتيب اللي جاي، من غير تواريخ ─────────── */
@@ -3651,15 +3651,16 @@ function mountContribution(root, opts){
   const o=opts||{};
   root.innerHTML='<section class="section-wrap contrib-section" id="contribSection">'+(o.noHeading?'':'<p class="eyebrow">شارك</p><h2>عندك معلومة عن المكان؟</h2>')+
     '<p class="contrib-lead">'+(o.lead||"لو فيه معلومة ناقصة، أو حاجة محتاجة تصحيح — اكتبها هنا. بنراجع كل حاجة قبل ما تتنشر.")+'</p>'+
-    '<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">صاحب المكان؟ ابعتلنا عرضك من هنا</button></p>'+
+    (o.owner===false?'':'<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">صاحب المكان؟ ابعتلنا عرضك أو صورك من هنا</button></p>')+
     '<form class="share-form" id="contribForm" novalidate>'+
     (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
     '<div class="share-field share-field-wide"><label for="cnBody">التفاصيل <span>*</span></label><textarea id="cnBody" maxlength="800" rows="4" placeholder="اكتب المعلومة أو التصحيح بالتفصيل"></textarea></div>'+
     '<div class="share-field"><label for="cnName">اسمك (اختياري)</label><input id="cnName" maxlength="60"></div>'+
     '<div class="share-field"><label for="cnContact">وسيلة تواصل (اختياري)</label><input id="cnContact" maxlength="60" placeholder="رقم أو إيميل — بيوصل للإدارة بس"></div>'+
     '<div id="contribOwnerFields" hidden>'+
-    '<div class="share-field"><label for="cnPrice">سعر العرض</label><input id="cnPrice" maxlength="40" placeholder="مثال: 1500 جنيه للجلسة"></div>'+
+    '<div class="share-field"><label for="cnPrice">سعر العرض (اختياري)</label><input id="cnPrice" maxlength="40" placeholder="مثال: 1500 جنيه للجلسة"></div>'+
     '<div class="share-field share-field-wide"><label for="cnPhotos">لينك الصور على درايف (اختياري)</label><input id="cnPhotos" dir="ltr" maxlength="300" placeholder="https://drive.google.com/..."></div>'+
+    '<p class="contrib-owner-hint">اكتب سعر العرض أو لينك الصور — واحد منهم على الأقل.</p>'+
     '</div>'+
     '<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+(typeof TILE!=="undefined"?TILE.chat:"")+'<span class="tile-lbl">ابعت المشاركة</span></span></button></div><p class="share-note">الاسم ووسيلة التواصل بيوصلوا للإدارة بس، ومش بيتنشروا على الموقع.</p></div>'+
     '<p class="share-message" id="contribMessage" role="alert" aria-live="polite" hidden></p></form></section>';
@@ -3669,10 +3670,14 @@ function mountContribution(root, opts){
   const ownerBtn=root.querySelector("#contribOwner");
   const ownerFields=root.querySelector("#contribOwnerFields");
   let ownerMode=false;
+  const heading=root.querySelector("h2");
+  const VISITOR_HEADING="عندك معلومة عن المكان؟";
+  const OWNER_HEADING="عندك عرض أو صور للمكان؟";
   if(ownerBtn)ownerBtn.addEventListener("click",()=>{
     ownerMode=!ownerMode;
     if(ownerFields)ownerFields.hidden=!ownerMode;
-    ownerBtn.textContent=ownerMode?"رجوع لمعلومة عن المكان":"صاحب المكان؟ ابعتلنا عرضك من هنا";
+    if(heading)heading.textContent=ownerMode?OWNER_HEADING:VISITOR_HEADING;
+    ownerBtn.textContent=ownerMode?"رجوع لمعلومة عن المكان":"صاحب المكان؟ ابعتلنا عرضك أو صورك من هنا";
   });
   form.addEventListener("submit",async event=>{
     event.preventDefault();
@@ -3682,7 +3687,8 @@ function mountContribution(root, opts){
     const photos=ownerMode?String(root.querySelector("#cnPhotos").value||"").trim():"";
     if(o.askPlace&&place.length<2)return say("اكتب اسم المكان.","error");
     if(body.length<10)return say("اكتب التفاصيل (١٠ حروف على الأقل).","error");
-    if(ownerMode&&!price)return say("اكتب سعر العرض.","error");
+    if(ownerMode&&!price&&!photos)return say("اكتب سعر العرض أو لينك الصور — واحد منهم على الأقل.","error");
+    if(ownerMode&&photos&&!/^https:\/\/(drive|docs)\.google\.com\//i.test(photos))return say("لينك الصور لازم يكون لينك جوجل درايف يبدأ بـ https://.","error");
     const button=form.querySelector("button[type=submit]");
     if(button)button.disabled=true;
     say("جارٍ إرسال المشاركة…");
@@ -3690,7 +3696,7 @@ function mountContribution(root, opts){
       const response=await fetch("/api/contributions",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({
         pagePath:o.path||location.pathname,
         pageTitle:o.title||document.title,
-        kind:ownerMode?"offer":"info",
+        kind:ownerMode?"owner":"info",
         place,
         body,
         price,
