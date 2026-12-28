@@ -154,7 +154,7 @@ export const PRERENDER = {
  },
  "/photographers/karem-ahmed/": {
   "file": "/prerender/photographers__karem-ahmed.html",
-  "bytes": 2143,
+  "bytes": 2786,
   "dir": "ltr",
   "heading": "Karem Ahmed"
  },
@@ -178,7 +178,7 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 6528,
+  "bytes": 6571,
   "dir": "",
   "heading": "Desert Rose Resort"
  },
@@ -241,5 +241,35 @@ export const PRERENDER = {
   "bytes": 27949,
   "dir": "",
   "heading": "كل الجلسات"
+ },
+ "/sessions/desert-rose-couples/": {
+  "file": "/prerender/sessions__desert-rose-couples.html",
+  "bytes": 7227,
+  "dir": "",
+  "heading": "Couples on the Lagoon at Desert Rose"
+ },
+ "/sessions/desert-rose-family-sunset/": {
+  "file": "/prerender/sessions__desert-rose-family-sunset.html",
+  "bytes": 6208,
+  "dir": "",
+  "heading": "Family at Sunset, Desert Rose"
+ },
+ "/sessions/desert-rose-family/": {
+  "file": "/prerender/sessions__desert-rose-family.html",
+  "bytes": 6083,
+  "dir": "",
+  "heading": "The Family at Desert Rose"
+ },
+ "/sessions/desert-rose-mother-and-son/": {
+  "file": "/prerender/sessions__desert-rose-mother-and-son.html",
+  "bytes": 7984,
+  "dir": "",
+  "heading": "Mother and Son at Desert Rose"
+ },
+ "/sessions/desert-rose-pink-dress/": {
+  "file": "/prerender/sessions__desert-rose-pink-dress.html",
+  "bytes": 7958,
+  "dir": "",
+  "heading": "Pink Dress at Desert Rose"
  }
 };
