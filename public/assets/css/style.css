@@ -701,7 +701,7 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .share-submit{cursor:pointer;font-size:13px;padding:14px 26px;background:#fff;flex:0 0 auto}
 .share-submit[disabled]{opacity:.6;cursor:progress}
 .share-note{color:#777469;font-size:12px;line-height:1.9;margin:0;max-width:620px}
-.share-message{margin:0;font-size:13px;line-height:1.9;padding:13px 15px;border-radius:10px;border:1px solid #e7e1d6;background:#faf8f4;color:#5e5a50}
+.share-message{margin:0;white-space:pre-line;font-size:13px;line-height:1.9;padding:13px 15px;border-radius:10px;border:1px solid #e7e1d6;background:#faf8f4;color:#5e5a50}
 .share-message.error{border-color:#e2b7b0;background:#fdf3f1;color:#96402f}
 .share-message.success{border-color:#bcd7b6;background:#f2f8ef;color:#356a36}
 .share-message.pending{border-color:#e2d6c2;background:#fbf7f0;color:#80643b}
