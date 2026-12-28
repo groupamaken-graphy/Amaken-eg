@@ -3658,7 +3658,7 @@ function mountContribution(root, opts){
   const head=accordion
     ? '<h2 class="contrib-toggle-h"><button type="button" class="contrib-toggle" id="contribToggle" aria-expanded="false" aria-controls="contribPanel"><span class="contrib-toggle-title" id="contribTitleText">'+VISITOR_HEADING+'</span>'+CHEV+'</button></h2>'
     : '';
-  const inner=(o.noHeading?'':'<p class="eyebrow">شارك</p>')+
+  const inner=
     '<p class="contrib-lead">'+(o.lead||"لو فيه معلومة ناقصة، أو حاجة محتاجة تصحيح — اكتبها هنا. بنراجع كل حاجة قبل ما تتنشر.")+'</p>'+
     (o.owner===false?'':'<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">'+OWNER_LINE+'</button></p>')+
     '<form class="share-form" id="contribForm" novalidate>'+
@@ -3688,7 +3688,6 @@ function mountContribution(root, opts){
   const setOwner=(on)=>{
     ownerMode=on;
     if(ownerFields)ownerFields.hidden=!on;
-    if(titleEl)titleEl.textContent=on?OWNER_HEADING:VISITOR_HEADING;
     if(ownerBtn)ownerBtn.textContent=on?OWNER_BACK:OWNER_LINE;
   };
   if(ownerBtn)ownerBtn.addEventListener("click",()=>setOwner(!ownerMode));
