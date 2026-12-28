@@ -65,12 +65,30 @@ const KIND_AR={"ARCHITECTURE & ELEGANCE":"عمارة وأناقة","ARCHITECTURE
 function placeKindLabel(place){
  return kindAr(place&&place.kind||"").replace(/^جلسة\s+/,"");
 }
+/* وسم النوع بيتشال لو اسم المكان نفسه فيه كلمة النوع («فيلا ريحانة» مش محتاجة وسم «فيلا»)،
+   وبيفضل لما النوع يضيف معلومة جديدة («بلازا لوكيشن» + «مكان حضري»). */
+function placeTypeTag(place){
+ const label=placeKindLabel(place);
+ if(!label)return "";
+ /* الأنواع العامة مش معلومة: «مكان تصوير» أو «مكان» مش بتقول حاجة للزائر */
+ if(/^(مكان تصوير|مكان|جلسة|غير محدد)$/.test(label))return "";
+ const name=String(place&&place.name||"");
+ const words=label.split(/\s+/).filter(w=>w.length>2);
+ if(!words.length)return label;
+ return words.some(w=>name.includes(w))?"":label;
+}
 function placeShortArea(place){
  const direct=String(place&&place.areaShort||"").trim();
- if(direct)return direct;
  const parts=String(place&&place.area||"").split("،").map(x=>x.replace(/\s*\d{5,7}\s*$/,"").trim()).filter(Boolean);
  const district=parts.filter(x=>!/^محافظة/.test(x)).pop()||"";
- return district.replace(/^قسم\s+/,"");
+ const short=direct||district.replace(/^قسم\s+/,"");
+ if(!short)return "";
+ /* لو اللي طلع عنوان أو رقم مش اسم منطقة، نرجع للمحافظة */
+ if(short.length>24||/شارع|طريق|—|\d/.test(short)){
+  const region=placeRegionOf(place);
+  if(region&&region!=="غير محدد")return region;
+ }
+ return short;
 }
 const kindAr=value=>KIND_AR[String(value||"").trim().toUpperCase()]||publicCopy(value);
 /* مقاسات الصور: الأصل بيفضل زي ما هو، وجنبه نسختين أصغر (480 و960) بيتولّدوا
@@ -1290,7 +1308,7 @@ if(placeMatch){
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   /* هيرو المكان: صورة أكبر على الموبايل، والاسم والمنطقة تحته، وزرار واحد يودّي على الجلسات */
   const heroCta=linkedSessions.length?{tag:"a",href:"#sessions",label:"شوف الجلسات ("+linkedSessions.length+")",variant:"outline"}:null;
-  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:placeKindLabel(p),area:placeShortArea(p),cta:heroCta}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
+  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:placeTypeTag(p),area:placeShortArea(p),cta:heroCta}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
   /* حقائق المكان: حاجات من بياناتنا نفسها، مش كلام تسويقي. */
   const placeFactsMarkup=(()=>{
     const facts=[];
@@ -3298,7 +3316,7 @@ function renderAllPlacesPage(){
   const p=entry.place, cols=entry.cols;
   const image=placeCardCover(p), thumb=thumbOf(image);
   const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
-  const region=escapePlaceHtml([placeKindLabel(p),placeShortArea(p)].filter(Boolean).join(" · "));
+  const region=escapePlaceHtml([placeTypeTag(p),placeShortArea(p)].filter(Boolean).join(" · "));
   const pos=cols<=3?"center 36%":"center 42%";
   /* الصور الصغيرة والمتوسطة بتاخد النسخة المصغّرة، والكارت الافتتاحي بس بياخد الأصل */
   const src=index===0?(image||thumb):(thumb||image);

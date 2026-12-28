@@ -124,13 +124,13 @@ export const PRERENDER = {
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 8052,
+  "bytes": 8022,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 7521,
+  "bytes": 7491,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -172,7 +172,7 @@ export const PRERENDER = {
  },
  "/places/": {
   "file": "/prerender/places.html",
-  "bytes": 12066,
+  "bytes": 12278,
   "dir": "",
   "heading": "كل الأماكن"
  },
@@ -184,7 +184,7 @@ export const PRERENDER = {
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 12112,
+  "bytes": 12048,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -226,13 +226,13 @@ export const PRERENDER = {
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 7566,
+  "bytes": 7536,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 8929,
+  "bytes": 8899,
   "dir": "",
   "heading": "فيلا الوزير"
  },
