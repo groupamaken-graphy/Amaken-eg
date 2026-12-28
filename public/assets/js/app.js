@@ -1584,6 +1584,17 @@ const sessionFooterStrip=(()=>{
  document.querySelector("main").innerHTML=v2Html||`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${bookedLineMarkup}${bookStepsMarkup(s)}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${(bookingAllowed(s)&&!s.offer&&!sessionHasPackages(s))?sessionAgreeMarkup(s):''}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}${sessionCloseMarkup}`;
  /* جلسة من غير حجز: كارت الباقة والزرار الثابت بيتشالوا بعد الرسم — الصفحة تفضل معلومات. */
  if(v2Html&&!bookingAllowed(s)){document.querySelectorAll("main .s2-book,main .s2-bar").forEach(el=>el.remove());}
+ /* زرار واحد للحجز في الشاشة: الشريط الثابت بيختفي وهو زرار الكارت باين،
+    ويرجع لما الكارت يطلع بره الشاشة. (قاعدته: ممنوع زرارين لنفس الغرض.) */
+ (function oneBookingButton(){
+  const bar=document.querySelector("main .s2-bar");
+  const card=document.querySelector("main .s2-book .s2-cta");
+  if(!bar||!card||!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>bar.classList.toggle("is-hidden",entry.isIntersecting));
+  },{threshold:0.2});
+  io.observe(card);
+ })();
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  /* عدّاد الحجوزات: بيقرا من السيرفر، ولو مفيش حجوزات السطر بيفضل مخفي (مفيش مكان فاضي ولا وعد كداب). */
  (function bookedLine(){
