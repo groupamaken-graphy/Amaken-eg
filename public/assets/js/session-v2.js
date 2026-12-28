@@ -113,7 +113,7 @@
       packagesHtml = '<div class="s2-book-head">' +
         '<p class="s2-eyebrow">الحجز</p>' +
         '<p class="s2-pack-name s2-agree-line">السعر بالاتفاق مع المصور</p>' +
-        '<p class="s2-pack-note">اختار اليوم والميعاد وابعت بياناتك، والطلب يوصل على واتساب ' + esc_(who) + '.</p>' +
+        '<p class="s2-pack-note">اختار اليوم والميعاد وابعت بياناتك، والطلب بيوصل للمصور نفسه.</p>' +
       '</div>';
     } else if (pkgs.length === 1) {
       var one = pkgs[0];
@@ -146,7 +146,7 @@
     var bookCard = '<aside class="s2-book" id="s2Book">' +
       packagesHtml + slots +
       '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
-      '<p class="s2-fine">الميعاد بيتحجز باسمك لحد ما يتأكد، والطلب بيوصل على واتساب ' + esc_(who) + '.</p>' +
+      '<p class="s2-fine">الحجز بيوصل للمصور نفسه، من غير وسيط.</p>' +
       '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
     '</aside>';
 
