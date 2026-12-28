@@ -1710,46 +1710,23 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 
 
 /* ── شريط اللينكات فوق الفوتر: صفّين قصيرين بدل قائمة طويلة ─────────────── */
-.audience-band{padding:38px 0 30px}
-.audience-band .ab-inner{max-width:1120px}
-.audience-band .ab-areas-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;justify-content:flex-start}
-.audience-band .ab-areas-row .ab-kicker{margin:0;text-align:start}
-.audience-band .ab-areas-row .ab-links{margin:0;justify-content:flex-start;gap:8px 18px}
-.audience-band .ab-cols{display:flex;flex-wrap:wrap;gap:26px 84px;justify-content:flex-start;margin-top:30px}
-.audience-band .ab-col{display:flex;flex-direction:column;gap:9px;min-width:150px}
-.audience-band .ab-col-title{margin:0 0 3px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#8a8578}
-.audience-band .ab-col a{font-size:14.5px;color:#241f17;text-decoration:none;width:fit-content;border-bottom:1px solid transparent;padding-bottom:1px}
-.audience-band .ab-col a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
-.audience-band .ab-toggle-h{display:none;margin:22px 0 0;font-size:inherit}
-.audience-band .ab-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:#fffdf8;border:1px solid #e7e1d6;border-radius:14px;padding:14px 16px;font:inherit;font-size:15px;font-weight:600;color:#241f17;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
-.audience-band .ab-toggle:hover{border-color:#d9d1c2}
-.audience-band .ab-toggle:focus-visible{outline:2px solid #a7834d;outline-offset:2px}
-.audience-band .ab-chevron{flex:0 0 auto;color:#8a8275;transition:transform .18s ease}
-.audience-band .ab-toggle[aria-expanded="true"] .ab-chevron{transform:rotate(180deg)}
-@media (max-width:700px){
-  .audience-band .ab-toggle-h{display:block}
-  .audience-band .ab-cols[hidden]{display:none!important}
-  .audience-band .ab-cols{margin-top:14px;gap:22px 40px}
-}
-@media (min-width:701px){
-  .audience-band .ab-cols[hidden]{display:flex!important}
-}
+.audience-band{padding:22px 0 20px}
+.audience-band .ab-inner{max-width:1120px;margin:0 auto;padding:0 var(--gutter,5%);display:grid;gap:9px}
+.audience-band .ab-line{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13px;color:#6f6b60;line-height:1.9}
+.audience-band .ab-line .ab-kicker{margin:0;font-size:12.5px;color:#6f6b60}
+.audience-band .ab-line a{display:inline;min-height:0;padding:0 0 1px;font-size:13px;color:#241f17;text-decoration:none;border-bottom:1px solid #ded7c7}
+.audience-band .ab-line a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
+.audience-band .ab-dot{color:#c0b8a7}
+.audience-band .ab-line-more{font-size:12.5px}
+.audience-band .ab-line-more a{font-size:12.5px;color:#5c564b}
 @media (max-width:720px){
-  .audience-band{padding:30px 0 24px}
-  .audience-band .ab-areas-row{gap:4px 14px}
-  .audience-band .ab-cols{gap:24px 20px;margin-top:24px}
-  .audience-band .ab-col{flex:1 1 42%;min-width:0}
-  .audience-band .ab-col a{font-size:14px}
+  .audience-band{padding:20px 0 18px}
+  .audience-band .ab-line{gap:3px 9px;font-size:12.5px}
+  .audience-band .ab-line a{font-size:12.5px}
 }
 
 
-/* على الشاشات الكبيرة: المنطقة على جنب، والعمودين موزّعين على العرض زي فوتر حقيقي */
-@media (min-width: 900px){
-  .audience-band .ab-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:40px}
-  .audience-band .ab-areas-row{flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:12px}
-  .audience-band .ab-areas-row .ab-links{gap:10px 18px}
-  .audience-band .ab-cols{flex:1 1 auto;margin-top:0;gap:24px;justify-content:space-between;padding-left:40px}
-}
+
 
 /* موافقة النشر في فورم الانضمام: صف واحد واضح، المربع على اليمين في RTL */
 .share-agree{margin-top:2px}
