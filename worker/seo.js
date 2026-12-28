@@ -221,7 +221,9 @@ const KAREM_EN_SHELL = [
   ["أماكن تستحق أن تُحكى.", "Places worth telling."],
   ["التنقل الرئيسي", "Main navigation"],
   ["قائمة التنقل", "Menu"],
-  ["روابط الموقع", "Site links"]
+  ["روابط الموقع", "Site links"],
+  ["جلسات إبراهيم مطر", "Ibrahim Matar's sessions"],
+  ["جلسات محمود عادل", "Mahmoud Adel's sessions"]
 ];
 const KAREM_EN_AREAS = [["المعادي", "Maadi"], ["مدينة نصر", "Nasr City"], ["الجيزة", "Giza"]];
 function karemEnglishShell(html, path) {
