@@ -450,7 +450,8 @@ function renderContributions() {
     row.className = "request-row";
     const head = document.createElement("div");
     head.className = "request-head";
-    const where = item.place || item.pageTitle || item.pagePath;
+    const fromSuggest = item.pagePath === "/suggest/";
+    const where = item.place || (fromSuggest ? "" : (item.pageTitle || item.pagePath));
     addText(head, "b", "", (CONTRIB_KIND_LABEL[item.kind] || item.kind) + (where ? " — " + where : ""));
     addText(head, "small", "row-count contrib-status", item.status === "pending" ? "في الانتظار" : item.status === "approved" ? "تمت الموافقة" : "مرفوض");
     const body = document.createElement("p");
