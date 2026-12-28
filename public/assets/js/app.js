@@ -2625,7 +2625,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlaceSheet();})
 
 /* واتساب الطلبات: الرقم بيتكتب هنا مرة واحدة، بصيغة دولية من غير + ومن غير صفر.
    فاضي = مفيش واتساب بيتفتح، والطلب بيتسجل في اللوحة عادي والرسالة بتقول كده. */
-const SUBMIT_WHATSAPP="";
+const SUBMIT_WHATSAPP="201065234640";
 const PLAN_URL=location.origin+"/publish-plan/";
 function submitWaLink(lines){
   if(!SUBMIT_WHATSAPP)return "";
