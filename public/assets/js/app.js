@@ -1361,7 +1361,7 @@ if(placeMatch){
   initPlaceDays(p);
  }else{
   document.title="المكان غير متاح | Amaken";
-  document.querySelector("main").innerHTML='<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
+  document.querySelector("main").innerHTML=`<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>`;
  }
 }
 }
