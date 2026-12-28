@@ -1513,112 +1513,6 @@ export const SEO = {
     }
    ]
   },
-  "/sessions/al-azhar-park/": {
-   "path": "/sessions/al-azhar-park/",
-   "type": "session",
-   "title": "حديقة الأزهر | جلسة تصوير محمود عادل",
-   "description": "11 صورة داخل حديقة الأزهر. شوف الصور والمواعيد المتاحة للحجز.",
-   "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
-   "images": [
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0022.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0023.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0024.jpg",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0025.jpg"
-   ],
-   "jsonld": [
-    {
-     "@context": "https://schema.org",
-     "@type": "ImageGallery",
-     "name": "حديقة الأزهر | جلسة تصوير محمود عادل",
-     "description": "11 صورة داخل حديقة الأزهر. شوف الصور والمواعيد المتاحة للحجز.",
-     "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/",
-     "inLanguage": "ar",
-     "image": [
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 1"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 2"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 3"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
-       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 4"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0022.webp",
-       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 5"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0023.jpg",
-       "caption": "حديقة الأزهر | جلسة تصوير محمود عادل | صورة 6"
-      }
-     ],
-     "author": {
-      "@type": "Person",
-      "name": "محمود عادل"
-     },
-     "about": {
-      "@type": "Place",
-      "name": "حديقة الأزهر",
-      "address": {
-       "@type": "PostalAddress",
-       "streetAddress": "صلاح سالم، الدرب الأحمر، محافظة القاهرة",
-       "addressCountry": "EG"
-      },
-      "geo": {
-       "@type": "GeoCoordinates",
-       "latitude": 30.0414258,
-       "longitude": 31.2655811
-      }
-     },
-     "isPartOf": {
-      "@type": "WebSite",
-      "name": "Amaken",
-      "url": "https://ph.groupamaken.workers.dev/"
-     }
-    },
-    {
-     "@context": "https://schema.org",
-     "@type": "BreadcrumbList",
-     "itemListElement": [
-      {
-       "@type": "ListItem",
-       "position": 1,
-       "name": "أماكن",
-       "item": "https://ph.groupamaken.workers.dev/"
-      },
-      {
-       "@type": "ListItem",
-       "position": 2,
-       "name": "حديقة الأزهر",
-       "item": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/"
-      },
-      {
-       "@type": "ListItem",
-       "position": 3,
-       "name": "جلسة محمود عادل",
-       "item": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/"
-      }
-     ]
-    }
-   ]
-  },
   "/sessions/porto/": {
    "path": "/sessions/porto/",
    "type": "session",
@@ -2232,86 +2126,6 @@ export const SEO = {
     {
      "path": "/sessions/loaloa-hotel/",
      "name": "فندق اللؤلؤة"
-    }
-   ]
-  },
-  "/places/al-azhar-park-place/": {
-   "path": "/places/al-azhar-park-place/",
-   "type": "place",
-   "title": "حديقة الأزهر | مكان تصوير في القاهرة",
-   "description": "جلسة واحدة داخل حديقة الأزهر. شوف المكان.",
-   "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
-   "images": [
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg"
-   ],
-   "jsonld": [
-    {
-     "@context": "https://schema.org",
-     "@type": "TouristAttraction",
-     "name": "حديقة الأزهر",
-     "description": "جلسة واحدة داخل حديقة الأزهر. شوف المكان.",
-     "url": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/",
-     "inLanguage": "ar",
-     "image": [
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
-       "caption": "حديقة الأزهر، صلاح سالم | صورة 1"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0019.webp",
-       "caption": "حديقة الأزهر، صلاح سالم | صورة 2"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0020.webp",
-       "caption": "حديقة الأزهر، صلاح سالم | صورة 3"
-      },
-      {
-       "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/IMG-20220511-WA0021.jpg",
-       "caption": "حديقة الأزهر، صلاح سالم | صورة 4"
-      }
-     ],
-     "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "صلاح سالم، الدرب الأحمر، محافظة القاهرة",
-      "addressCountry": "EG"
-     },
-     "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 30.0414258,
-      "longitude": 31.2655811
-     },
-     "additionalType": "أماكن مفتوحة"
-    },
-    {
-     "@context": "https://schema.org",
-     "@type": "BreadcrumbList",
-     "itemListElement": [
-      {
-       "@type": "ListItem",
-       "position": 1,
-       "name": "أماكن",
-       "item": "https://ph.groupamaken.workers.dev/"
-      },
-      {
-       "@type": "ListItem",
-       "position": 2,
-       "name": "حديقة الأزهر",
-       "item": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/"
-      }
-     ]
-    }
-   ],
-   "sessions": [
-    {
-     "path": "/sessions/al-azhar-park/",
-     "name": "حديقة الأزهر"
     }
    ]
   },
@@ -3317,7 +3131,7 @@ export const SEO = {
    "path": "/photographers/mahmoud-adel/",
    "type": "photographer",
    "title": "محمود عادل | جلسات التصوير",
-   "description": "3 جلسات في 3 أماكن: فندق اللؤلؤة، حديقة الأزهر، فلامنجو لوكيشن. 53 صورة تشوفها.",
+   "description": "جلستين في مكانين: فندق اللؤلؤة، فلامنجو لوكيشن. 42 صورة تشوفها.",
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "jsonld": [
     {
@@ -3513,7 +3327,7 @@ export const SEO = {
    "path": "/sessions/",
    "type": "session",
    "title": "جلسات التصوير في مصر | أماكن",
-   "description": "كل جلسات التصوير في مكان واحد: 20 جلسة في 13 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
+   "description": "كل جلسات التصوير في مكان واحد: 19 جلسة في 12 مكان مع 4 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
@@ -3612,36 +3426,30 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 15,
-        "name": "حديقة الأزهر",
-        "url": "https://ph.groupamaken.workers.dev/sessions/al-azhar-park/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 16,
         "name": "بورتو سيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/porto/"
        },
        {
         "@type": "ListItem",
-        "position": 17,
+        "position": 16,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/"
        },
        {
         "@type": "ListItem",
-        "position": 18,
+        "position": 17,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/"
        },
        {
         "@type": "ListItem",
-        "position": 19,
+        "position": 18,
         "name": "فيلا الوزير",
         "url": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/"
        },
        {
         "@type": "ListItem",
-        "position": 20,
+        "position": 19,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/"
        }
@@ -3654,7 +3462,7 @@ export const SEO = {
    "path": "/places/",
    "type": "place",
    "title": "دليل أماكن التصوير في مصر",
-   "description": "كل أماكن التصوير في صفحة واحدة: 14 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
+   "description": "كل أماكن التصوير في صفحة واحدة: 13 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
@@ -3675,78 +3483,72 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "حديقة الأزهر",
-        "url": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 3,
         "name": "Desert Rose Resort",
         "url": "https://ph.groupamaken.workers.dev/places/desert-rose-place/"
        },
        {
         "@type": "ListItem",
-        "position": 4,
+        "position": 3,
         "name": "بورتو سيشن",
         "url": "https://ph.groupamaken.workers.dev/places/porto-session/"
        },
        {
         "@type": "ListItem",
-        "position": 5,
+        "position": 4,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/places/flamingo-location/"
        },
        {
         "@type": "ListItem",
-        "position": 6,
+        "position": 5,
         "name": "فيلا الوزير",
         "url": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/"
        },
        {
         "@type": "ListItem",
-        "position": 7,
+        "position": 6,
         "name": "فيلا ريحانة",
         "url": "https://ph.groupamaken.workers.dev/places/rehana-place/"
        },
        {
         "@type": "ListItem",
-        "position": 8,
+        "position": 7,
         "name": "مدينتي",
         "url": "https://ph.groupamaken.workers.dev/places/madinaty-place/"
        },
        {
         "@type": "ListItem",
-        "position": 9,
+        "position": 8,
         "name": "جزيرة المعادي",
         "url": "https://ph.groupamaken.workers.dev/places/maadi-island-place/"
        },
        {
         "@type": "ListItem",
-        "position": 10,
+        "position": 9,
         "name": "لوكيشن القصر",
         "url": "https://ph.groupamaken.workers.dev/places/qasr-place/"
        },
        {
         "@type": "ListItem",
-        "position": 11,
+        "position": 10,
         "name": "مسجد المشير",
         "url": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
        },
        {
         "@type": "ListItem",
-        "position": 12,
+        "position": 11,
         "name": "قاعة لورا",
         "url": "https://ph.groupamaken.workers.dev/places/laura-place/"
        },
        {
         "@type": "ListItem",
-        "position": 13,
+        "position": 12,
         "name": "بلازا لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/places/plaza-place/"
        },
        {
         "@type": "ListItem",
-        "position": 14,
+        "position": 13,
         "name": "لوكيشن الفيلا",
         "url": "https://ph.groupamaken.workers.dev/places/villa-location/"
        }
@@ -3862,7 +3664,6 @@ export const SEO = {
   "/",
   "/photographers/karem-ahmed/showcase/",
   "/sessions/",
-  "/sessions/al-azhar-park/",
   "/sessions/flamingo-adel/",
   "/sessions/flamingo-team-2/",
   "/sessions/flamingo-team/",
@@ -3883,7 +3684,6 @@ export const SEO = {
   "/sessions/villa/",
   "/sessions/wazir/",
   "/places/",
-  "/places/al-azhar-park-place/",
   "/places/desert-rose-place/",
   "/places/flamingo-location/",
   "/places/laura-place/",

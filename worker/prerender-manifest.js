@@ -2,12 +2,6 @@
 // The rendered <main> of every session and place page, captured from the site
 // itself so the worker can put real content in the HTML.
 export const PRERENDER = {
- "/sessions/al-azhar-park/": {
-  "file": "/prerender/sessions__al-azhar-park.html",
-  "bytes": 12322,
-  "dir": "",
-  "heading": "حديقة الأزهر"
- },
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
   "bytes": 23108,
@@ -121,12 +115,6 @@ export const PRERENDER = {
   "bytes": 30334,
   "dir": "",
   "heading": "فيلا الوزير"
- },
- "/places/al-azhar-park-place/": {
-  "file": "/prerender/places__al-azhar-park-place.html",
-  "bytes": 8056,
-  "dir": "",
-  "heading": "حديقة الأزهر"
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
