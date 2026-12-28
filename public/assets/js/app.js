@@ -3777,6 +3777,12 @@ function mountContribution(root, opts){
     (o.owner===false?'':'<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">'+OWNER_LINE+'</button></p>')+
     '<form class="share-form" id="contribForm" novalidate>'+
     (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
+    '<fieldset class="share-field share-field-wide contrib-role"><legend>صفتك <span>*</span></legend>'+
+    '<div class="contrib-role-row">'+
+    '<label class="contrib-role-opt"><input type="radio" name="cnRole" value="place-owner"><span>مسؤول المكان</span></label>'+
+    '<label class="contrib-role-opt"><input type="radio" name="cnRole" value="photographer"><span>مصور</span></label>'+
+    '<label class="contrib-role-opt"><input type="radio" name="cnRole" value="past-experience"><span>تجربة سابقة</span></label>'+
+    '</div><p class="field-error" id="cnRoleError" role="alert" hidden></p></fieldset>'+
     '<div class="share-field share-field-wide"><label for="cnBody">التفاصيل <span>*</span></label><textarea id="cnBody" maxlength="800" rows="4" placeholder="اكتب المعلومة أو التصحيح بالتفصيل"></textarea></div>'+
     '<div class="share-field"><label for="cnName">اسمك <span>*</span></label><input id="cnName" maxlength="60" autocomplete="name"><p class="field-error" id="cnNameError" role="alert" hidden></p></div>'+
     '<div class="share-field"><label for="cnContact">رقم التليفون <span>*</span></label><input id="cnContact" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx" autocomplete="tel"><p class="field-error" id="cnContactError" role="alert" hidden></p></div>'+
@@ -3800,6 +3806,9 @@ function mountContribution(root, opts){
     if(ownerBtn)ownerBtn.textContent=on?OWNER_BACK:OWNER_LINE;
   };
   if(ownerBtn)ownerBtn.addEventListener("click",()=>setOwner(!ownerMode));
+  root.querySelectorAll('input[name="cnRole"]').forEach(radio=>radio.addEventListener("change",()=>{
+    const err=root.querySelector("#cnRoleError"); if(err){err.hidden=true;err.textContent="";}
+  }));
   ["#cnName","#cnContact"].forEach(sel=>{
     const field=root.querySelector(sel);
     const err=root.querySelector(sel+"Error");
@@ -3825,10 +3834,14 @@ function mountContribution(root, opts){
     };
     const phoneDigits=phoneValue.replace(/[\s\-()]/g,"");
     const phoneOk=/^01\d{9}$/.test(phoneDigits)||/^\+20\d{10}$/.test(phoneDigits)||/^0020\d{10}$/.test(phoneDigits);
+    const roleInput=root.querySelector('input[name="cnRole"]:checked');
+    const roleValue=roleInput?roleInput.value:"";
+    const roleError=root.querySelector("#cnRoleError");
+    showFieldError(roleError,roleValue?"":"اختار صفتك: مسؤول المكان، مصور، أو تجربة سابقة.");
     showFieldError(nameError,nameValue.length<2?"اكتب اسمك (حرفين على الأقل).":"");
     showFieldError(phoneError,phoneOk?"":"اكتب رقم تليفون مصري صحيح زي 01012345678.");
-    if(nameValue.length<2||!phoneOk){
-      const firstBad=nameValue.length<2?root.querySelector("#cnName"):root.querySelector("#cnContact");
+    if(!roleValue||nameValue.length<2||!phoneOk){
+      const firstBad=!roleValue?root.querySelector('input[name="cnRole"]'):(nameValue.length<2?root.querySelector("#cnName"):root.querySelector("#cnContact"));
       if(firstBad&&firstBad.focus)firstBad.focus({preventScroll:true});
       return;
     }
@@ -3843,6 +3856,7 @@ function mountContribution(root, opts){
         pagePath:o.path||location.pathname,
         pageTitle:o.title||document.title,
         kind:ownerMode?"owner":"info",
+        role:roleValue,
         place,
         body,
         price,

@@ -37,6 +37,8 @@ export async function ensureContributionsTable(env) {
   `).run();
   // جدول قديم اتعمل قبل ما نضيف عمود اسم المكان
   await env.DB.prepare("ALTER TABLE contributions ADD COLUMN place TEXT NOT NULL DEFAULT ''").run().catch(() => {});
+  // صفة اللي بيبعت: مسؤول المكان / مصور / تجربة سابقة
+  await env.DB.prepare("ALTER TABLE contributions ADD COLUMN role TEXT NOT NULL DEFAULT ''").run().catch(() => {});
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_contributions_status_time ON contributions (status, created_at DESC)").run().catch(() => {});
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_contributions_ip_time ON contributions (ip_hash, created_at)").run().catch(() => {});
   ready = true;
@@ -48,6 +50,7 @@ const rowToContribution = row => {
   return {
   id: String(row.id || ""),
   place: String(row.place || ""),
+  role: String(row.role || ""),
   pagePath: String(row.page_path || ""),
   pageTitle: String(row.page_title || ""),
   kind: String(row.kind || ""),
@@ -61,7 +64,7 @@ const rowToContribution = row => {
   };
 };
 
-const COLUMNS = "id, place, page_path, page_title, kind, body, price, drive_link, name, contact, status, created_at";
+const COLUMNS = "id, place, role, page_path, page_title, kind, body, price, drive_link, name, contact, status, created_at";
 
 async function hashIp(ip) {
   if (!ip) return "";
@@ -84,6 +87,8 @@ async function createContribution(request, env, { sameOrigin }) {
   const text = clean(body?.body, 800);
   const price = (kind === "offer" || kind === "owner") ? clean(body?.price, 40) : "";
   const driveLink = clean(body?.driveLink, 300);
+  const roleValue = String(body?.role || "");
+  const ROLES = new Set(["place-owner", "photographer", "past-experience"]);
   const name = clean(body?.name, 60);
   const contact = clean(body?.contact, 60);
   const place = clean(body?.place, 120);
@@ -91,6 +96,7 @@ async function createContribution(request, env, { sameOrigin }) {
   /* الاسم ورقم التليفون بقوا إلزاميين بقراره: أي حد بيقترح تعديل لازم يقول اسمه ورقم مصري صحيح. */
   const phoneDigits = String(contact || "").replace(/[\s\-()]/g, "");
   const phoneOk = /^01\d{9}$/.test(phoneDigits) || /^\+20\d{10}$/.test(phoneDigits) || /^0020\d{10}$/.test(phoneDigits);
+  if (!ROLES.has(roleValue)) return json({ error: "اختار صفتك: مسؤول المكان، مصور، أو تجربة سابقة." }, 400);
   if (name.length < 2) return json({ error: "اكتب اسمك (حرفين على الأقل)." }, 400);
   if (!phoneOk) return json({ error: "اكتب رقم تليفون مصري صحيح زي 01012345678." }, 400);
   if (text.length < 10) return json({ error: "اكتب المعلومة أو التصحيح (١٠ حروف على الأقل)." }, 400);
@@ -113,8 +119,8 @@ async function createContribution(request, env, { sameOrigin }) {
 
   const id = "cn-" + crypto.randomUUID().replace(/-/g, "").slice(0, 20);
   await env.DB.prepare(
-    "INSERT INTO contributions (id, place, page_path, page_title, kind, body, price, drive_link, name, contact, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(id, place, pagePath, pageTitle, kind, text, price, driveLink, name, contact, ipHash).run();
+    "INSERT INTO contributions (id, place, role, page_path, page_title, kind, body, price, drive_link, name, contact, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, place, roleValue, pagePath, pageTitle, kind, text, price, driveLink, name, contact, ipHash).run();
   return json({ ok: true, id }, 201);
 }
 
