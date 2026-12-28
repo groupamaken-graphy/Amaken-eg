@@ -2623,6 +2623,16 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlaceSheet();})
   setTimeout(poll,1200);
 })();
 
+/* واتساب الطلبات: الرقم بيتكتب هنا مرة واحدة، بصيغة دولية من غير + ومن غير صفر.
+   فاضي = مفيش واتساب بيتفتح، والطلب بيتسجل في اللوحة عادي والرسالة بتقول كده. */
+const SUBMIT_WHATSAPP="";
+const PLAN_URL=location.origin+"/publish-plan/";
+function submitWaLink(lines){
+  if(!SUBMIT_WHATSAPP)return "";
+  const text=lines.filter(Boolean).join("\n");
+  return "https://wa.me/"+SUBMIT_WHATSAPP+"?text="+encodeURIComponent(text);
+}
+
 /* ─────────── «خطة النشر»: ترتيب اللي جاي، من غير تواريخ ─────────── */
 const planRoute=path.replace(/\/+$/,"");
 if(planRoute==="/publish-plan"){
@@ -2767,6 +2777,14 @@ ${shareJoin?`
       button.disabled=false;
     }
     if(!ok)return;
+    /* الرسالة اللي بتفتح في واتساب: ملخص مقروء للطلب، ومش JSON. */
+    const waLines=shareJoin
+      ?["طلب انضمام لفريق أماكن","الاسم: "+payload.personName,"بيصور في: "+payload.location,"لينك الصور: "+payload.driveLink,"ترتيب النشر: "+PLAN_URL]
+      :["طلب مشاركة على أماكن","المكان: "+payload.placeName,"اللي بيبعت: "+payload.personName,"لينك الصور: "+payload.driveLink,"ترتيب النشر: "+PLAN_URL];
+    const waLink=submitWaLink(waLines);
+    if(waLink){
+      try{window.open(waLink,"_blank","noopener");}catch{}
+    }
     shareSay(shareJoin?"وصلنا طلبك. فريق أماكن هيراجع شغلك قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.\nطلبك اتسجل في قايمة المراجعة، وتقدر تشوف ترتيب النشر هنا:":"وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.\nطلبك اتسجل في قايمة المراجعة، وتقدر تشوف ترتيب النشر هنا:","success","خطة النشر");
   });
 }
@@ -2900,6 +2918,11 @@ if(placeAddRoute==="/add-place"){
       button.disabled=false;
     }
     if(!ok)return;
+    const waLines=["طلب إضافة مكان على أماكن","المكان: "+payload.placeName,"النوع: "+payload.category,"المسؤول: "+payload.personName,"العنوان: "+payload.address,"لينك المكان: "+payload.location,"لينك الصور: "+payload.photos,"ترتيب النشر: "+PLAN_URL];
+    const waLink=submitWaLink(waLines);
+    if(waLink){
+      try{window.open(waLink,"_blank","noopener");}catch{}
+    }
     placeSay("وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.\nبعد الموافقة، صفحتك بتنزل على الموقع في أول تحديث. الفيسبوك له ترتيب تاني: بننشر الأول الجلسات والأماكن اللي معانا، وبعدها الجديد.\nطلبك اتسجل في قايمة المراجعة، وتقدر تشوف ترتيب النشر هنا:","success","خطة النشر");
     placeForm.reset();
   });

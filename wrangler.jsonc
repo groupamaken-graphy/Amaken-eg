@@ -18,6 +18,8 @@
       "/photographers/*",
       "/share/*",
       "/add-place/*",
+      "/publish-plan/*",
+      "/api/publish-queue",
       "/api/hit",
       "/api/ratings",
         "/api/bookings",
