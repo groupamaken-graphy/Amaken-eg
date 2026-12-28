@@ -2692,7 +2692,7 @@ ${shareJoin?`
 <div class="share-field"><label for="shCost">التكلفة الإجمالية للجلسة</label><input id="shCost" name="cost" maxlength="120" placeholder="مثال: 3500 جنيه"><small>اختياري. بتوصلنا مع الطلب بس، ومش بتتنشر على الموقع.</small></div>
 <div class="share-field"><label for="shDays">الأيام والمواعيد الفاضية</label><input id="shDays" name="freeDays" maxlength="200" placeholder="مثال: السبت والثلاثاء بعد العصر"></div>
 <div class="share-field share-field-wide"><label for="shDetails">تفاصيل عن المكان</label><textarea id="shDetails" name="placeDetails" maxlength="600" placeholder="أي حاجة تساعدنا: المكان، الإضاءة، أحسن وقت للتصوير..."></textarea></div>
-<div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>`:""}
+<div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>`}
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وفريق أماكن بيراجعه قبل النشر.</p></div>
@@ -2730,7 +2730,7 @@ ${shareJoin?`
     if(!/^(20)?0?1[0-9]{9}$/.test(phone))return "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx.";
     const drive=shareValue("driveLink");
     if(!/^https?:\/\/(drive|docs)\.google\.com\//i.test(drive))return "لينك الصور لازم يكون لينك جوجل درايف.";
-    if(shareJoin&&!(document.querySelector("#shAgree")||{}).checked)return "لازم توافق على نشر الصور.";
+    if(!(document.querySelector("#shAgree")||{}).checked)return "لازم توافق على نشر الصور.";
     return "";
   }
   shareForm.addEventListener("submit",async event=>{
@@ -2749,8 +2749,8 @@ ${shareJoin?`
       whatsapp:shareValue("whatsapp"),
       driveLink:shareValue("driveLink"),
       website:String(document.querySelector("#shWebsite")?.value||""),
+      agree:Boolean((document.querySelector("#shAgree")||{}).checked),
       ...(shareJoin?{
-        agree:Boolean((document.querySelector("#shAgree")||{}).checked),
         details:[
           shareValue("cost")?"التكلفة الإجمالية للجلسة: "+shareValue("cost"):"",
           shareValue("freeDays")?"الأيام والمواعيد الفاضية: "+shareValue("freeDays"):"",
