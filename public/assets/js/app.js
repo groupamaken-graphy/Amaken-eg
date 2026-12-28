@@ -275,7 +275,7 @@ const packagesSection=(entity,opts)=>{
 
 /* سطر ثقة تحت زرار الحجز: من نفس كلام شيت الحجز نفسه (مفيش دفع على الموقع، الميعاد باسمك،
    والتأكيد على واتساب) — مش وعد جديد ولا رقم تليفون. */
-const bookTrustLine=(cls)=>'<p class="book-trust'+(cls?" "+cls:"")+'"><span>من غير دفع على الموقع</span><span class="book-trust-dot" aria-hidden="true">·</span><span>الميعاد بيتحجز باسمك</span><span class="book-trust-dot" aria-hidden="true">·</span><span>بنأكد معاك على واتساب</span></p>';
+const bookTrustLine=(cls)=>'<p class="book-trust'+(cls?" "+cls:"")+'"><span>من غير دفع على الموقع</span><span class="book-trust-dot" aria-hidden="true">·</span><span>الميعاد بيتحجز باسمك</span><span class="book-trust-dot" aria-hidden="true">·</span><span>الحجز بيوصل للمصور أو فريق المكان</span></p>';
 const actionStrip=(items,extra,opts)=>items&&items.length?'<section class="action-strip'+(extra?" "+extra:"")+'" aria-label="اجراءات الصفحة"><div class="tile-row">'+items.map(it=>{
  // زرار بصورة صغيرة بدل الأيقونة: نفس المربع، بس الوش صورة من المكان أو الجلسة.
  const below=opts&&opts.labelsBelow;
