@@ -1826,7 +1826,8 @@ function lightClockLabel(minutes,period,dropZeroMinutes){
   const hour=Math.floor(total/60)%24,minute=total%60;
   const suffix=period||lightPeriod(total);
   const clock=(dropZeroMinutes&&minute===0)?String(hour%12||12):((hour%12||12)+":"+String(minute).padStart(2,"0"));
-  return lightDigits(clock)+" "+suffix;
+  /* الأرقام معزولة LTR، وإلا النقطتين بتقلب الساعة في السطر العربي (٥:٠٢ تطلع ٠٢:٥). */
+  return "\u2066"+lightDigits(clock)+"\u2069"+" "+suffix;
 }
 /* الكارت اللي بيقول للزائر أحسن ساعة يصوّر فيها النهاردة، وإمتى الضوء بيخلص. */
 function placeLightMarkup(place){
