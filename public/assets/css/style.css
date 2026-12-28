@@ -1878,3 +1878,8 @@ main .s2-bar.is-hidden{display:none}
 @media(max-width:400px){.contrib-role-opt{font-size:11px;padding:10px 3px;gap:3px}.contrib-role-opt input{width:12px;height:12px}}
 /* زر واتساب في سطر لوحده تحت الرسالة، مش وسط الكلام */
 .share-message .contrib-wa-link{display:block;width:fit-content;margin:10px auto 0;padding:10px 18px}
+/* «مناسب لـ» على كارت الجلسة: كلمة صغيرة وبعدها المناسبات كأقراص رقيقة */
+.card-v2 .c2-fit{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0 0;font-size:11px;line-height:1.5;color:#efe9dd}
+.card-v2 .c2-fit-k{color:#e6ddcc}
+.card-v2 .c2-fit-t{padding:2px 8px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(20,18,16,.25);font-size:10.5px;white-space:nowrap}
+@media(max-width:720px){.card-v2 .c2-fit{font-size:10.5px;gap:4px;margin-top:5px}.card-v2 .c2-fit-t{font-size:10px;padding:2px 7px}}
