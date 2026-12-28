@@ -60,6 +60,15 @@ const placeNameForCard=s=>publicCopy((getSessionPlace(s)||{}).name||s.name);
 const cardImg=s=>`/images/sessions/${imageFolder(s)}/${sessionCardFiles[imageFolder(s)]||s.photoFiles?.[0]||heroFiles[s.id]||"cover.webp"}`;
 /* تسميات عربية لأنواع الأماكن والجلسات — كانت إنجليزي في الكروت */
 const KIND_AR={"ARCHITECTURE & ELEGANCE":"عمارة وأناقة","ARCHITECTURE":"عمارة","CLASSIC LOCATION":"مكان كلاسيكي","EVENT VENUE":"مكان مناسبات","HISTORIC LANDMARK":"معلم تاريخي","HOTEL LOCATION":"فندق","LUXURY VILLA":"فيلا فاخرة","OPEN AIR LOCATION":"مكان مفتوح","OPEN AIR":"مكان مفتوح","PALACE LOCATION":"قصر","PANORAMIC VENUE":"مكان بانورامي","PARK LOCATION":"حديقة","PHOTOGRAPHY LOCATION":"مكان تصوير","PHOTOGRAPHY SESSION":"جلسة تصوير","PRIVATE VILLA":"فيلا خاصة","RESORT LOCATION":"منتجع","RIVERSIDE LOCATION":"على النيل","URBAN LOCATION":"مكان حضري","VILLA LOCATION":"فيلا","VILLA SESSION":"جلسة فيلا"};
+/* أقصر اسم للمنطقة: areaShort لو موجود، وإلا آخر جزء من العنوان من غير رقم.
+   بيستخدم في كارت المكان وتحت اسم المكان. */
+function placeShortArea(place){
+ const direct=String(place&&place.areaShort||"").trim();
+ if(direct)return direct;
+ const parts=String(place&&place.area||"").split("،").map(x=>x.replace(/\s*\d{5,7}\s*$/,"").trim()).filter(Boolean);
+ const district=parts.filter(x=>!/^محافظة/.test(x)).pop()||"";
+ return district.replace(/^قسم\s+/,"");
+}
 const kindAr=value=>KIND_AR[String(value||"").trim().toUpperCase()]||publicCopy(value);
 /* مقاسات الصور: الأصل بيفضل زي ما هو، وجنبه نسختين أصغر (480 و960) بيتولّدوا
    بـ scripts/sizes.mjs. الموبايل بينزّل الأصغر، والديسكتوب بيفضل على 960 أو الأصل. */
@@ -301,7 +310,8 @@ const coverV2=o=>{
   cta='<'+c.tag+attrs+' class="cv-cta cv-cta-'+c.variant+'">'+escapePlaceHtml(c.label)+'</'+c.tag+'>';
  }
  const eyebrow=o.minimal?'':'<p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"أماكن · مكان تصوير")+'</p>';
-  const sub=(o.minimal?'':(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':''))+(o.minimal?'':(o.area?'<p class="'+(o.areaShort?'cv-area cv-area-f':'cv-area')+'">'+escapePlaceHtml(o.area)+'</p>':''))+(o.minimal?'':(o.areaShort?'<p class="cv-area cv-area-s">'+escapePlaceHtml(o.areaShort)+'</p>':''))+(o.minimal?'':(o.status||''))+(o.byLine?'<p class="cv-by cv-by-line">'+escapePlaceHtml(o.byLine)+'</p>':'');
+  const tagLine=o.tag?'<p class="cv-tag">'+escapePlaceHtml(o.tag)+'</p>':"";
+  const sub=tagLine+(o.minimal?'':(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':''))+(o.minimal?'':(o.area?'<p class="'+(o.areaShort?'cv-area cv-area-f':'cv-area')+'">'+escapePlaceHtml(o.area)+'</p>':''))+(o.minimal?'':(o.areaShort?'<p class="cv-area cv-area-s">'+escapePlaceHtml(o.areaShort)+'</p>':''))+(o.minimal?'':(o.status||''))+(o.byLine?'<p class="cv-by cv-by-line">'+escapePlaceHtml(o.byLine)+'</p>':'');
  return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'"'+respAttrs(o.img,100,100)+fullAttr(o.img)+' alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'+eyebrow+'<div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+sub+'</div>'+cta+'</div></section>';
 };
 function fitCardNames(){
@@ -1277,7 +1287,7 @@ if(placeMatch){
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   /* هيرو المكان: صورة أكبر على الموبايل، والاسم والمنطقة تحته، وزرار واحد يودّي على الجلسات */
   const heroCta=linkedSessions.length?{tag:"a",href:"#sessions",label:"شوف الجلسات ("+linkedSessions.length+")",variant:"outline"}:null;
-  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,area:safePlaceArea,areaShort:safePlaceArea,cta:heroCta}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
+  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:kindAr(p.kind||""),area:safePlaceArea,areaShort:safePlaceArea,cta:heroCta}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
   /* حقائق المكان: حاجات من بياناتنا نفسها، مش كلام تسويقي. */
   const placeFactsMarkup=(()=>{
     const facts=[];
@@ -3285,7 +3295,7 @@ function renderAllPlacesPage(){
   const p=entry.place, cols=entry.cols;
   const image=placeCardCover(p), thumb=thumbOf(image);
   const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
-  const region=escapePlaceHtml(placeRegionOf(p));
+  const region=escapePlaceHtml([kindAr(p.kind||""),placeShortArea(p)].filter(Boolean).join(" · "));
   const pos=cols<=3?"center 36%":"center 42%";
   /* الصور الصغيرة والمتوسطة بتاخد النسخة المصغّرة، والكارت الافتتاحي بس بياخد الأصل */
   const src=index===0?(image||thumb):(thumb||image);
