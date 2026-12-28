@@ -1594,6 +1594,10 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 /* باند الفوتر المسطح: اللينكات سطر واحد صغير، مش أزرار ٤٤ بكسل */
 @media(max-width:720px){
 .audience-band .ab-inner .ab-line a{display:inline;min-height:0;padding:0}
+.audience-band .ab-line{column-gap:9px;row-gap:2px;font-size:12px;justify-content:center;text-align:center}
+.audience-band .ab-line a{font-size:12px}
+.audience-band .ab-dot{display:none}
+.audience-band .ab-kicker{margin-inline-end:2px}
 }
 /* الأسئلة الشائعة: أكورديون سؤال واحد مفتوح */
 .faq-list{margin-top:22px;border-top:1px solid #e6e0d1}
