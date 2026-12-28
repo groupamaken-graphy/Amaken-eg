@@ -46,7 +46,7 @@
     if (!files.length) files = ["cover.webp"];
 
     /* غلاف مختار بالعين لجلسات معيّنة، وإلا أول صورة في الجلسة (اللي هي غلافها في كل الموقع). */
-    var HERO_PICK = { "flamingo-adel": "35.webp" };
+    var HERO_PICK = { "flamingo-adel": "35.webp", "loaloa-hotel": "IMG_0295.webp", "rehana": "03.webp" };
     var heroFile = (HERO_PICK[s.id] && files.indexOf(HERO_PICK[s.id]) >= 0) ? HERO_PICK[s.id] : files[0];
     var galleryFiles = files.filter(function (file) { return file !== heroFile; });
 

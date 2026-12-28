@@ -567,14 +567,14 @@ export const SEO = {
    "description": "36 صورة داخل فيلا ريحانة. شوف الصور والمواعيد المتاحة للحجز.",
    "image": "https://ph.groupamaken.workers.dev/images/share/rehana.jpg",
    "images": [
-    "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/05.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/06.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/rehana/07.webp"
+    "https://ph.groupamaken.workers.dev/images/sessions/rehana/07.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/rehana/08.webp"
    ],
    "jsonld": [
     {
@@ -587,7 +587,7 @@ export const SEO = {
      "image": [
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
        "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
@@ -602,17 +602,17 @@ export const SEO = {
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
        "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/05.webp",
        "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/05.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/06.webp",
        "caption": "فيلا ريحانة | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
@@ -1416,8 +1416,8 @@ export const SEO = {
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0297.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0300.webp",
@@ -1439,12 +1439,12 @@ export const SEO = {
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
        "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 2"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
        "caption": "فندق اللؤلؤة | جلسة تصوير محمود عادل | صورة 3"
       },
       {
@@ -2052,8 +2052,8 @@ export const SEO = {
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0298.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0296.webp"
    ],
    "jsonld": [
@@ -2077,12 +2077,12 @@ export const SEO = {
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
        "caption": "فندق اللؤلؤة، كورنيش النيل | صورة 3"
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0295.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/IMG_0294.webp",
        "caption": "فندق اللؤلؤة، كورنيش النيل | صورة 4"
       },
       {
@@ -2470,10 +2470,10 @@ export const SEO = {
    "image": "https://ph.groupamaken.workers.dev/images/share/rehana.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp"
+    "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp"
    ],
    "jsonld": [
     {
@@ -2491,7 +2491,7 @@ export const SEO = {
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/11.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
        "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 2"
       },
       {
@@ -2506,7 +2506,7 @@ export const SEO = {
       },
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
        "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 5"
       }
      ],

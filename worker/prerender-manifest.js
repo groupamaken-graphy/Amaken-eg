@@ -34,7 +34,7 @@ export const PRERENDER = {
  },
  "/sessions/loaloa-hotel/": {
   "file": "/prerender/sessions__loaloa-hotel.html",
-  "bytes": 7970,
+  "bytes": 11302,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
@@ -94,7 +94,7 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 25398,
+  "bytes": 26479,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
