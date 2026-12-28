@@ -3858,7 +3858,7 @@ function mountContribution(root, opts){
         pageTitle:o.title||document.title,
         kind:ownerMode?"owner":"info",
         role:roleValue,
-        place,
+        place:o.askPlace?place:String(o.placeName||"").trim(),
         body,
         price,
         driveLink:photos,
