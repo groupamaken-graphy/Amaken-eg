@@ -1798,3 +1798,16 @@ main .s2-bar.is-hidden{display:none}
 .contrib-kind{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #e2d6c2;border-radius:999px;background:#fff;font-size:13px;color:#5e5a50;cursor:pointer}
 .contrib-kind input{accent-color:#a7834d;margin:0}
 .contrib-kind:has(input:checked){border-color:#a7834d;background:#f7f1e6;color:#8a6a2f;font-weight:600}
+
+/* باند الفوتر على الموبايل: صفوف أضيق (٤٠ بكسل) ومسافات أقل — القرار بتاعي،
+   الهدف إن الباند ينزل من ٣٤٠ لأقل من ٢٩٠ بكسل من غير ما اللينك يبقى صعب في اللمس. */
+@media(max-width:720px){
+.audience-band{padding:14px 0 14px}
+.audience-band .ab-inner{gap:6px}
+.audience-band .ab-areas h3.ab-kicker{margin:0 0 2px;font-size:12px}
+.audience-band .ab-areas p.ab-line{gap:2px 8px}
+.audience-band .ab-areas p.ab-line a,.audience-band .ab-col a{min-height:40px;display:inline-flex;align-items:center;padding:0;font-size:12.5px}
+.audience-band .ab-cols{margin-top:10px;gap:10px 20px}
+.audience-band .ab-col{gap:2px}
+.audience-band .ab-col h3{font-size:12px;margin:0}
+}
