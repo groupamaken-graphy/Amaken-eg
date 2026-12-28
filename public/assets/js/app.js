@@ -1749,7 +1749,7 @@ function sunsetUtc(date,lat,lon){
 }
 function bookingSunsetTime(value){
   try{
-    return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"}).format(value);
+    return new Intl.DateTimeFormat(BOOKING_EN?"en-GB":"ar-EG-u-nu-latn",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"}).format(value);
   }catch{return "";}
 }
 function renderBookingSunset(modal){
@@ -1758,25 +1758,27 @@ function renderBookingSunset(modal){
   const coords=bookingState.coords;
   if(!Array.isArray(coords)||coords.length!==2||!coords.every(Number.isFinite)){box.hidden=true;box.innerHTML="";return;}
   const iso=bookingChosenIsoDate(modal);
-  let date=bookingToday(),label="النهاردة";
+  let date=bookingToday(),label=bx("النهاردة","today");
   if(iso){
     const [y,m,d]=iso.split("-").map(Number);
     const picked=new Date(y,m-1,d);
-    if(!isNaN(picked.getTime())&&picked.getDate()===d&&picked.getMonth()===m-1){date=picked;label="يوم "+d+" "+bookingMonths[m-1];}
+    if(!isNaN(picked.getTime())&&picked.getDate()===d&&picked.getMonth()===m-1){date=picked;label=bx("يوم "+d+" "+bookingMonths[m-1],bookingMonths[m-1]+" "+d);}
   }
   const sun=sunsetUtc(date,Number(coords[0]),Number(coords[1]));
   const time=sun?bookingSunsetTime(sun):"";
   if(!time){box.hidden=true;box.innerHTML="";return;}
-  box.innerHTML='<b>الغروب '+escapePlaceHtml(label)+': '+escapePlaceHtml(time)+'</b><span>آخر ضوء طبيعي في المكان ده، وده اللي بعده بيحتاج إضاءة.</span>';
+  box.innerHTML=BOOKING_EN
+    ?'<b>Sunset '+escapePlaceHtml(label)+': '+escapePlaceHtml(time)+'</b><span>Last natural light at this place. After that you need lighting.</span>'
+    :'<b>الغروب '+escapePlaceHtml(label)+': '+escapePlaceHtml(time)+'</b><span>آخر ضوء طبيعي في المكان ده، وده اللي بعده بيحتاج إضاءة.</span>';
   box.hidden=false;
 }
 function bookingFillDateSelects(modal){
   const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
   if(!day||day.dataset.ready)return;
-  day.innerHTML='<option value="">يوم</option>'+Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("");
-  month.innerHTML='<option value="">شهر</option>'+bookingMonths.map((name,index)=>'<option value="'+(index+1)+'">'+name+'</option>').join("");
+  day.innerHTML='<option value="">'+bx("يوم","Day")+'</option>'+Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("");
+  month.innerHTML='<option value="">'+bx("شهر","Month")+'</option>'+bookingMonths.map((name,index)=>'<option value="'+(index+1)+'">'+name+'</option>').join("");
   const thisYear=new Date().getFullYear();
-  year.innerHTML='<option value="">سنة</option>'+[0,1,2,3].map(offset=>'<option value="'+(thisYear+offset)+'">'+(thisYear+offset)+'</option>').join("");
+  year.innerHTML='<option value="">'+bx("سنة","Year")+'</option>'+[0,1,2,3].map(offset=>'<option value="'+(thisYear+offset)+'">'+(thisYear+offset)+'</option>').join("");
   day.dataset.ready="1";
 }
 /* تقويم الحجز: شهر بشهر، وفيه بس الأيام اللي فيها ميعاد فاضي.
