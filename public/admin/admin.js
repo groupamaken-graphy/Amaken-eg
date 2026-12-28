@@ -1613,6 +1613,105 @@ async function performLiveCheck() {
       }
     } catch {}
   }
+  /* ═══ فحص صفحات كريم/ديزرت روز (خمس تأكيدات) ═══════════════════════════
+     ١) إنجليزي + صفر نص عربي. ٢) كل جلسة حيّة مربوطة من صفحة المكان وصفحة المصور.
+     ٣) كل صفحة جلسة في الـsitemap بترجع 200. ٤) باقي صفحات الأماكن لسه عربي.
+     ٥) مفيش لينك في الموقع بيروح على ٤٠٤. كل بند بيتعرض باسم الصفحة. */
+  const KAREM_EN_PAGES = [
+    "/places/desert-rose-place/",
+    "/photographers/karem-ahmed/",
+    "/photographers/karem-ahmed/showcase/",
+    "/sessions/desert-rose-pink-dress/",
+    "/sessions/desert-rose-couples/",
+    "/sessions/desert-rose-mother-and-son/",
+    "/sessions/desert-rose-family-sunset/"
+  ];
+  const KAREM_LIVE_SESSIONS = [
+    "/sessions/desert-rose-pink-dress/",
+    "/sessions/desert-rose-couples/",
+    "/sessions/desert-rose-mother-and-son/",
+    "/sessions/desert-rose-family-sunset/"
+  ];
+  const ARABIC_PLACE_PAGES = [
+    "/places/rehana-place/",
+    "/places/flamingo-location/",
+    "/places/mosheer-place/",
+    "/places/porto-session/",
+    "/places/maadi-island-place/",
+    "/places/loaloa-hotel-place/",
+    "/places/villa-wazir-place/",
+    "/places/madinaty-place/",
+    "/places/qasr-place/",
+    "/places/laura-place/",
+    "/places/plaza-place/",
+    "/places/villa-location/"
+  ];
+  const ARABIC_CHAR = /[\u0600-\u06FF]/;
+  const stripShell = html => html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ");
+  const arabicLeft = html => [...new Set(stripShell(html)
+    .split(/<[^>]+>/)
+    .map(part => part.replace(/\s+/g, " ").trim())
+    .filter(part => part && ARABIC_CHAR.test(part)))];
+  const fetchedKarem = {};
+  for (const route of KAREM_EN_PAGES) {
+    try {
+      const { status, text } = await liveCheckFetch(route);
+      fetchedKarem[route] = text;
+      pages++;
+      if (status !== 200) { problems.push(route + " رجّع " + status + " مش 200."); continue; }
+      const htmlTag = (text.match(/<html[^>]*>/) || [""])[0];
+      if (!/lang="en"/.test(htmlTag) || !/dir="ltr"/.test(htmlTag)) {
+        problems.push(route + " مش إنجليزي: " + (htmlTag || "مفيش وسم html") + ".");
+      }
+      const left = arabicLeft(text);
+      if (left.length) problems.push(route + " فيه نص عربي: «" + left.slice(0, 3).join("»، «") + "».");
+    } catch (error) {
+      problems.push(route + " مش بيفتح.");
+    }
+  }
+  const sessionHrefs = html => new Set(((html || "").match(/href="\/sessions\/[a-z0-9-]+\/"/g) || []).map(href => href.slice(6, -1)));
+  for (const page of ["/places/desert-rose-place/", "/photographers/karem-ahmed/"]) {
+    const html = fetchedKarem[page];
+    if (!html) continue;
+    const found = sessionHrefs(html);
+    const missing = KAREM_LIVE_SESSIONS.filter(route => !found.has(route));
+    if (missing.length) problems.push(page + " ناقصه لينكات: " + missing.join("، ") + ".");
+  }
+  try {
+    const { text: sitemap } = await liveCheckFetch("/sitemap.xml");
+    const sessionRoutes = [...new Set((sitemap.match(/<loc>[^<]*\/sessions\/[^<]*<\/loc>/g) || [])
+      .map(tag => tag.replace(/<[^>]+>/g, "").replace(/^https?:\/\/[^/]+/, "")))];
+    for (const route of sessionRoutes) {
+      const { status } = await liveCheckFetch(route);
+      if (status !== 200) problems.push("صفحة في الـsitemap مش شغالة: " + route + " (" + status + ").");
+    }
+  } catch {}
+  for (const route of ARABIC_PLACE_PAGES) {
+    try {
+      const { status, text } = await liveCheckFetch(route);
+      if (status !== 200) continue;
+      const htmlTag = (text.match(/<html[^>]*>/) || [""])[0];
+      if (!/lang="ar"/.test(htmlTag) || !/dir="rtl"/.test(htmlTag)) {
+        problems.push(route + " المفروض يفضل عربي، وبقى: " + (htmlTag || "مفيش وسم html") + ".");
+      }
+    } catch {}
+  }
+  /* مفيش لينك جوّه الموقع بيروح على ٤٠٤: بنجمع لينكات الجلسات والأماكن من الصفحات
+     اللي فحصناها ونجرب كل واحد منهم. */
+  const internalLinks = new Set();
+  for (const html of Object.values(fetchedKarem)) {
+    for (const href of (html || "").match(/href="\/(sessions|places)\/[a-z0-9-]+\/"/g) || []) {
+      internalLinks.add(href.slice(6, -1));
+    }
+  }
+  for (const route of [...internalLinks]) {
+    const { status } = await liveCheckFetch(route);
+    if (status === 404) problems.push("لينك بيروح على ٤٠٤: " + route + ".");
+  }
+
   try {
     const bogus = await fetch("/livecheck-not-a-page-" + Date.now(), { credentials: "same-origin", cache: "no-store" });
     if (bogus.status !== 404) problems.push("اللينك الغلط رجّع " + bogus.status + " بدل 404.");

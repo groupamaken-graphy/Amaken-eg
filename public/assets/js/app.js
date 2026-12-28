@@ -1280,7 +1280,9 @@ if(placeMatch){
   const safePlaceArea=escapePlaceHtml(rawPlaceArea);
   const safePlaceDescription=(p.description&&!p.hideDescription)?escapePlaceHtml(publicCopy(p.description)):"";
   setPageTitle("/places/"+p.id+"/",placeDisplayName(p.name)+" | مكان تصوير");
-  const linkedSessions=sessions.filter(s=>s.placeId===p.id&&(placePhotoCount[imageFolder(s)]||0)>0);
+  /* الجلسات المعروضة على صفحة المكان = الجلسات الحيّة بس. جلسة مخفية أو مش منشورة
+     ما بتظهرش هنا، عشان ما يفضلش لينك على صفحة ٤٠٤. */
+  const linkedSessions=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(placePhotoCount[imageFolder(s)]||0)>0);
   const v2Cover=(V2[p.id]&&V2[p.id].cover)||"";
   /* صفحة ديزرت روز تفضل إنجليزي زي ما هي — بقية صفحات الأماكن عربي */
   const EN_PLACE=p.folder==="desert-rose";const eb=(en,ar)=>EN_PLACE?en:ar;
