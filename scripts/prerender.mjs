@@ -27,7 +27,10 @@ const routes = Object.keys(SEO.routes)
     || p === "/sessions/"
     || p === "/places/"
     || p === "/photographers/"
-    || /^\/photographers\/[^/]+\/$/.test(p))
+    || /^\/photographers\/[^/]+\/$/.test(p)
+    /* صفحة البورتفوليو: كانت بتوصل بهيكل الصفحة الرئيسية (سوق الجلسات كله عربي)،
+       وبقت بتوصل بالبورتفوليو نفسه. */
+    || p === "/photographers/karem-ahmed/showcase/")
   .filter(p => !ONLY.length || ONLY.includes(p))
   .sort();
 

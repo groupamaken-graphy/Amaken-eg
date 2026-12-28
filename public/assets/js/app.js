@@ -1380,6 +1380,9 @@ if(placeMatch){
 /* «أماكن قريبة»: ٣ أماكن مرتبة بالمسافة من إحداثيات المكان نفسه — مفيش موقع
      زاير ولا خدمة مدفوعة، ولو المكان مالوش إحداثيات القسم ما يظهرش خالص. */
   const nearbyMarkup=(()=>{
+    /* صفحة المكان الإنجليزي (ديزرت روز): مفيش «أماكن قريبة» — المكان في الغردقة
+       واللي حواليه على ٤٠٠ كم، فالقسم ده غلط أصلاً مش بس عربي. */
+    if(KAREM_EN_ROUTE.test(location.pathname))return "";
     const here=placeCoords(p);
     if(!here)return "";
     const near=placeDirectory
@@ -3967,7 +3970,20 @@ const KAREM_EN_TEXT=[
  ["شوف الجلسات","See the sessions"],
  ["عن الجلسة","About the session"],
  ["تفاصيل الجلسة","Session details"],
- ["صور المكان","Photographs of the place"]
+ ["صور المكان","Photographs of the place"],
+ ["أماكن · مكان تصوير","AMAKEN · PHOTOGRAPHY PLACE"],
+ ["منتجع","Resort"],
+ ["الغردقة","Hurghada"],
+ ["أقرب ميعاد فاضي","Next free slot"],
+ ["بورتفوليو","Portfolio"],
+ ["كريم أحمد","Karem Ahmed"],
+ ["في ديزرت روز","at Desert Rose"],
+ ["عرض البورتفوليو","Open the portfolio"],
+ ["صفحة المصور كريم أحمد","Karem Ahmed's page"],
+ ["المسافة منك","Distance from you"],
+ ["الاتجاهات","Directions"],
+ ["أماكن قريبة","Nearby places"],
+ ["منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed","Desert Rose Resort on the Red Sea coast in Hurghada. The photographs here are from Karem Ahmed's sessions."]
 ];
 const karemEnMap=new Map(KAREM_EN_TEXT);
 const karemClean=value=>String(value??"").replace(/[\u2066-\u2069\u200e\u200f]/g,"").replace(/\s+/g," ").trim();
@@ -3986,6 +4002,11 @@ function karemEnglish(value){
  if((m=t.match(/^من\s+(.+?)\s+لـ\s+(.+)$/)))return "From "+karemClock(m[1])+" to "+karemClock(m[2]);
  if((m=t.match(/^نافذة الضوء الحلو من\s+(.+?)\s+لـ\s+(.+)$/)))return "Golden light window from "+karemClock(m[1])+" to "+karemClock(m[2]);
  if((m=t.match(/^افتح الصورة\s+(\d+)\s+من\s+(\d+)$/)))return "Open photo "+m[1]+" of "+m[2];
+ if((m=t.match(/^جلسات\s+(.+)$/)))return m[1]+"'s sessions";
+ if((m=t.match(/^شوف الجلسات\s*\((\d+)\)$/)))return "See the sessions ("+m[1]+")";
+ if((m=t.match(/^كريم أحمد · (\d+) صورة$/)))return "Karem Ahmed · "+m[1]+" photographs";
+ if((m=t.match(/^(\d+)\s*جلسات$/)))return m[1]+" sessions";
+ if((m=t.match(/^([\u0660-\u0669\d]+) كم من هنا$/)))return karemDigits(m[1])+" km away";
  if(/^[\u0660-\u0669\d]{1,2}:[\u0660-\u0669\d]{2}\s*(صباحًا|عصرًا|مساءً|ظهرًا)$/.test(t))return karemClock(t);
  return null;
 }

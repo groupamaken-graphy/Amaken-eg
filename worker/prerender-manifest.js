@@ -268,8 +268,14 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 11677,
+  "bytes": 10410,
   "dir": "",
   "heading": "Desert Rose Resort"
+ },
+ "/photographers/karem-ahmed/showcase/": {
+  "file": "/prerender/photographers__karem-ahmed__showcase.html",
+  "bytes": 5124,
+  "dir": "ltr",
+  "heading": "The Desert Rose Portfolio"
  }
 };
