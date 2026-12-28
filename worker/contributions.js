@@ -12,12 +12,13 @@ let ready = false;
 
 export async function ensureContributionsTable(env) {
   if (ready) return;
+  let exists = true;
   try {
     await env.DB.prepare("SELECT 1 FROM contributions LIMIT 1").first();
-    ready = true;
-    return;
-  } catch {}
-  await env.DB.prepare(`
+  } catch {
+    exists = false;
+  }
+  if (!exists) await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS contributions (
       id TEXT PRIMARY KEY,
       page_path TEXT NOT NULL DEFAULT '',
@@ -34,6 +35,7 @@ export async function ensureContributionsTable(env) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
+  // جدول قديم اتعمل قبل ما نضيف عمود اسم المكان
   await env.DB.prepare("ALTER TABLE contributions ADD COLUMN place TEXT NOT NULL DEFAULT ''").run().catch(() => {});
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_contributions_status_time ON contributions (status, created_at DESC)").run().catch(() => {});
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_contributions_ip_time ON contributions (ip_hash, created_at)").run().catch(() => {});
