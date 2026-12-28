@@ -3649,9 +3649,18 @@ async function applyWeekFilter(root){
 function mountContribution(root, opts){
   if(!root)return;
   const o=opts||{};
-  root.innerHTML='<section class="section-wrap contrib-section" id="contribSection">'+(o.noHeading?'':'<p class="eyebrow">شارك</p><h2>عندك معلومة عن المكان؟</h2>')+
+  const VISITOR_HEADING="عندك معلومة عن المكان؟";
+  const OWNER_HEADING="عندك عرض أو صور للمكان؟";
+  const OWNER_LINE="صاحب المكان؟ ابعتلنا عرضك أو صورك من هنا";
+  const OWNER_BACK="رجوع لمعلومة عن المكان";
+  const CHEV='<svg class="contrib-chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const accordion=o.noHeading?false:true;
+  const head=accordion
+    ? '<h2 class="contrib-toggle-h"><button type="button" class="contrib-toggle" id="contribToggle" aria-expanded="false" aria-controls="contribPanel"><span class="contrib-toggle-title" id="contribTitleText">'+VISITOR_HEADING+'</span>'+CHEV+'</button></h2>'
+    : '';
+  const inner=(o.noHeading?'':'<p class="eyebrow">شارك</p>')+
     '<p class="contrib-lead">'+(o.lead||"لو فيه معلومة ناقصة، أو حاجة محتاجة تصحيح — اكتبها هنا. بنراجع كل حاجة قبل ما تتنشر.")+'</p>'+
-    (o.owner===false?'':'<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">صاحب المكان؟ ابعتلنا عرضك أو صورك من هنا</button></p>')+
+    (o.owner===false?'':'<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">'+OWNER_LINE+'</button></p>')+
     '<form class="share-form" id="contribForm" novalidate>'+
     (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
     '<div class="share-field share-field-wide"><label for="cnBody">التفاصيل <span>*</span></label><textarea id="cnBody" maxlength="800" rows="4" placeholder="اكتب المعلومة أو التصحيح بالتفصيل"></textarea></div>'+
@@ -3663,21 +3672,31 @@ function mountContribution(root, opts){
     '<p class="contrib-owner-hint">اكتب سعر العرض أو لينك الصور — واحد منهم على الأقل.</p>'+
     '</div>'+
     '<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+(typeof TILE!=="undefined"?TILE.chat:"")+'<span class="tile-lbl">ابعت المشاركة</span></span></button></div><p class="share-note">الاسم ووسيلة التواصل بيوصلوا للإدارة بس، ومش بيتنشروا على الموقع.</p></div>'+
-    '<p class="share-message" id="contribMessage" role="alert" aria-live="polite" hidden></p></form></section>';
+    '<p class="share-message" id="contribMessage" role="alert" aria-live="polite" hidden></p></form>';
+  root.innerHTML='<section class="section-wrap contrib-section'+(accordion?" contrib-accordion":"")+'" id="contribSection">'+head+
+    (accordion?'<div class="contrib-panel" id="contribPanel" hidden>'+inner+'</div>':inner)+
+    '</section>';
   const form=root.querySelector("#contribForm");
   const message=root.querySelector("#contribMessage");
   const say=(text,tone)=>{ message.hidden=false; message.className="share-message"+(tone?" "+tone:""); message.textContent=text; };
   const ownerBtn=root.querySelector("#contribOwner");
   const ownerFields=root.querySelector("#contribOwnerFields");
+  const titleEl=root.querySelector("#contribTitleText");
+  const toggle=root.querySelector("#contribToggle");
+  const panel=root.querySelector("#contribPanel");
   let ownerMode=false;
-  const heading=root.querySelector("h2");
-  const VISITOR_HEADING="عندك معلومة عن المكان؟";
-  const OWNER_HEADING="عندك عرض أو صور للمكان؟";
-  if(ownerBtn)ownerBtn.addEventListener("click",()=>{
-    ownerMode=!ownerMode;
-    if(ownerFields)ownerFields.hidden=!ownerMode;
-    if(heading)heading.textContent=ownerMode?OWNER_HEADING:VISITOR_HEADING;
-    ownerBtn.textContent=ownerMode?"رجوع لمعلومة عن المكان":"صاحب المكان؟ ابعتلنا عرضك أو صورك من هنا";
+  const setOwner=(on)=>{
+    ownerMode=on;
+    if(ownerFields)ownerFields.hidden=!on;
+    if(titleEl)titleEl.textContent=on?OWNER_HEADING:VISITOR_HEADING;
+    if(ownerBtn)ownerBtn.textContent=on?OWNER_BACK:OWNER_LINE;
+  };
+  if(ownerBtn)ownerBtn.addEventListener("click",()=>setOwner(!ownerMode));
+  if(toggle&&panel)toggle.addEventListener("click",()=>{
+    const open=toggle.getAttribute("aria-expanded")==="true";
+    toggle.setAttribute("aria-expanded",open?"false":"true");
+    panel.hidden=open;
+    if(open)setOwner(false);
   });
   form.addEventListener("submit",async event=>{
     event.preventDefault();
