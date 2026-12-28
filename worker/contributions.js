@@ -45,22 +45,13 @@ export async function ensureContributionsTable(env) {
 const clean = (value, max) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 
 const rowToContribution = row => {
-  let body = String(row.body || "");
-  let place = String(row.place || "");
-  if (!place) {
-    const m = body.match(/^المكان:\s*([^\n]+)\n?/);
-    if (m) {
-      place = m[1].trim();
-      body = body.slice(m[0].length);
-    }
-  }
   return {
   id: String(row.id || ""),
-  place,
+  place: String(row.place || ""),
   pagePath: String(row.page_path || ""),
   pageTitle: String(row.page_title || ""),
   kind: String(row.kind || ""),
-  body,
+  body: String(row.body || ""),
   price: String(row.price || ""),
   driveLink: String(row.drive_link || ""),
   name: String(row.name || ""),
