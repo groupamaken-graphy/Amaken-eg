@@ -208,7 +208,7 @@ export const PRERENDER = {
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 11961,
+  "bytes": 12535,
   "dir": "",
   "heading": "مسجد المشير"
  },

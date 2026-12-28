@@ -789,8 +789,9 @@ const placeIntroFor=id=>PLACE_INTROS[String(id||"")]||"";
 const PLACE_FACTS={
  "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل"},
  "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر"},
- /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس (كلام مسعد، ٢٧ ديسمبر). */
- "mosheer-place":{days:"الخميس والجمعة"}
+ /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس، والمواعيد ١٢ لـ ٥ في الشتا
+   (كلام مسعد، ٢٤ و٢٧ ديسمبر). */
+ "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",days:"الخميس والجمعة"}
 };
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 const isPublishedPlace=p=>p?.published===true;
