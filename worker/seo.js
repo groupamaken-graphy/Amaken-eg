@@ -208,6 +208,16 @@ export async function handleSeo(request, env, url, ctx) {
   const dynamic = /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
   // جلسة مضافة من لوحة الإدارة: مالهاش سجل في ملف الـ SEO، فبنسأل قاعدة البيانات.
   if (!route && dynamic) route = await sessionRouteMeta(path, env).catch(() => null);
+  /* صفحة بكود غلط أو مكان اتشال: لازم ترجّع 404 حقيقي، مش نسخة من الرئيسية.
+     قبل كده أي slug مش موجود كان بيرجّع الصفحة الرئيسية بكود 200. */
+  if (!route && dynamic) {
+    const page = await env.ASSETS.fetch(new URL("/404.html", url.origin)).catch(() => null);
+    const body = page && page.ok ? await page.text() : "<!doctype html><meta charset=utf-8><title>الصفحة غير موجودة</title>";
+    return new Response(body, {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }
+    });
+  }
   if (!route && !dynamic) return null;
 
   const canonical = (SEO.base || url.origin) + (path === "/" ? "/" : path);
