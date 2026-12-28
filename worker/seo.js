@@ -229,6 +229,10 @@ function karemEnglishShell(html, path) {
   let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
   for (const [ar, en] of KAREM_EN_SHELL) out = out.split(">" + ar + "<").join(">" + en + "<");
   for (const [ar, en] of KAREM_EN_AREAS) out = out.split(">" + ar + "<").join(">" + en + "<");
+  /* أي عربي فاضل في الهيكل (قوالب مخفية للفورمات والعارض) بيتشال من الصفحات دي بس،
+     عشان اللي يقرا الـHTML أو محرك البحث ما يلاقيش عربي في صفحة إنجليزية. */
+  out = out.replace(/>([^<>]*[\u0600-\u06FF][^<>]*)</g, "><");
+  out = out.replace(/\s(aria-label|placeholder|title|alt)="[^"]*[\u0600-\u06FF][^"]*"/g, "");
   out = out.replace(/<title>[\s\S]*?<\/title>/, (tag) => {
     const text = tag
       .replace(" | جلسة تصوير ", " | Photo session by ")
