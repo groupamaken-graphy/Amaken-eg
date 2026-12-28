@@ -1365,10 +1365,12 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   const places=new Set(g.items.map(x=>x.placeId||x.id)).size;
   const count=g.items.length?(g.items.length+" "+(g.items.length>=3&&g.items.length<=10?"جلسات":"جلسة")+" · "+places+" "+(places>=3&&places<=10?"أماكن":"مكان")):(g.slug==="karem"?(karemPhotoCount+" photographs · Desert Rose"):"لسه مفيش جلسات منشورة");
   /* تلات صور صغيرة من شغله تحت الاسم: الزائر يشوف أسلوبه قبل ما يفتح صفحته. */
-  const shots=g.items.slice(0,3).map(session=>{
-   const photo=cardImg(session);
-   return '<img src="'+escapePlaceHtml(photo)+'"'+respAttrs(photo,15,9)+' alt="'+escapePlaceHtml(placeNameForCard(session))+' — '+escapePlaceHtml(g.name)+'" loading="lazy" decoding="async">';
-  }).join("");
+  /* شريط شغله: تلات صور من جلساته المنشورة. كريم ملهوش جلسات على الموقع،
+     فشريطه من صور البورتفوليو بتاعه عشان كارت مش يفضل من غير شغل. */
+  const shotList=g.items.length
+   ?g.items.slice(0,3).map(session=>({photo:cardImg(session),alt:placeNameForCard(session)+" — "+g.name}))
+   :(g.slug==="karem"?karemPhotos.slice(0,3).map(p=>{const src="/images/showcase/karem-ahmed/"+p.src;return {photo:src,alt:(p.caption||"Desert Rose")+" — Karem Ahmed"};}):[]);
+  const shots=shotList.map(o=>'<img src="'+escapePlaceHtml(o.photo)+'"'+respAttrs(o.photo,15,9)+' alt="'+escapePlaceHtml(o.alt)+'" loading="lazy" decoding="async" onerror="this.remove()">').join("");
   return `<a class="team-card" href="${g.page}"><span class="team-photo"><img src="${cover}"${respAttrs(cover,45,30)} alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
  }).join("")}</div></section>`
   ;
