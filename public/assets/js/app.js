@@ -1247,6 +1247,8 @@ function photographerBio(slug, info) {
  const sessionHref=s=>"/sessions/"+encodeURIComponent(s.id)+"/";
  const placeNameOf=s=>publicCopy((getSessionPlace(s)||{}).name||s.name);
  const sectionOf=s=>sectionNameFor(getSessionPlace(s)||{category:s.category});
+ const placesCount=new Set(items.map(session=>session.placeId||session.id)).size;
+ const heroStats=items.length?(items.length+" جلسة منشورة · "+placesCount+" "+(placesCount>=3&&placesCount<=10?"أماكن":"مكان")):"";
  let head;
  if(pg.slider&&items.length>1){
   /* هيرو متحرك: أغلفة ٥ جلسات للمصور، بنفس حركة السلايدر الرئيسي */
@@ -1255,13 +1257,17 @@ function photographerBio(slug, info) {
    +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'"><img class="hs-img" src="'+heroImg(s)+'"'+respAttrs(heroImg(s),100,100)+' alt="'+escapePlaceHtml(placeNameOf(s)+" — جلسة تصوير")+'" loading="eager"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">جلسة تصوير</span></span></a>').join("")
    +'</div><div class="hs-dots">'+picks.map((s,i)=>'<button class="hs-dot'+(i===0?" is-on":"")+'" type="button" aria-label="'+escapePlaceHtml(placeNameOf(s))+'"></button>').join("")+'</div></section>';
  }else{
-  head=coverV2({img:pg.cover,pos:pg.pos,minimal:true});
+  head=coverV2({img:pg.cover,pos:pg.pos,name:pg.name,eyebrow:"أماكن · مصور",area:heroStats});
  }
  /* صفحة المصور: رأس واحد فيه الاسم والدور والأرقام، وبعده شبكة جلسات واحدة -
     مفيش تقسيم بالأقسام زي الأول. */
- const placesCount=new Set(items.map(session=>session.placeId||session.id)).size;
  const pageBio=photographerBio(m[1],{sessions:items.length,places:placesCount,placeNames:[...new Set(items.map(session=>placeNameOf(session)))]});
- const profile='<section class="section-wrap profile-block"><h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1>'
+ /* الاسم بقى جوه الغلاف (هيرو الصفحة) زي صفحات الأماكن والجلسات، فالرأس هنا
+    بيعرض الأرقام والنبذة بس. صفحات السلايدر (إبراهيم) سايبة الاسم هنا لأن الغلاف
+    بتاعها بيعرض أغلفة الجلسات. */
+ const sliderHero=pg.slider&&items.length>1;
+ const profile='<section class="section-wrap profile-block">'
+  +(sliderHero?'<h1 class="profile-name">'+escapePlaceHtml(pg.name)+'</h1>':'')
   +(pageBio?'':'<p class="profile-role">مصور جلسات تصوير على أماكن</p>')
   +(items.length?'<p class="profile-stats"><span><b>'+items.length+'</b> جلسة منشورة</span><span class="dot">·</span><span><b>'+placesCount+'</b> مكان</span></p>':'')
   +(pageBio?'<p class="profile-bio">'+escapePlaceHtml(pageBio)+'</p>':'')
@@ -1352,7 +1358,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
  document.title="فريق تصوير اماكن | Amaken";
  const phCover=id=>PHOTOGRAPHER_PAGES[id]?.cover||"/images/sessions/qasr/01.webp";
  document.querySelector("main").innerHTML=
-  coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"فريق تصوير اماكن",minimal:true})
+  coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"فريق تصوير اماكن",eyebrow:"أماكن · مصورون",area:groups.length+" مصورين وفرق تصوير بيصوّروا على أماكن."})
   +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
   +`<section class="section-wrap team-block" id="photographers"><div class="section-heading"><div><h2>المصورون</h2><p class="team-lede">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div><div class="team-grid">${groups.map(g=>{
   const cover=phCover(g.page.split("/")[2]);

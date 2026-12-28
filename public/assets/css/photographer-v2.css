@@ -1,0 +1,219 @@
+/* صفحات المصورين — نفس لغة تصميم صفحة الجلسة الجديدة (session-v2.css).
+   كل حاجة متحوّطة جوه body.photographer-page. صفحة كريم فضلت زي ما هي (إنجليزي). */
+
+body.photographer-page {
+  --s2-bg: #f7f5f0;
+  --s2-card: #fffdf9;
+  --s2-ink: #23211c;
+  --s2-text: #4a453c;
+  --s2-muted: #6b6250;
+  --s2-gold: #a7834d;
+  --s2-line: #e6e0d3;
+  --s2-pad: clamp(16px, 4.4vw, 40px);
+  background: var(--s2-bg);
+  color: var(--s2-ink);
+}
+
+body.photographer-page main { display: block; }
+
+/* ── الغلاف ─────────────────────────────────────────────────────────── */
+body.photographer-page .cover-v2 {
+  position: relative;
+  height: clamp(420px, 72svh, 720px);
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #141210;
+  color: #fff;
+  isolation: isolate;
+}
+body.photographer-page .cover-v2 .cv-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cv-pos, 50% 30%);
+}
+body.photographer-page .cover-v2 .cv-veil {
+  background: linear-gradient(180deg, rgba(12, 11, 9, .30) 0%, rgba(12, 11, 9, 0) 24%, rgba(12, 11, 9, .28) 56%, rgba(12, 11, 9, .88) 100%);
+}
+body.photographer-page .cover-v2 .cv-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s2-pad) calc(56px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+body.photographer-page .cover-v2 .cv-text { width: 100%; }
+body.photographer-page .cover-v2 .eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #e8d8b8;
+  text-shadow: none;
+}
+body.photographer-page .cover-v2 .cv-place { display: block; margin: 0; }
+body.photographer-page .cover-v2 .cv-place .pin { display: none; }
+body.photographer-page .cover-v2 .cv-place h1 {
+  margin: 0;
+  font-size: clamp(30px, 8.4vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .28);
+  text-wrap: balance;
+}
+body.photographer-page .cover-v2 .cv-area,
+body.photographer-page .cover-v2 .cv-by {
+  margin: 8px 0 0;
+  font-size: clamp(13px, 3.2vw, 15px);
+  color: rgba(255, 255, 255, .88);
+  text-shadow: none;
+}
+body.photographer-page .cover-v2 .cv-cta {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+body.photographer-page .cover-v2 .cv-cta:hover { background: #fff; color: var(--s2-ink); }
+
+/* ── جسم الصفحة ─────────────────────────────────────────────────────── */
+body.photographer-page .section-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s2-pad);
+}
+body.photographer-page .action-strip { padding-top: 16px; padding-bottom: 4px; }
+body.photographer-page .action-strip .tile {
+  border: 1px solid var(--s2-line);
+  border-radius: 999px;
+  background: var(--s2-card);
+  color: var(--s2-text);
+}
+body.photographer-page .action-strip .tile .tile-lbl { font-size: 13px; }
+
+/* اسم المصور ونبذته */
+body.photographer-page .profile-block { padding-top: clamp(22px, 4vw, 34px); padding-bottom: clamp(6px, 2vw, 12px); }
+body.photographer-page .profile-name {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 6.4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+body.photographer-page .profile-stats {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--s2-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+body.photographer-page .profile-stats b { color: var(--s2-ink); font-weight: 700; }
+body.photographer-page .profile-bio {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--s2-text);
+}
+
+/* العناوين */
+body.photographer-page .section-heading h2,
+body.photographer-page .team-block h2,
+body.photographer-page .photographer-places h2 {
+  font-size: clamp(21px, 3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+body.photographer-page .team-lede { margin: 4px 0 0; font-size: 13.5px; color: var(--s2-muted); }
+
+/* شبكة المصورين */
+body.photographer-page .team-block { padding-top: clamp(20px, 3vw, 30px); padding-bottom: clamp(34px, 5vw, 56px); }
+body.photographer-page .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+body.photographer-page .team-card { text-decoration: none; color: var(--s2-ink); display: block; }
+body.photographer-page .team-card .team-photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8e2d6;
+}
+body.photographer-page .team-card .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+body.photographer-page .team-card .team-body { display: block; margin-top: 9px; }
+body.photographer-page .team-card .team-body b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+body.photographer-page .team-card .team-body i { display: block; font-style: normal; font-size: 12.5px; color: var(--s2-muted); margin-top: 2px; }
+
+/* كروت الجلسات والأماكن في صفحة المصور */
+body.photographer-page .photographer-places { padding-top: clamp(22px, 3vw, 32px); padding-bottom: clamp(34px, 5vw, 56px); border-top: 1px solid var(--s2-line); }
+body.photographer-page .row-v2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+body.photographer-page .row-v2 .card-v2 { border-radius: 14px; overflow: hidden; background: #e8e2d6; display: block; }
+body.photographer-page .row-v2 .card-v2 .c2-photo { aspect-ratio: 4 / 5; border-radius: 14px; }
+body.photographer-page .row-v2 .card-v2 .c2-photo img { width: 100%; height: 100%; object-fit: cover; }
+body.photographer-page .row-v2 .card-v2 .c2-place h3 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+body.photographer-page .row-v2 .card-v2 .c2-by { font-size: 12.5px; color: rgba(255, 255, 255, .88); }
+
+@media (min-width: 760px) {
+  body.photographer-page .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  body.photographer-page .row-v2 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+@media (min-width: 1180px) {
+  body.photographer-page .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  body.photographer-page .cover-v2 .cv-copy { padding-bottom: clamp(28px, 4vw, 48px); }
+}
+
+/* ── صفحات المصورين اللي غلافها سلايدر (إبراهيم) ─────────────────────── */
+body.photographer-page .profile-role { margin: 0 0 10px; font-size: 14px; color: var(--s2-muted); }
+body.photographer-page .hero.hero-slider {
+  position: relative;
+  height: calc(100svh - var(--site-header-height, 70px));
+  min-height: 520px;
+  max-height: 880px;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #141210;
+  isolation: isolate;
+}
+body.photographer-page .hero.hero-slider .hs-slides { position: relative; width: 100%; height: 100%; aspect-ratio: auto; min-height: 0; }
+body.photographer-page .hero.hero-slider .hs-slide { border-radius: 0; }
+body.photographer-page .hero.hero-slider .hs-slide img.hs-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--hs-pos, 50% 24%);
+}
+body.photographer-page .hero.hero-slider .hs-copy {
+  position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto;
+  padding: 0 var(--s2-pad) calc(78px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: right;
+}
+body.photographer-page .hero.hero-slider .hs-place {
+  display: block; font-size: clamp(30px, 8.4vw, 58px); font-weight: 700; line-height: 1.08;
+  letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .28); text-wrap: balance;
+}
+body.photographer-page .hs-place .pin { display: none; }
+body.photographer-page .hero.hero-slider .hs-ph { display: block; font-size: clamp(13.5px, 3.4vw, 16px); font-weight: 500; color: rgba(255, 255, 255, .88); }
+body.photographer-page .hero.hero-slider .hs-dots { inset-inline-start: var(--s2-pad); inset-inline-end: auto; bottom: 20px; justify-content: flex-start; gap: 2px; }
+body.photographer-page .hero.hero-slider .hs-dots button::after { background: rgba(255, 255, 255, .5); }
+body.photographer-page .hero.hero-slider .hs-dots button.is-on::after { background: #fff; }
+@media (min-width: 1180px) {
+  body.photographer-page .hero.hero-slider .hs-copy { padding-bottom: clamp(28px, 4vw, 48px); }
+}
