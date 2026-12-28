@@ -3662,8 +3662,8 @@ export const SEO = {
   "/suggest/": {
    "path": "/suggest/",
    "type": "page",
-   "title": "عندك معلومة أو عرض؟ | Amaken",
-   "description": "صاحب مكان أو عندك معلومة عن مكان تصوير؟ ابعت المعلومة أو العرض أو التصحيح من هنا، وفريق أماكن يراجعها قبل النشر.",
+   "title": "عندك معلومة عن المكان؟ | Amaken",
+   "description": "صاحب مكان أو عندك معلومة عن مكان تصوير؟ ابعت المعلومة أو التصحيح من هنا، وفريق أماكن يراجعها قبل النشر.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": []
   }
