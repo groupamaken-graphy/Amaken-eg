@@ -1596,7 +1596,6 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 .audience-band .ab-inner .ab-line a{display:inline;min-height:0;padding:0}
 .audience-band .ab-line{column-gap:9px;row-gap:2px;font-size:12px;justify-content:center;text-align:center}
 .audience-band .ab-line a{font-size:12px}
-.audience-band .ab-dot{display:none}
 .audience-band .ab-areas a + a::before{content:"·";margin:0 5px;color:#c3bbab}
 .audience-band .ab-kicker{margin-inline-end:2px}
 }
@@ -1736,6 +1735,8 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .audience-band .ab-line a{display:inline;min-height:0;padding:0 0 1px;font-size:13px;color:#241f17;text-decoration:none;border-bottom:1px solid #ded7c7}
 .audience-band .ab-line a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
 .audience-band .ab-dot{color:#c0b8a7}
+.audience-band .ab-areas h3.ab-kicker{margin:0 0 4px;font-size:12.5px;color:#6f6b60;font-weight:600;letter-spacing:0}
+.audience-band .ab-areas p.ab-line{margin:0}
 .audience-band .ab-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px 44px;margin-top:16px}
 .audience-band .ab-col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .audience-band .ab-col h3{margin:0 0 2px;font-size:12.5px;color:#8a8275;font-weight:600;letter-spacing:0}
