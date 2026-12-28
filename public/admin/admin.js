@@ -452,7 +452,7 @@ function renderContributions() {
     head.className = "request-head";
     const where = item.place || item.pageTitle || item.pagePath;
     addText(head, "b", "", (CONTRIB_KIND_LABEL[item.kind] || item.kind) + (where ? " — " + where : ""));
-    addText(head, "small", "row-count", item.status === "pending" ? "في الانتظار" : item.status === "approved" ? "تمت الموافقة" : "مرفوض");
+    addText(head, "small", "row-count contrib-status", item.status === "pending" ? "في الانتظار" : item.status === "approved" ? "تمت الموافقة" : "مرفوض");
     const body = document.createElement("p");
     body.className = "request-body";
     body.textContent = item.body;
