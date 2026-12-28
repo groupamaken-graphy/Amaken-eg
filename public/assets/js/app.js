@@ -3735,6 +3735,29 @@ function mountContribution(root, opts){
   });
 }
 
+/* ─────────── روابط الموقع في شريط الأسفل: صف أكورديون على الموبايل بس ───────────
+   الشريط نفسه ثابت في الهيكل، فبنسمع للدوس على مستوى الصفحة عشان يفضل شغال
+   مهما الصفحة اتعاد رسمها. */
+(function bandLinksAccordion(){
+  const isPhone=()=>window.matchMedia("(max-width:700px)").matches;
+  const sync=()=>{
+    const btn=document.getElementById("abToggle"),nav=document.getElementById("abCols");
+    if(!btn||!nav)return;
+    if(!isPhone()){nav.hidden=false;btn.setAttribute("aria-expanded","false");return;}
+    nav.hidden=true;btn.setAttribute("aria-expanded","false");
+  };
+  if(document.readyState!=="loading")sync();else document.addEventListener("DOMContentLoaded",sync);
+  document.addEventListener("click",event=>{
+    const target=event.target&&event.target.closest?event.target.closest("#abToggle"):null;
+    if(!target)return;
+    const nav=document.getElementById("abCols");
+    if(!nav)return;
+    const open=target.getAttribute("aria-expanded")==="true";
+    target.setAttribute("aria-expanded",open?"false":"true");
+    nav.hidden=open;
+  });
+})();
+
 /* حقن الفورم في آخر صفحات الأماكن بس، بعد ما الصفحة ترسم. */
 (function contributionOnPage(){
   const isPlace=/^\/places\/[^/]+\/?$/.test(location.pathname);

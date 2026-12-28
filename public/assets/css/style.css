@@ -1720,6 +1720,20 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .audience-band .ab-col-title{margin:0 0 3px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#8a8578}
 .audience-band .ab-col a{font-size:14.5px;color:#241f17;text-decoration:none;width:fit-content;border-bottom:1px solid transparent;padding-bottom:1px}
 .audience-band .ab-col a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
+.audience-band .ab-toggle-h{display:none;margin:22px 0 0;font-size:inherit}
+.audience-band .ab-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:#fffdf8;border:1px solid #e7e1d6;border-radius:14px;padding:14px 16px;font:inherit;font-size:15px;font-weight:600;color:#241f17;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
+.audience-band .ab-toggle:hover{border-color:#d9d1c2}
+.audience-band .ab-toggle:focus-visible{outline:2px solid #a7834d;outline-offset:2px}
+.audience-band .ab-chevron{flex:0 0 auto;color:#8a8275;transition:transform .18s ease}
+.audience-band .ab-toggle[aria-expanded="true"] .ab-chevron{transform:rotate(180deg)}
+@media (max-width:700px){
+  .audience-band .ab-toggle-h{display:block}
+  .audience-band .ab-cols[hidden]{display:none!important}
+  .audience-band .ab-cols{margin-top:14px;gap:22px 40px}
+}
+@media (min-width:701px){
+  .audience-band .ab-cols[hidden]{display:flex!important}
+}
 @media (max-width:720px){
   .audience-band{padding:30px 0 24px}
   .audience-band .ab-areas-row{gap:4px 14px}
