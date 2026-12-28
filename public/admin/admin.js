@@ -1193,7 +1193,7 @@ function renderStats(data) {
     : '<p class="muted">لسه مفيش زيارات متسجلة في المدة دي.</p>';
   const events = data.events.length
     ? '<table class="stat-table"><thead><tr><th>الحدث</th><th>مرات</th></tr></thead><tbody>'
-      + data.events.map(event => '<tr><td>' + event.label + (event.detail ? ' · ' + event.detail : '') + '</td><td class="stat-num">' + event.n + '</td></tr>').join('')
+      + data.events.map(event => '<tr><td>' + event.label + ((event.detailLabel || event.detail) ? ' · ' + (event.detailLabel || event.detail) : '') + '</td><td class="stat-num">' + event.n + '</td></tr>').join('')
       + '</tbody></table>'
     : '<p class="muted">لسه مفيش ضغطات متسجلة.</p>';
   const counters = data.bookingCounters || { places: [], photographers: [] };

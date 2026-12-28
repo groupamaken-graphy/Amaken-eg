@@ -141,11 +141,17 @@ export async function statsSummary(env, days) {
     today: Number(todayRow?.n) || 0,
     series: (series.results || []).map(row => ({ day: row.day, n: Number(row.n) || 0 })),
     pages: (pages.results || []).map(row => ({ path: row.path, label: labelFor(row.path), n: Number(row.n) || 0 })),
-    events: (events.results || []).map(row => ({
-      name: row.name,
-      detail: row.detail,
-      label: EVENT_LABELS[row.name] || row.name,
-      n: Number(row.n) || 0
-    }))
+    events: (events.results || []).map(row => {
+      const detail = String(row.detail || "");
+      const session = sessionMap.get(detail);
+      return {
+        name: row.name,
+        detail,
+        /* تفاصيل الحدث بتتعرض باسم المكان أو المصور، مش برقم الجلسة */
+        detailLabel: session ? (placeLabel(session.place) || detail) : (placeNames.get(detail) || detail),
+        label: EVENT_LABELS[row.name] || row.name,
+        n: Number(row.n) || 0
+      };
+    })
   };
 }
