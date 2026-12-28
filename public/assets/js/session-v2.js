@@ -231,7 +231,6 @@
     var bar = '<div class="s2-bar">' +
       '<div class="s2-bar-price">' + barPrice + '</div>' +
       '<button type="button" class="s2-cta s2-cta-bar"' + bookAttrs + '>' + ctaLabel + '</button>' +
-      '<p class="s2-fine">من غير دفع على الموقع · الميعاد بيتحجز باسمك · الحجز بيوصل للمصور أو فريق المكان</p>' +
     '</div>';
 
     var lightbox = '<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم">' +
