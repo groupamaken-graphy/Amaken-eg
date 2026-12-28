@@ -1686,3 +1686,23 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 .place-how-steps li::marker{color:#a7834d;font-weight:700}
 .place-how-line{margin:14px 0 0;font-size:13.5px;line-height:1.9;color:#6b6250;max-width:640px}
 @media(max-width:720px){.place-how{padding:26px 0 4px}.place-how-steps li{font-size:13.5px}}
+
+
+/* ── شريط اللينكات فوق الفوتر: صفّين قصيرين بدل قائمة طويلة ─────────────── */
+.audience-band{padding:38px 0 30px}
+.audience-band .ab-inner{max-width:1120px}
+.audience-band .ab-areas-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;justify-content:flex-start}
+.audience-band .ab-areas-row .ab-kicker{margin:0;text-align:start}
+.audience-band .ab-areas-row .ab-links{margin:0;justify-content:flex-start;gap:8px 18px}
+.audience-band .ab-cols{display:flex;flex-wrap:wrap;gap:26px 84px;justify-content:flex-start;margin-top:30px}
+.audience-band .ab-col{display:flex;flex-direction:column;gap:9px;min-width:150px}
+.audience-band .ab-col-title{margin:0 0 3px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#8a8578}
+.audience-band .ab-col a{font-size:14.5px;color:#241f17;text-decoration:none;width:fit-content;border-bottom:1px solid transparent;padding-bottom:1px}
+.audience-band .ab-col a:hover{border-bottom-color:#c9a227;color:#8a6d1f}
+@media (max-width:720px){
+  .audience-band{padding:30px 0 24px}
+  .audience-band .ab-areas-row{gap:4px 14px}
+  .audience-band .ab-cols{gap:24px 20px;margin-top:24px}
+  .audience-band .ab-col{flex:1 1 42%;min-width:0}
+  .audience-band .ab-col a{font-size:14px}
+}
