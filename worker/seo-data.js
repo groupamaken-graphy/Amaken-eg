@@ -2153,7 +2153,7 @@ export const SEO = {
    "path": "/places/loaloa-hotel-place/",
    "type": "place",
    "title": "فندق اللؤلؤة | مكان تصوير في القاهرة",
-   "description": "7 صور داخل فندق اللؤلؤة من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل فندق اللؤلؤة. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/loaloa-hotel/cover.webp",
@@ -2167,7 +2167,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فندق اللؤلؤة",
-     "description": "7 صور داخل فندق اللؤلؤة من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل فندق اللؤلؤة. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/loaloa-hotel-place/",
      "inLanguage": "ar",
      "image": [
@@ -2239,7 +2239,7 @@ export const SEO = {
    "path": "/places/al-azhar-park-place/",
    "type": "place",
    "title": "حديقة الأزهر | مكان تصوير في القاهرة",
-   "description": "11 صورة داخل حديقة الأزهر من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل حديقة الأزهر. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/al-azhar-park.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp",
@@ -2252,7 +2252,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "حديقة الأزهر",
-     "description": "11 صورة داخل حديقة الأزهر من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل حديقة الأزهر. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/al-azhar-park-place/",
      "inLanguage": "ar",
      "image": [
@@ -2376,7 +2376,7 @@ export const SEO = {
    "path": "/places/porto-session/",
    "type": "place",
    "title": "بورتو سيشن | مكان تصوير في القاهرة",
-   "description": "13 صورة داخل بورتو سيشن من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل بورتو سيشن. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/porto.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/porto/cover.webp",
@@ -2390,7 +2390,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "بورتو سيشن",
-     "description": "13 صورة داخل بورتو سيشن من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل بورتو سيشن. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/porto-session/",
      "inLanguage": "ar",
      "image": [
@@ -2462,7 +2462,7 @@ export const SEO = {
    "path": "/places/flamingo-location/",
    "type": "place",
    "title": "فلامنجو لوكيشن | مكان تصوير في القاهرة",
-   "description": "171 صورة داخل فلامنجو لوكيشن من 4 جلسات. شوف المكان.",
+   "description": "4 جلسات داخل فلامنجو لوكيشن. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/flamingo.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/flamingo/45.webp",
@@ -2477,7 +2477,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فلامنجو لوكيشن",
-     "description": "171 صورة داخل فلامنجو لوكيشن من 4 جلسات. شوف المكان.",
+     "description": "4 جلسات داخل فلامنجو لوكيشن. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/flamingo-location/",
      "inLanguage": "ar",
      "image": [
@@ -2561,7 +2561,7 @@ export const SEO = {
    "path": "/places/villa-wazir-place/",
    "type": "place",
    "title": "فيلا الوزير | مكان تصوير في الجيزة",
-   "description": "100 صورة داخل فيلا الوزير من جلستين. شوف المكان.",
+   "description": "جلستين داخل فيلا الوزير. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/wazir.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
@@ -2576,7 +2576,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فيلا الوزير",
-     "description": "100 صورة داخل فيلا الوزير من جلستين. شوف المكان.",
+     "description": "جلستين داخل فيلا الوزير. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/",
      "inLanguage": "ar",
      "image": [
@@ -2652,7 +2652,7 @@ export const SEO = {
    "path": "/places/rehana-place/",
    "type": "place",
    "title": "فيلا ريحانة | مكان تصوير في الجيزة",
-   "description": "36 صورة داخل فيلا ريحانة من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل فيلا ريحانة. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/rehana.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
@@ -2666,7 +2666,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "فيلا ريحانة",
-     "description": "36 صورة داخل فيلا ريحانة من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل فيلا ريحانة. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/rehana-place/",
      "inLanguage": "ar",
      "image": [
@@ -2738,7 +2738,7 @@ export const SEO = {
    "path": "/places/madinaty-place/",
    "type": "place",
    "title": "مدينتي | مكان تصوير في القاهرة",
-   "description": "23 صورة داخل مدينتي من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل مدينتي. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/madinaty.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
@@ -2751,7 +2751,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "مدينتي",
-     "description": "23 صورة داخل مدينتي من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل مدينتي. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/madinaty-place/",
      "inLanguage": "ar",
      "image": [
@@ -2818,7 +2818,7 @@ export const SEO = {
    "path": "/places/maadi-island-place/",
    "type": "place",
    "title": "جزيرة المعادي | مكان تصوير في القاهرة",
-   "description": "17 صورة داخل جزيرة المعادي من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل جزيرة المعادي. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/maadi-island.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/maadi-island/cover.webp",
@@ -2831,7 +2831,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "جزيرة المعادي",
-     "description": "17 صورة داخل جزيرة المعادي من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل جزيرة المعادي. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/maadi-island-place/",
      "inLanguage": "ar",
      "image": [
@@ -2898,7 +2898,7 @@ export const SEO = {
    "path": "/places/qasr-place/",
    "type": "place",
    "title": "لوكيشن القصر | مكان تصوير في الجيزة",
-   "description": "24 صورة داخل لوكيشن القصر من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل لوكيشن القصر. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
@@ -2911,7 +2911,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "لوكيشن القصر",
-     "description": "24 صورة داخل لوكيشن القصر من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل لوكيشن القصر. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/qasr-place/",
      "inLanguage": "ar",
      "image": [
@@ -2978,7 +2978,7 @@ export const SEO = {
    "path": "/places/mosheer-place/",
    "type": "place",
    "title": "مسجد المشير | مكان تصوير في القاهرة",
-   "description": "155 صورة داخل مسجد المشير من 4 جلسات. شوف المكان.",
+   "description": "4 جلسات داخل مسجد المشير. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/mosheer.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/moshir-tantawy/EMP_3383 copy.webp",
@@ -2993,7 +2993,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "مسجد المشير",
-     "description": "155 صورة داخل مسجد المشير من 4 جلسات. شوف المكان.",
+     "description": "4 جلسات داخل مسجد المشير. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/mosheer-place/",
      "inLanguage": "ar",
      "image": [
@@ -3077,7 +3077,7 @@ export const SEO = {
    "path": "/places/laura-place/",
    "type": "place",
    "title": "قاعة لورا | مكان تصوير في القاهرة",
-   "description": "28 صورة داخل قاعة لورا من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل قاعة لورا. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/laura.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
@@ -3090,7 +3090,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "قاعة لورا",
-     "description": "28 صورة داخل قاعة لورا من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل قاعة لورا. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/laura-place/",
      "inLanguage": "ar",
      "image": [
@@ -3157,7 +3157,7 @@ export const SEO = {
    "path": "/places/plaza-place/",
    "type": "place",
    "title": "بلازا لوكيشن | مكان تصوير في القاهرة",
-   "description": "28 صورة داخل بلازا لوكيشن من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل بلازا لوكيشن. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/plaza.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/plaza/cover.webp",
@@ -3170,7 +3170,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "بلازا لوكيشن",
-     "description": "28 صورة داخل بلازا لوكيشن من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل بلازا لوكيشن. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/plaza-place/",
      "inLanguage": "ar",
      "image": [
@@ -3237,7 +3237,7 @@ export const SEO = {
    "path": "/places/villa-location/",
    "type": "place",
    "title": "لوكيشن الفيلا | مكان تصوير في الجيزة",
-   "description": "48 صورة داخل لوكيشن الفيلا من جلسة واحدة. شوف المكان.",
+   "description": "جلسة واحدة داخل لوكيشن الفيلا. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/villa.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/villa/cover.webp",
@@ -3250,7 +3250,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "لوكيشن الفيلا",
-     "description": "48 صورة داخل لوكيشن الفيلا من جلسة واحدة. شوف المكان.",
+     "description": "جلسة واحدة داخل لوكيشن الفيلا. شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/villa-location/",
      "inLanguage": "ar",
      "image": [

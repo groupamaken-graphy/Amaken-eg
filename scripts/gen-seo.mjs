@@ -241,8 +241,7 @@ for (const p of places) {
   const placePhotos = placeFolders.reduce((sum, f) => sum + (placePhotoCount[f] || 0), 0)
     || placePhotoCount[p.folder || p.id] || photos.length;
   const description = clip(
-    `${photoWord(placePhotos)} داخل ${name}` +
-    `${linked.length ? ' من ' + sessionWord(linked.length) : ''}. ` +
+    `${linked.length ? sessionWord(linked.length) + ' داخل ' + name : photoWord(placePhotos) + ' داخل ' + name}. ` +
     'شوف المكان.', 165);
   const geo = Array.isArray(p.coordinates) && p.coordinates.every(Number.isFinite) ? p.coordinates : null;
   addRoute({
