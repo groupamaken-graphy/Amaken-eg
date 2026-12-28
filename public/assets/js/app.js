@@ -2638,7 +2638,7 @@ const suggestRoute=path.replace(/\/+$/,"");
 if(suggestRoute==="/suggest"){
   setPageTitle("/suggest/","عندك معلومة أو عرض؟ | Amaken");
   document.querySelector("main").innerHTML='<section class="share-hero"><h1>عندك <em>معلومة أو عرض؟</em></h1><p>لو انت صاحب مكان أو مسؤول عنه، أو عندك معلومة عن مكان لسه مش على أماكن — اكتبها هنا. بنراجع كل حاجة قبل النشر، ومفيش حاجة بتتنشر لوحدها.</p></section><div id="suggestMount"></div>';
-  mountContribution(document.querySelector("#suggestMount"),{path:"/suggest/",title:"عندك معلومة أو عرض؟",askPlace:true,lead:"اكتب اسم المكان وتفاصيل المعلومة أو العرض. لو المكان لسه مش على أماكن، بنراجعه ونضيفه لو مناسب."});
+  mountContribution(document.querySelector("#suggestMount"),{path:"/suggest/",title:"عندك معلومة أو عرض؟",askPlace:true,noHeading:true,lead:"اكتب اسم المكان وتفاصيل المعلومة أو العرض. لو المكان لسه مش على أماكن، بنراجعه ونضيفه لو مناسب."});
 }
 
 /* ─────────── «خطة النشر»: ترتيب اللي جاي، من غير تواريخ ─────────── */
@@ -3650,7 +3650,7 @@ function mountContribution(root, opts){
   if(!root)return;
   const o=opts||{};
   const kinds=[["info","معلومة ناقصة"],["fix","تصحيح"],["offer","عرض جديد"],["photos","صور جديدة"]];
-  root.innerHTML='<section class="section-wrap contrib-section" id="contribSection"><p class="eyebrow">شارك</p><h2>عندك معلومة أو عرض؟</h2>'+
+  root.innerHTML='<section class="section-wrap contrib-section" id="contribSection">'+(o.noHeading?'':'<p class="eyebrow">شارك</p><h2>عندك معلومة أو عرض؟</h2>')+
     '<p class="contrib-lead">'+(o.lead||"لو فيه معلومة ناقصة، أو حاجة محتاجة تصحيح، أو عرض جديد، أو صور جديدة — اكتبها هنا. بنراجع كل حاجة قبل ما تتنشر.")+'</p>'+
     '<form class="share-form" id="contribForm" novalidate>'+
     (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
