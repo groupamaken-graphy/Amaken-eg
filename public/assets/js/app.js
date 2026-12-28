@@ -3711,9 +3711,18 @@ function mountContribution(root, opts){
   const isPlace=/^\/places\/[^/]+\/?$/.test(location.pathname);
   const isSession=/^\/sessions\/[^/]+\/?$/.test(location.pathname);
   if(!isPlace&&!isSession)return;
-  const main=document.querySelector("main");
-  if(!main||main.querySelector("#contribSection"))return;
-  const holder=document.createElement("div");
-  main.append(holder);
-  mountContribution(holder,{path:location.pathname,title:document.title});
+  /* الصفحة بترسم بعد تحميل السكربت، فبنحاول كام مرة لحد ما تلاقي مكانها. */
+  let tries=0;
+  const place=()=>{
+    const main=document.querySelector("main");
+    if(!main)return false;
+    if(main.querySelector("#contribSection"))return true;
+    if(!main.querySelector("h1")&&tries<20)return false;
+    const holder=document.createElement("div");
+    main.append(holder);
+    mountContribution(holder,{path:location.pathname,title:document.title});
+    return true;
+  };
+  if(place())return;
+  const timer=setInterval(()=>{ tries+=1; if(place()||tries>20)clearInterval(timer); },250);
 })();
