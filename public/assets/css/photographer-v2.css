@@ -195,15 +195,15 @@ body.photographer-page .row-v2 .card-v2 .c2-by { font-size: 12.5px; color: rgba(
 
 /* كارت فردي في آخر الصف بيملأ العرض بدل ما يسيب فراغ على الجنب */
 @media (max-width: 899px) {
-  body.photographer-page .team-grid .team-card:last-child:nth-child(odd) {
+  body.photographer-page .team-grid .team-card:nth-last-child(2):nth-child(odd) {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 42% minmax(0, 1fr);
     gap: 12px;
     align-items: center;
   }
-  body.photographer-page .team-grid .team-card:last-child:nth-child(odd) .team-body { margin-top: 0; }
-  body.photographer-page .team-grid .team-card:last-child:nth-child(odd) .team-shots { grid-column: 1 / -1; }
+  body.photographer-page .team-grid .team-card:nth-last-child(2):nth-child(odd) .team-body { margin-top: 0; }
+  body.photographer-page .team-grid .team-card:nth-last-child(2):nth-child(odd) .team-shots { grid-column: 1 / -1; }
 }
 @media (min-width: 760px) {
   body.photographer-page .row-v2 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -251,4 +251,44 @@ body.photographer-page .hero.hero-slider .hs-dots button::after { background: rg
 body.photographer-page .hero.hero-slider .hs-dots button.is-on::after { background: #fff; }
 @media (min-width: 1180px) {
   body.photographer-page .hero.hero-slider .hs-copy { padding-bottom: clamp(28px, 4vw, 48px); }
+}
+
+
+/* ── كارت الانضمام لفريق أماكن: عرض كامل في آخر الشبكة ─────────────── */
+body.photographer-page .team-join {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 18px 18px;
+  border: 1px solid var(--s2-line);
+  border-radius: 14px;
+  background: var(--s2-card);
+  text-decoration: none;
+  color: var(--s2-ink);
+  transition: border-color .18s ease, transform .18s ease;
+}
+body.photographer-page .team-join:hover { border-color: var(--s2-gold); transform: translateY(-1px); }
+body.photographer-page .team-join .team-join-copy { display: block; min-width: 0; }
+body.photographer-page .team-join .team-join-copy b { display: block; font-size: clamp(15px, 4vw, 18px); font-weight: 700; letter-spacing: -.01em; }
+body.photographer-page .team-join .team-join-copy i { display: block; margin-top: 4px; font-style: normal; font-size: 12.5px; line-height: 1.7; color: var(--s2-muted); }
+body.photographer-page .team-join .team-join-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--s2-ink);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  body.photographer-page .team-join { flex-direction: column; align-items: stretch; text-align: start; }
+  body.photographer-page .team-join .team-join-btn { width: 100%; }
 }

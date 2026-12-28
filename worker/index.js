@@ -767,6 +767,38 @@ function validatePlaceSubmission(body) {
   };
 }
 
+/* طلب انضمام لفريق أماكن: الاسم، واتساب، المناطق اللي بيصور فيها، ولينك درايف.
+   مفيش أسعار ولا باقات — الانضمام مجاني حالياً والقرار بيتاخد مع صاحب الموقع. */
+function validateJoinSubmission(body) {
+  const value = {
+    personName: cleanField(body?.personName, 120),
+    whatsapp: normalizeWhatsapp(body?.whatsapp),
+    location: cleanField(body?.location, 500),
+    photos: cleanField(body?.driveLink, 500)
+  };
+  if (value.personName.length < 2) return { error: "اكتب اسمك." };
+  if (!value.whatsapp) return { error: "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx." };
+  if (value.location.length < 3) return { error: "اكتب المناطق اللي بتصور فيها." };
+  const drive = httpsUrl(value.photos);
+  if (!drive) return { error: "لينك جوجل درايف مطلوب، ويبدأ بـ https://." };
+  const host = drive.hostname.toLowerCase();
+  if (host !== "drive.google.com" && host !== "docs.google.com") {
+    return { error: "لينك الصور لازم يكون على جوجل درايف (drive.google.com)." };
+  }
+  return {
+    value: {
+      kind: "photographer",
+      placeName: "",
+      address: "",
+      location: value.location,
+      personName: value.personName,
+      whatsapp: value.whatsapp,
+      driveLink: drive.toString(),
+      details: ""
+    }
+  };
+}
+
 async function createSubmission(request, env) {
   if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
   if (!env.DB) return json({ error: "الخدمة غير متاحة حاليًا." }, 503);
@@ -783,7 +815,7 @@ async function createSubmission(request, env) {
   // Honeypot: a real visitor never fills the hidden field.
   if (cleanField(body?.website, 40)) return json({ ok: true, stored: false }, 201);
 
-  const checked = validateSubmission(body);
+  const checked = cleanField(body?.kind, 20) === "photographer" ? validateJoinSubmission(body) : validateSubmission(body);
   if (checked.error) return json({ error: checked.error }, 400);
   const value = checked.value;
 
@@ -815,7 +847,7 @@ async function createSubmission(request, env) {
     value.details ? "تفاصيل: " + value.details : ""
   ].filter(Boolean).join("\n");
   await recordAndSendRequest(env, {
-    kind: value.kind === "place" ? "place-add" : "share",
+    kind: value.kind === "place" ? "place-add" : (value.kind === "photographer" ? "photographer" : "share"),
     name: value.personName,
     phone: value.whatsapp,
     placeLabel: value.placeName,

@@ -325,7 +325,7 @@ function renderRequests() {
     const top = document.createElement("div");
     top.className = "request-top";
     addText(top, "h3", "", item.placeName);
-    addText(top, "span", "request-kind", item.kind === "place" ? "مكان" : "جلسة");
+    addText(top, "span", "request-kind", item.kind === "place" ? "مكان" : (item.kind === "photographer" ? "مصور" : "جلسة"));
     addText(top, "span", "request-state " + item.status, STATUS_LABELS[item.status] || item.status);
     main.append(top);
     addText(main, "p", "request-address", item.address);

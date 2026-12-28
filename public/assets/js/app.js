@@ -1384,7 +1384,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
      ولو النسخة الصغيرة ناقصة بترجع للأصل بدل ما تختفي. */
   const shots=shotList.map(o=>{const thumb=o.photo.replace(/\.webp$/i,".480.webp");return '<img src="'+escapePlaceHtml(thumb)+'" data-full="'+escapePlaceHtml(o.photo)+'" width="120" height="120" alt="'+escapePlaceHtml(o.alt)+'" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=\'\'}else{this.remove()}">';}).join("");
   return `<a class="team-card" href="${g.page}"><span class="team-photo"><img src="${cover}"${respAttrs(cover,45,30)} alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
- }).join("")}</div></section>`
+ }).join("")}<a class="team-card team-join" href="/share/?join=1"><span class="team-join-copy"><b>عايز تبقى ضمن فريق أماكن؟</b><i>الانضمام مجاني حالياً — ابعت شغلك وهنراجعه معاك.</i></span><span class="team-join-btn">ابعت طلبك</span></a></div></section>`
   ;
  document.querySelectorAll("[data-rail-scroll]").forEach(b=>{const target=document.getElementById(b.dataset.railScroll);b.addEventListener("click",()=>{if(!target)return;const step=Math.round(target.clientWidth*0.8);target.scrollBy({left:(b.dataset.railDir==="next"?-1:1)*step,behavior:"smooth"});});}); const photographerStrip=document.getElementById("photographerStrip");const stripArrows=document.querySelector(".browse-strip-arrows");const syncStripArrows=()=>{if(!photographerStrip||!stripArrows)return;stripArrows.hidden=photographerStrip.scrollWidth-photographerStrip.clientWidth<=4;};syncStripArrows();window.addEventListener("resize",syncStripArrows);document.querySelectorAll("[data-strip-dir]").forEach(b=>b.addEventListener("click",()=>{if(!photographerStrip)return;const step=Math.round(photographerStrip.clientWidth*0.8);photographerStrip.scrollBy({left:(b.dataset.stripDir==="next"?-1:1)*step,behavior:"smooth"});}));let stripDrag=false,stripStartX=0,stripStartLeft=0;photographerStrip?.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;stripDrag=true;stripStartX=e.clientX;stripStartLeft=photographerStrip.scrollLeft;photographerStrip.classList.add("dragging");});window.addEventListener("pointermove",e=>{if(!stripDrag)return;photographerStrip.scrollLeft=stripStartLeft+(e.clientX-stripStartX);});window.addEventListener("pointerup",()=>{if(!stripDrag)return;stripDrag=false;photographerStrip.classList.remove("dragging");});
 }
@@ -2444,17 +2444,23 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlaceSheet();})
 const shareRoute=path.replace(/\/+$/,"");
 if(shareRoute==="/share"){
   /* الطلبات بتروح لصاحب أماكن على الإيميل — مفيش رقم بيتفتح ولا واتساب. */
-  document.title="شارك بجلساتك | Amaken";
-  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>شارك <em>بجلساتك</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، ابعتلنا بيانات المكان والصور. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>
+  /* الصفحة دي بتخدم حالتين: مشاركة جلسة، والانضمام لفريق أماكن (?join=1).
+     نفس الصفحة ونفس الفورم — الحقول بتتغيّر بس. */
+  const shareJoin=/[?&]join=1/.test(location.search)||location.hash==="#join";
+  document.title=(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken";
+  const shareHead=shareJoin
+   ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>لو انت مصور وعايز تبقى ضمن فريق أماكن، ابعت اسمك ورقم واتسابك والمناطق اللي بتصور فيها ولينك فولدر صور بجودة أصلية. الانضمام مجاني حالياً، وبنراجع كل طلب قبل ما ينزل على الموقع.</p></section>'
+   :'<section class="share-hero"><h1>شارك <em>شغلك مع أماكن</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، أو عايز تبقى ضمن فريق أماكن، ابعت بياناتك من هنا. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>';
+  document.querySelector("main").innerHTML=shareHead+`
 <section class="section-wrap share-section">
 <form class="share-form" id="shareForm" novalidate>
 <div class="share-grid">
-<div class="share-field"><label for="shPlace">اسم المكان <span>*</span></label><input id="shPlace" name="placeName" maxlength="120" required placeholder="مثال: فلامنجو لوكيشن" autocomplete="organization"></div>
-<div class="share-field"><label for="shPerson">اسم المصور أو مسؤول المكان <span>*</span></label><input id="shPerson" name="personName" maxlength="120" required placeholder="اسمك بالكامل" autocomplete="name"></div>
-<div class="share-field share-field-wide"><label for="shAddress">العنوان <span>*</span></label><input id="shAddress" name="address" maxlength="300" required placeholder="الشارع والمنطقة والمحافظة"></div>
-<div class="share-field share-field-wide"><label for="shLocation">اللوكيشن الدقيق <span>*</span></label><input id="shLocation" name="location" maxlength="500" dir="ltr" required placeholder="https://maps.app.goo.gl/..."><small>الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول.</small></div>
+${shareJoin?"":'<div class="share-field"><label for="shPlace">اسم المكان <span>*</span></label><input id="shPlace" name="placeName" maxlength="120" placeholder="مثال: فلامنجو لوكيشن" autocomplete="organization"></div>'}
+<div class="share-field"><label for="shPerson">${shareJoin?"الاسم":"اسم المصور أو مسؤول المكان"} <span>*</span></label><input id="shPerson" name="personName" maxlength="120" required placeholder="اسمك بالكامل" autocomplete="name"></div>
+${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress">العنوان <span>*</span></label><input id="shAddress" name="address" maxlength="300" placeholder="الشارع والمنطقة والمحافظة"></div>'}
+<div class="share-field share-field-wide"><label for="shLocation">${shareJoin?"المناطق اللي بتصور فيها":"اللوكيشن الدقيق"} <span>*</span></label><input id="shLocation" name="location" maxlength="500"${shareJoin?"":" dir=\"ltr\""} required placeholder="${shareJoin?"مثال: المعادي، مدينة نصر، التجمع":"https://maps.app.goo.gl/..."}"><small>${shareJoin?"اكتب المناطق أو المحافظات اللي بتشتغل فيها.":"الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول."}</small></div>
 <div class="share-field"><label for="shWhatsapp">رقم الواتساب <span>*</span></label><input id="shWhatsapp" name="whatsapp" inputmode="tel" dir="ltr" maxlength="20" required placeholder="01xxxxxxxxx"><small>الرقم بيوصل لصاحب الموقع بس، ومش بيتنشر على الموقع.</small></div>
-<div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية.</small></div>
+<div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>${shareJoin?"٥ لـ ١٠ صور بجودة أصلية. الفولدر لازم يكون متاح للعرض باللينك.":"الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية."}</small></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وبيوصلك على واتساب كمان، وبنراجعه قبل النشر.</p></div>
@@ -2476,10 +2482,10 @@ if(shareRoute==="/share"){
     shareMessage.className="share-message"+(tone?" "+tone:"");
   }
   function shareCheck(){
-    if(shareValue("placeName").length<2)return "اكتب اسم المكان.";
-    if(shareValue("personName").length<2)return "اكتب اسم المصور أو مسؤول المكان.";
-    if(shareValue("address").length<3)return "اكتب عنوان المكان.";
-    if(shareValue("location").length<3)return "اكتب اللوكيشن أو الصق لينك جوجل مابس.";
+    if(!shareJoin&&shareValue("placeName").length<2)return "اكتب اسم المكان.";
+    if(shareValue("personName").length<2)return shareJoin?"اكتب اسمك.":"اكتب اسم المصور أو مسؤول المكان.";
+    if(!shareJoin&&shareValue("address").length<3)return "اكتب عنوان المكان.";
+    if(shareValue("location").length<3)return shareJoin?"اكتب المناطق اللي بتصور فيها.":"اكتب اللوكيشن أو الصق لينك جوجل مابس.";
     const phone=shareDigits(shareValue("whatsapp"));
     if(!/^(20)?0?1[0-9]{9}$/.test(phone))return "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx.";
     const drive=shareValue("driveLink");
@@ -2494,9 +2500,10 @@ if(shareRoute==="/share"){
     button.disabled=true;
     shareSay("بنبعت طلبك…","pending");
     const payload={
-      placeName:shareValue("placeName"),
+      kind:shareJoin?"photographer":"",
+      placeName:shareJoin?"":shareValue("placeName"),
       personName:shareValue("personName"),
-      address:shareValue("address"),
+      address:shareJoin?"":shareValue("address"),
       location:shareValue("location"),
       whatsapp:shareValue("whatsapp"),
       driveLink:shareValue("driveLink"),
@@ -2520,7 +2527,7 @@ if(shareRoute==="/share"){
       button.disabled=false;
     }
     if(!ok)return;
-    shareSay("وصلنا طلبك واتسجل. هنراجعه ونكلمك على الرقم اللي كتبته لو محتاجين أي حاجة.","success");
+    shareSay(shareJoin?"وصلنا طلبك. هنراجع شغلك ونكلمك على واتساب لو محتاجين أي حاجة.":"وصلنا طلبك واتسجل. هنراجعه ونكلمك على الرقم اللي كتبته لو محتاجين أي حاجة.","success");
   });
 }
 
