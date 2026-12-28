@@ -229,6 +229,18 @@ function karemEnglishShell(html, path) {
   let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
   for (const [ar, en] of KAREM_EN_SHELL) out = out.split(">" + ar + "<").join(">" + en + "<");
   for (const [ar, en] of KAREM_EN_AREAS) out = out.split(">" + ar + "<").join(">" + en + "<");
+  const KAREM_TITLES = {
+    "/places/desert-rose-place/": "Desert Rose Resort, Hurghada | Amaken",
+    "/photographers/karem-ahmed/": "Karem Ahmed | Photographer | Amaken",
+    "/photographers/karem-ahmed/showcase/": "The Desert Rose Portfolio | Karem Ahmed | Amaken",
+    "/sessions/desert-rose-pink-dress/": "Pink Dress at Desert Rose | Karem Ahmed | Amaken",
+    "/sessions/desert-rose-couples/": "Couples on the Lagoon at Desert Rose | Karem Ahmed | Amaken",
+    "/sessions/desert-rose-mother-and-son/": "Mother and Son at Desert Rose | Karem Ahmed | Amaken",
+    "/sessions/desert-rose-family-sunset/": "Family at Sunset, Desert Rose | Karem Ahmed | Amaken",
+    "/sessions/desert-rose-family/": "The Family at Desert Rose | Karem Ahmed | Amaken"
+  };
+  const own = KAREM_TITLES[path.replace(/\/?$/, "/")];
+  if (own) out = out.replace(/<title>[\s\S]*?<\/title>/, "<title>" + own + "</title>");
   out = out.replace(/<title>[\s\S]*?<\/title>/, (tag) => {
     const text = tag
       .replace(" | جلسة تصوير ", " | Photo session by ")

@@ -238,7 +238,7 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-family-sunset/": {
   "file": "/prerender/sessions__desert-rose-family-sunset.html",
-  "bytes": 6335,
+  "bytes": 6907,
   "dir": "",
   "heading": "Family at Sunset, Desert Rose"
  },
@@ -262,13 +262,13 @@ export const PRERENDER = {
  },
  "/photographers/karem-ahmed/": {
   "file": "/prerender/photographers__karem-ahmed.html",
-  "bytes": 8623,
+  "bytes": 7092,
   "dir": "ltr",
   "heading": "Karem Ahmed"
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 12251,
+  "bytes": 11677,
   "dir": "",
   "heading": "Desert Rose Resort"
  }
