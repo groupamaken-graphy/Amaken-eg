@@ -1711,12 +1711,21 @@ function bookingPhone(value){
   if(d.length===10&&d.startsWith("1"))d="0"+d;
   return d;
 }
-const bookingWeekdays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-const bookingMonths=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+/* كريم أحمد بيصور في الغردقة، والإنجليزي هو اللغة الأولى هناك، ففورم الحجز على صفحاته
+   إنجليزي. باقي الموقع كله عربي زي ما هو. */
+const BOOKING_EN=/^\/photographers\/karem-ahmed(\/|$)/.test(path);
+const bx=(ar,en)=>BOOKING_EN?en:ar;
+const bookingWeekdays=BOOKING_EN?["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const bookingMonths=BOOKING_EN?["January","February","March","April","May","June","July","August","September","October","November","December"]:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 function bookingToday(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
 function bookingTimeLabel(value){
   const parts=String(value||"").split(":");
   if(parts.length<2)return String(value||"");
+  if(BOOKING_EN){
+    const h0=Number(parts[0]),m0=Number(parts[1]);
+    const suffix=h0<12?"AM":"PM";
+    return (h0%12||12)+":"+String(m0).padStart(2,"0")+" "+suffix;
+  }
   const hours=Number(parts[0]),minutes=Number(parts[1]);
   // ١٢ و١ ظهرًا، ٢ ل٤ العصر، من ٥ مساءً. «٣:٣٠ ظهرًا» غلط في الكلام العادي.
   const suffix=hours<12?"صباحًا":(hours<14?"ظهرًا":(hours<17?"عصرًا":"مساءً"));
@@ -1772,8 +1781,8 @@ function bookingFillDateSelects(modal){
 }
 /* تقويم الحجز: شهر بشهر، وفيه بس الأيام اللي فيها ميعاد فاضي.
    الأيام المقفولة مش بتظهر خالص، والشهر الفاضي بيقول كلام صريح بدل شبكة فاضية. */
-const bookingMonthNames=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const bookingCalWeekdays=["س","ح","ن","ث","ر","خ","ج"];
+const bookingMonthNames=BOOKING_EN?["January","February","March","April","May","June","July","August","September","October","November","December"]:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const bookingCalWeekdays=BOOKING_EN?["S","M","T","W","T","F","S"]:["س","ح","ن","ث","ر","خ","ج"];
 const BOOKING_LAST_MONTH="2027-12";
 const bookingMonthKey=(date)=>date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
 function bookingCalendarRender(modal,monthKey,state){
@@ -1797,14 +1806,14 @@ function bookingCalendarRender(modal,monthKey,state){
   /* وأحنا بنجيب الأيام من السيرفر مفيش رسالة «مفيش مواعيد»: الأيام مش ناقصة،
      هي بس لسه واصلة. الرسالة كانت بتظهر ثانية أو اتنين وتقلق العميل بلا سبب. */
   const empty=!available.size&&!state.loading;
-  box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="الشهر السابق">‹</button>'
+  box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="${bx("الشهر السابق","Previous month")}">‹</button>'
    +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
-   +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="الشهر التالي">›</button></div>'
+   +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="${bx("الشهر التالي","Next month")}">›</button></div>'
    +(empty
-     ?'<p class="cal-empty">مفيش مواعيد فاضية في '+bookingMonthNames[month-1]+' '+year+'. جرّب الشهر اللي بعده.</p>'
+     ?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>'
      :'<div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div>')
-   +(!state.loading&&available.size?'<p class="cal-count">'+(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية'))+' في '+bookingMonthNames[month-1]+'</p>':'')
-   +(state.loading?'<p class="cal-loading">بنجيب الأيام المتاحة…</p>':"");
+   +(!state.loading&&available.size?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
+   +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
 }
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
@@ -1916,13 +1925,13 @@ function bookingApplySlots(root,slots){
   const box=root.querySelector("#bookingSlots");
   if(!box)return;
   const list=Array.isArray(slots)?slots:[];
-  if(!list.length){box.innerHTML='<p class="booking-slots-hint">مفيش مواعيد متاحة في اليوم ده. جرّب يوم تاني.</p>';return;}
+  if(!list.length){box.innerHTML='<p class="booking-slots-hint">'+bx('مفيش مواعيد متاحة في اليوم ده. جرّب يوم تاني.','No open times that day. Try another day.')+'</p>';return;}
   const reason=bookingState.dayBlockedMessage?'<p class="booking-slots-hint">'+escapePlaceHtml(bookingState.dayBlockedMessage)+'</p>':"";
   box.innerHTML=reason+list.map(slot=>{
     const time=escapePlaceHtml(slot.time);
     const best=slot.available&&bookingState.preferred&&slot.time===bookingState.preferred;
     const warn=slot.available&&!best&&bookingState.discouraged&&slot.time===bookingState.discouraged;
-    const mark=slot.available?(best?'<small class="slot-best">أفضل وقت</small>':(warn?'<small class="slot-warn">غير منصوح به</small>':"")):'<small class="slot-taken-label">'+(slot.elsewhere?'المصور محجوز':'محجوز')+'</small>';
+    const mark=slot.available?(best?'<small class="slot-best">'+bx("أفضل وقت","Best time")+'</small>':(warn?'<small class="slot-warn">'+bx("غير منصوح به","Not recommended")+'</small>':"")):'<small class="slot-taken-label">'+bx(slot.elsewhere?'المصور محجوز':'محجوز',slot.elsewhere?'Photographer booked':'Booked')+'</small>';
     return '<button type="button" class="booking-slot'+(slot.available?"":" taken")+'" data-slot="'+time+'"'+(slot.available?"":' disabled aria-disabled="true"')+'><span>'+escapePlaceHtml(bookingTimeLabel(slot.time))+'</span>'+mark+'</button>';
   }).join("");
   box.querySelectorAll(".booking-slot").forEach(button=>{
@@ -2076,25 +2085,25 @@ function bookingModalEl(){
   modal.setAttribute("aria-hidden","true");
   modal.innerHTML=`<form class="booking-box booking-box-wide" id="bookingForm" novalidate>
 <button type="button" class="close-modal" aria-label="إغلاق">×</button>
-<p class="eyebrow">احجز جلستك</p>
-<h2>حجز موعد</h2>
+<p class="eyebrow">${bx("احجز جلستك","BOOK A SESSION")}</p>
+<h2>${bx("حجز موعد","Book a session")}</h2>
 <p class="booking-intro">اختار الباقة واكتب بياناتك، والميعاد بيتحجز باسمك على الموقع، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
 <p class="booking-sunset" id="bookingSunset" hidden></p>
-<div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="الباقة"></div>
+<div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="${bx("الباقة","Package")}"></div>
 <div class="booking-grid">
-<label>الاسم<input id="bkName" name="name" required autocomplete="name" placeholder="اسمك بالكامل"></label>
-<label>رقم الموبايل<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="رقم للتواصل"></label>
-<label class="booking-date-field">تاريخ المناسبة<span class="booking-date"><select id="bkDay" name="day" required aria-label="اليوم"></select><select id="bkMonth" name="month" required aria-label="الشهر"></select><select id="bkYear" name="year" required aria-label="السنة"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
-<label class="booking-time wide">الوقت<span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
-<label>عدد الأفراد الإضافيين<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
-<label class="wide">ملاحظات (اختياري)<input id="bkNotes" name="notes" placeholder="أي تفاصيل تحب تضيفها"></label>
+<label>${bx("الاسم","Name")}<input id="bkName" name="name" required autocomplete="name" placeholder="${bx("اسمك بالكامل","Your full name")}"></label>
+<label>${bx("رقم الموبايل","Phone")}<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="${bx("رقم للتواصل","Your phone number")}"></label>
+<label class="booking-date-field">${bx("تاريخ المناسبة","Date")}<span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
+<label class="booking-time wide">${bx("الوقت","Time")}<span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
+<label>${bx("عدد الأفراد الإضافيين","Extra guests")}<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<label class="wide">${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
 </div>
-<p class="booking-error" id="bookingError" hidden>راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.</p>
-<p class="booking-rule">الميعاد بيتحفظ باسمك ٢٤ ساعة. لو العربون ما اتحولش خلال ٢٤ ساعة، الحجز بيتلغي لوحده والميعاد بيرجع للناس.</p>
-<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">ابعت الطلب</span></span></button></div>
-<p class="booking-note">مفيش دفع على الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
+<p class="booking-error" id="bookingError" hidden>${bx("راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.","Please check the name, phone, date, time and package.")}</p>
+<p class="booking-rule">${bx("الميعاد بيتحفظ باسمك ٢٤ ساعة. لو العربون ما اتحولش خلال ٢٤ ساعة، الحجز بيتلغي لوحده والميعاد بيرجع للناس.","Your slot is held for 24 hours. If the deposit is not transferred within 24 hours, the booking is cancelled automatically and the slot goes back to other people.")}</p>
+<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
+<p class="booking-note">${bx("مفيش دفع على الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.","No payment on the site. The slot is held in your name, your details go to the photographer, and he will contact you on the number you wrote.")}</p>
 </form>`;
   document.body.appendChild(modal);
 
@@ -2159,22 +2168,22 @@ function bookingModalEl(){
       if(el){el.classList.add("field-invalid");el.focus({preventScroll:true});}
       if(error)error.scrollIntoView({block:"center",behavior:"smooth"});
     };
-    if(name.length<3)return fail(form.querySelector("#bkName"),"اكتب اسمك بالكامل.");
-    if(!/^01[0-9]{9}$/.test(phone))return fail(form.querySelector("#bkPhone"),"رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم.");
-    if(!dateOk)return fail(form.querySelector("#bkDay"),"اختار تاريخ المناسبة، من النهارده وطالع.");
+    if(name.length<3)return fail(form.querySelector("#bkName"),bx("اكتب اسمك بالكامل.","Please write your full name."));
+    if(!/^01[0-9]{9}$/.test(phone))return fail(form.querySelector("#bkPhone"),bx("رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم.","The phone number must be 11 digits and start with 01."));
+    if(!dateOk)return fail(form.querySelector("#bkDay"),bx("اختار تاريخ المناسبة، من النهارده وطالع.","Choose the session date, today or later."));
     if(!time)return fail(bookingState.slotsMode?form.querySelector("#bookingSlots"):form.querySelector("#bkTime"),bookingState.slotsMode?"اختار ميعاد من المواعيد المتاحة.":"اختار وقت المناسبة.");
-    if(bookingState.packages.length&&!chosen)return fail(form.querySelector("#bookingPackages"),"اختار الباقة الأول.");
+    if(bookingState.packages.length&&!chosen)return fail(form.querySelector("#bookingPackages"),bx("اختار الباقة الأول.","Choose a package first."));
     if(error)error.hidden=true;
-    const lines=["طلب حجز موعد — Amaken"];
-    if(bookingState.place)lines.push("المكان: "+bookingState.place);
-    if(bookingState.session&&bookingState.session!==bookingState.place)lines.push("الجلسة: "+bookingState.session);
-    if(chosen)lines.push("الباقة: "+chosen.name+" — "+chosen.price+" جنيه");
+    const lines=[bx("طلب حجز موعد — Amaken","Booking request — Amaken")];
+    if(bookingState.place)lines.push(bx("المكان: ","Place: ")+bookingState.place);
+    if(bookingState.session&&bookingState.session!==bookingState.place)lines.push(bx("الجلسة: ","Session: ")+bookingState.session);
+    if(chosen)lines.push(bx("الباقة: ","Package: ")+chosen.name+" — "+chosen.price+bx(" جنيه"," EGP"));
     if(bookingState.offer&&!chosen)lines.push("الباقة: "+bookingState.offer.name+" — "+bookingState.offer.price+" جنيه (السعر الإجمالي)");
-    lines.push("الاسم: "+name,"الموبايل: "+phone,"تاريخ المناسبة: "+dateLabel,"الوقت: "+bookingTimeLabel(time));
+    lines.push(bx("الاسم: ","Name: ")+name,bx("الموبايل: ","Phone: ")+phone,bx("تاريخ المناسبة: ","Date: ")+dateLabel,bx("الوقت: ","Time: ")+bookingTimeLabel(time));
     const extra=String(f.get("extra")||"").trim();
-    if(extra&&extra!=="0")lines.push("عدد الأفراد الإضافيين: "+extra);
+    if(extra&&extra!=="0")lines.push(bx("عدد الأفراد الإضافيين: ","Extra guests: ")+extra);
     const notes=String(f.get("notes")||"").trim();
-    if(notes)lines.push("ملاحظات: "+notes);
+    if(notes)lines.push(bx("ملاحظات: ","Notes: ")+notes);
     const note=form.querySelector(".booking-note");
     const submitButton=form.querySelector(".booking-submit");
     /* واتساب المصور أو المكان بيفتح من نفس دوسة الزائر، قبل أي انتظار، لكل الفورمات.
@@ -2182,7 +2191,7 @@ function bookingModalEl(){
     const waPhone=String(bookingState.phone||"").replace(/[^0-9]/g,"");
     if(bookingState.slotsMode&&!bookingState.slot)return fail(form.querySelector("#bookingSlots"),"اختار ميعاد من المواعيد المتاحة.");
     const refId=(bookingState.slotsMode?"bk-":"rq-")+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
-    lines.push((bookingState.slotsMode?"رقم الحجز: ":"رقم الطلب: ")+refId);
+    lines.push((bookingState.slotsMode?bx("رقم الحجز: ","Booking number: "):bx("رقم الطلب: ","Request number: "))+refId);
     const waHref=/^20[0-9]{10}$/.test(waPhone)?waLink(waPhone,lines.join("\n")):"";
     /* نافذة جديدة جوه الدوسة. لو المتصفح رفضها، في الفورم اللي مش محتاج رد من السيرفر
        بننتقل بنفسنا (نفس الدوسة) عشان التطبيق يفتح برضه. في فورم المواعيد بنسيب
@@ -2238,8 +2247,8 @@ function bookingModalEl(){
         fetch("/api/requests",{method:"POST",credentials:"same-origin",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify(payload)}).catch(()=>{});
       }catch{}
       bookingShowDone(modal,{
-        title:"وصلنا طلبك",
-        note:"الطلب اتسجل، والتفاصيل بتروح "+bookingWhoTo()+" على واتساب. رقم الطلب: "+escapePlaceHtml(refId)+"<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.",
+        title:bx("وصلنا طلبك","We have your request"),
+        note:bx("الطلب اتسجل، والتفاصيل بتروح ","Your request is saved and the details go to ")+bookingWhoTo()+bx(" على واتساب. رقم الطلب: "," on WhatsApp. Request number: ")+escapePlaceHtml(refId)+bx("<br>لو واتساب مافتحش، اضغط الزرار ده وابعت نفس التفاصيل.","<br>If WhatsApp did not open, tap the button below and send the same details."),
         wa:{phone:waPhone,text:lines.join("\n")}
       });
       openWhatsApp();
@@ -2319,10 +2328,10 @@ function renderBookingSummary(modal){
     بدل ما نكتب مدة الميعاد ونعمل تناقض مع الباقة اللي الزائر شايفها تحتها. */
  if(chosen&&chosen.name)parts.push(escapePlaceHtml(chosen.name));
  else{const duration=bookingDurationLabel(bookingState.duration);if(duration)parts.push("جلسة "+duration);}
- if(price)parts.push(escapePlaceHtml(String(price))+" جنيه");
- if(includes.length)parts.push("جواها: "+includes.map(item=>escapePlaceHtml(item)).join(" · "));
+ if(price)parts.push(escapePlaceHtml(String(price))+" "+bx("جنيه","EGP"));
+ if(includes.length)parts.push(bx("جواها: ","Includes: ")+includes.map(item=>escapePlaceHtml(item)).join(" · "));
  if(!parts.length){box.hidden=true;box.innerHTML="";return;}
- box.innerHTML='<b>ملخص الجلسة</b><span>'+parts.join(" · ")+'</span>';
+ box.innerHTML='<b>'+bx("ملخص الجلسة","Session summary")+'</b><span>'+parts.join(" · ")+'</span>';
  box.hidden=false;
 }
 function renderBookingPackages(){
@@ -2333,7 +2342,7 @@ function renderBookingPackages(){
   box.hidden=false;
   box.innerHTML=packages.map(pk=>{
     const selected=String(bookingState.preselected)===String(pk.price);
-    return '<label class="booking-package'+(selected?" selected":"")+'"><input type="radio" name="package" value="'+escapePlaceHtml(pk.price)+'"'+(selected?" checked":"")+'><span class="booking-package-name">'+escapePlaceHtml(pk.name)+'</span><span class="booking-package-price">'+escapePlaceHtml(pk.price)+' <small>جنيه</small></span>'+(pk.note?'<span class="booking-package-note">'+escapePlaceHtml(pk.note)+'</span>':'')+'</label>';
+    return '<label class="booking-package'+(selected?" selected":"")+'"><input type="radio" name="package" value="'+escapePlaceHtml(pk.price)+'"'+(selected?" checked":"")+'><span class="booking-package-name">'+escapePlaceHtml(pk.name)+'</span><span class="booking-package-price">'+escapePlaceHtml(pk.price)+' <small>'+bx("جنيه","EGP")+'</small></span>'+(pk.note?'<span class="booking-package-note">'+escapePlaceHtml(pk.note)+'</span>':'')+'</label>';
   }).join("");
   box.querySelectorAll('input[name="package"]').forEach(radio=>{
     radio.addEventListener("change",()=>{
@@ -2380,11 +2389,13 @@ function openBooking(config){
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
-  if(note)note.textContent=(config&&config.payNote)||"مفيش دفع على الموقع. الميعاد محفوظ باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته.";
+  if(note)note.textContent=(config&&config.payNote)||bx("مفيش دفع على الموقع. الميعاد محفوظ باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته.","No payment on the site. The slot is held in your name, your details go to the photographer, and he will contact you on the number you wrote.");
   const intro=modal.querySelector(".booking-intro");
   if(intro){
     const offer=bookingState.offer;
-    intro.textContent=(config&&config.packages&&config.packages.length)?("اختار الباقة واكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته."):offer?(offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب."):("اكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته.");
+    intro.textContent=BOOKING_EN
+      ?(config&&config.packages&&config.packages.length?"Pick a package and send your details. Your slot is held in your name, your details go to the photographer, and he will contact you on the number you wrote.":offer?(offer.name+" — "+offer.price+" EGP in total, nothing else to pay. Send your details and your slot is held in your name."):"Send your details. Your slot is held in your name, your details go to the photographer, and he will contact you on the number you wrote.")
+      :((config&&config.packages&&config.packages.length)?("اختار الباقة واكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته."):offer?(offer.name+" — "+offer.price+" جنيه إجمالي، مفيش أي مبلغ تاني. اكتب بياناتك، والميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب."):("اكتب بياناتك. الميعاد بيتحجز باسمك، والتفاصيل بتوصل "+bookingWhoTo()+" على واتساب، وهو بيكلمك على الرقم اللي كتبته."));
   }
   modal.hidden=false;
   modal.setAttribute("aria-hidden","false");
