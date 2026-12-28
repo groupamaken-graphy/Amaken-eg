@@ -22,7 +22,7 @@ export const PRERENDER = {
  },
  "/photographers/karem-ahmed/": {
   "file": "/prerender/photographers__karem-ahmed.html",
-  "bytes": 1725,
+  "bytes": 2143,
   "dir": "ltr",
   "heading": "Karem Ahmed"
  },

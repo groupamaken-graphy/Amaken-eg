@@ -1331,7 +1331,7 @@ function karemLightbox(){
 if(path==="/photographers/karem-ahmed/"||path==="/photographers/karem-ahmed"){
  document.title="Karem Ahmed | Amaken";
  document.querySelector("main").setAttribute("dir","ltr");
- document.querySelector("main").innerHTML=`<section class="profile-hero ks-hero"><p class="eyebrow">AMAKEN PHOTOGRAPHER</p><h1>Karem Ahmed</h1><p>Photographer. His Desert Rose Resort showcase on Amaken holds ${karemPhotoCount} photographs.</p></section><section class="ks-section section-wrap">${karemShowcaseCard()}</section>${karemBookMarkup()}`;
+ document.querySelector("main").innerHTML=`<section class="cover-v2" dir="ltr" style="--cv-pos:center 45%"><img class="cv-img" src="/images/sessions/desert-rose/02.webp" srcset="/images/sessions/desert-rose/02.480.webp 480w, /images/sessions/desert-rose/02.960.webp 960w, /images/sessions/desert-rose/02.webp 1800w" sizes="100vw" alt="Karem Ahmed" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text"><p class="eyebrow">AMAKEN · PHOTOGRAPHER</p><div class="cv-place"><h1>Karem Ahmed</h1></div><p class="cv-area">Photographer · Desert Rose Resort showcase · ${karemPhotoCount} photographs</p></div></div></section><section class="ks-section section-wrap">${karemShowcaseCard()}</section>${karemBookMarkup()}`;
 }
 if(path===karemShowcasePath||path===karemShowcasePath.slice(0,-1)){
  document.title=(karemShowcase.title||"The Desert Rose Portfolio")+" — Karem Ahmed | Amaken";
