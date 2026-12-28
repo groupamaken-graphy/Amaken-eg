@@ -1771,6 +1771,9 @@ main .s2-bar.is-hidden{display:none}
 .contrib-section{max-width:820px;margin:0 auto;padding:34px var(--gutter,18px) 64px}
 .contrib-section h2{font-size:20px;margin:0 0 8px;color:#2b2620}
 .contrib-lead{margin:0 0 18px;color:#6b6459;font-size:14px;line-height:1.9}
+.contrib-owner{margin:0 0 18px}
+.contrib-owner-btn{font:inherit;font-size:12.5px;line-height:1.6;color:#8a8275;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.contrib-owner-btn:hover,.contrib-owner-btn:focus-visible{color:#2b2620}
 .share-form [hidden]{display:none!important}
 .contrib-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .contrib-kind{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #e2d6c2;border-radius:999px;background:#fff;font-size:13px;color:#5e5a50;cursor:pointer}

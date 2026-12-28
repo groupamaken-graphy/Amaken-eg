@@ -3651,22 +3651,38 @@ function mountContribution(root, opts){
   const o=opts||{};
   root.innerHTML='<section class="section-wrap contrib-section" id="contribSection">'+(o.noHeading?'':'<p class="eyebrow">شارك</p><h2>عندك معلومة عن المكان؟</h2>')+
     '<p class="contrib-lead">'+(o.lead||"لو فيه معلومة ناقصة، أو حاجة محتاجة تصحيح — اكتبها هنا. بنراجع كل حاجة قبل ما تتنشر.")+'</p>'+
+    '<p class="contrib-owner"><button type="button" class="contrib-owner-btn" id="contribOwner">صاحب المكان؟ ابعتلنا عرضك من هنا</button></p>'+
     '<form class="share-form" id="contribForm" novalidate>'+
     (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
     '<div class="share-field share-field-wide"><label for="cnBody">التفاصيل <span>*</span></label><textarea id="cnBody" maxlength="800" rows="4" placeholder="اكتب المعلومة أو التصحيح بالتفصيل"></textarea></div>'+
     '<div class="share-field"><label for="cnName">اسمك (اختياري)</label><input id="cnName" maxlength="60"></div>'+
     '<div class="share-field"><label for="cnContact">وسيلة تواصل (اختياري)</label><input id="cnContact" maxlength="60" placeholder="رقم أو إيميل — بيوصل للإدارة بس"></div>'+
+    '<div id="contribOwnerFields" hidden>'+
+    '<div class="share-field"><label for="cnPrice">سعر العرض</label><input id="cnPrice" maxlength="40" placeholder="مثال: 1500 جنيه للجلسة"></div>'+
+    '<div class="share-field share-field-wide"><label for="cnPhotos">لينك الصور على درايف (اختياري)</label><input id="cnPhotos" dir="ltr" maxlength="300" placeholder="https://drive.google.com/..."></div>'+
+    '</div>'+
     '<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+(typeof TILE!=="undefined"?TILE.chat:"")+'<span class="tile-lbl">ابعت المشاركة</span></span></button></div><p class="share-note">الاسم ووسيلة التواصل بيوصلوا للإدارة بس، ومش بيتنشروا على الموقع.</p></div>'+
     '<p class="share-message" id="contribMessage" role="alert" aria-live="polite" hidden></p></form></section>';
   const form=root.querySelector("#contribForm");
   const message=root.querySelector("#contribMessage");
   const say=(text,tone)=>{ message.hidden=false; message.className="share-message"+(tone?" "+tone:""); message.textContent=text; };
+  const ownerBtn=root.querySelector("#contribOwner");
+  const ownerFields=root.querySelector("#contribOwnerFields");
+  let ownerMode=false;
+  if(ownerBtn)ownerBtn.addEventListener("click",()=>{
+    ownerMode=!ownerMode;
+    if(ownerFields)ownerFields.hidden=!ownerMode;
+    ownerBtn.textContent=ownerMode?"رجوع لمعلومة عن المكان":"صاحب المكان؟ ابعتلنا عرضك من هنا";
+  });
   form.addEventListener("submit",async event=>{
     event.preventDefault();
     const body=String(root.querySelector("#cnBody").value||"").trim();
     const place=o.askPlace?String(root.querySelector("#cnPlace").value||"").trim():"";
+    const price=ownerMode?String(root.querySelector("#cnPrice").value||"").trim():"";
+    const photos=ownerMode?String(root.querySelector("#cnPhotos").value||"").trim():"";
     if(o.askPlace&&place.length<2)return say("اكتب اسم المكان.","error");
     if(body.length<10)return say("اكتب التفاصيل (١٠ حروف على الأقل).","error");
+    if(ownerMode&&!price)return say("اكتب سعر العرض.","error");
     const button=form.querySelector("button[type=submit]");
     if(button)button.disabled=true;
     say("جارٍ إرسال المشاركة…");
@@ -3674,9 +3690,11 @@ function mountContribution(root, opts){
       const response=await fetch("/api/contributions",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({
         pagePath:o.path||location.pathname,
         pageTitle:o.title||document.title,
-        kind:"info",
+        kind:ownerMode?"offer":"info",
         place,
         body,
+        price,
+        driveLink:photos,
         name:String(root.querySelector("#cnName").value||"").trim(),
         contact:String(root.querySelector("#cnContact").value||"").trim()
       })});
