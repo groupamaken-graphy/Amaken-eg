@@ -2691,8 +2691,8 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
 ${shareJoin?`
 <div class="share-field"><label for="shCost">التكلفة الإجمالية للجلسة</label><input id="shCost" name="cost" maxlength="120" placeholder="مثال: 3500 جنيه"><small>اختياري. بتوصلنا مع الطلب بس، ومش بتتنشر على الموقع.</small></div>
 <div class="share-field"><label for="shDays">الأيام والمواعيد الفاضية</label><input id="shDays" name="freeDays" maxlength="200" placeholder="مثال: السبت والثلاثاء بعد العصر"></div>
-<div class="share-field share-field-wide"><label for="shDetails">تفاصيل عن المكان</label><textarea id="shDetails" name="placeDetails" maxlength="600" placeholder="أي حاجة تساعدنا: المكان، الإضاءة، أحسن وقت للتصوير..."></textarea></div>
-<div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>`}
+<div class="share-field share-field-wide"><label for="shDetails">تفاصيل عن المكان</label><textarea id="shDetails" name="placeDetails" maxlength="600" placeholder="أي حاجة تساعدنا: المكان، الإضاءة، أحسن وقت للتصوير..."></textarea></div>`:""}
+<div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وفريق أماكن بيراجعه قبل النشر.</p></div>
