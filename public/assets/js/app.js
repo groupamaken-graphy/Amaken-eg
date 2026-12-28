@@ -2633,6 +2633,14 @@ function submitWaLink(lines){
   return "https://wa.me/"+SUBMIT_WHATSAPP+"?text="+encodeURIComponent(text);
 }
 
+/* ─────────── «عندك معلومة أو عرض؟»: صفحة مستقلة لمكان مش على الموقع ─────────── */
+const suggestRoute=path.replace(/\/+$/,"");
+if(suggestRoute==="/suggest"){
+  setPageTitle("/suggest/","عندك معلومة أو عرض؟ | Amaken");
+  document.querySelector("main").innerHTML='<section class="share-hero"><h1>عندك <em>معلومة أو عرض؟</em></h1><p>لو انت صاحب مكان أو مسؤول عنه، أو عندك معلومة عن مكان لسه مش على أماكن — اكتبها هنا. بنراجع كل حاجة قبل النشر، ومفيش حاجة بتتنشر لوحدها.</p></section><div id="suggestMount"></div>';
+  mountContribution(document.querySelector("#suggestMount"),{path:"/suggest/",title:"عندك معلومة أو عرض؟",askPlace:true,lead:"اكتب اسم المكان وتفاصيل المعلومة أو العرض. لو المكان لسه مش على أماكن، بنراجعه ونضيفه لو مناسب."});
+}
+
 /* ─────────── «خطة النشر»: ترتيب اللي جاي، من غير تواريخ ─────────── */
 const planRoute=path.replace(/\/+$/,"");
 if(planRoute==="/publish-plan"){
@@ -3633,4 +3641,79 @@ async function applyWeekFilter(root){
  }).catch(()=>{});
  load();
  [300,1200,2500].forEach(ms=>setTimeout(apply,ms));
+})();
+
+/* ─────────── «عندك معلومة أو عرض؟»: فورم مساهمة في آخر كل صفحة مكان أو جلسة ───────────
+   الصفحة اللي الفورم فيها هي اللي بتتبعت مع الطلب، فاللي بيبعت ما بيكتبش هو عن أنهي مكان.
+   كل حاجة بتوصل للوحة وبتتراجع، ومفيش حاجة بتتنشر لوحدها. */
+function mountContribution(root, opts){
+  if(!root)return;
+  const o=opts||{};
+  const kinds=[["info","معلومة ناقصة"],["fix","تصحيح"],["offer","عرض جديد"],["photos","صور جديدة"]];
+  root.innerHTML='<section class="section-wrap contrib-section" id="contribSection"><p class="eyebrow">شارك</p><h2>عندك معلومة أو عرض؟</h2>'+
+    '<p class="contrib-lead">'+(o.lead||"لو فيه معلومة ناقصة، أو حاجة محتاجة تصحيح، أو عرض جديد، أو صور جديدة — اكتبها هنا. بنراجع كل حاجة قبل ما تتنشر.")+'</p>'+
+    '<form class="share-form" id="contribForm" novalidate>'+
+    (o.askPlace?'<div class="share-field share-field-wide"><label for="cnPlace">اسم المكان <span>*</span></label><input id="cnPlace" maxlength="120" placeholder="اسم المكان اللي بتتكلم عنه"></div>':'')+
+    '<div class="contrib-kinds" role="radiogroup" aria-label="نوع المشاركة">'+kinds.map(([v,l])=>'<label class="contrib-kind"><input type="radio" name="cnKind" value="'+v+'"'+(v==="info"?" checked":"")+'><span>'+l+'</span></label>').join("")+'</div>'+
+    '<div class="share-field share-field-wide"><label for="cnBody">التفاصيل <span>*</span></label><textarea id="cnBody" maxlength="800" rows="4" placeholder="اكتب المعلومة أو التصحيح بالتفصيل"></textarea></div>'+
+    '<div class="share-field" id="cnPriceField" hidden><label for="cnPrice">سعر العرض</label><input id="cnPrice" maxlength="40" placeholder="مثال: 1500 جنيه للجلسة"></div>'+
+    '<div class="share-field share-field-wide" id="cnPhotosField" hidden><label for="cnPhotos">لينك الصور على درايف</label><input id="cnPhotos" dir="ltr" maxlength="300" placeholder="https://drive.google.com/..."></div>'+
+    '<div class="share-field"><label for="cnName">اسمك (اختياري)</label><input id="cnName" maxlength="60"></div>'+
+    '<div class="share-field"><label for="cnContact">وسيلة تواصل (اختياري)</label><input id="cnContact" maxlength="60" placeholder="رقم أو إيميل — بيوصل للإدارة بس"></div>'+
+    '<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">'+(typeof TILE!=="undefined"?TILE.chat:"")+'<span class="tile-lbl">ابعت المشاركة</span></span></button></div><p class="share-note">الاسم ووسيلة التواصل بيوصلوا للإدارة بس، ومش بيتنشروا على الموقع.</p></div>'+
+    '<p class="share-message" id="contribMessage" role="alert" aria-live="polite" hidden></p></form></section>';
+  const form=root.querySelector("#contribForm");
+  const message=root.querySelector("#contribMessage");
+  const say=(text,tone)=>{ message.hidden=false; message.className="share-message"+(tone?" "+tone:""); message.textContent=text; };
+  const kindOf=()=>((form.querySelector('input[name="cnKind"]:checked')||{}).value||"info");
+  const sync=()=>{ root.querySelector("#cnPriceField").hidden=kindOf()!=="offer"; root.querySelector("#cnPhotosField").hidden=kindOf()!=="photos"; };
+  form.querySelectorAll('input[name="cnKind"]').forEach(input=>input.addEventListener("change",sync));
+  sync();
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const kind=kindOf();
+    const body=String(root.querySelector("#cnBody").value||"").trim();
+    const price=String(root.querySelector("#cnPrice").value||"").trim();
+    const photos=String(root.querySelector("#cnPhotos").value||"").trim();
+    const place=o.askPlace?String(root.querySelector("#cnPlace").value||"").trim():"";
+    if(o.askPlace&&place.length<2)return say("اكتب اسم المكان.","error");
+    if(body.length<10)return say("اكتب التفاصيل (١٠ حروف على الأقل).","error");
+    if(kind==="offer"&&!price)return say("اكتب سعر العرض.","error");
+    if(kind==="photos"&&!/^https:\/\/(drive|docs)\.google\.com\//i.test(photos))return say("لينك الصور لازم يكون لينك جوجل درايف يبدأ بـ https://.","error");
+    const button=form.querySelector("button[type=submit]");
+    if(button)button.disabled=true;
+    say("جارٍ إرسال المشاركة…");
+    try{
+      const response=await fetch("/api/contributions",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({
+        pagePath:o.path||location.pathname,
+        pageTitle:o.title||document.title,
+        kind,
+        body:place?("المكان: "+place+"\n"+body):body,
+        price, driveLink:photos,
+        name:String(root.querySelector("#cnName").value||"").trim(),
+        contact:String(root.querySelector("#cnContact").value||"").trim()
+      })});
+      let data={};
+      try{ data=await response.json(); }catch{}
+      if(!response.ok)return say(data.error||"مقدرناش نسجل المشاركة. جرّب تاني.","error");
+      form.reset(); sync();
+      say("وصلتنا مشاركتك، وفريق أماكن هيراجعها قبل ما تتنشر.","success");
+    }catch{
+      say("النت قطع والمشاركة مجابتش. جرّب تاني.","error");
+    }finally{
+      if(button)button.disabled=false;
+    }
+  });
+}
+
+/* حقن الفورم في آخر صفحات الأماكن والجلسات، بعد ما الصفحة ترسم. */
+(function contributionOnPage(){
+  const isPlace=/^\/places\/[^/]+\/?$/.test(location.pathname);
+  const isSession=/^\/sessions\/[^/]+\/?$/.test(location.pathname);
+  if(!isPlace&&!isSession)return;
+  const main=document.querySelector("main");
+  if(!main||main.querySelector("#contribSection"))return;
+  const holder=document.createElement("div");
+  main.append(holder);
+  mountContribution(holder,{path:location.pathname,title:document.title});
 })();

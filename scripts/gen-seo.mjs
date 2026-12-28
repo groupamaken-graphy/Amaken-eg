@@ -470,6 +470,16 @@ addRoute({
   jsonld: []
 });
 
+/* ── صفحة «عندك معلومة أو عرض؟» ── */
+addRoute({
+  path: '/suggest/',
+  type: 'page',
+  title: 'عندك معلومة أو عرض؟ | Amaken',
+  description: clip('صاحب مكان أو عندك معلومة عن مكان تصوير؟ ابعت المعلومة أو العرض أو التصحيح من هنا، وفريق أماكن يراجعها قبل النشر.', 160),
+  image: abs(homeCover),
+  jsonld: []
+});
+
 const order = ['home', 'session', 'place', 'photographer', 'page'];
 sitemap.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : order.indexOf(routes[a].type) - order.indexOf(routes[b].type) || a.localeCompare(b)));
 

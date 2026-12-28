@@ -8,6 +8,7 @@ import { handleBlocksApi } from "./calendar-blocks.js";
 import { recordEvent, statsSummary } from "./stats.js";
 import { bookingReport } from "./reports.js";
 import { handlePublishPlanApi } from "./publish-plan.js";
+import { handleContributionsApi } from "./contributions.js";
 import { handleRatingsApi } from "./ratings.js";
 import { handleRequestsApi, retryPendingRequests, recordAndSendRequest } from "./requests.js";
 
@@ -1100,6 +1101,13 @@ export default {
         return json(await bookingReport(env, month));
       } catch {
         return json({ error: "تعذر قراءة تقرير الحجوزات. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/contributions" || url.pathname === "/api/admin/contributions" || url.pathname.startsWith("/api/admin/contributions/")) {
+      try {
+        return await handleContributionsApi(request, env, { validSession, sameOrigin });
+      } catch {
+        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
     if (url.pathname === "/api/plan" || url.pathname === "/api/admin/publish-queue" || url.pathname.startsWith("/api/admin/publish-queue/") || url.pathname === "/api/admin/plan-settings") {

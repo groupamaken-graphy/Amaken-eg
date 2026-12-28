@@ -1768,3 +1768,10 @@ main .s2-bar.is-hidden{display:none}
 .booking-box[dir="ltr"] .booking-intro,
 .booking-box[dir="ltr"] .booking-sunset{text-align:left}
 .booking-box[dir="ltr"] .tile-row{justify-content:flex-start}
+.contrib-section{max-width:820px;margin:0 auto;padding:34px 0 64px}
+.contrib-section h2{font-size:20px;margin:0 0 8px;color:#2b2620}
+.contrib-lead{margin:0 0 18px;color:#6b6459;font-size:14px;line-height:1.9}
+.contrib-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.contrib-kind{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #e2d6c2;border-radius:999px;background:#fff;font-size:13px;color:#5e5a50;cursor:pointer}
+.contrib-kind input{accent-color:#a7834d;margin:0}
+.contrib-kind:has(input:checked){border-color:#a7834d;background:#f7f1e6;color:#8a6a2f;font-weight:600}

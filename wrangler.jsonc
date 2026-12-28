@@ -20,6 +20,8 @@
       "/add-place/*",
       "/publish-plan/*",
       "/api/plan",
+      "/api/contributions",
+      "/suggest/*",
       "/api/hit",
       "/api/ratings",
         "/api/bookings",

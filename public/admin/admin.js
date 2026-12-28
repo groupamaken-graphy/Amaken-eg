@@ -423,6 +423,92 @@ async function setRequestStatus(item, status, button) {
 
 /* كل أقسام اللوحة بتتحمّل من نفس المكان، سواء دخلت من صفحة الدخول أو الصفحة اتحدّثت. */
 /* كل قسم بيتحمّل لوحده: لو قسم فشل، الباقي بيفضل شغال وقائمة الجلسات مش بتختفي. */
+/* ─────────── طلبات المساهمة ─────────── */
+const contribList = document.querySelector("#contribList");
+const contribMessage = document.querySelector("#contribMessage");
+const contribBadge = document.querySelector("#contribBadge");
+let contribItems = [];
+let contribBusy = false;
+
+const CONTRIB_KIND_LABEL = { info: "معلومة ناقصة", fix: "تصحيح", offer: "عرض جديد", photos: "صور جديدة" };
+
+function renderContributions() {
+  if (!contribList) return;
+  contribList.replaceChildren();
+  if (!contribItems.length) {
+    addText(contribList, "p", "muted", "مفيش طلبات مساهمة لحد دلوقتي.");
+    if (contribBadge) contribBadge.hidden = true;
+    return;
+  }
+  const pending = contribItems.filter(item => item.status === "pending").length;
+  if (contribBadge) {
+    contribBadge.hidden = pending === 0;
+    contribBadge.textContent = pending ? pending + " في الانتظار" : "";
+  }
+  contribItems.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "request-row";
+    const head = document.createElement("div");
+    head.className = "request-head";
+    addText(head, "b", "", (CONTRIB_KIND_LABEL[item.kind] || item.kind) + " — " + (item.pageTitle || item.pagePath));
+    addText(head, "small", "row-count", item.status === "pending" ? "في الانتظار" : item.status === "approved" ? "تمت الموافقة" : "مرفوض");
+    const body = document.createElement("p");
+    body.className = "request-body";
+    body.textContent = item.body;
+    const meta = document.createElement("p");
+    meta.className = "row-count";
+    meta.textContent = [
+      item.price ? "السعر: " + item.price : "",
+      item.driveLink ? "الصور: " + item.driveLink : "",
+      item.name ? "الاسم: " + item.name : "",
+      item.contact ? "التواصل: " + item.contact : "",
+      item.pagePath
+    ].filter(Boolean).join(" · ");
+    const actions = document.createElement("div");
+    actions.className = "place-row-actions";
+    [["approved", "موافقة"], ["rejected", "رفض"], ["pending", "رجّع للانتظار"]].forEach(([status, label]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "small-button" + (status === "approved" ? "" : " secondary");
+      btn.textContent = label;
+      btn.disabled = item.status === status;
+      btn.addEventListener("click", () => setContributionStatus(item, status, btn));
+      actions.append(btn);
+    });
+    row.append(head, body, meta, actions);
+    contribList.append(row);
+  });
+}
+
+async function loadContributions() {
+  try {
+    const data = await api("/api/admin/contributions");
+    contribItems = Array.isArray(data.contributions) ? data.contributions : [];
+    renderContributions();
+    setMessage(contribMessage, "");
+  } catch (error) {
+    noteLoadFailure("طلبات المساهمة", error);
+    setMessage(contribMessage, error.message);
+  }
+}
+
+async function setContributionStatus(item, status, button) {
+  if (contribBusy) return;
+  contribBusy = true;
+  if (button) button.disabled = true;
+  setMessage(contribMessage, "جارٍ حفظ القرار…");
+  try {
+    await api("/api/admin/contributions/" + encodeURIComponent(item.id), { method: "PUT", body: JSON.stringify({ status }) });
+    setMessage(contribMessage, status === "approved" ? "تمت الموافقة." : status === "rejected" ? "تم رفض الطلب." : "الطلب رجع للانتظار.", true);
+    await loadContributions();
+  } catch (error) {
+    setMessage(contribMessage, error.message);
+  } finally {
+    contribBusy = false;
+    if (button) button.disabled = false;
+  }
+}
+
 /* ─────────── خطة النشر ─────────── */
 const planList = document.querySelector("#planList");
 const planMessage = document.querySelector("#planMessage");
@@ -621,6 +707,7 @@ const panelLoaders = [
   ["الإحصاءات", loadStats],
   ["تقرير الحجوزات", loadReport],
   ["خطة النشر", loadPlan],
+  ["طلبات المساهمة", loadContributions],
   ["الحجوزات", loadBookings],
   ["النسخ الاحتياطية", loadBackups],
   ["فحص الموقع", loadLiveCheck],

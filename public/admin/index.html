@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=25">
-<script defer src="/admin/admin.js?v=25"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=26">
+<script defer src="/admin/admin.js?v=26"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -106,6 +106,16 @@
       <p class="muted">الطلبات الجاية من صفحة «شارك بجلساتك». الموافقة بتسجّل القرار بس؛ الصفحة بتتبني بعد كده.</p>
       <p class="message" id="requestsMessage" role="status" aria-live="polite"></p>
       <div class="requests-list" id="requestsList"><p class="muted">جارٍ تحميل الطلبات…</p></div>
+    <section class="panel requests-panel" aria-labelledby="contribTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">CONTRIBUTIONS</p><h2 id="contribTitle">طلبات المساهمة</h2></div>
+        <span class="pending-badge" id="contribBadge" hidden></span>
+      </div>
+      <p class="muted">اللي بيوصل من فورم «عندك معلومة أو عرض؟» في صفحات الأماكن والجلسات، ومن صفحة «عندك معلومة أو عرض؟» المستقلة. كل صف بيقول الصفحة اللي الطلب بتاعها. مفيش حاجة بتتنشر غير لما توافق.</p>
+      <p class="message" id="contribMessage" role="status" aria-live="polite"></p>
+      <div class="requests-list" id="contribList"><p class="muted">جارٍ تحميل الطلبات…</p></div>
+    </section>
+
     <section class="panel requests-panel" aria-labelledby="hoursTitle">
       <div class="section-head">
         <div><p class="eyebrow">HOURS</p><h2 id="hoursTitle">مواعيد الحجز</h2></div>

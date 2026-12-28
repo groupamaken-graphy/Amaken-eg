@@ -3658,6 +3658,14 @@ export const SEO = {
    "description": "ترتيب اللي جاي على أماكن: الأماكن والجلسات اللي بتنزل الأسبوع ده، واللي بعدها. الترتيب بس، من غير تواريخ.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": []
+  },
+  "/suggest/": {
+   "path": "/suggest/",
+   "type": "page",
+   "title": "عندك معلومة أو عرض؟ | Amaken",
+   "description": "صاحب مكان أو عندك معلومة عن مكان تصوير؟ ابعت المعلومة أو العرض أو التصحيح من هنا، وفريق أماكن يراجعها قبل النشر.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
+   "jsonld": []
   }
  },
  "sitemap": [
@@ -3705,6 +3713,7 @@ export const SEO = {
   "/photographers/porto-session/",
   "/add-place/",
   "/publish-plan/",
-  "/share/"
+  "/share/",
+  "/suggest/"
  ]
 };
