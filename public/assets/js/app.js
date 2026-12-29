@@ -1267,6 +1267,7 @@ async function initializePlaceViews() {
             category: record.category,
             area: record.area,
             description: record.description,
+            landmark: record.landmark || "",
             coordinates,
             sectionId: record.sectionId || null,
             published: record.published === true
@@ -1279,6 +1280,7 @@ async function initializePlaceViews() {
             category: record.category,
             area: record.area,
             description: record.description,
+            landmark: record.landmark || "",
             coordinates,
             sectionId: record.sectionId || null,
             published: record.published === true,
