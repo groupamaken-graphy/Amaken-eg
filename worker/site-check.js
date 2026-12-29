@@ -30,7 +30,7 @@ export async function ensureCheckSchema(env) {
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_site_check_started ON site_check_runs (started_at)").run().catch(() => {});
   /* تشغيل واحد قبل إصلاح المسار جاب ٤٠٤ على كل صفحة (الفحص نفسه كان بيقرا غلط)،
      فاتشال من التاريخ عشان مايفضلش «فشل» مش حقيقي في اللوحة. */
-  await env.DB.prepare("DELETE FROM site_check_runs WHERE started_at < '2026-12-29 20:00:00'").run().catch(() => {});
+  await env.DB.prepare("DELETE FROM site_check_runs WHERE started_at < '2026-12-29 19:45:00'").run().catch(() => {});
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_check_pages (run_id TEXT NOT NULL, route TEXT NOT NULL, status TEXT NOT NULL DEFAULT '', PRIMARY KEY (run_id, route))").run();
   ready = true;
 }
