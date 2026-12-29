@@ -4,7 +4,7 @@
 export const PRERENDER = {
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 26212,
+  "bytes": 18490,
   "dir": "",
   "heading": "فلامنجو لوكيشن جلسة زفاف"
  },
@@ -22,7 +22,7 @@ export const PRERENDER = {
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 23988,
+  "bytes": 24017,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -34,13 +34,13 @@ export const PRERENDER = {
  },
  "/sessions/loaloa-hotel/": {
   "file": "/prerender/sessions__loaloa-hotel.html",
-  "bytes": 11380,
+  "bytes": 9681,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/sessions/maadi-island/": {
   "file": "/prerender/sessions__maadi-island.html",
-  "bytes": 16432,
+  "bytes": 12510,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
@@ -52,37 +52,37 @@ export const PRERENDER = {
  },
  "/sessions/mosheer-2/": {
   "file": "/prerender/sessions__mosheer-2.html",
-  "bytes": 28666,
+  "bytes": 20066,
   "dir": "",
   "heading": "مسجد المشير الغروب"
  },
  "/sessions/mosheer-3/": {
   "file": "/prerender/sessions__mosheer-3.html",
-  "bytes": 26911,
+  "bytes": 19009,
   "dir": "",
   "heading": "مسجد المشير النهار"
  },
  "/sessions/mosheer-4/": {
   "file": "/prerender/sessions__mosheer-4.html",
-  "bytes": 37051,
+  "bytes": 24979,
   "dir": "",
   "heading": "مسجد المشير الليل"
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 23850,
+  "bytes": 18154,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/sessions/plaza/": {
   "file": "/prerender/sessions__plaza.html",
-  "bytes": 21154,
+  "bytes": 15678,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 20221,
+  "bytes": 17757,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -94,7 +94,7 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 23096,
+  "bytes": 23034,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -106,7 +106,7 @@ export const PRERENDER = {
  },
  "/sessions/villa/": {
   "file": "/prerender/sessions__villa.html",
-  "bytes": 31241,
+  "bytes": 22007,
   "dir": "",
   "heading": "فيلا لوكيشن"
  },
