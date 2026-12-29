@@ -1688,6 +1688,12 @@ async function performLiveCheck() {
       const { status } = await liveCheckFetch(route);
       if (status !== 200) problems.push("صفحة في الـsitemap مش شغالة: " + route + " (" + status + ").");
     }
+    /* كل صفحة جلسة في الـsitemap لازم تبقى ظاهرة كلينك في صفحة «كل الجلسات»،
+       وإلا الجلسة موجودة وحدش بيوصلها من التصفح. */
+    const { text: allSessions } = await liveCheckFetch("/sessions/");
+    const listed = sessionHrefs(allSessions);
+    const notListed = sessionRoutes.filter(route => route !== "/sessions/" && !listed.has(route));
+    if (notListed.length) problems.push("جلسات في الـsitemap مش ظاهرة في /sessions/: " + notListed.slice(0, 8).join("، ") + (notListed.length > 8 ? " وغيرهم" : "") + ".");
   } catch {}
   for (const route of ARABIC_PLACE_PAGES) {
     try {
