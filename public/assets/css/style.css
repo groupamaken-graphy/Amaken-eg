@@ -1953,3 +1953,7 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 .booking-box-wide .tile-row{margin-top:6px}
 .booking-rule{margin:4px 0 0}
 .booking-package-note{display:none}
+
+.booking-date[hidden]{display:none!important}
+.booking-slots{display:flex;flex-wrap:wrap;gap:8px}
+.booking-slots button,.slot-chip{min-height:40px;padding:8px 12px;font-size:13px}

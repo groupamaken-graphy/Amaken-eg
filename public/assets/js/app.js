@@ -2079,6 +2079,12 @@ function bookingSetSlotsMode(modal,on){
   const input=modal.querySelector("#bkTime");
   if(box)box.hidden=!on;
   if(input){input.hidden=on;input.required=!on;if(on)input.removeAttribute("required");else input.setAttribute("required","");}
+  /* في وضع المواعيد التقويم هو اللي بيحدد اليوم، فقوائم اليوم/الشهر/السنة الزيادة بتتشال
+     عشان الفورم يبقى شاشة واحدة. */
+  const dateField=modal.querySelector(".booking-date-field");
+  const selects=modal.querySelector(".booking-date");
+  if(selects)selects.hidden=!!on;
+  if(dateField)dateField.classList.toggle("slots-mode",!!on);
 }
 function bookingSyncSubmit(root){
  const form=(root&&root.querySelector)?root.querySelector("#bookingForm"):document.querySelector("#bookingForm");
