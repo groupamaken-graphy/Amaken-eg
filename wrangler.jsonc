@@ -31,7 +31,8 @@
       "/api/requests",
       "/api/sections",
       "/api/nav",
-      "/api/places"
+      "/api/places",
+      "/api/site-check"
     ]
   },
   "triggers": {

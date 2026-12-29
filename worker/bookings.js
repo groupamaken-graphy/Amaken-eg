@@ -797,6 +797,23 @@ function closedMessage(row) {
   return "المكان مقفول في اليوم ده. اختار يوم تاني.";
 }
 
+/* الميعاد المفضل: القيمة المكتوبة في الخطة، ولو مفيش، الميعاد الأقرب لـ٣ العصر.
+   القاعدة (مسعد، ٢٩ ديسمبر): ٣:٠٠ م هو أفضل وقت تصوير، فالمواعيد ١/٣/٥ بتاخد
+   العلامة على ٣:٠٠ زي ما ١:٣٠/٣:٣٠/٥:٣٠ بتاخدها على ٣:٣٠. */
+function bestSlotTime(slots) {
+  const target = 15 * 60;
+  let best = "";
+  let delta = Infinity;
+  for (const slot of slots || []) {
+    const parts = String(slot && slot.time || "").split(":").map(Number);
+    if (parts.length < 2 || !Number.isFinite(parts[0])) continue;
+    const minutes = parts[0] * 60 + parts[1];
+    const diff = Math.abs(minutes - target);
+    if (diff < delta) { delta = diff; best = String(slot.time); }
+  }
+  return best;
+}
+
 function slotsPayload(row, slots) {
   return {
     blocking: true,
@@ -808,7 +825,7 @@ function slotsPayload(row, slots) {
     closeTime: timeLabel(Number(row.close_min)),
     days: openDays(row),
     note: row.note || "",
-    preferred: row.preferred || "",
+    preferred: row.preferred || bestSlotTime(slots),
     discouraged: row.discouraged || "",
     slots
   };

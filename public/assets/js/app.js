@@ -1767,8 +1767,17 @@ const sessionFooterStrip=(()=>{
   const hero=document.querySelector("main .s2-hero")||document.querySelector("main .cover-v2")||document.querySelector("main .detail-hero");
   if(hero)hero.insertAdjacentHTML("afterend",block);
  })();
- /* زرار الحجز واحد بس في الصفحة: الشريط الثابت تحت، ظاهر طول الوقت (قرار مسعد ٢٩ ديسمبر).
-    مفيش زرار تاني جوه كارت الباقات، فمفيش داعي لأي تبديل بينهم. */
+ /* زرار واحد ظاهر في أي لحظة: زرار الكارت باين والشريط الثابت مختفي،
+    ولما الكارت يطلع بره الشاشة الشريط يرجع. (ممنوع زرارين لنفس الغرض في نفس الشاشة.) */
+ (function oneBookingButton(){
+  const bar=document.querySelector("main .s2-bar");
+  const card=document.querySelector("main .s2-book .s2-cta");
+  if(!bar||!card||!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>bar.classList.toggle("is-hidden",entry.isIntersecting));
+  },{threshold:0.2});
+  io.observe(card);
+ })();
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  /* عدّاد الحجوزات: بيقرا من السيرفر، ولو مفيش حجوزات السطر بيفضل مخفي (مفيش مكان فاضي ولا وعد كداب). */
  (function bookedLine(){
@@ -1982,34 +1991,39 @@ function bookingCalendarRender(modal,monthKey,state){
   /* وأحنا بنجيب الأيام من السيرفر مفيش رسالة «مفيش مواعيد»: الأيام مش ناقصة،
      هي بس لسه واصلة. الرسالة كانت بتظهر ثانية أو اتنين وتقلق العميل بلا سبب. */
   const empty=!available.size&&!state.loading;
-  /* أقرب ٣ أيام فيها مواعيد كشرائح، والتقويم الشهري كامل ورا «كل الأيام». */
+  /* أقرب ٣ أيام فيها مواعيد كشرائح، والتقويم الشهري كامل ورا «كل الأيام».
+     اليوم اللي الزائر اختاره بيفضل ظاهر كشريحة مختارة حتى لو مش من أقرب ٣ أيام،
+     والشبكة الكاملة بتفضل مفتوحة بعد الاختيار — اليوم المختار مايختفيش من الشاشة. */
   const sorted=[...available].sort();
-  const chips=sorted.slice(0,3).map(iso=>{
+  const fullOpen=state.full===undefined?!!bookingState.calFull:!!state.full;
+  if(state.full!==undefined)bookingState.calFull=!!state.full;
+  const selectedIso=state.selected||"";
+  const firstThree=sorted.slice(0,3);
+  if(selectedIso&&firstThree.indexOf(selectedIso)===-1)firstThree.unshift(selectedIso);
+  const chip=iso=>{
     const day=Number(iso.slice(8,10));
-    const on=state.selected===iso;
+    const on=selectedIso===iso;
     return '<button type="button" class="cal-chip'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'">'+bookingCalWeekdays[(new Date(iso+"T00:00:00").getDay()+1)%7]+' '+day+'</button>';
-  }).join("");
-  const chipsRow=chips?'<div class="cal-chips">'+chips+'<button type="button" class="cal-all" data-cal-all="1">'+bx("كل الأيام","All days")+'</button></div>':"";
+  };
+  const chips=firstThree.map(chip).join("");
+  const chipsRow=chips?'<div class="cal-chips">'+chips+'<button type="button" class="cal-all" data-cal-all="1" aria-expanded="'+(fullOpen?"true":"false")+'">'+bx("كل الأيام","All days")+'</button></div>':"";
   box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="${bx("الشهر السابق","Previous month")}">‹</button>'
    +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
    +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="${bx("الشهر التالي","Next month")}">›</button></div>'
    +(empty
      ?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>'
-     :'<div class="cal-full" hidden><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div></div>')
+     :'<div class="cal-full"'+(fullOpen?"":" hidden")+'><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div></div>')
    +(state.loading?'':chipsRow)
    +(!state.loading&&available.size&&!chips?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
   const all=box.querySelector("[data-cal-all]");
-  const full=box.querySelector(".cal-full");
-  if(all&&full)all.addEventListener("click",()=>{
-    full.hidden=false;
-    const row=box.querySelector(".cal-chips");
-    if(row)row.hidden=true;
-    const head=box.querySelector(".cal-head");
-    if(head)head.hidden=false;
+  if(all)all.addEventListener("click",()=>{
+    bookingState.calFull=true;
+    bookingCalendarRender(modal,monthKey,{dates:[...available],selected:selectedIso,full:true,loading:state.loading});
   });
-  /* الشرائح بتغني عن رأس الشهر (اسم الشهر وأسهم التنقل) لحد ما الزائر يطلب كل الأيام. */
-  if(chips&&!state.loading){const head=box.querySelector(".cal-head");if(head)head.hidden=true;}
+  /* الشرائح بتغني عن رأس الشهر (اسم الشهر وأسهم التنقل) والشبكة مقفولة،
+     ولما الشبكة تتفتح الرأس بيفضل ظاهر عشان التنقل بين الشهور. */
+  if(chips&&!state.loading&&!fullOpen){const head=box.querySelector(".cal-head");if(head)head.hidden=true;}
 }
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
@@ -2073,7 +2087,15 @@ function bookingCalendarStart(modal){
     bookingState.suppressSlots=true;
     ["#bkDay","#bkMonth","#bkYear"].forEach(sel=>{const el=modal.querySelector(sel);if(el)el.dispatchEvent(new Event("change",{bubbles:true}));});
     bookingState.suppressSlots=false;
-    bookingCalendarRender(modal,bookingState.calMonth,{dates:[...modal.querySelectorAll("[data-cal-date]")].map(b=>b.dataset.calDate),selected:iso});
+    /* اليوم المختار بيتثبت على طول: الشبكة تفضل مفتوحة، والشريحة المختارة تظهر،
+       والمواعيد بتتحدّث في نفس اللحظة. */
+    bookingState.calFull=true;
+    const monthDates=[...modal.querySelectorAll("[data-cal-date]")].map(b=>b.dataset.calDate);
+    if(monthDates.indexOf(iso)===-1)monthDates.push(iso);
+    bookingCalendarRender(modal,bookingState.calMonth,{dates:monthDates,selected:iso,full:true});
+    bookingState.slot=null;
+    const timeInput=modal.querySelector("#bkTime");
+    if(timeInput)timeInput.value="";
     bookingLoadSlots(modal);
   });
 }
@@ -2268,6 +2290,7 @@ async function bookingDetectSlots(modal){
     if(data.duration)bookingState.duration=Number(data.duration)||0;
     renderBookingSummary(modal);
     bookingState.slotsMode=true;
+    bookingState.calFull=false;
     bookingSetSlotsMode(modal,true);
     bookingSyncSubmit(modal);
     bookingCalendarStart(modal);
