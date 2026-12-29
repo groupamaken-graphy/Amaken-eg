@@ -1,0 +1,118 @@
+/* صفحة صور الجلسة: شاشة كاملة، صور بس + شريط حجز. */
+body.ph-page { background: #0f0d0b; }
+body.ph-page .site-header,
+body.ph-page header.site-header { display: none; }
+body.ph-page main { padding: 0; }
+body.ph-page footer { display: none; }
+
+.ph-shell {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #0f0d0b;
+  color: #f7f5f0;
+}
+
+.ph-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0));
+}
+.ph-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .28);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13.5px;
+  backdrop-filter: blur(6px);
+}
+.ph-back:hover { background: rgba(255, 255, 255, .22); }
+.ph-count { margin: 0; font-size: 13px; color: #efe9dc; background: rgba(0, 0, 0, .35); padding: 6px 12px; border-radius: 999px; }
+.ph-count b { font-weight: 700; }
+
+.ph-track {
+  flex: 1 1 auto;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+  padding-bottom: 74px;
+}
+.ph-track::-webkit-scrollbar { display: none; }
+.ph-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 0 8px;
+}
+.ph-slide img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+
+.ph-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .3);
+  background: rgba(0, 0, 0, .42);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ph-nav:disabled { opacity: .3; cursor: default; }
+.ph-prev { inset-inline-start: 10px; }
+.ph-next { inset-inline-end: 10px; }
+
+.ph-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(15, 13, 11, .92);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+.ph-bar .s2-bar-price { display: flex; align-items: baseline; gap: 4px; color: #f7f5f0; }
+.ph-bar .s2-bar-price b { font-size: 21px; font-weight: 700; }
+.ph-bar .s2-bar-price span { font-size: 12px; color: #cfc7b8; }
+.ph-bar .s2-bar-price i { font-size: 11.5px; color: #a89f8f; font-style: normal; }
+.ph-bar .s2-cta {
+  flex: 0 0 auto;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #f7f5f0;
+  color: #17140f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ph-empty { padding: 80px 20px; text-align: center; color: #f7f5f0; }
+.ph-empty .ph-back { background: rgba(255, 255, 255, .14); }

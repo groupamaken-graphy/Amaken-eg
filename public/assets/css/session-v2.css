@@ -596,3 +596,21 @@ body.s2-page .s2-slots .next-slot-chip span { font-size: 12px; white-space: nowr
   .s2-body > .s2-main { order: 0; }
   .s2-book { margin-top: 4px; margin-bottom: 4px; }
 }
+
+/* زرار «شوف الجلسة» على صورة الهيرو: واضح وصغير، فوق الصورة. */
+.s2-hero-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  background: rgba(0, 0, 0, .32);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(4px);
+}
+.s2-hero-view:hover { background: rgba(0, 0, 0, .48); }

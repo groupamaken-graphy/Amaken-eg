@@ -90,6 +90,7 @@
           '<span class="s2-dot" aria-hidden="true"></span>' +
           '<span>' + photoCount + ' صورة</span>' +
         '</p>' +
+        '<a class="s2-hero-view" href="/sessions/' + encodeURIComponent(sessionId) + '/photos/">شوف الجلسة</a>' +
       '</div>' +
     '</section>';
 
