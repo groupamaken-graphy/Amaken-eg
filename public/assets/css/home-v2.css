@@ -126,7 +126,6 @@ body.home .next-slot-chip {
   border: 1px solid var(--s2-line);
   border-radius: 14px;
   background: var(--s2-card);
-  padding: 12px 16px;
   color: var(--s2-ink);
 }
 body.home .next-slot-chip b { font-size: 14px; font-weight: 700; }
