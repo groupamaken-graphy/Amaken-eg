@@ -84,6 +84,16 @@ const MAP_ROUTE = path => path === "/" || /^\/(places|sessions)\/[^/]+\/$/.test(
  * load on demand instead of on every page, and the map library ships only to
  * the pages that actually show a map. The markup itself stays the same.
  */
+/* خط DM Sans للإنجليزي بس (صفحات كريم). باقي الموقع عربي بخط Cairo،
+   فمش محتاج ينزّل خط تاني معاه. */
+const ENGLISH_ROUTE = /^\/(photographers\/karem-ahmed|sessions\/desert-rose-)/;
+const FONT_LINK = /<link href="https:\/\/fonts\.googleapis\.com\/css2\?family=Cairo[^"]*" rel="stylesheet">/;
+const CAIRO_ONLY = '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">';
+function fontsForRoute(html, path) {
+  if (ENGLISH_ROUTE.test(path)) return html;
+  return html.replace(FONT_LINK, CAIRO_ONLY);
+}
+
 function trimForRoute(html, path) {
   let out = html;
   if (path !== "/") {
@@ -290,7 +300,7 @@ export async function handleSeo(request, env, url, ctx) {
   if (!assetResponse.ok) return assetResponse;
   const html = await assetResponse.text();
   if (request.method === "GET") recordView(env, request, path, ctx);
-  const trimmed = trimForRoute(applyHead(html, head), path);
+  const trimmed = trimForRoute(fontsForRoute(applyHead(html, head), path), path);
   // الجلسات المضافة من اللوحة بتتحقن في الصفحات اللي بتعرض جلسات بس.
   const showsSessions = path === "/" || /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
   const added = showsSessions ? await loadPublishedSessions(env).catch(() => []) : [];

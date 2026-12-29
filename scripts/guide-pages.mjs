@@ -8,6 +8,22 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const root = path.resolve(here, '..');
 const src = fs.readFileSync(path.join(root, 'public/assets/js/amaken-data.js'), 'utf8');
 
+/* نسخ الصور الصغيرة: نفس قايسة image-sizes.js اللي الموقع بيستخدمها،
+   عشان أغلفة الدليل تاخد srcset بدل ما تنزّل الأصل كامل. */
+const imageSizes = (() => {
+  try {
+    const text = fs.readFileSync(path.join(root, 'public/assets/js/image-sizes.js'), 'utf8');
+    const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+    return JSON.parse(json);
+  } catch { return {}; }
+})();
+function respAttrs(src, phoneVw, deskVw) {
+  const width = imageSizes[src] || imageSizes[encodeURI(src)] || imageSizes[decodeURIComponent(src)] || 0;
+  if (!width) return "";
+  const base = encodeURI(decodeURIComponent(src)).replace(/\.webp$/i, "");
+  return ' srcset="' + base + '.480.webp 480w, ' + base + '.960.webp 960w, ' + encodeURI(decodeURIComponent(src)) + ' ' + width + 'w" sizes="(max-width:720px) ' + phoneVw + 'vw, ' + deskVw + 'vw"';
+}
+
 function literal(marker) {
   const i = src.indexOf(marker);
   const open = src.indexOf('[', i);
@@ -144,7 +160,7 @@ for (const guide of GUIDES) {
   const heroImg = guide.cover && exists(decodeURIComponent(guide.cover.src)) ? guide.cover : null;
   const hero = heroImg
     ? '<section class="cover-v2 guide-hero" style="--cv-pos:' + heroImg.pos + '">'
-      + '<img class="cv-img" src="' + heroImg.src + '" alt="' + esc(heroImg.alt) + '" loading="eager" fetchpriority="high" decoding="async">'
+      + '<img class="cv-img" src="' + heroImg.src + '"' + respAttrs(heroImg.src, 100, 100) + ' alt="' + esc(heroImg.alt) + '" loading="eager" fetchpriority="high" decoding="async">'
       + '<span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'
       + '<p class="eyebrow">أماكن · دليل</p>'
       + '<div class="cv-place"><h1>' + esc(guide.h1) + '</h1></div>'
@@ -154,7 +170,7 @@ for (const guide of GUIDES) {
   const cards = inGuide.map(({ place, count }) => {
     const cover = coverOf(place);
     return '<a class="guide-card" href="/places/' + encodeURIComponent(place.id) + '/">'
-      + (cover ? '<img src="' + esc(cover) + '" alt="' + esc(place.name) + '" loading="lazy" decoding="async">' : '<span class="guide-noimg" aria-hidden="true">A</span>')
+      + (cover ? '<img src="' + esc(cover) + '"' + respAttrs(cover, 46, 22) + ' alt="' + esc(place.name) + '" loading="lazy" decoding="async">' : '<span class="guide-noimg" aria-hidden="true">A</span>')
       + '<div class="guide-body"><h3>' + esc(place.name) + '</h3><p>' + esc(shortArea(place.area)) + (count ? ' · ' + count + (count === 1 ? ' جلسة' : ' جلسات') : '') + '</p></div></a>';
   }).join('');
 
