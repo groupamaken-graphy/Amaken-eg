@@ -2,7 +2,7 @@ import { loadBlocks, syncState } from "./calendar-blocks.js";
 import { recordAndSendRequest } from "./requests.js";
 import { json, sameOrigin, hashIp, validSession } from "./http.js";
 import { PLACES, SESSION_BOOKING, PHOTOGRAPHER_KEYS } from "./booking-map.js";
-import { PLACE_FACTS } from "./place-facts.js";
+import { PLACE_FACTS, SESSION_PACKAGES } from "./place-facts.js";
 import { SEO } from "./seo-data.js";
 import {
   calendarSettings,
@@ -1590,7 +1590,9 @@ async function handleBookingApi(request, env, ctx) {
         sessionId,
         placeId: String(cfg.place || ""),
         photographer: String(cfg.photographerName || ""),
-        packages: Object.keys(cfg.packages || {}).length,
+        /* عدد الباقات من بيانات الموقع نفسها (SESSION_PACKAGES)، وبعدها من كتالوج
+           الحجز لو الجلسة مش في البيانات. ده اللي بيقرر إذا كانت بتتعرض للحجز. */
+        packages: (SESSION_PACKAGES[sessionId] || []).length || Object.keys(cfg.packages || {}).length,
         days: String(plan.days || ""),
         open_min: Number(plan.open_min) || 0,
         close_min: Number(plan.close_min) || 0,

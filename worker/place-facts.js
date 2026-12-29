@@ -42,3 +42,49 @@ export const PLACE_FACTS = {
   "days": "الخميس والجمعة"
  }
 };
+
+// Generated too: which sessions show packages on the site (source: amaken-data.js).
+export const SESSION_PACKAGES = {
+ "mosheer": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "mosheer-2": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "mosheer-3": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "mosheer-4": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "flamingo": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "rehana": [
+  "باقة الساعة",
+  "باقة الساعتين"
+ ],
+ "plaza": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "villa": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "maadi-island": [
+  "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "loaloa-hotel": [
+  "جلسة تصوير مع محمود عادل"
+ ],
+ "al-azhar-park": [
+  "جلسة تصوير مع محمود عادل"
+ ],
+ "porto": [
+  "حجز المكان فقط",
+  "الباقة الشاملة — Digital",
+  "الباقة المتكاملة"
+ ],
+ "flamingo-adel": [
+  "جلسة تصوير مع محمود عادل"
+ ]
+};

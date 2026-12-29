@@ -2080,7 +2080,8 @@ function renderHours() {
         .map(day => WEEKDAY_LABELS[Number(day)] || day).join(" و ") || "كل يوم";
       addText(main, "p", "muted",
         "جلسة " + plan.sessionId + (plan.photographer ? " (" + plan.photographer + ")" : "") +
-        ": " + planDays + "، من " + minutesLabel(plan.open_min) + " لـ " + minutesLabel(plan.close_min) +
+        ": " + planDays + "، من " + minutesLabel(plan.open_min) +
+        (plan.close_min > plan.open_min ? " لـ " + minutesLabel(plan.close_min) : " لآخر ميعاد في المكان") +
         " — " + plan.duration_min + " دقيقة" +
         (plan.packages ? " — فيها " + plan.packages + " باقة" : " — من غير باقة (مش بتتعرض للحجز)") +
         (plan.note ? " — " + plan.note : ""));
