@@ -147,15 +147,19 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   color: var(--s2-muted);
 }
 .s2 .gallery.s2-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: auto;
-  gap: 9px;
+  /* ماسونري بأعمدة: كل صورة بنسبتها الكاملة، والأعمدة بتتوازن، ومفيش فراغ أبيض جوه الجاليري. */
+  display: block;
+  column-count: 2;
+  column-gap: 9px;
   padding: 0;
   margin: 0;
 }
 .s2 .gallery.s2-gallery figure {
-  margin: 0;
+  display: block;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 9px;
   border-radius: 12px;
   overflow: hidden;
   background: #e8e2d6;
@@ -163,21 +167,22 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   cursor: zoom-in;
 }
 .s2 .gallery.s2-gallery figure:first-child { grid-row: auto; }
-/* كل صورة بشكلها: مفيش ارتفاع ثابت ومفيش قص. العرضية الصف كله، والطولية اتنين في الصف. */
+/* مفيش قص ومفيش ارتفاع ثابت: الصورة بنسبتها من الملف نفسه. */
 .s2 .gallery.s2-gallery img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
 }
-.s2 .gallery.s2-gallery figure.ph-landscape { grid-column: 1 / -1; }
+.s2 .gallery.s2-gallery figure.ph-landscape,
 .s2 .gallery.s2-gallery figure.ph-portrait,
 .s2 .gallery.s2-gallery figure.ph-square { grid-column: auto; }
 @media (min-width: 760px) {
-  .s2 .gallery.s2-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
-  .s2 .gallery.s2-gallery figure.ph-landscape { grid-column: 1 / -1; }
-  .s2 .gallery.s2-gallery figure.ph-portrait,
-  .s2 .gallery.s2-gallery figure.ph-square { grid-column: span 2; }
+  .s2 .gallery.s2-gallery { column-count: 3; column-gap: 11px; }
+  .s2 .gallery.s2-gallery figure { margin-bottom: 11px; }
+}
+@media (min-width: 1200px) {
+  .s2 .gallery.s2-gallery { column-count: 4; }
 }
 @media (prefers-reduced-motion: reduce) {
   .s2 .gallery.s2-gallery figure img { transition: none; }
