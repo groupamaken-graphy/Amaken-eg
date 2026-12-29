@@ -249,4 +249,5 @@ a.small-button:hover{background:#96713e}
 .code-session-occ{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .code-session-occ label{font-size:.85rem;color:#6b5a3e;min-width:64px}
 .code-session-occ input{flex:1 1 200px;max-width:260px}
-.code-session-occ .place-state{white-space:nowrap}
+.code-session-occ .place-state{white-space:nowrap;margin:0;padding:4px 10px;background:#f4efe6;color:#80643b}
+.code-session-occ .place-state.published{background:#edf6eb;color:#356a36}
