@@ -1982,3 +1982,6 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 .booking-box label{margin:6px 0 3px}
 .booking-rule{font-size:10px;line-height:1.5}
 .cal-chip,.cal-all{min-height:34px;padding:6px 10px;font-size:12.5px}
+.booking-package{min-height:32px;max-height:34px;padding:3px 9px}
+.booking-rule{margin:2px 0 0}
+.booking-grid{gap:0 12px}
