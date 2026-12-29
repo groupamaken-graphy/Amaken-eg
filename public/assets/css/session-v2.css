@@ -576,3 +576,15 @@ body.lightbox-open .s2-bar { display: none; }
 .s2-help-body { padding: 6px 2px 0; }
 
 
+
+/* كل شريحة مواعيد بنفس المقاس على صفحة الجلسة (سطر متساوي)، والنص كامل من غير قص. */
+.s2-slots .next-slot-chip {
+  box-sizing: border-box;
+  width: 152px;
+  min-height: 80px;
+  justify-content: center;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.s2-slots .next-slot-chip b { font-size: 13.5px; white-space: nowrap; }
+.s2-slots .next-slot-chip span { font-size: 12px; white-space: nowrap; }
