@@ -83,7 +83,7 @@ async function headStatus(origin, path) {
    فمفيش أي اعتماد على طلب شبكة أو على تحليل HTML. */
 async function buildRoutes() {
   const routes = new Set(FIXED);
-  for (const key of Object.keys(SEO || {})) {
+  for (const key of Object.keys((SEO && SEO.routes) || {})) {
     if (!key.startsWith("/") || key.startsWith("/api/")) continue;
     routes.add(key.endsWith("/") ? key : key + "/");
   }
