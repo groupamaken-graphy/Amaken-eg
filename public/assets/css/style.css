@@ -1974,3 +1974,11 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 .booking-package{min-height:38px;max-height:40px;padding:4px 10px;font-size:12px}
 .booking-package-name,.booking-package-price{font-size:12px}
 .booking-slots button,.slot-chip{min-height:36px;padding:6px 10px;font-size:12.5px}
+
+/* في وضع المواعيد الشرائح والمواعيد بتشرح نفسها، فعنوان الحقل بياخد مساحة على الفاضي */
+.booking-modal .slots-mode .bk-lbl,.booking-date-field.slots-mode .bk-lbl{display:none}
+.booking-extra{margin:2px 0 0}
+.booking-extra input{padding:8px}
+.booking-box label{margin:6px 0 3px}
+.booking-rule{font-size:10px;line-height:1.5}
+.cal-chip,.cal-all{min-height:34px;padding:6px 10px;font-size:12.5px}

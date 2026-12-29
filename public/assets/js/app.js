@@ -2276,9 +2276,9 @@ function bookingModalEl(){
 <div class="booking-grid">
 <label>${bx("الاسم","Name")}<input id="bkName" name="name" required autocomplete="name" placeholder="${bx("اسمك بالكامل","Your full name")}"></label>
 <label>${bx("رقم الموبايل","Phone")}<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="${bx("رقم للتواصل","Your phone number")}"></label>
-<label class="booking-date-field">${bx("تاريخ المناسبة","Date")}<span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
-<label class="booking-time wide">${bx("الوقت","Time")}<span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
-<label>${bx("عدد الأفراد الإضافيين","Extra guests")}<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<label class="booking-date-field"><span class="bk-lbl">${bx("تاريخ المناسبة","Date")}</span><span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
+<label class="booking-time wide"><span class="bk-lbl">${bx("الوقت","Time")}</span><span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
+<label class="booking-extra">${bx("عدد الأفراد الإضافيين","Extra guests")}<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
 <p class="booking-addnote"><button type="button" id="bookingAddNote">${bx("+ إضافة ملاحظة","+ Add a note")}</button></p>
 <label class="wide" id="bookingNotesField" hidden>${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
 </div>
