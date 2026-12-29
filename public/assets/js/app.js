@@ -1763,9 +1763,16 @@ const sessionFooterStrip=(()=>{
  (function sessionLightCard(){
   const here=getSessionPlace(s);
   const block=here?placeLightMarkup(here):"";
-  if(!block)return;
   const hero=document.querySelector("main .s2-hero")||document.querySelector("main .cover-v2")||document.querySelector("main .detail-hero");
-  if(hero)hero.insertAdjacentHTML("afterend",block);
+  if(block&&hero)hero.insertAdjacentHTML("afterend",block);
+  /* «أقرب مواعيد فاضية» بيتحط تحت بلوك أحسن وقت للتصوير مباشرة (أو تحت الغلاف لو مفيش بلوك). */
+  if(!bookingAllowed(s))return;
+  const slotsHtml='<section class="section-wrap s2-slots" id="sessionSlots" data-session="'+escapePlaceHtml(s.id)+'" hidden>'+
+    '<p class="s2-slots-title">أقرب مواعيد فاضية</p>'+
+    '<div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div>'+
+  '</section>';
+  const anchor=document.querySelector("main .place-light")||hero;
+  if(anchor)anchor.insertAdjacentHTML("afterend",slotsHtml);
  })();
  /* زرار واحد ظاهر في أي لحظة: زرار الكارت باين والشريط الثابت مختفي،
     ولما زرار الكارت يطلع بره الشاشة الشريط يظهر. (قرار مسعد ٢٩ ديسمبر.) */

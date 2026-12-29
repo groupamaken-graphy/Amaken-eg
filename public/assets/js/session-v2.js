@@ -159,10 +159,9 @@
       (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");
     }
 
-    var slots = bookingOn ? '<div class="s2-slots" id="sessionSlots" data-session="' + sessionId + '" hidden>' +
-        '<p class="s2-slots-title">أقرب مواعيد فاضية</p>' +
-        '<div class="slot-chips" id="sessionSlotChips"><p class="muted">بنجيب المواعيد…</p></div>' +
-      '</div>' : "";
+    /* مواعيد «أقرب فرصة» بقت بره الكارت: بتتحط تحت بلوك أحسن وقت للتصوير في app.js،
+       عشان الحاجتين اللي بيقولوا «امتى أصوّر» يبقوا في بلوك واحد. */
+    var slots = "";
 
     /* ── شرح خطوات الحجز وأسئلة سريعة (٣ جلسات بس: ريحانة، فلامنجو، بورتو) ──
        رقم واتساب الطلبات نفسه اللي في app.js (SUBMIT_WHATSAPP) — لو اتغير، يتغير هنا كمان. */

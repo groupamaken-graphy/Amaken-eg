@@ -338,38 +338,39 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   color: var(--s2-gold);
 }
 .s2-addon { margin: 12px 0 0; font-size: 12.5px; color: var(--s2-muted); }
+/* أقرب مواعيد فاضية: بلوك تحت «أحسن وقت للتصوير»، شرائح مضغوطة اليوم والساعة مع بعض. */
 .s2-slots {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid #efe9dc;
+  margin-top: 10px;
 }
 .s2-slots[hidden] { display: none; }
-.s2-slots-title {
-  margin: 0 0 10px;
-  font-size: 12px;
+.s2-slots .s2-slots-title {
+  margin: 0 0 8px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--s2-muted);
 }
-.s2-slots .slot-chips {
-  display: grid;
-  gap: 6px;
-}
-.s2-slots .slot-chip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--s2-line);
-  border-radius: 10px;
-  background: #f8f4ec;
-  font: inherit;
-  text-align: right;
-  cursor: pointer;
-}
-.s2-slots .slot-chip b { font-size: 13px; font-weight: 700; color: var(--s2-ink); }
-.s2-slots .slot-chip span { font-size: 12px; color: var(--s2-muted); }
+  .s2-slots .slot-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .s2-slots .slot-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 7px 11px;
+    border: 1px solid var(--s2-line);
+    border-radius: 999px;
+    background: #f8f4ec;
+    font: inherit;
+    text-align: right;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .s2-slots .slot-chip b { font-size: 12.5px; font-weight: 700; color: var(--s2-ink); }
+  .s2-slots .slot-chip span { font-size: 12px; color: var(--s2-muted); }
+  .s2-slots .slot-chip span::before { content: "·"; margin-inline-end: 5px; color: #c9bda6; }
 .s2-slots .slot-chip:hover { border-color: var(--s2-gold); }
 .s2-slots .muted { margin: 0; font-size: 12.5px; color: var(--s2-muted); }
 
