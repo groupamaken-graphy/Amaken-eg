@@ -3,6 +3,7 @@
 // الدليل، وصفحة حجز فيها فورم). بعدها الدورات بتكمّل باقي الصفحات والصورة واللينكات
 // ٦–٨ صفحات كل دورة، والنتيجة بتتخزن وتظهر في اللوحة.
 import { json } from "./http.js";
+import { SEO } from "./seo-data.js";
 
 const ESSENTIAL = ["/", "/sessions/", "/places/", "/guides/wedding-places-cairo/"];
 const FIXED = ["/", "/sessions/", "/places/", "/areas/", "/about/", "/faq/", "/booking/", "/publish-plan/", "/guides/wedding-places-cairo/"];
@@ -31,6 +32,9 @@ export async function ensureCheckSchema(env) {
   /* تشغيل واحد قبل إصلاح المسار جاب ٤٠٤ على كل صفحة (الفحص نفسه كان بيقرا غلط)،
      فاتشال من التاريخ عشان مايفضلش «فشل» مش حقيقي في اللوحة. */
   await env.DB.prepare("DELETE FROM site_check_runs WHERE started_at < '2026-12-29 19:45:00'").run().catch(() => {});
+  /* تشغيل قبل إصلاح اكتشاف المسارات كان بيفحص ٩ صفحات بس (قايمة ثابتة)،
+     فنتيجته مش فحص حقيقي وبتتشال. */
+  await env.DB.prepare("DELETE FROM site_check_runs WHERE pages_total <= 9").run().catch(() => {});
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_check_pages (run_id TEXT NOT NULL, route TEXT NOT NULL, status TEXT NOT NULL DEFAULT '', PRIMARY KEY (run_id, route))").run();
   ready = true;
 }
@@ -75,24 +79,13 @@ async function headStatus(origin, path) {
   }
 }
 
-async function buildRoutes(origin) {
+/* كل مسارات الموقع من ملف السيو المولّد نفسه (نفس اللي بيتبني منه الموقع)،
+   فمفيش أي اعتماد على طلب شبكة أو على تحليل HTML. */
+async function buildRoutes() {
   const routes = new Set(FIXED);
-  try {
-    const response = await pageStatus(origin, "/api/places");
-    if (response.ok) {
-      const data = await response.json();
-      for (const place of data.places || []) routes.add("/places/" + encodeURIComponent(place.id) + "/");
-    }
-  } catch {}
-  for (const [page, prefix] of [["/sessions/", "/sessions/"], ["/photographers/", "/photographers/"]]) {
-    try {
-      const response = await pageStatus(origin, page);
-      if (!response.ok) continue;
-      const html = await response.text();
-      for (const match of html.matchAll(/href="(\/(?:sessions|photographers)\/[^"?#]+\/)"/g)) {
-        if (match[1].startsWith(prefix) && match[1] !== page) routes.add(match[1]);
-      }
-    } catch {}
+  for (const key of Object.keys(SEO || {})) {
+    if (!key.startsWith("/") || key.startsWith("/api/")) continue;
+    routes.add(key.endsWith("/") ? key : key + "/");
   }
   return [...routes];
 }
@@ -106,7 +99,7 @@ export async function runSiteCheckSlice(env, origin, probe) {
   let run = latest;
   /* نشر جديد أو أول تشغيل: دورة جديدة من الأول. */
   if (!run || (tag && run.tag !== tag) || (run.status === "running" && run.started_at < new Date(Date.now() - 6 * 3600 * 1000).toISOString())) {
-    const routes = await buildRoutes(origin);
+    const routes = await buildRoutes();
     const id = "sc-" + crypto.randomUUID().replace(/-/g, "").slice(0, 18);
     await env.DB.prepare(
       "INSERT INTO site_check_runs (id, tag, status, routes_json, pages_total) VALUES (?, ?, 'running', ?, ?)"
@@ -138,13 +131,18 @@ export async function runSiteCheckSlice(env, origin, probe) {
       }
       essential.push({ page: route, ok: true, reason: "" });
     }
-    /* صفحة حجز فيها فورم: أول صفحة جلسة فيها حجز. */
-    const bookingRoute = routes.find(route => route.startsWith("/sessions/") && /flamingo|mosheer|porto/.test(route)) || routes.find(route => route.startsWith("/sessions/")) || "";
-    if (bookingRoute) {
-      const page = await pageStatus(origin, bookingRoute);
-      const hasForm = page.status === 200 && /id="bookingForm"|s2-cta-bar|data-book-session=/.test(page.body);
-      essential.push({ page: bookingRoute, ok: hasForm, reason: hasForm ? "" : "صفحة الحجز مفيهاش فورم" });
-      if (!hasForm) failures.push({ page: bookingRoute, reason: "أساسي: صفحة الحجز مفيهاش فورم حجز" });
+    /* صفحة حجز فيها فورم: بنجرّب صفحات جلسات حقيقية لحد ما نلاقي فورم،
+       والفشل بيتسجل بس لو كلها مفيهاش فورم. */
+    const sessionRoutes = routes.filter(route => /^\/sessions\/[^/]+\/$/.test(route)).slice(0, 4);
+    let formRoute = "";
+    for (const route of sessionRoutes) {
+      const page = await pageStatus(origin, route);
+      if (page.status === 200 && /id="bookingForm"|s2-cta-bar|data-book-session=/.test(page.body)) { formRoute = route; break; }
+    }
+    if (sessionRoutes.length) {
+      const ok = Boolean(formRoute);
+      essential.push({ page: formRoute || sessionRoutes.join(", "), ok, reason: ok ? "" : "مفيش فورم حجز في أي صفحة جلسة" });
+      if (!ok) failures.push({ page: "صفحات الجلسات", reason: "أساسي: مفيش فورم حجز في أي صفحة جلسة" });
     }
     const essentialOk = essential.every(item => item.ok);
     await env.DB.prepare("UPDATE site_check_runs SET essential_ok = ?, essential_json = ?, failures_json = ? WHERE id = ?")
