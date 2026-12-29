@@ -2221,16 +2221,16 @@ async function loadSessionSlots(section){
    section.hidden=false;
    return;
   }
-  /* شريحة مضغوطة: يوم الأسبوع ورقمه + الساعة، في سطر واحد أو اتنين على الموبايل. */
+  /* شريحة زي الرئيسية: اليوم والتاريخ كامل فوق، والساعة تحت. */
   const shortSlot=c=>{
    const d=new Date(c.date+"T12:00:00");
    if(Number.isNaN(d.getTime()))return {day:c.date,time:c.time};
-   const wd=bookingCalWeekdays[(d.getDay()+1)%7];
+   const wd=bookingWeekdays[d.getDay()];
+   const mon=bookingMonthNames[d.getMonth()];
    const [hh,mm]=String(c.time).split(":").map(Number);
    const h12=hh%12||12;
-   return {day:wd+" "+arDigits(d.getDate()),time:arDigits(h12)+":"+arDigits(String(mm||0).padStart(2,"0"))+" "+(hh<12?"ص":"م")};
+   return {day:wd+" "+arDigits(d.getDate())+" "+mon,time:arDigits(h12)+":"+arDigits(String(mm||0).padStart(2,"0"))+" "+(hh<12?"ص":"م")};
   };
-  /* نفس شكل شرائح الرئيسية بالظبط: سطر بيسحب أفقي، شريحة صغيرة لكل ميعاد. */
   box.className="next-slots-row";
   box.innerHTML=chips.map(c=>{const v=shortSlot(c);return '<button type="button" class="next-slot-chip" data-book-session="'+escapePlaceHtml(id)+'" data-slot-date="'+c.date+'" data-slot-time="'+c.time+'" aria-label="'+escapePlaceHtml(cairoDayLabel(c.date)+" "+bookingTimeLabel(c.time))+'"><b>'+escapePlaceHtml(v.day)+'</b><span>'+escapePlaceHtml(v.time)+'</span></button>';}).join("");
   section.hidden=false;

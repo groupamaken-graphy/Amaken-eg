@@ -591,7 +591,7 @@ body.lightbox-open .s2-bar { display: none; }
   flex-direction: column;
   align-items: flex-start;
   gap: 3px;
-  padding: 10px 16px;
+  padding: 9px 12px;
   border: 1px solid var(--s2-line, #e6e1d8);
   border-radius: 14px;
   background: #fffdf8;
@@ -600,6 +600,6 @@ body.lightbox-open .s2-bar { display: none; }
   white-space: nowrap;
   cursor: pointer;
 }
-.s2-slots .next-slot-chip b { font-size: 14px; font-weight: 700; line-height: 1.2; }
-.s2-slots .next-slot-chip span { font-size: 12.5px; color: var(--s2-muted, #6f6a5d); line-height: 1.2; }
+.s2-slots .next-slot-chip b { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.s2-slots .next-slot-chip span { font-size: 12px; color: var(--s2-muted, #6f6a5d); line-height: 1.2; }
 .s2-slots .next-slot-chip:hover { border-color: var(--s2-gold, #a7834d); }
