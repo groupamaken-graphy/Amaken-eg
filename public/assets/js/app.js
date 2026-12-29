@@ -2507,6 +2507,8 @@ function bookingDurationLabel(minutes){
 function renderBookingSummary(modal){
  const box=modal&&modal.querySelector("#bookingSummary");
  if(!box)return;
+ /* في وضع المواعيد السعر ظاهر في الشريط الثابت، فملخص السعر جوه الفورم تكرار بيطوّل الصفحة. */
+ if(bookingState.slotsMode){box.hidden=true;box.innerHTML="";return;}
  const packages=bookingState.packages||[];
  const chosen=packages.find(pk=>String(pk.price)===String(bookingState.preselected))||packages[0]||null;
  const offer=bookingState.offer||null;
