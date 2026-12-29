@@ -111,6 +111,10 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
     gap: 56px;
     padding-bottom: 80px;
   }
+  /* جلسة من غير بلوك حجز: عمود واحد بعرض الصفحة. */
+  .s2-body.s2-no-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .s2-eyebrow {

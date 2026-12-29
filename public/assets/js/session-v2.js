@@ -244,9 +244,11 @@
       '<p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p>' +
     '</div>';
 
+    /* من غير بلوك حجز مفيش عمود تاني: المحتوى بياخد العرض كله بدل ما نص الشاشة يفضل فاضي. */
+    var hasBook = Boolean(bookCard && String(bookCard).trim());
     return '<div class="s2">' +
       hero +
-      '<div class="s2-body">' +
+      '<div class="s2-body' + (hasBook ? '' : ' s2-no-book') + '">' +
         '<div class="s2-main">' +
           '<div class="s2-gallery-head">' +
             '<p class="s2-eyebrow">صور من الجلسة</p>' +
