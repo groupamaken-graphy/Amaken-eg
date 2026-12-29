@@ -2275,7 +2275,6 @@ function bookingModalEl(){
 <p class="booking-error" id="bookingError" hidden>${bx("راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.","Please check the name, phone, date, time and package.")}</p>
 <p class="booking-rule">${bx("الميعاد بيتحفظ باسمك ٢٤ ساعة. لو العربون ما اتحولش خلال ٢٤ ساعة، الحجز بيتلغي لوحده والميعاد بيرجع للناس.","Your slot is held for 24 hours. If the deposit is not transferred within 24 hours, the booking is cancelled automatically and the slot goes back to other people.")}</p>
 <div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
-<p class="booking-note">${bx("مفيش دفع على الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.","No payment on the site. The slot is held in your name, your details go to the photographer, and he will contact you on the number you wrote.")}</p>
 </form>`;
   document.body.appendChild(modal);
   /* زرار «إضافة ملاحظة»: الحقل مخفي لحد ما الزائر يطلبه، فما بيطوّلش الفورم على الفاضي. */

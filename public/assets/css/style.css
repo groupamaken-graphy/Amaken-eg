@@ -1937,3 +1937,11 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 .cal-head{margin-bottom:4px}
 .cal-day,.cal-chip,.cal-all{min-height:38px}
 .booking-box-wide .tile-row{margin-top:10px}
+
+/* [hidden] لازم يكسب على display:block بتاع اللابلز */
+.booking-box label[hidden],.booking-box p[hidden],.booking-addnote button[hidden]{display:none!important}
+.booking-box-wide{padding:14px 16px}
+.booking-rule{font-size:10.5px;line-height:1.55;margin:6px 0 0}
+.booking-addnote{margin:0}
+.booking-addnote button{padding:4px 0}
+.booking-box-wide .tile-row{margin-top:8px}
