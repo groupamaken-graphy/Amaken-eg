@@ -157,18 +157,21 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   cursor: zoom-in;
 }
 .s2 .gallery.s2-gallery figure:first-child { grid-row: auto; }
+/* كل صورة بشكلها: مفيش ارتفاع ثابت ومفيش قص. العرضية الصف كله، والطولية اتنين في الصف. */
 .s2 .gallery.s2-gallery img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
+  object-fit: contain;
 }
+.s2 .gallery.s2-gallery figure.ph-landscape { grid-column: 1 / -1; }
+.s2 .gallery.s2-gallery figure.ph-portrait,
+.s2 .gallery.s2-gallery figure.ph-square { grid-column: auto; }
 @media (min-width: 760px) {
-  .s2 .gallery.s2-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
-}
-@media (min-width: 1180px) {
-  .s2 .gallery.s2-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+  .s2 .gallery.s2-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+  .s2 .gallery.s2-gallery figure.ph-landscape { grid-column: 1 / -1; }
+  .s2 .gallery.s2-gallery figure.ph-portrait,
+  .s2 .gallery.s2-gallery figure.ph-square { grid-column: span 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .s2 .gallery.s2-gallery figure img { transition: none; }

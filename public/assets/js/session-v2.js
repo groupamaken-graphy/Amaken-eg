@@ -96,7 +96,10 @@
     /* ── الصور ────────────────────────────────────────────────────────── */
     var figure = function (file, index) {
       var full = src(file);
-      return '<figure><img src="' + full + '"' + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
+      /* شكل الصورة الحقيقي من ملفها (window.IMAGE_SHAPE)، مش من اسم الملف:
+         العرضية بتاخد الصف كله، والطولية بتقف اتنين في الصف. */
+      var shape = (window.IMAGE_SHAPE && window.IMAGE_SHAPE[full]) || "portrait";
+      return '<figure class="ph-' + shape + '"><img src="' + full + '"' + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
         ' alt="' + esc_(alt(file, index + 1)) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async"' +
         (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span></figure>';
     };
