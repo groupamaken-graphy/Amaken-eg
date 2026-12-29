@@ -1344,7 +1344,7 @@ if(placeMatch){
     const district=parts.filter(x=>!/^محافظة/.test(x)).pop()||"";
     const region=district.replace(/^قسم\s+/,"");
     if(region)facts.push(["المنطقة",region]);
-    const linked=placeDirectory.length?sessions.filter(x=>x.placeId===p.id&&!x.hidden):[];
+    const linked=placeDirectory.length?sessions.filter(x=>x.placeId===p.id&&isLiveSession(x)&&!x.hidden):[];
     /* سطر «الحجز: متاح من الموقع» بيظهر بس للأماكن اللي ليها مواعيد فعلية على الموقع
        (جدول booking_place_hours). باقي الأماكن مبيقولش حاجة عن الحجز. */
     const bookingRow='<div class="place-fact" data-book-fact="'+escapePlaceHtml(p.id)+'" hidden><span class="place-fact-k">الحجز</span><span class="place-fact-v">متاح من الموقع</span></div>';
