@@ -231,6 +231,8 @@ const indexPage = head
   + '\n<main class="about-page">\n<h1>أماكن التصوير حسب المنطقة</h1>\n<p class="about-lead">اختار المنطقة اللي بتدور فيها، وشوف الأماكن والجلسات اللي فيها.</p>\n'
   + '<h2 class="sr-only">المناطق</h2>\n'
   + '<div class="area-grid">' + indexCards + '</div>\n'
+  + '<h2>دليل بالمناسبة</h2>\n'
+  + '<div class="area-list"><a href="/guides/wedding-places-cairo/">أماكن تصوير الفرح في القاهرة</a></div>\n'
   + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/about/">عن المشروع</a></div>\n</main>\n'
   + footer + '\n</body>\n</html>\n';
 fs.mkdirSync(path.join(root, 'public', 'areas'), { recursive: true });
