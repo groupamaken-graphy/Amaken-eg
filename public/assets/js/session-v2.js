@@ -113,6 +113,16 @@
     };
     var packagesHtml;
     if (!bookingOn) {
+    /* سطرين ثابتين لكل باقة (كلام مسعد ٢٩ ديسمبر): الصور غير محدودة، والباقة للعرايس بس
+       وأي فرد إضافي بيدفع رسوم دخول المكان. لو الباقة أصلاً بتقول حاجة مكافئة، ما بنكررهاش.
+       سطر واحد لكل حاجة، من غير بلوك جديد ولا زرار. */
+    var pkgFacts = function (pk) {
+      var text = [pk.name, pk.note].concat(pk.features || []).join(" ");
+      var lines = "";
+      if (!/صور|صورة/.test(text)) lines += '<p class="s2-pkg-fact">صور غير محدودة</p>';
+      if (!/فرد|أفراد|شخص|أشخاص/.test(text)) lines += '<p class="s2-pkg-fact">العرايس بس — أي فرد إضافي بيدفع رسوم دخول المكان</p>';
+      return lines;
+    };
       packagesHtml = '<div class="s2-book-head">' +
         '<p class="s2-eyebrow">الحجز</p>' +
         '<p class="s2-pack-name s2-agree-line">السعر بالاتفاق مع المصور</p>' +
@@ -125,7 +135,7 @@
         '<p class="s2-price"><b>' + esc_(one.price) + '</b><span>جنيه</span></p>' +
         (one.name ? '<p class="s2-pack-name">' + esc_(one.name) + '</p>' : "") +
         (one.note ? '<p class="s2-pack-note">' + esc_(one.note) + '</p>' : "") +
-      '</div>' + featuresOf(one) +
+      '</div>' + featuresOf(one) + pkgFacts(one) +
       (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");
     } else {
       packagesHtml = '<div class="s2-book-head">' +
@@ -136,6 +146,7 @@
           '<span class="s2-pkg-price"><b>' + esc_(pk.price) + '</b> جنيه</span></div>' +
           (pk.note ? '<p class="s2-pkg-note">' + esc_(pk.note) + '</p>' : "") +
           featuresOf(pk) +
+          pkgFacts(pk) +
         '</article>';
       }).join("") + '</div>' +
       (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");

@@ -549,3 +549,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 /* الشريط الثابت بيغيب لما فورم الحجز أو عارض الصور يفتحوا */
 body.booking-open .s2-bar,
 body.lightbox-open .s2-bar { display: none; }
+
+/* سطرين الباقة: الصور غير محدودة، والعرايس بس. سطر صغير تحت السعر، مش بلوك جديد. */
+.s2-pkg-fact{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:#6d6559}
+.s2 .s2-book .s2-pkg-fact{color:#6d6559}
