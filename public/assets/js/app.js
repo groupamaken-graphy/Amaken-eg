@@ -2522,7 +2522,9 @@ function renderBookingPackages(){
   const box=document.querySelector("#bookingPackages");
   if(!box)return;
   const packages=bookingState.packages||[];
-  if(!packages.length){box.hidden=true;box.innerHTML="";return;}
+  /* السعر ظاهر في الشريط الثابت طول الوقت، فما نكررش بلوك سعر جوه الفورم.
+     لو المكان فيه أكتر من باقة، بنسيب اختيار الباقة بس (سطر لكل باقة) — من غير تكرار السعر الكبير. */
+  if(packages.length<2){box.hidden=true;box.innerHTML="";return;}
   box.hidden=false;
   box.innerHTML=packages.map(pk=>{
     const selected=String(bookingState.preselected)===String(pk.price);

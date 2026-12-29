@@ -1921,3 +1921,19 @@ main .s2-bar.is-hidden{display:none}
 .places-guide{margin:16px 0 0;font-size:14px;color:#777469}
 .places-guide a{color:#8a6a3c;text-decoration:underline;text-underline-offset:3px}
 footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text-underline-offset:3px}
+
+/* فورم الحجز في شاشة واحدة على الموبايل (قرار مسعد ٢٩ ديسمبر): مسافات أقصر، والسعر في الشريط بس */
+.booking-box-wide{padding:20px 18px}
+.booking-box-wide h2{font-size:19px;margin:0 0 4px}
+.booking-box-wide .eyebrow{margin:0 0 2px;font-size:10.5px}
+.booking-intro{margin:2px 0 0;line-height:1.7}
+.booking-box label{margin:9px 0 4px}
+.booking-box input{padding:11px}
+.booking-grid{gap:0 14px}
+.booking-packages{margin:10px 0 2px;gap:6px}
+.booking-package{padding:8px 10px}
+.booking-rule,.booking-note{margin:8px 0 0;font-size:11px;line-height:1.6}
+.cal-chips{margin:2px 0 8px}
+.cal-head{margin-bottom:4px}
+.cal-day,.cal-chip,.cal-all{min-height:38px}
+.booking-box-wide .tile-row{margin-top:10px}
