@@ -2243,7 +2243,7 @@ async function bookingDetectSlots(modal){
     bookingCalendarStart(modal);
     bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),"");
     const hint=modal.querySelector(".booking-intro");
-    if(hint)hint.textContent="اختار التاريخ والميعاد المتاح، وبعدها بياناتك. الميعاد بيتحجز باسمك ٢٤ ساعة لحد ما يتأكد العربون، ولو حد خده قبلك مش هتقدر تكمّل.";
+    if(hint)hint.textContent="اختار اليوم والميعاد، وبعدها اسمك ورقمك.";
     bookingLoadSlots(modal);
   }catch{}
 }
