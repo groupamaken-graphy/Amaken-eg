@@ -3,6 +3,12 @@
 export const SEO = {
  "base": "https://ph.groupamaken.workers.dev",
  "built": "2026-12-29",
+ "counts": {
+  "placesLive": 13,
+  "placesHidden": 7,
+  "sessionsLive": 23,
+  "sessionsHidden": 4
+ },
  "routes": {
   "/": {
    "path": "/",

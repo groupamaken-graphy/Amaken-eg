@@ -2,6 +2,8 @@ import { loadBlocks, syncState } from "./calendar-blocks.js";
 import { recordAndSendRequest } from "./requests.js";
 import { json, sameOrigin, hashIp, validSession } from "./http.js";
 import { PLACES, SESSION_BOOKING, PHOTOGRAPHER_KEYS } from "./booking-map.js";
+import { PLACE_FACTS } from "./place-facts.js";
+import { SEO } from "./seo-data.js";
 import {
   calendarSettings,
   saveCalendarSettings,
@@ -397,6 +399,11 @@ function bookingTodayCairo() {
     const now = new Date(Date.now() + 2 * 60 * 60 * 1000);
     return now.toISOString().slice(0, 10);
   }
+}
+
+/* أول يوم في الشهر الحالي بتوقيت القاهرة، بصيغة YYYY-MM-01. */
+function cairoMonthStart() {
+  return bookingTodayCairo().slice(0, 8) + "01";
 }
 
 function validDate(value) {
@@ -1573,7 +1580,45 @@ async function handleBookingApi(request, env, ctx) {
         };
       });
     } catch {}
-    return json({ hours: results || [], sessionHours });
+    /* خطط الجلسات: دي المصدر الحقيقي للمواعيد اللي الزائر بيشوفها في الجلسات
+       اللي ليها باقة (زي بورتو والمشير). قبل كده اللوحة ما كانتش بتعرضها خالص،
+       فكانت بتقول «مقفول» على مكان بياخد حجز فعلاً. */
+    const sessionPlans = Object.entries(SESSION_BOOKING).map(([sessionId, cfg]) => {
+      const override = SESSION_PLAN_OVERRIDES[sessionId];
+      const plan = override || SESSION_PLAN;
+      return {
+        sessionId,
+        placeId: String(cfg.place || ""),
+        photographer: String(cfg.photographerName || ""),
+        packages: Object.keys(cfg.packages || {}).length,
+        days: String(plan.days || ""),
+        open_min: Number(plan.open_min) || 0,
+        close_min: Number(plan.close_min) || 0,
+        duration_min: Number(plan.duration_min) || 0,
+        note: String(plan.note || ""),
+        source: override ? "session" : "default"
+      };
+    });
+    return json({ hours: results || [], sessionHours, sessionPlans, placeFacts: PLACE_FACTS });
+  }
+
+  /* أرقام الموقع الحقيقية: منشور ومخفي لكل نوع، وحجوزات الشهر، والطلبات المستنية. */
+  if (url.pathname === "/api/admin/overview" && request.method === "GET") {
+    const monthStart = cairoMonthStart();
+    const one = async (sql, ...args) => {
+      try { const row = await env.DB.prepare(sql).bind(...args).first(); return Number(row?.n) || 0; } catch { return 0; }
+    };
+    const counts = (SEO.counts || {});
+    return json({
+      placesLive: Number(counts.placesLive) || 0,
+      placesHidden: Number(counts.placesHidden) || 0,
+      sessionsLive: Number(counts.sessionsLive) || 0,
+      sessionsHidden: Number(counts.sessionsHidden) || 0,
+      sessionsFromPanel: await one("SELECT COUNT(*) AS n FROM site_sessions WHERE published = 1"),
+      bookingsThisMonth: await one("SELECT COUNT(*) AS n FROM bookings WHERE date(created_at) >= ?", monthStart),
+      requestsWaiting: await one("SELECT COUNT(*) AS n FROM submissions WHERE status = 'pending'"),
+      contributionsWaiting: await one("SELECT COUNT(*) AS n FROM contributions WHERE status = 'pending'")
+    });
   }
 
   if (url.pathname === "/api/admin/calendar") {

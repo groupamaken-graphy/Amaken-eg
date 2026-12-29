@@ -17,6 +17,26 @@ const backupsList = document.querySelector("#backupsList");
 const backupNowButton = document.querySelector("#backupNowButton");
 const liveCheckMessage = document.querySelector("#liveCheckMessage");
 const liveCheckList = document.querySelector("#liveCheckList");
+const overviewLine = document.querySelector("#overviewLine");
+
+/* سطر واحد فوق اللوحة بالأرقام الحقيقية: المنشور والمخفي، والحجوزات، والطلبات المستنية. */
+async function loadOverview() {
+  if (!overviewLine) return;
+  try {
+    const data = await api("/api/admin/overview");
+    const parts = [
+      "أماكن لايف " + arDigits(data.placesLive) + " · مخفية " + arDigits(data.placesHidden),
+      "جلسات لايف " + arDigits(data.sessionsLive) + " · مخفية " + arDigits(data.sessionsHidden),
+      "حجوزات الشهر " + arDigits(data.bookingsThisMonth),
+      "طلبات مشاركة مستنية " + arDigits(data.requestsWaiting),
+      "طلبات مساهمة مستنية " + arDigits(data.contributionsWaiting)
+    ];
+    if (data.sessionsFromPanel) parts.push("جلسات مضافة من اللوحة " + arDigits(data.sessionsFromPanel));
+    overviewLine.textContent = parts.join("  ·  ");
+  } catch (error) {
+    overviewLine.textContent = "مش قادر أجيب أرقام الموقع: " + error.message;
+  }
+}
 const liveCheckNowButton = document.querySelector("#liveCheckNowButton");
 const bookingsBadge = document.querySelector("#bookingsBadge");
 let bookings = [];
@@ -26,6 +46,8 @@ const calendarSync = document.querySelector("#calendarSync");
 const hoursMessage = document.querySelector("#hoursMessage");
 let hours = [];
 let sessionHours = [];
+let sessionPlans = [];
+let placeFacts = {};
 let places = [];
 let submissions = [];
 let backups = [];
@@ -49,6 +71,7 @@ function noteLoadFailure(name, error) {
 function showDashboard() {
   loginPanel.classList.add("hidden");
   dashboardPanel.classList.remove("hidden");
+  loadOverview();
 }
 
 function showLogin() {
@@ -797,7 +820,14 @@ async function loadPlan() {
     if (startInput && s.mediaStart) startInput.value = s.mediaStart;
     const line = document.querySelector("#planQueueLine");
     const count = Array.isArray(settings.queue) ? settings.queue.length : 0;
-    if (line) line.textContent = count ? "في القايمة دلوقتي " + count + " مشاركة، أولها: " + settings.queue[0].place : "القايمة فاضية دلوقتي.";
+    if (line) {
+      /* السطر ده عن قايمة الموقع بس. لو فيه بنود في أي مجموعة مينفعش يقول «فاضية». */
+      const groups = Array.isArray(settings.groups) ? settings.groups : [];
+      const items = groups.reduce((sum, group) => sum + ((group.items || []).length), 0);
+      if (count) line.textContent = "في قايمة الموقع دلوقتي " + count + " مشاركة، أولها: " + settings.queue[0].place + ".";
+      else if (items) line.textContent = "قايمة الموقع فاضية، وفيه " + items + " بند في المجموعات تحت.";
+      else line.textContent = "القايمة فاضية دلوقتي.";
+    }
     setMessage(planMessage, "");
   } catch (error) {
     noteLoadFailure("خطة النشر", error);
@@ -988,7 +1018,13 @@ function renderSections() {
     const main = document.createElement("div");
     main.className = "section-row-main";
     main.append(nameInput(section.name, "اسم القسم", input => renameSection(section, input)));
-    addText(main, "small", "row-count", section.places ? section.places + " مكان في القسم" : "من غير أماكن");
+    /* العدد الكلي مش هو اللي على الموقع. بنفصل المنشور عن المخفي عشان الرقم ما يضللش. */
+    const inSection = places.filter(place => (place.sectionId || sectionIdForName(place.category)) === section.id);
+    const liveInSection = inSection.filter(place => place.published).length;
+    const countText = section.places
+      ? section.places + " مكان في القسم — منشور على الموقع " + liveInSection + "، ومخفي " + (section.places - liveInSection)
+      : "من غير أماكن";
+    addText(main, "small", "row-count", countText);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "small-button secondary";
@@ -1807,8 +1843,18 @@ function renderBackups() {
 }
 
 function backupStamp(value) {
-  const text = String(value || "").replace("T", " ").replace("Z", "");
-  return text ? text.slice(0, 16) : "";
+  /* كل الأوقات في اللوحة بتوقيت القاهرة. التواريخ الجاية من السيرفر UTC،
+     فبنحوّلها قبل العرض بدل ما تظهر بفرق ساعتين. */
+  if (!value) return "";
+  const raw = String(value);
+  const iso = /[zZ]|[+-]\d{2}:?\d{2}$/.test(raw) ? raw : raw.replace(" ", "T") + "Z";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return raw.slice(0, 16);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  }).formatToParts(date).reduce((acc, part) => (acc[part.type] = part.value, acc), {});
+  return parts.year + "-" + parts.month + "-" + parts.day + " " + parts.hour + ":" + parts.minute;
 }
 
 async function createBackupNow() {
@@ -1883,7 +1929,7 @@ function renderTomorrow() {
     .filter(item => String(item.date || "") === day && item.status !== "cancelled" && item.status !== "expired")
     .sort((a, b) => Number(a.start_min) - Number(b.start_min));
   if (badge) { badge.hidden = rows.length === 0; badge.textContent = rows.length ? arDigits(rows.length) + " بكرة" : ""; }
-  if (message) { message.className = "message"; message.textContent = rows.length ? "" : "مفيش مواعيد بكرة."; }
+  if (message) { message.className = "message"; message.textContent = ""; }
   list.replaceChildren();
   if (!rows.length) { addText(list, "p", "muted", "مفيش مواعيد بكرة."); return; }
   for (const item of rows) {
@@ -1931,7 +1977,7 @@ async function loadBookings() {
     renderTomorrow();
     const live = bookings.filter(item => item.status === "pending").length;
     bookingsMessage.className = "message ok";
-    bookingsMessage.textContent = "تم تحميل " + bookings.length + " حجزًا" + (live ? "، منهم " + live + " مستني تأكيد." : ".");
+    bookingsMessage.textContent = bookings.length ? "تم تحميل " + bookings.length + " حجز" + (live ? "، منهم " + live + " مستني تأكيد." : ".") : "";
   } catch (error) {
     noteLoadFailure("الحجوزات", error);
     bookingsMessage.className = "message";
@@ -2004,8 +2050,41 @@ function renderHours() {
     top.className = "request-top";
     addText(top, "h3", "", item.place || item.place_id);
     addText(top, "span", "request-kind", item.place_id);
-    addText(top, "span", "request-state " + (item.enabled ? "approved" : "pending"), item.enabled ? "شغال" : "مقفول");
+    /* حالة الحجز بتتحسب من نفس المصدر اللي واجهة المواعيد بتقرأ منه:
+       صف المكان المفعّل، أو خطة جلسة ليها باقة (زي بورتو والمشير).
+       قبل كده كانت بتقرأ صف المكان بس، فكانت تقول «مقفول» على مكان بياخد حجز. */
+    const plansHere = sessionPlans.filter(plan => plan.placeId === item.place_id);
+    const plansBookable = plansHere.filter(plan => plan.packages > 0);
+    const bookingLive = Boolean(item.enabled) || plansBookable.length > 0;
+    addText(top, "span", "request-state " + (bookingLive ? "approved" : "pending"), bookingLive ? "الحجز شغال" : "مفيش حجز");
+    if (!item.enabled) addText(top, "span", "request-kind", "صف المكان نفسه مش مفعّل");
+    /* مكان مش منشور: يفضل قابل للتعديل، بس لازم يتقال إن صفحته مش على الموقع. */
+    const placeRow = places.find(place => place.id === item.place_id);
+    if (placeRow && !placeRow.published) addText(top, "span", "request-state pending", "مش منشور على الموقع");
     main.append(top);
+
+    /* الحاجتين متفرقتين عشان مايبقوش متناقضين: اللي الزائر بيشوفه في صفحة المكان،
+       واللي بيتحجز بيه فعلاً. */
+    const display = placeFacts[item.place_id] || {};
+    const displayText = display.hours
+      ? display.hours + (display.days ? " — " + display.days : "")
+      : "مش مكتوبة على صفحة المكان";
+    addText(main, "p", "hours-label", "مواعيد المكان (اللي الزائر بيشوفها)");
+    addText(main, "p", "muted", displayText);
+    addText(main, "p", "hours-label", "مواعيد الحجز (اللي بيتحجز بيه)");
+    if (!plansHere.length) {
+      addText(main, "p", "muted", item.enabled ? "المواعيد تحت دي هي المستخدمة." : "مفيش جلسة ليها باقة هنا، فمفيش شبكة مواعيد.");
+    }
+    for (const plan of plansHere) {
+      const planDays = String(plan.days || "").split(",").map(v => v.trim()).filter(Boolean)
+        .map(day => WEEKDAY_LABELS[Number(day)] || day).join(" و ") || "كل يوم";
+      addText(main, "p", "muted",
+        "جلسة " + plan.sessionId + (plan.photographer ? " (" + plan.photographer + ")" : "") +
+        ": " + planDays + "، من " + minutesLabel(plan.open_min) + " لـ " + minutesLabel(plan.close_min) +
+        " — " + plan.duration_min + " دقيقة" +
+        (plan.packages ? " — فيها " + plan.packages + " باقة" : " — من غير باقة (مش بتتعرض للحجز)") +
+        (plan.note ? " — " + plan.note : ""));
+    }
 
     // مواعيد جلسة بعينها بغلب مواعيد المكان (زي جلسة إبراهيم مطر في فلامنجو وريحانة).
     const overrides = sessionHours.filter(row => row.placeId === item.place_id && Number(row.enabled) === 1);
@@ -2109,9 +2188,13 @@ async function loadHours() {
     const data = await api("/api/admin/hours");
     hours = Array.isArray(data.hours) ? data.hours : [];
     sessionHours = Array.isArray(data.sessionHours) ? data.sessionHours : [];
+    sessionPlans = Array.isArray(data.sessionPlans) ? data.sessionPlans : [];
+    placeFacts = data.placeFacts && typeof data.placeFacts === "object" ? data.placeFacts : {};
     renderHours();
     hoursMessage.className = "message ok";
-    hoursMessage.textContent = "تم تحميل مواعيد " + hours.length + " مكانًا.";
+    const liveCount = hours.filter(row => row.enabled).length;
+    const sessionCount = sessionPlans.filter(plan => plan.packages > 0).length;
+    hoursMessage.textContent = "تم تحميل " + hours.length + " مكان، منهم " + liveCount + " مواعيد مكانهم مفعّلة، و" + sessionCount + " جلسة ليها باقة بمواعيدها.";
   } catch (error) {
     noteLoadFailure("المواعيد", error);
     hoursMessage.className = "message";
@@ -2289,15 +2372,27 @@ async function loadPhotoFolders() {
   return photoFolders;
 }
 
+let overviewCache = null;
+async function codeSessionsLive() {
+  try {
+    if (!overviewCache) overviewCache = await api("/api/admin/overview");
+    return Number(overviewCache.sessionsLive) || 0;
+  } catch { return 0; }
+}
+
 async function loadSessions() {
   sessionsMessage.textContent = "جارٍ تحميل الجلسات…";
   try {
     const data = await api("/api/admin/sessions");
     siteSessions = Array.isArray(data.sessions) ? data.sessions : [];
     renderSessions();
-    sessionsMessage.textContent = siteSessions.length
+    /* القسم ده بيعرض الجلسات المضافة من اللوحة بس. جلسات الموقع الأساسية
+       (اللي في الكود) مش هنا، فلازم نقول ده بالنص عشان الصفر ما يبقاش مضلل. */
+    const liveFromCode = await codeSessionsLive();
+    sessionsMessage.textContent = (siteSessions.length
       ? "تم تحميل " + siteSessions.length + " جلسة مضافة من اللوحة."
-      : "لسه مفيش جلسات مضافة من اللوحة.";
+      : "لسه مفيش جلسات مضافة من اللوحة.")
+      + (liveFromCode ? " جلسات الموقع الأساسية (" + liveFromCode + ") بتتدار من الكود ومش بتظهر هنا." : "");
   } catch (error) {
     noteLoadFailure("الجلسات", error);
     sessionsMessage.textContent = error.message;

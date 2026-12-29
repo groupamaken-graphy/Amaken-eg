@@ -1054,6 +1054,7 @@ export default {
       url.pathname.startsWith("/api/admin/bookings/") ||
       url.pathname === "/api/admin/hours" ||
       url.pathname.startsWith("/api/admin/hours/") ||
+      url.pathname === "/api/admin/overview" ||
       url.pathname === "/api/admin/cron-status" ||
       url.pathname === "/api/admin/notifications" ||
       url.pathname === "/api/admin/calendar" ||

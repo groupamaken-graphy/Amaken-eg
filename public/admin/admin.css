@@ -227,3 +227,8 @@ a.small-button:hover{background:#96713e}
 .plan-add{display:flex;gap:8px;margin-top:10px}
 .plan-add input{flex:1;min-height:40px;padding:8px 12px;border:1px solid #e2d6c2;border-radius:10px;font:inherit;font-size:13px}
 .plan-add-group{margin-top:6px;padding-top:10px;border-top:1px dashed #e7e1d6}
+
+/* مواعيد المكان (اللي الزائر بيشوفها) ومواعيد الحجز (اللي بيتحجز بيه) —
+   عنوانين منفصلين عشان الحقيقتين ما يتقروا كتناقض. */
+.hours-label{font-size:12px;font-weight:700;letter-spacing:.02em;margin:10px 0 2px;color:#7a5b2c}
+.overview-line{margin:0;font-size:14px;line-height:2;color:#3d3325}
