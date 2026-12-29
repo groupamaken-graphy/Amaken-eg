@@ -574,3 +574,32 @@ body.lightbox-open .s2-bar { display: none; }
 .s2-help-toggle .s2-chev { transition: transform .18s ease; }
 .s2-help-toggle[aria-expanded="true"] .s2-chev { transform: rotate(180deg); }
 .s2-help-body { padding: 6px 2px 0; }
+
+/* شرائح المواعيد على صفحة الجلسة بنفس شكل الرئيسية (next-slot-chip) */
+.s2-slots .next-slots-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.s2-slots .next-slots-row::-webkit-scrollbar { display: none; }
+.s2-slots .next-slot-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 16px;
+  border: 1px solid var(--s2-line, #e6e1d8);
+  border-radius: 14px;
+  background: #fffdf8;
+  font: inherit;
+  color: var(--s2-ink, #241f17);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.s2-slots .next-slot-chip b { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.s2-slots .next-slot-chip span { font-size: 12.5px; color: var(--s2-muted, #6f6a5d); line-height: 1.2; }
+.s2-slots .next-slot-chip:hover { border-color: var(--s2-gold, #a7834d); }
