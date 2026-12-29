@@ -561,3 +561,28 @@ body.lightbox-open .s2-bar { display: none; }
 /* حكاية الجلسة: سطرين هادين فوق المعرض، مش بلوك ولا كارت */
 .s2-story{margin:0 0 14px;font-size:14.5px;line-height:1.95;color:#5d564b}
 @media (max-width:720px){.s2-story{font-size:14px;line-height:1.9;margin-bottom:12px}}
+
+/* شرح الحجز والأسئلة: قسم لوحده تحت الكارت، مقفول افتراضيًا. */
+.s2-help {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 max(var(--s2-pad, 20px), calc((100% - 1160px) / 2));
+}
+.s2-help-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--s2-line, #e6e1d8);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 15px;
+  color: inherit;
+  cursor: pointer;
+}
+.s2-help-toggle .s2-chev { transition: transform .18s ease; }
+.s2-help-toggle[aria-expanded="true"] .s2-chev { transform: rotate(180deg); }
+.s2-help-body { padding: 6px 2px 0; }

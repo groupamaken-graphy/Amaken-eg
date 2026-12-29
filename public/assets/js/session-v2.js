@@ -179,7 +179,7 @@
         ["إزاي أحجز؟", "من زرار «احجز ميعادك»: تختار اليوم والميعاد، وتكتب اسمك ورقمك، والحجز بيوصل للمصور نفسه من غير وسيط."],
         ["الميعاد بيتحفظ لمدة قد إيه؟", "٢٤ ساعة باسمك لحد ما العربون يتأكد. لو ما اتحولش، الميعاد بيرجع للناس."],
         ["الصور بتوصل إمتى؟", "على رابط جوجل درايف، والمدة مكتوبة في الباقة اللي فوق."],
-        ["أقدر أأجل أو ألغي؟", "كلّمنا على واتساب من الزرار اللي تحت وهنظبطها معاك."]
+        ["أقدر أأجل أو ألغي؟", "التأجيل أو الإلغاء بيتظبط بالاتفاق مع فريق المكان بعد الحجز: اكتب طلبك في خانة الملاحظات جوه فورم الحجز، وهما بيردوا عليك على نفس رقمك."]
       ];
       var CHEV = '<svg class="s2-chev" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       howBlock = '<section class="s2-how" aria-labelledby="s2HowTitle">' +
@@ -199,17 +199,23 @@
               '<div class="s2-a" id="' + id + '" hidden><p>' + esc(qa[1]) + '</p></div>' +
             '</div>';
           }).join("") +
-        '</section>' +
-        '<a class="s2-wa" href="https://wa.me/' + WA_PHONE + '" target="_blank" rel="noopener">كلّمنا على واتساب</a>';
+        '</section>';
     }
 
     var bookCard = '<aside class="s2-book" id="s2Book">' +
       packagesHtml + slots +
       '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
       '<p class="s2-fine">من غير دفع على الموقع · الميعاد بيتحجز باسمك · الحجز بيوصل للمصور أو فريق المكان</p>' +
-      howBlock +
       '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
     '</aside>';
+
+    /* شرح الحجز والأسئلة بره الكارت، في قسم لوحده تحته ومقفول افتراضيًا. */
+    var helpSection = howBlock ? '<section class="s2-help" aria-label="إزاي الحجز بيمشي وأسئلة سريعة">' +
+      '<button type="button" class="s2-help-toggle" id="s2HelpToggle" aria-expanded="false" aria-controls="s2HelpBody">' +
+        '<span>إزاي الحجز بيمشي؟ وأسئلة سريعة</span>' + CHEV +
+      '</button>' +
+      '<div class="s2-help-body" id="s2HelpBody" hidden>' + howBlock + '</div>' +
+    '</section>' : "";
 
     /* ── المكان والمصور (آخر الصفحة فوق الفوتر) ────────────────────────── */
     /* صورة كارت المكان من فولدر الجلسة نفسها — مش من فولدر مصور تاني،
@@ -278,6 +284,7 @@
         '</div>' +
         bookCard +
       '</div>' +
+      helpSection +
       bar +
       lightbox +
     '</div>';
@@ -293,6 +300,14 @@
   /* الأسئلة بتفتح في مكانها — مستمع واحد على مستوى الصفحة عشان يفضل شغال
      مهما الصفحة اتعاد رسمها. */
   document.addEventListener("click", function (event) {
+    var helpBtn = event.target && event.target.closest ? event.target.closest(".s2-help-toggle") : null;
+    if (helpBtn) {
+      var openNow = helpBtn.getAttribute("aria-expanded") === "true";
+      helpBtn.setAttribute("aria-expanded", openNow ? "false" : "true");
+      var body = document.getElementById(helpBtn.getAttribute("aria-controls") || "s2HelpBody");
+      if (body) body.hidden = openNow;
+      return;
+    }
     var btn = event.target && event.target.closest ? event.target.closest(".s2-q") : null;
     if (!btn) return;
     var open = btn.getAttribute("aria-expanded") === "true";

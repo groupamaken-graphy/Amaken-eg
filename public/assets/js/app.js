@@ -1991,39 +1991,52 @@ function bookingCalendarRender(modal,monthKey,state){
   /* وأحنا بنجيب الأيام من السيرفر مفيش رسالة «مفيش مواعيد»: الأيام مش ناقصة،
      هي بس لسه واصلة. الرسالة كانت بتظهر ثانية أو اتنين وتقلق العميل بلا سبب. */
   const empty=!available.size&&!state.loading;
-  /* أقرب ٣ أيام فيها مواعيد كشرائح، والتقويم الشهري كامل ورا «كل الأيام».
-     اليوم اللي الزائر اختاره بيفضل ظاهر كشريحة مختارة حتى لو مش من أقرب ٣ أيام،
-     والشبكة الكاملة بتفضل مفتوحة بعد الاختيار — اليوم المختار مايختفيش من الشاشة. */
-  const sorted=[...available].sort();
-  const fullOpen=state.full===undefined?!!bookingState.calFull:!!state.full;
-  if(state.full!==undefined)bookingState.calFull=!!state.full;
-  const selectedIso=state.selected||"";
-  const firstThree=sorted.slice(0,3);
-  if(selectedIso&&firstThree.indexOf(selectedIso)===-1)firstThree.unshift(selectedIso);
-  const chip=iso=>{
-    const day=Number(iso.slice(8,10));
-    const on=selectedIso===iso;
-    return '<button type="button" class="cal-chip'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'">'+bookingCalWeekdays[(new Date(iso+"T00:00:00").getDay()+1)%7]+' '+day+'</button>';
+  /* التقويم بيعرض الشهر كامل على طول، ومفيش شرائح ولا زرار «كل الأيام».
+     ولو الشهر الحالي فاضل فيه ٨ أيام أو أقل، بنكمّل أيام الشهر اللي بعده تحتيه
+     في نفس الشبكة بعنوان الشهر الجديد. */
+  const thisMonthKey=bookingMonthKey(new Date());
+  const daysLeft=monthKey===thisMonthKey?daysInMonth-new Date().getDate()+1:99;
+  const cellsFor=(key,days)=>{
+    const [y,m]=key.split("-").map(Number);
+    const first=new Date(y,m-1,1);
+    const pad=(first.getDay()+1)%7;
+    const total=new Date(y,m,0).getDate();
+    let out="";
+    for(let i=0;i<pad;i++)out+='<span class="cal-blank" aria-hidden="true"></span>';
+    for(let day=1;day<=total;day++){
+      const iso=key+"-"+String(day).padStart(2,"0");
+      if(!available.has(iso))continue;
+      const on=state.selected===iso;
+      out+='<button type="button" class="cal-day'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'"><span class="cal-day-num">'+day+'</span></button>';
+    }
+    return out;
   };
-  const chips=firstThree.map(chip).join("");
-  const chipsRow=chips?'<div class="cal-chips">'+chips+'<button type="button" class="cal-all" data-cal-all="1" aria-expanded="'+(fullOpen?"true":"false")+'">'+bx("كل الأيام","All days")+'</button></div>':"";
+  const nextKey=(()=>{const [y,m]=monthKey.split("-").map(Number);const d=new Date(y,m,1);return bookingMonthKey(d);})();
+  const extraMonth=(daysLeft<=8&&!empty)?('<div class="cal-month-head">'+bookingMonthNames[Number(nextKey.split("-")[1])-1]+" "+nextKey.split("-")[0]+'</div><div class="cal-grid">'+cellsFor(nextKey)+'</div>'):"";
   box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="${bx("الشهر السابق","Previous month")}">‹</button>'
    +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
    +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="${bx("الشهر التالي","Next month")}">›</button></div>'
    +(empty
      ?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>'
-     :'<div class="cal-full"'+(fullOpen?"":" hidden")+'><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div></div>')
-   +(state.loading?'':chipsRow)
-   +(!state.loading&&available.size&&!chips?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
+     :'<div class="cal-full"><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cellsFor(monthKey)+'</div>'+extraMonth+'</div>')
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
-  const all=box.querySelector("[data-cal-all]");
-  if(all)all.addEventListener("click",()=>{
-    bookingState.calFull=true;
-    bookingCalendarRender(modal,monthKey,{dates:[...available],selected:selectedIso,full:true,loading:state.loading});
-  });
-  /* الشرائح بتغني عن رأس الشهر (اسم الشهر وأسهم التنقل) والشبكة مقفولة،
-     ولما الشبكة تتفتح الرأس بيفضل ظاهر عشان التنقل بين الشهور. */
-  if(chips&&!state.loading&&!fullOpen){const head=box.querySelector(".cal-head");if(head)head.hidden=true;}
+}
+async function bookingMonthDates(monthKey){
+  bookingState.monthCache=bookingState.monthCache||{};
+  bookingState.monthInFlight=bookingState.monthInFlight||{};
+  const cacheKey=bookingState.sessionId+"|"+monthKey;
+  const hit=bookingState.monthCache[cacheKey];
+  if(hit&&Date.now()-hit.at<60000)return hit.dates||[];
+  if(!bookingState.monthInFlight[cacheKey]){
+    bookingState.monthInFlight[cacheKey]=fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+encodeURIComponent(monthKey))
+      .then(async response=>{const data=await response.json().catch(()=>null);return response.ok&&data?data:null;})
+      .catch(()=>null)
+      .finally(()=>{delete bookingState.monthInFlight[cacheKey];});
+  }
+  const data=await bookingState.monthInFlight[cacheKey];
+  if(!data||data.blocking===false){bookingState.monthCache[cacheKey]={at:Date.now(),dates:[]};return [];}
+  bookingState.monthCache[cacheKey]={at:Date.now(),dates:data.dates||[]};
+  return data.dates||[];
 }
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
@@ -2032,35 +2045,15 @@ async function bookingCalendarLoad(modal,monthKey,selected){
   box.hidden=false;
   modal.querySelector(".booking-date")?.classList.add("is-hidden");
   box.closest(".booking-date-field")?.classList.add("has-calendar");
-  bookingState.monthCache=bookingState.monthCache||{};
-  bookingState.monthInFlight=bookingState.monthInFlight||{};
-  const cacheKey=bookingState.sessionId+"|"+monthKey;
-  const hit=bookingState.monthCache[cacheKey];
-  if(hit&&Date.now()-hit.at<60000){
-    if(hit.blocking===false){box.hidden=true;modal.querySelector(".booking-date")?.classList.remove("is-hidden");return;}
-    bookingCalendarRender(modal,monthKey,{dates:hit.dates,selected:selected||""});
-    return;
-  }
   bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||"",loading:true});
-  try{
-    if(!bookingState.monthInFlight[cacheKey]){
-      bookingState.monthInFlight[cacheKey]=fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&month="+encodeURIComponent(monthKey))
-        .then(async response=>{const data=await response.json().catch(()=>null);return response.ok&&data?data:null;})
-        .catch(()=>null)
-        .finally(()=>{delete bookingState.monthInFlight[cacheKey];});
-    }
-    const data=await bookingState.monthInFlight[cacheKey];
-    if(!data){bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||""});return;}
-    if(data.blocking===false){
-      bookingState.monthCache[cacheKey]={at:Date.now(),dates:[],blocking:false};
-      box.hidden=true;modal.querySelector(".booking-date")?.classList.remove("is-hidden");return;
-    }
-    bookingState.monthCache[cacheKey]={at:Date.now(),dates:data.dates||[]};
-    if(bookingState.calMonth!==monthKey)return;
-    bookingCalendarRender(modal,monthKey,{dates:data.dates||[],selected:selected||""});
-  }catch{
-    bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||""});
-  }
+  const dates=await bookingMonthDates(monthKey);
+  /* لو الشهر الحالي قرب يخلص، بنجيب الشهر اللي بعده كمان عشان يتكمّل تحته. */
+  const [yy,mm]=monthKey.split("-").map(Number);
+  const nextKey=bookingMonthKey(new Date(yy,mm,1));
+  const left=monthKey===bookingMonthKey(new Date())?(new Date(yy,mm,0).getDate()-new Date().getDate()+1):99;
+  const extra=left<=8?await bookingMonthDates(nextKey):[];
+  if(bookingState.calMonth!==monthKey)return;
+  bookingCalendarRender(modal,monthKey,{dates:dates.concat(extra),selected:selected||""});
 }
 function bookingCalendarStart(modal){
   const box=modal.querySelector("#bookingCalendar");
@@ -2089,10 +2082,9 @@ function bookingCalendarStart(modal){
     bookingState.suppressSlots=false;
     /* اليوم المختار بيتثبت على طول: الشبكة تفضل مفتوحة، والشريحة المختارة تظهر،
        والمواعيد بتتحدّث في نفس اللحظة. */
-    bookingState.calFull=true;
     const monthDates=[...modal.querySelectorAll("[data-cal-date]")].map(b=>b.dataset.calDate);
     if(monthDates.indexOf(iso)===-1)monthDates.push(iso);
-    bookingCalendarRender(modal,bookingState.calMonth,{dates:monthDates,selected:iso,full:true});
+    bookingCalendarRender(modal,bookingState.calMonth,{dates:monthDates,selected:iso});
     bookingState.slot=null;
     const timeInput=modal.querySelector("#bkTime");
     if(timeInput)timeInput.value="";
@@ -2290,7 +2282,7 @@ async function bookingDetectSlots(modal){
     if(data.duration)bookingState.duration=Number(data.duration)||0;
     renderBookingSummary(modal);
     bookingState.slotsMode=true;
-    bookingState.calFull=false;
+
     bookingSetSlotsMode(modal,true);
     bookingSyncSubmit(modal);
     bookingCalendarStart(modal);
