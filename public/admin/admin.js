@@ -820,6 +820,14 @@ async function loadPlan() {
     if (siteInput && s.sitePerWeek) siteInput.value = s.sitePerWeek;
     if (mediaInput && s.mediaPerWeek) mediaInput.value = s.mediaPerWeek;
     if (startInput && s.mediaStart) startInput.value = s.mediaStart;
+    const siteStartInput = document.querySelector("#planSiteStart");
+    if (siteStartInput) siteStartInput.value = s.siteStart || "";
+    const chPage = document.querySelector("#planMediaPage");
+    const chGroup = document.querySelector("#planMediaGroup");
+    const chInsta = document.querySelector("#planMediaInstagram");
+    if (chPage) chPage.checked = s.mediaPage !== false;
+    if (chGroup) chGroup.checked = s.mediaGroup !== false;
+    if (chInsta) chInsta.checked = s.mediaInstagram !== false;
     const line = document.querySelector("#planQueueLine");
     const count = Array.isArray(settings.queue) ? settings.queue.length : 0;
     if (line) {
@@ -842,11 +850,15 @@ document.querySelector("#planSettingsForm")?.addEventListener("submit", async ev
   const site = Number(document.querySelector("#planSitePerWeek").value);
   const media = Number(document.querySelector("#planMediaPerWeek").value);
   const start = document.querySelector("#planMediaStart").value;
+  const siteStart = document.querySelector("#planSiteStart")?.value || "";
+  const mediaPage = document.querySelector("#planMediaPage")?.checked !== false;
+  const mediaGroup = document.querySelector("#planMediaGroup")?.checked !== false;
+  const mediaInstagram = document.querySelector("#planMediaInstagram")?.checked !== false;
   setMessage(planMessage, "جارٍ حفظ الإعدادات…");
   try {
     const data = await api("/api/admin/plan-settings", {
       method: "PUT",
-      body: JSON.stringify({ sitePerWeek: site, mediaPerWeek: media, mediaStart: start })
+      body: JSON.stringify({ sitePerWeek: site, mediaPerWeek: media, mediaStart: start, siteStart, mediaPage, mediaGroup, mediaInstagram })
     });
     setMessage(planMessage, "تم حفظ إعدادات النشر.", true);
     await loadPlan();

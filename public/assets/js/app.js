@@ -2762,7 +2762,7 @@ if(suggestRoute==="/suggest"){
 const planRoute=path.replace(/\/+$/,"");
 if(planRoute==="/publish-plan"){
   setPageTitle("/publish-plan/","خطة النشر | Amaken");
-  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>خطة <em>النشر</em></h1><p>ده ترتيب اللي جاي على أماكن: اللي فوق بينزل الأول، واللي بعده بيمشي وراه. مفيش تواريخ مكتوبة، الترتيب هو اللي بيقول.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>خطة <em>النشر</em></h1><p>ده ترتيب اللي جاي على أماكن: اللي فوق بينزل الأول، واللي بعده بيمشي وراه. جنب كل مشاركة رقمها وكام واحد قبلها وموعد تقديري على الموقع وعلى الميديا — التقدير بيمشي لو دخل حد قبلك، والترتيب هو اللي بيحكم.</p></section>
 <section class="section-wrap plan-section" id="planSection"><p class="plan-loading">جارٍ تحميل الخطة…</p></section>`;
   (async()=>{
     let data=null;
@@ -2779,10 +2779,14 @@ if(planRoute==="/publish-plan"){
     /* القايمة الحقيقية: كل مشاركة واصلة بالترتيب. الرقم تقديري وبيمشي لو دخل حد قبل الدور. */
     const queueHtml=queue.length
       ? '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><ol class="plan-list">'+queue.map(item=>{
-          const site=item.siteAfter<=0?'دورها دلوقتي':'بعد '+item.siteAfter+' مشاركة';
-          const media=item.mediaWeeks<=1?'الأسبوع الأول بعد بداية النشر':'بعد '+item.mediaWeeks+' أسابيع';
-          return '<li class="plan-item"><span class="plan-num">'+item.position+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.place||'طلب مشاركة')+'</p><p class="plan-note">'+escapePlaceHtml(item.person||'')+(item.person?' · ':'')+'على الموقع: '+site+' · على الميديا: '+media+'</p></div></li>';
-        }).join('')+'</ol><p class="plan-foot">الترتيب بالأسبقية: اللي بيبعت الأول بياخد الدور الأول، وكل طلب جديد بيتحط في آخر القايمة لوحده. الأرقام دي تقديرية وبتتغير لو دخل حد قبل دورك، والموقع بينشر أسرع من الميديا.</p></section>'
+          const ahead=Number(item.siteAfter)||0;
+          const site=item.siteLabel?('على الموقع حوالي '+item.siteLabel):(ahead<=0?'دورها دلوقتي':'بعد '+ahead+' مشاركة');
+          const media=item.mediaLabel?('على الميديا حوالي '+item.mediaLabel):('بعد '+(Number(item.mediaWeeks)||1)+' أسابيع');
+          const ch=item.channels||{};
+          const chLine=[ch.page?'صفحة فيسبوك':'',ch.group?'جروب فيسبوك':'',ch.instagram?'إنستجرام':''].filter(Boolean).join(' · ');
+          const aheadLine=ahead<=0?'دورها دلوقتي':'قبلها '+ahead+' مشاركة';
+          return '<li class="plan-item"><span class="plan-num">'+item.position+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.place||'طلب مشاركة')+'</p><p class="plan-note">'+escapePlaceHtml(item.person||'')+(item.person?' · ':'')+aheadLine+' · '+site+' · '+media+(chLine?' · بينزل على: '+chLine:'')+'</p></div></li>';
+        }).join('')+'</ol><p class="plan-foot">الترتيب بالأسبقية: اللي بيبعت الأول بياخد الدور الأول، وكل طلب جديد بيتحط في آخر القايمة لوحده. المواعيد تقديرية ومحسوبة من سرعة النشر الحالية، وبتتغير لو دخل حد قبل دورك. الموقع بينشر أسرع من الميديا.</p></section>'
       : '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><p class="plan-empty">مفيش مشاركات في القايمة دلوقتي. أول طلب يوصل من مصور أو مسؤول مكان بيتحط في آخر القايمة على طول.</p></section>';
     if(!week.length&&!next.length&&!queue.length){
       section.innerHTML='<p class="plan-empty">مفيش حاجة متجدولة دلوقتي. أول مكان أو جلسة جديدة هتتعلن هنا، وترتيبها هيبان في الصفحة دي.</p>';

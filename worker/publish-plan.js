@@ -90,7 +90,7 @@ async function reorder(env, ids) {
 
 /* إعدادات الخط: كام جلسة بتنزل على الموقع في الأسبوع، وكام واحدة على الميديا،
    وامتى بدأ النشر على الميديا. أرقام بتتعدل من اللوحة، مش مكتوبة في الكود. */
-const DEFAULT_SETTINGS = { sitePerWeek: 3, mediaPerWeek: 1, mediaStart: "2027-01-09" };
+const DEFAULT_SETTINGS = { sitePerWeek: 3, mediaPerWeek: 1, mediaStart: "2027-01-09", siteStart: "", mediaPage: true, mediaGroup: true, mediaInstagram: true };
 
 export async function planSettings(env) {
   await ensurePlanSchema(env);
@@ -104,6 +104,10 @@ export async function planSettings(env) {
     if (row.key === "sitePerWeek" && Number.isFinite(n) && n > 0) out.sitePerWeek = Math.min(20, Math.round(n));
     else if (row.key === "mediaPerWeek" && Number.isFinite(n) && n > 0) out.mediaPerWeek = Math.min(20, Math.round(n));
     else if (row.key === "mediaStart" && /^\d{4}-\d{2}-\d{2}$/.test(String(row.value))) out.mediaStart = String(row.value);
+    else if (row.key === "siteStart" && (/^\d{4}-\d{2}-\d{2}$/.test(String(row.value)) || row.value === "")) out.siteStart = String(row.value);
+    else if (row.key === "mediaPage") out.mediaPage = String(row.value) !== "0";
+    else if (row.key === "mediaGroup") out.mediaGroup = String(row.value) !== "0";
+    else if (row.key === "mediaInstagram") out.mediaInstagram = String(row.value) !== "0";
   }
   return out;
 }
@@ -116,6 +120,10 @@ export async function savePlanSettings(env, body) {
   if (Number.isFinite(site) && site > 0) next.sitePerWeek = Math.min(20, Math.round(site));
   if (Number.isFinite(media) && media > 0) next.mediaPerWeek = Math.min(20, Math.round(media));
   if (typeof body?.mediaStart === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.mediaStart)) next.mediaStart = body.mediaStart;
+  if (typeof body?.siteStart === "string" && (/^\d{4}-\d{2}-\d{2}$/.test(body.siteStart) || body.siteStart === "")) next.siteStart = body.siteStart;
+  for (const key of ["mediaPage", "mediaGroup", "mediaInstagram"]) {
+    if (body?.[key] !== undefined) next[key] = Boolean(body[key]);
+  }
   for (const [key, value] of Object.entries(next)) {
     await env.DB.prepare(
       "INSERT INTO plan_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
@@ -123,6 +131,30 @@ export async function savePlanSettings(env, body) {
   }
   return next;
 }
+
+/* تواريخ التقدير: الأرقام بتتعدل من اللوحة، والتواريخ بتتحسب منها.
+   التاريخ تقديري وبيمشي لو دخل حد قبل الدور — مفيش وعد بتاريخ ثابت. */
+const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const AR_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const arDigits = value => String(value).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+const isoDay = date => date.toISOString().slice(0, 10);
+const parseDay = text => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text || ""));
+  if (!m) return null;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+const addWeeks = (date, weeks) => new Date(date.getTime() + weeks * 7 * 86400000);
+const dayLabel = date => AR_DAYS[date.getUTCDay()] + " " + arDigits(date.getUTCDate()) + " " + AR_MONTHS[date.getUTCMonth()] + " " + arDigits(date.getUTCFullYear());
+/* لو مفيش بداية محددة للموقع، بنحسب من الأحد اللي جاي. */
+const siteBase = settings => {
+  const fixed = parseDay(settings.siteStart);
+  if (fixed) return fixed;
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const ahead = (7 - today.getUTCDay()) % 7;
+  return new Date(today.getTime() + (ahead || 7) * 86400000);
+};
 
 /* القايمة الحقيقية: كل طلب مشاركة اتسجل في اللوحة، بالترتيب اللي وصل بيه.
    اللي اترفض مش بيدخل. الترتيب بالأسبقية في الإرسال، واللي بيشارك بيشوف دوره. */
@@ -132,8 +164,15 @@ export async function submissionQueue(env, settings) {
     "WHERE status IN ('pending','approved') ORDER BY created_at ASC, rowid ASC LIMIT 200"
   ).all().catch(() => ({ results: [] }));
   const rows = results || [];
+  const base = siteBase(settings);
+  const mediaStart = parseDay(settings.mediaStart) || base;
   return rows.map((row, index) => {
     const position = index + 1;
+    const ahead = position - 1;
+    const siteWeeks = Math.floor(ahead / Math.max(1, settings.sitePerWeek));
+    const mediaWeeks = Math.floor(ahead / Math.max(1, settings.mediaPerWeek));
+    const siteDay = addWeeks(base, siteWeeks);
+    const mediaDay = addWeeks(mediaStart, mediaWeeks);
     return {
       id: String(row.id || ""),
       place: String(row.place_name || ""),
@@ -142,8 +181,14 @@ export async function submissionQueue(env, settings) {
       status: String(row.status || ""),
       submitted: String(row.created_at || ""),
       position,
-      siteAfter: position - 1,
-      mediaWeeks: Math.ceil(position / settings.mediaPerWeek)
+      siteAfter: ahead,
+      siteWeeks,
+      siteDate: isoDay(siteDay),
+      siteLabel: dayLabel(siteDay),
+      mediaWeeks,
+      mediaDate: isoDay(mediaDay),
+      mediaLabel: dayLabel(mediaDay),
+      channels: { page: settings.mediaPage !== false, group: settings.mediaGroup !== false, instagram: settings.mediaInstagram !== false }
     };
   });
 }
