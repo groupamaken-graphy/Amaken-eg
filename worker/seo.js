@@ -7,7 +7,7 @@
 import { SEO } from "./seo-data.js";
 import { PRERENDER } from "./prerender-manifest.js";
 import { recordView } from "./stats.js";
-import { loadPublishedSessions, sessionsScript, sessionRouteMeta } from "./site-sessions.js";
+import { loadPublishedSessions, loadSessionOverrides, overridesScript, sessionsScript, sessionRouteMeta } from "./site-sessions.js";
 import { loadPanelPlaces, placesScript } from "./site-places.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -305,6 +305,10 @@ export async function handleSeo(request, env, url, ctx) {
   const showsSessions = path === "/" || /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
   const added = showsSessions ? await loadPublishedSessions(env).catch(() => []) : [];
   let withData = added.length ? trimmed.replace("</head>", sessionsScript(added) + "</head>") : trimmed;
+  /* المناسبة اللي اتعدلت من اللوحة على جلسات الكود بتتحقن في كل الصفحات (صغيرة وبس). */
+  const overrides = await loadSessionOverrides(env).catch(() => ({}));
+  const overrideTags = overridesScript(overrides);
+  if (overrideTags) withData = withData.replace("</head>", overrideTags + "</head>");
   /* الأماكن: اللوحة هي المصدر، وبنحقن نسختها في كل صفحة بتعرض أماكن. */
   const showsPlaces = path === "/" || path === "/places/" || /^\/(places|sessions)\/[^/]+\/$/.test(path);
   if (showsPlaces) {

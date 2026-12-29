@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=69">
-<script defer src="/admin/admin.js?v=73"></script>
+<script defer src="/assets/js/amaken-data.js?v=site632-20261226"></script><script defer src="/admin/admin.js?v=74"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -312,6 +312,10 @@
       <p class="muted">أي جلسة بتضيفها هنا بتطلع على الموقع بنفس شكل الجلسات اللي اتعملت بالكود: ليها كارت، وصفحة، وبتظهر في صفحة المكان وصفحة المصوّر، وبتدخل في البحث. الجلسة مش بتظهر على الموقع غير لما تنشرها.</p>
       <p class="message" id="sessionsMessage" role="status" aria-live="polite"></p>
       <div class="places-list" id="sessionsList"><p class="muted">جارٍ تحميل الجلسات…</p></div>
+      <h3 class="panel-subtitle">جلسات الموقع الأساسية (اللي في الكود)</h3>
+      <p class="muted">دي الجلسات اللي اتعملت في الكود. اللي بيتعدل من هنا هو «المناسبة» بس؛ الاسم والصور والباقات بتتدار من الكود زي ما هي.</p>
+      <p class="message" id="codeSessionsMessage" role="status" aria-live="polite"></p>
+      <div class="places-list" id="codeSessionsList"><p class="muted">جارٍ تحميل جلسات الكود…</p></div>
     </section>
 
     <section class="panel editor-panel hidden" id="sessionEditor" aria-labelledby="sessionEditorTitle">

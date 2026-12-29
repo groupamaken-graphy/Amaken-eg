@@ -2397,6 +2397,79 @@ async function codeSessionsLive() {
   } catch { return 0; }
 }
 
+/* جلسات الكود: عرض للقراءة فقط + تعديل «المناسبة» بس، محفوظة كـoverride في القاعدة. */
+let codeOverrides = {};
+async function renderCodeSessions() {
+  const list = document.querySelector("#codeSessionsList");
+  const msg = document.querySelector("#codeSessionsMessage");
+  if (!list) return;
+  const data = window.AMAKEN_DATA || {};
+  const items = Array.isArray(data.sessions) ? data.sessions : [];
+  const places = Array.isArray(data.placeDirectory) ? data.placeDirectory : [];
+  const placeOf = id => places.find(place => place && place.id === id);
+  try {
+    const res = await api("/api/admin/session-overrides");
+    codeOverrides = {};
+    for (const row of res.overrides || []) codeOverrides[row.id] = row.occasion;
+  } catch {
+    codeOverrides = {};
+  }
+  list.replaceChildren();
+  if (!items.length) {
+    if (msg) msg.textContent = "تعذر تحميل جلسات الكود.";
+    return;
+  }
+  if (msg) msg.textContent = "عدد جلسات الكود: " + items.length + " — التعديل من هنا للمناسبة بس.";
+  for (const item of items) {
+    const row = document.createElement("article");
+    row.className = "place-row";
+    const main = document.createElement("div");
+    main.className = "place-row-main";
+    addText(main, "h3", "", item.name || item.id);
+    const place = placeOf(item.placeId);
+    addText(main, "p", "place-address", place ? place.name : (item.area || "بدون مكان"));
+    addText(main, "small", "place-meta", "من الكود · المعرّف: " + item.id);
+    const field = document.createElement("div");
+    field.className = "field";
+    const label = document.createElement("label");
+    label.htmlFor = "code-occ-" + item.id;
+    label.textContent = "المناسبة";
+    const input = document.createElement("input");
+    input.id = "code-occ-" + item.id;
+    input.maxLength = 40;
+    input.placeholder = "فاضي = قيمة الكود";
+    input.value = codeOverrides[item.id] || "";
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "small-button";
+    save.textContent = "حفظ المناسبة";
+    const state = document.createElement("span");
+    state.className = "place-state" + (codeOverrides[item.id] ? " published" : "");
+    state.textContent = codeOverrides[item.id] ? "فيه تعديل من اللوحة" : "زي الكود";
+    save.addEventListener("click", async () => {
+      save.disabled = true;
+      try {
+        const value = input.value.trim();
+        const res = await api("/api/admin/session-overrides/" + encodeURIComponent(item.id), {
+          method: "PUT",
+          body: JSON.stringify({ occasion: value })
+        });
+        codeOverrides[item.id] = res.override?.occasion || "";
+        input.value = codeOverrides[item.id];
+        state.textContent = codeOverrides[item.id] ? "فيه تعديل من اللوحة" : "زي الكود";
+        state.className = "place-state" + (codeOverrides[item.id] ? " published" : "");
+      } catch (error) {
+        alert(error.message);
+      }
+      save.disabled = false;
+    });
+    field.append(label, input, save, state);
+    main.append(field);
+    row.append(main);
+    list.append(row);
+  }
+}
+
 async function loadSessions() {
   sessionsMessage.textContent = "جارٍ تحميل الجلسات…";
   try {
@@ -2405,6 +2478,7 @@ async function loadSessions() {
     renderSessions();
     /* القسم ده بيعرض الجلسات المضافة من اللوحة بس. جلسات الموقع الأساسية
        (اللي في الكود) مش هنا، فلازم نقول ده بالنص عشان الصفر ما يبقاش مضلل. */
+    await renderCodeSessions();
     const liveFromCode = await codeSessionsLive();
     sessionsMessage.textContent = (siteSessions.length
       ? "تم تحميل " + siteSessions.length + " جلسة مضافة من اللوحة."

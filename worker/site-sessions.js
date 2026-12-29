@@ -270,6 +270,46 @@ function newSlug() {
   return "s-" + Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
+/* ─────────── تعديل المناسبة على جلسات الكود ───────────
+   جلسات الموقع الأساسية بتتدار من الكود. اللوحة ما بتغيّرش فيها حاجة غير
+   المناسبة، وبتكتبها في صف override مربوط بمعرّف الجلسة. الموقع بيقرأ:
+   override اللوحة ← وإلا قيمة الكود ← وإلا ما يظهرش سطر. */
+let overrideCache = { at: 0, map: {} };
+export function invalidateOverrideCache() {
+  overrideCache = { at: 0, map: {} };
+}
+
+export async function ensureSessionOverridesTable(env) {
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS session_overrides (" +
+    "session_id TEXT PRIMARY KEY, occasion TEXT NOT NULL DEFAULT '', " +
+    "updated_at TEXT NOT NULL DEFAULT (datetime('now')))"
+  ).run();
+}
+
+export async function loadSessionOverrides(env) {
+  if (!env?.DB) return {};
+  if (Date.now() - overrideCache.at < 30000) return overrideCache.map;
+  try {
+    await ensureSessionOverridesTable(env);
+    const { results } = await env.DB.prepare("SELECT session_id, occasion FROM session_overrides").all();
+    const map = {};
+    for (const row of results || []) if (row.occasion) map[row.session_id] = row.occasion;
+    overrideCache = { at: Date.now(), map };
+  } catch {
+    overrideCache = { at: Date.now(), map: {} };
+  }
+  return overrideCache.map;
+}
+
+/** Overrides, injected before app.js on any page that renders session cards. */
+export function overridesScript(map) {
+  const keys = Object.keys(map || {});
+  if (!keys.length) return "";
+  const json = JSON.stringify(map).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, "");
+  return '<script>window.AMAKEN_SESSION_OVERRIDES=' + json + ";</script>";
+}
+
 /* ─────────── API ─────────── */
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -284,6 +324,40 @@ export async function handleSiteSessionsApi(request, env, deps) {
   const session = await validSession(request, env);
   if (!session) return reply({ error: "يلزم تسجيل الدخول." }, 401);
   if (request.method !== "GET" && !sameOrigin(request)) return reply({ error: "طلب غير مسموح." }, 403);
+
+  /* المناسبة على جلسات الكود: قراءة القائمة، حفظ قيمة، ومسحها. */
+  if (url.pathname === "/api/admin/session-overrides" && request.method === "GET") {
+    await ensureSessionOverridesTable(env);
+    const { results } = await env.DB.prepare(
+      "SELECT session_id, occasion FROM session_overrides ORDER BY session_id ASC"
+    ).all();
+    return reply({ overrides: (results || []).map(row => ({ id: row.session_id, occasion: row.occasion })) });
+  }
+
+  const overrideMatch = /^\/api\/admin\/session-overrides\/([a-zA-Z0-9_-]{1,64})$/.exec(url.pathname);
+  if (overrideMatch) {
+    const id = overrideMatch[1];
+    await ensureSessionOverridesTable(env);
+    if (request.method === "DELETE") {
+      await env.DB.prepare("DELETE FROM session_overrides WHERE session_id = ?").bind(id).run();
+      invalidateOverrideCache();
+      return reply({ ok: true, override: { id, occasion: "" } });
+    }
+    if (request.method !== "PUT") return reply({ error: "الطريقة غير مدعومة." }, 405);
+    let body;
+    try { body = await request.json(); } catch { return reply({ error: "بيانات الطلب غير صحيحة." }, 400); }
+    const occasion = text(body?.occasion, 40);
+    if (!occasion) {
+      await env.DB.prepare("DELETE FROM session_overrides WHERE session_id = ?").bind(id).run();
+    } else {
+      await env.DB.prepare(
+        "INSERT INTO session_overrides (session_id, occasion, updated_at) VALUES (?, ?, datetime('now')) " +
+        "ON CONFLICT(session_id) DO UPDATE SET occasion = excluded.occasion, updated_at = datetime('now')"
+      ).bind(id, occasion).run();
+    }
+    invalidateOverrideCache();
+    return reply({ ok: true, override: { id, occasion } });
+  }
 
   if (url.pathname === "/api/admin/sessions" && request.method === "GET") {
     const { results } = await env.DB.prepare("SELECT * FROM site_sessions ORDER BY created_at DESC, rowid DESC").all();

@@ -36,6 +36,17 @@ if(Array.isArray(window.AMAKEN_DB_SESSIONS)&&window.AMAKEN_DB_SESSIONS.length){
   sessions.push(added);
  }
 }
+/* المناسبة اللي بتتعدل من اللوحة على جلسات الكود: القيمة دي تغلب قيمة الكود،
+   ولو مفيش تعديل الجلسة بتفضل زي ما هي بالظبط. */
+(function(){
+ const overrides=window.AMAKEN_SESSION_OVERRIDES||{};
+ for(const id in overrides){
+  const value=String(overrides[id]||"").trim();
+  if(!value)continue;
+  const target=sessions.find(item=>item&&item.id===id);
+  if(target)target.occasion=value;
+ }
+})();
 ;
 const base="/photographers/ibrahim-matar";
 // Places the owner asked to keep off the live site until their map pins are confirmed exactly.

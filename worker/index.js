@@ -1095,7 +1095,7 @@ async function handleRequest(request, env, ctx) {
     if (url.pathname === "/api/hit" && request.method === "POST") {
       return handleHit(request, env, ctx);
     }
-    if (url.pathname === "/api/admin/sessions" || url.pathname.startsWith("/api/admin/sessions/")) {
+    if (url.pathname === "/api/admin/sessions" || url.pathname.startsWith("/api/admin/sessions/") || url.pathname === "/api/admin/session-overrides" || url.pathname.startsWith("/api/admin/session-overrides/")) {
       try {
         return await handleSiteSessionsApi(request, env, { validSession, sameOrigin });
       } catch {
