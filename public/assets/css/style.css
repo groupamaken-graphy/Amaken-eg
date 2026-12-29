@@ -1536,6 +1536,7 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .next-slot-chip{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;background:#fffdf8;border:1px solid #e6e0d1;border-radius:14px;padding:13px 18px;text-decoration:none;color:#241f17;transition:border-color .18s ease,transform .18s ease}
 .next-slot-chip:hover,.next-slot-chip:focus-visible{border-color:#c9a227;transform:translateY(-2px);outline:none}
 .next-slot-chip b{font-size:14px;font-weight:700}
+button.next-slot-chip{font:inherit;cursor:pointer;text-align:right}
 .next-slot-chip span{font-size:12.5px;color:#6f6a5d}
 @media(max-width:640px){.home-next-slots h2{font-size:20px}.next-slots-row{gap:10px;min-height:92px}.next-slot-chip{padding:11px 14px}}
 
