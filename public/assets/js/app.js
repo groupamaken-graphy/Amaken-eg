@@ -2229,7 +2229,7 @@ async function loadSessionSlots(section){
    const mon=bookingMonthNames[d.getMonth()];
    const [hh,mm]=String(c.time).split(":").map(Number);
    const h12=hh%12||12;
-   return {day:wd+" "+arDigits(d.getDate())+" "+mon,time:arDigits(h12)+":"+arDigits(String(mm||0).padStart(2,"0"))+" "+(hh<12?"ص":"م")};
+   return {day:wd+" "+arDigits(d.getDate())+" "+mon,time:"الساعة "+bookingTimeLabel(c.time)};
   };
   box.className="next-slots-row";
   box.innerHTML=chips.map(c=>{const v=shortSlot(c);return '<button type="button" class="next-slot-chip" data-book-session="'+escapePlaceHtml(id)+'" data-slot-date="'+c.date+'" data-slot-time="'+c.time+'" aria-label="'+escapePlaceHtml(cairoDayLabel(c.date)+" "+bookingTimeLabel(c.time))+'"><b>'+escapePlaceHtml(v.day)+'</b><span>'+escapePlaceHtml(v.time)+'</span></button>';}).join("");
