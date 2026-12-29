@@ -7,8 +7,11 @@ import { SEO } from "./seo-data.js";
 
 const ESSENTIAL = ["/", "/sessions/", "/places/", "/guides/wedding-places-cairo/"];
 const FIXED = ["/", "/sessions/", "/places/", "/areas/", "/about/", "/faq/", "/booking/", "/publish-plan/", "/guides/wedding-places-cairo/"];
-const PAGES_PER_RUN = 7;
-const HEADS_PER_RUN = 40;
+const PAGES_PER_RUN = 8;
+/* فحص الصور واللينكات على صفحتين من كل دفعة: عدد طلبات الأصول في التشغيل الواحد
+   محدود عند كلاودفلير، فتقسيمه كده بيخلي الدورة تخلص من غير ما تتوقف. */
+const ASSET_PAGES_PER_RUN = 2;
+const HEADS_PER_PAGE = 12;
 
 let ready = false;
 export async function ensureCheckSchema(env) {
@@ -35,6 +38,8 @@ export async function ensureCheckSchema(env) {
   /* تشغيل قبل إصلاح اكتشاف المسارات كان بيفحص ٩ صفحات بس (قايمة ثابتة)،
      فنتيجته مش فحص حقيقي وبتتشال. */
   await env.DB.prepare("DELETE FROM site_check_runs WHERE pages_total <= 9").run().catch(() => {});
+  /* تشغيلات سجّلت «كود 0» كانت بتقرا صفحات وهي عند حد طلبات الأصول، فنتايجها مش حقيقية. */
+  await env.DB.prepare("DELETE FROM site_check_runs WHERE failures_json LIKE '%كود 0%'").run().catch(() => {});
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_check_pages (run_id TEXT NOT NULL, route TEXT NOT NULL, status TEXT NOT NULL DEFAULT '', PRIMARY KEY (run_id, route))").run();
   ready = true;
 }
@@ -161,38 +166,42 @@ export async function runSiteCheckSlice(env, origin, probe) {
   for (const row of rows.results || []) done.add(String(row.route));
   const remaining = routes.filter(route => !done.has(route)).slice(0, PAGES_PER_RUN);
   let heads = 0;
+  let checked = 0;
+  let budgetHit = false;
   for (const route of remaining) {
     const page = await pageStatus(origin, route);
+    /* كود ٠ معناها إننا ما قدرناش نقرا الصفحة في الدورة دي (حد طلبات الأصول
+       في التشغيل الواحد). مش عيب في الموقع، فبتتساب للدورة الجاية من غير تسجيل فشل. */
+    if (!page.status) { budgetHit = true; break; }
+    checked += 1;
     if (page.status >= 500) serverErrors += 1;
     if (page.status !== 200) {
       failures.push({ page: route, reason: "الصفحة رجّعت كود " + page.status + " بدل 200" });
     } else if (tag && !page.body.includes(tag)) {
       failures.push({ page: route, reason: "التاج مش مطابق" });
-    } else {
-      const images = [...page.body.matchAll(/<img[^>]+src="(\/[^"]+)"/g)].map(m => m[1]).slice(0, 12);
-      const links = [...page.body.matchAll(/<a[^>]+href="(\/[^"#]+)"/g)].map(m => m[1]).slice(0, 8);
-      for (const src of images) {
-        if (heads >= HEADS_PER_RUN) break;
+    } else if (checked <= ASSET_PAGES_PER_RUN) {
+      const images = [...page.body.matchAll(/<img[^>]+src="(\/[^"]+)"/g)].map(m => m[1]).slice(0, 8);
+      const links = [...page.body.matchAll(/<a[^>]+href="(\/[^"#]+)"/g)].map(m => m[1]).slice(0, 4);
+      const targets = images.map(src => ["صورة مكسورة", src]).concat(links.map(href => ["لينك داخلي مكسور", href]));
+      for (const [label, target] of targets) {
+        if (heads >= HEADS_PER_PAGE) break;
         heads += 1;
-        const status = await headStatus(origin, src);
+        const status = await headStatus(origin, target);
+        if (!status) { budgetHit = true; break; }
         if (status >= 500) serverErrors += 1;
-        if (status !== 200) failures.push({ page: route, reason: "صورة مكسورة (" + status + "): " + src });
-      }
-      for (const href of links) {
-        if (heads >= HEADS_PER_RUN) break;
-        heads += 1;
-        const status = await headStatus(origin, href);
-        if (status >= 500) serverErrors += 1;
-        if (status >= 400 || status === 0) failures.push({ page: route, reason: "لينك داخلي مكسور (" + status + "): " + href });
+        const bad = label.startsWith("صورة") ? status !== 200 : (status >= 400);
+        if (bad) failures.push({ page: route, reason: label + " (" + status + "): " + target });
       }
     }
     await env.DB.prepare("INSERT OR IGNORE INTO site_check_pages (run_id, route, status) VALUES (?, ?, ?)")
       .bind(run.id, route, String(page.status)).run().catch(() => {});
   }
 
-  const pagesDone = done.size + remaining.length;
+  const pagesDone = done.size + checked;
   const finished = pagesDone >= routes.length;
   /* الموقع بيرجع ٥xx كتير؟ نوقف الدورة بدل ما نكرر الضرب. */
+  /* لو الدورة اتقفلت عند حد طلبات الأصول (budgetHit) النتيجة بتفضل «شغالة»
+     وتكمّل في الدورة الجاية، من غير ما تتسجل مشاكل مش حقيقية. */
   const status = serverErrors >= 3 ? "stopped" : (finished ? (failures.length ? "failed" : "passed") : "running");
   await env.DB.prepare(
     "UPDATE site_check_runs SET pages_done = ?, images_checked = images_checked + ?, links_checked = links_checked + ?, failures_json = ?, status = ?, finished_at = CASE WHEN ? = 'running' THEN NULL ELSE datetime('now') END WHERE id = ?"
