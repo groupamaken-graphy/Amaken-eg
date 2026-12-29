@@ -1957,3 +1957,6 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 .booking-date[hidden]{display:none!important}
 .booking-slots{display:flex;flex-wrap:wrap;gap:8px}
 .booking-slots button,.slot-chip{min-height:40px;padding:8px 12px;font-size:13px}
+
+/* عنوان الفورم مخفي بصريًا: الكلام اللي فوقه بيقول الغرض، والمساحة بتفرق على الموبايل */
+#bookingModal h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
