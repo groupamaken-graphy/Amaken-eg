@@ -2229,7 +2229,8 @@ async function loadSessionSlots(section){
    const mon=bookingMonthNames[d.getMonth()];
    const [hh,mm]=String(c.time).split(":").map(Number);
    const h12=hh%12||12;
-   return {day:wd+" "+arDigits(d.getDate())+" "+mon,time:"الساعة "+bookingTimeLabel(c.time)};
+   const arNum=t=>String(t).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+   return {day:wd+" "+arDigits(d.getDate())+" "+mon,time:"الساعة "+arNum(bookingTimeLabel(c.time))};
   };
   box.className="next-slots-row";
   box.innerHTML=chips.map(c=>{const v=shortSlot(c);return '<button type="button" class="next-slot-chip" data-book-session="'+escapePlaceHtml(id)+'" data-slot-date="'+c.date+'" data-slot-time="'+c.time+'" aria-label="'+escapePlaceHtml(cairoDayLabel(c.date)+" "+bookingTimeLabel(c.time))+'"><b>'+escapePlaceHtml(v.day)+'</b><span>'+escapePlaceHtml(v.time)+'</span></button>';}).join("");
