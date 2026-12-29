@@ -36,93 +36,70 @@ const occasions = (() => {
   return m ? new Function('return ' + m[1])() : {};
 })();
 
-const imgDir = path.join(root, 'public', 'images', 'sessions');
-const exists = rel => fs.existsSync(path.join(root, 'public', rel));
-
-/* صورة واحدة ممثلة لكل جلسة: الغلاف لو موجود، وإلا أول صورة في الفولدر. */
-function heroOf(session) {
-  const folder = session.imageFolder || session.id;
-  const files = Array.isArray(session.photoFiles) ? session.photoFiles : [];
-  const candidates = [];
-  if (files.length) candidates.push(files[0]);
-  candidates.push('cover.webp', '01.webp');
-  for (const f of candidates) {
-    const rel = '/images/sessions/' + folder + '/' + f;
-    if (exists(rel)) return path.join(root, 'public', rel);
-  }
-  return '';
-}
-
-function stats(file) {
-  try {
-    const out = execFileSync('identify', ['-format', '%[fx:mean] %[fx:mean.r] %[fx:mean.b]', file], { encoding: 'utf8' }).trim();
-    const [l, r, b] = out.split(/\s+/).map(Number);
-    if (![l, r, b].every(Number.isFinite)) return null;
-    return { light: l, warm: r - b };
-  } catch {
-    return null;
-  }
-}
-
-/* الكلمات بتتوصف بالقياس: سطوع متوسط، ودفء (أحمر مقابل أزرق). */
-function lightWord(st) {
-  if (!st) return '';
-  if (st.light >= 0.55) return 'نهارية فاتحة';
-  if (st.light >= 0.42) return 'نهارية هادية';
-  if (st.light >= 0.32) return 'متوسطة الإضاءة';
-  return 'ليلية أو خفيفة الإضاءة';
-}
-function warmWord(st) {
-  if (!st) return '';
-  if (st.warm >= 0.16) return 'دافية';
-  if (st.warm >= 0.06) return 'مايلة للدفء';
-  if (st.warm >= -0.02) return 'متوازنة';
-  return 'باردة شوية';
-}
+/* الميزة الحقيقية لكل مكان، مأخوذة من وصف المكان نفسه (place.description).
+   المكان اللي وصفه مايقولش حاجة مميزة ما بياخدش جملة زيادة — سطر واحد بس. */
+const PLACE_FEATURE = {
+  "loaloa-hotel-place": "على كورنيش النيل بالمعادي",
+  "desert-rose-place": "على ساحل البحر الأحمر في الغردقة",
+  "porto-session": "على كورنيش النيل، بين فيوهات النيل والديكورات الخاصة",
+  "villa-wazir-place": "على كورنيش النيل بسقيل",
+  "maadi-island-place": "على كورنيش المعادي",
+  "mosheer-place": "على محور المشير طنطاوي",
+  "plaza-place": "داخل حديقة بالحي السابع",
+  "laura-place": "في شيراتون المطار",
+  "flamingo-location": "في شبرا، جنب نادي إسكو"
+};
 
 const occasionOf = placeId => {
   const list = occasions[placeId] || [];
-  return list[0] || '';
+  return list[0] || "";
 };
 
-const shortArea = value => {
-  const first = String(value || '').split('،')[0].replace(/\s*\d{5,7}\s*$/, '').trim();
-  return first;
-};
+const shortName = value => String(value || "").replace(/\s+/g, " ").trim();
 
-/* كل جلسة بتاخد صياغة مختلفة عشان السطور ما تتكررش بنفس الشكل. */
-const OPENERS = [
-  (occ, place) => `جلسة ${occ} في ${place}`,
-  (occ, place) => `${occ} في ${place}`,
-  (occ, place) => `تصوير ${occ} داخل ${place}`,
-  (occ, place) => `جلسة ${occ} في ${place}`
+/* صياغات مختلفة، وكل صياغة تتستخدم ٣ مرات كحد أقصى في الموقع كله. */
+const TEMPLATES = [
+  (occ, name, feat) => `جلسة ${occ} في ${name}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `${name}: جلسة ${occ}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `جلسة ${occ} — ${name}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `${occ} في ${name}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `صور جلسة ${occ} في ${name}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `في ${name}: جلسة ${occ}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `${name}، وفيها جلسة ${occ}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `من جلسات ${name}: ${occ}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `${name} — جلسة ${occ}${feat ? "، " + feat : ""}.`,
+  (occ, name, feat) => `جلسة ${occ} في ${name}${feat ? " — " + feat : ""}.`
 ];
-const LIGHT_LINES = [
-  (light, warm) => `الصور ${light}، ودرجاتها ${warm}.`,
-  (light, warm) => `الصور ${light}، وألوانها ${warm}.`,
-  (light, warm) => `الصور ${light}، ودرجات الألوان ${warm}.`,
-  (light, warm) => `الصور ${light}، والألوان ${warm}.`
-];
-const hash = text => {
-  let h = 0;
-  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0;
-  return h;
-};
+const MAX_PER_TEMPLATE = 3;
 
 const out = {};
-for (const session of sessions) {
+const used = new Array(TEMPLATES.length).fill(0);
+const seenText = new Set();
+const ordered = [...sessions].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+for (const session of ordered) {
   const place = placeById.get(session.placeId) || null;
-  const placeName = (place && place.name) || session.name || '';
-  const occ = occasionOf(session.placeId) || '';
+  const placeName = shortName((place && place.name) || session.name || "");
+  const occ = occasionOf(session.placeId);
   if (!placeName || !occ) continue;
-  const st = stats(heroOf(session));
-  const light = lightWord(st);
-  const warm = warmWord(st);
-  if (!light) continue;
-  const seed = hash(session.id);
-  const line1 = OPENERS[seed % OPENERS.length](occ, placeName);
-  const line2 = LIGHT_LINES[((seed >> 3) >>> 0) % LIGHT_LINES.length](light, warm);
-  out[session.id] = { text: line1 + '. ' + line2, light, warm, source: shortArea(place.area) };
+  /* اسم الجلسة نفسه بيحمل التفصيل (المشير — الغروب، المشير — الليل…)، فبنستخدمه
+     لو بيضيف حاجة على اسم المكان. */
+  const sessionName = shortName(session.name || "");
+  const name = sessionName && sessionName !== placeName && sessionName.startsWith(placeName)
+    ? sessionName
+    : placeName;
+  const feat = PLACE_FEATURE[session.placeId] || "";
+  let text = "";
+  for (let i = 0; i < TEMPLATES.length; i++) {
+    if (used[i] >= MAX_PER_TEMPLATE) continue;
+    const candidate = TEMPLATES[i](occ, name, feat);
+    if (seenText.has(candidate)) continue;
+    text = candidate;
+    used[i] += 1;
+    break;
+  }
+  if (!text) continue;
+  seenText.add(text);
+  out[session.id] = { text, template: TEMPLATES.findIndex(t => t(occ, name, feat) === text) };
 }
 
 const file = path.join(root, 'public', 'assets', 'js', 'session-stories.js');
@@ -130,4 +107,4 @@ const body = '/* مولّد آليًا من scripts/gen-session-stories.mjs — 
   + '   ومن قياس إضاءة وصور الجلسة نفسها. مفيش سعر ولا وعد ولا رقم من عندنا. */\n'
   + 'window.SESSION_STORY=' + JSON.stringify(out) + ';\n';
 fs.writeFileSync(file, body);
-console.log(JSON.stringify({ sessions: Object.keys(out).length, sample: Object.entries(out).slice(0, 3) }, null, 1));
+console.log(JSON.stringify({ sessions: Object.keys(out).length, templates: used, sample: Object.entries(out).slice(0, 4) }, null, 1));
