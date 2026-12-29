@@ -72,6 +72,12 @@
       ? ' data-book-session="' + sessionId + '"'
       : ' data-book-session="' + sessionId + '" data-book-plan="agree"';
     var ctaLabel = bookingOn ? "احجز ميعادك" : "اتفق مع المصور";
+    /* المناسبة: تعديل اللوحة (s.occasion) بيغلب مناسبات المكان من الكود، ولو مفيش ما يظهرش شيب. */
+    var occData = (window.AMAKEN_DATA && window.AMAKEN_DATA.placeOccasions) || {};
+    var occList = (s && s.occasion) ? [s.occasion] : (Array.isArray(occData[placeId]) ? occData[placeId] : []);
+    var occChip = occList.length
+      ? '<span class="s2-dot" aria-hidden="true"></span><span class="s2-occ">مناسب لـ ' + esc_(occList[0]) + '</span>'
+      : "";
     var lowest = bookingOn ? String(pkgs.reduce(function (min, pk) {
       var price = Number(String(pk.price || "").replace(/[^\d.]/g, ""));
       return price && (!min || price < min) ? price : min;
@@ -89,6 +95,7 @@
           '<span class="s2-hero-who">تصوير ' + esc_(who) + '</span>' +
           '<span class="s2-dot" aria-hidden="true"></span>' +
           '<span>' + photoCount + ' صورة</span>' +
+          occChip +
         '</p>' +
         '<button type="button" class="s2-hero-view" data-open-gallery aria-label="افتح صور الجلسة">شوف الجلسة</button>' +
       '</div>' +

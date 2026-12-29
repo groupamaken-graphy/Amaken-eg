@@ -94,6 +94,18 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   opacity: .6;
   display: inline-block;
 }
+.s2-occ {
+  padding: 2px 9px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 999px;
+  background: rgba(20, 18, 16, .28);
+  font-size: 11.5px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .s2-occ { font-size: 11px; padding: 2px 8px; }
+}
 
 /* ── جسم الصفحة ─────────────────────────────────────────────────────── */
 .s2-body {
