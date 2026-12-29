@@ -982,7 +982,7 @@ export default {
           .catch(() => {})
           .then(() => retryPendingRequests(env))
           .catch(() => {})
-          .then(() => runSiteCheckSlice(env, new URL("https://ph.groupamaken.workers.dev")).catch(() => {}))
+          .then(() => runSiteCheckSlice(env, new URL("https://ph.groupamaken.workers.dev"), (route, method) => handleRequest(new Request("https://ph.groupamaken.workers.dev" + route, { method: method || "GET" }), env, ctx)).catch(() => {}))
       );
       return;
     }
@@ -990,6 +990,13 @@ export default {
   },
 
   async fetch(request, env, ctx) {
+    return handleRequest(request, env, ctx);
+  }
+};
+
+/* نفس المعالج بيستخدمه الفحص التلقائي بالنداء المباشر (من غير طلب شبكة)،
+   عشان الفحص يقرا نفس اللي الزائر بيشوفه بالظبط. */
+async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
     /* لينك قصير للمشاركة: /s/<session-id> و /p/<place-id> بيحوّلوا على الصفحة الطويلة
        (الكانونيكال) بكود ٣٠١، ولو الرقم مش موجود بيرجّع صفحة ٤٠٤ بكود ٤٠٤ حقيقي.
@@ -1173,5 +1180,4 @@ export default {
       } catch {}
     }
     return assetResponse;
-  }
-};
+}

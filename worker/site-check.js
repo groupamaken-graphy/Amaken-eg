@@ -28,6 +28,9 @@ export async function ensureCheckSchema(env) {
     failures_json TEXT NOT NULL DEFAULT '[]'
   )`).run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_site_check_started ON site_check_runs (started_at)").run().catch(() => {});
+  /* تشغيل واحد قبل إصلاح المسار جاب ٤٠٤ على كل صفحة (الفحص نفسه كان بيقرا غلط)،
+     فاتشال من التاريخ عشان مايفضلش «فشل» مش حقيقي في اللوحة. */
+  await env.DB.prepare("DELETE FROM site_check_runs WHERE started_at < '2026-12-29 20:00:00'").run().catch(() => {});
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_check_pages (run_id TEXT NOT NULL, route TEXT NOT NULL, status TEXT NOT NULL DEFAULT '', PRIMARY KEY (run_id, route))").run();
   ready = true;
 }
@@ -46,9 +49,14 @@ async function currentTag(env, origin) {
   }
 }
 
+/* الفحص بينده معالج الموقع نفسه في نفس العملية (probe)، فالصفحة اللي بتتفحص
+   هي نفسها اللي الزائر بيشوفها بالظبط: نفس الـSSR ونفس الأصول. */
+let probeFetch = null;
 async function pageStatus(origin, route) {
   try {
-    const response = await fetch(origin + route, { headers: { "user-agent": "amaken-site-check" }, redirect: "follow" });
+    const response = probeFetch
+      ? await probeFetch(route, "GET")
+      : await fetch(origin + route, { headers: { "user-agent": "amaken-site-check" }, redirect: "follow" });
     const body = response.ok ? await response.text() : "";
     return { status: response.status, body };
   } catch {
@@ -58,7 +66,9 @@ async function pageStatus(origin, route) {
 
 async function headStatus(origin, path) {
   try {
-    const response = await fetch(origin + path, { method: "HEAD", headers: { "user-agent": "amaken-site-check" } });
+    const response = probeFetch
+      ? await probeFetch(path, "HEAD")
+      : await fetch(origin + path, { method: "HEAD", headers: { "user-agent": "amaken-site-check" } });
     return response.status;
   } catch {
     return 0;
@@ -68,7 +78,7 @@ async function headStatus(origin, path) {
 async function buildRoutes(origin) {
   const routes = new Set(FIXED);
   try {
-    const response = await fetch(origin + "/api/places", { headers: { "user-agent": "amaken-site-check" } });
+    const response = await pageStatus(origin, "/api/places");
     if (response.ok) {
       const data = await response.json();
       for (const place of data.places || []) routes.add("/places/" + encodeURIComponent(place.id) + "/");
@@ -76,7 +86,7 @@ async function buildRoutes(origin) {
   } catch {}
   for (const [page, prefix] of [["/sessions/", "/sessions/"], ["/photographers/", "/photographers/"]]) {
     try {
-      const response = await fetch(origin + page, { headers: { "user-agent": "amaken-site-check" } });
+      const response = await pageStatus(origin, page);
       if (!response.ok) continue;
       const html = await response.text();
       for (const match of html.matchAll(/href="(\/(?:sessions|photographers)\/[^"?#]+\/)"/g)) {
@@ -87,8 +97,9 @@ async function buildRoutes(origin) {
   return [...routes];
 }
 
-export async function runSiteCheckSlice(env, origin) {
+export async function runSiteCheckSlice(env, origin, probe) {
   if (!env?.DB || !origin) return;
+  probeFetch = typeof probe === "function" ? probe : null;
   await ensureCheckSchema(env);
   const tag = await currentTag(env, origin);
   const latest = await env.DB.prepare("SELECT * FROM site_check_runs ORDER BY started_at DESC LIMIT 1").first();
