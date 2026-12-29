@@ -1960,3 +1960,12 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 
 /* عنوان الفورم مخفي بصريًا: الكلام اللي فوقه بيقول الغرض، والمساحة بتفرق على الموبايل */
 #bookingModal h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* اختيار الباقة في الفورم: سطر واحد لكل باقة (اسم + سعر)، ارتفاع ٤٤ بكسل كحد أقصى */
+.booking-packages{gap:6px;margin:8px 0 2px}
+.booking-package{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;max-height:44px;padding:6px 10px;border-radius:10px;line-height:1.2}
+.booking-package input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.booking-package-name{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}
+.booking-package-price{font-size:12.5px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.booking-package-note{display:none}
+.booking-package.selected{border-color:#A7834D;background:#fdf7ec}
