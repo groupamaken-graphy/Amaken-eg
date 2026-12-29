@@ -111,8 +111,10 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
     gap: 56px;
     padding-bottom: 80px;
   }
-  /* جلسة من غير بلوك حجز: عمود واحد بعرض الصفحة. */
-  .s2-body.s2-no-book {
+  /* جلسة من غير بلوك حجز: عمود واحد بعرض الصفحة. الشرط بيتقري من الـDOM نفسه
+     كمان (:has) عشان يشتغل حتى لو الصفحة جاية من الـHTML المتولّد قبل التعديل. */
+  .s2-body.s2-no-book,
+  .s2-body:not(:has(> :nth-child(2))) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
