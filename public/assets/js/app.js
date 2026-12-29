@@ -1962,14 +1962,30 @@ function bookingCalendarRender(modal,monthKey,state){
   /* وأحنا بنجيب الأيام من السيرفر مفيش رسالة «مفيش مواعيد»: الأيام مش ناقصة،
      هي بس لسه واصلة. الرسالة كانت بتظهر ثانية أو اتنين وتقلق العميل بلا سبب. */
   const empty=!available.size&&!state.loading;
+  /* أقرب ٣ أيام فيها مواعيد كشرائح، والتقويم الشهري كامل ورا «كل الأيام». */
+  const sorted=[...available].sort();
+  const chips=sorted.slice(0,3).map(iso=>{
+    const day=Number(iso.slice(8,10));
+    const on=state.selected===iso;
+    return '<button type="button" class="cal-chip'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'">'+bookingCalWeekdays[(new Date(iso+"T00:00:00").getDay()+1)%7]+' '+day+'</button>';
+  }).join("");
+  const chipsRow=chips?'<div class="cal-chips">'+chips+'<button type="button" class="cal-all" data-cal-all="1">'+bx("كل الأيام","All days")+'</button></div>':"";
   box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="${bx("الشهر السابق","Previous month")}">‹</button>'
    +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
    +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="${bx("الشهر التالي","Next month")}">›</button></div>'
    +(empty
      ?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>'
-     :'<div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div>')
+     :'<div class="cal-full" hidden><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div></div>')
+   +(state.loading?'':chipsRow)
    +(!state.loading&&available.size?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
+  const all=box.querySelector("[data-cal-all]");
+  const full=box.querySelector(".cal-full");
+  if(all&&full)all.addEventListener("click",()=>{
+    full.hidden=false;
+    const row=box.querySelector(".cal-chips");
+    if(row)row.hidden=true;
+  });
 }
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
@@ -2243,10 +2259,9 @@ function bookingModalEl(){
 <button type="button" class="close-modal" aria-label="إغلاق">×</button>
 <p class="eyebrow">${bx("احجز جلستك","BOOK A SESSION")}</p>
 <h2>${bx("حجز موعد","Book a session")}</h2>
-<p class="booking-intro">اختار الباقة واكتب بياناتك، والميعاد بيتحجز باسمك على الموقع، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.</p>
+<p class="booking-intro">اختار اليوم والميعاد، وبعدها اسمك ورقمك.</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
-<p class="booking-sunset" id="bookingSunset" hidden></p>
 <div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="${bx("الباقة","Package")}"></div>
 <div class="booking-grid">
 <label>${bx("الاسم","Name")}<input id="bkName" name="name" required autocomplete="name" placeholder="${bx("اسمك بالكامل","Your full name")}"></label>
@@ -2254,7 +2269,8 @@ function bookingModalEl(){
 <label class="booking-date-field">${bx("تاريخ المناسبة","Date")}<span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
 <label class="booking-time wide">${bx("الوقت","Time")}<span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
 <label>${bx("عدد الأفراد الإضافيين","Extra guests")}<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
-<label class="wide">${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
+<p class="booking-addnote"><button type="button" id="bookingAddNote">${bx("+ إضافة ملاحظة","+ Add a note")}</button></p>
+<label class="wide" id="bookingNotesField" hidden>${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
 </div>
 <p class="booking-error" id="bookingError" hidden>${bx("راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.","Please check the name, phone, date, time and package.")}</p>
 <p class="booking-rule">${bx("الميعاد بيتحفظ باسمك ٢٤ ساعة. لو العربون ما اتحولش خلال ٢٤ ساعة، الحجز بيتلغي لوحده والميعاد بيرجع للناس.","Your slot is held for 24 hours. If the deposit is not transferred within 24 hours, the booking is cancelled automatically and the slot goes back to other people.")}</p>
@@ -2262,6 +2278,18 @@ function bookingModalEl(){
 <p class="booking-note">${bx("مفيش دفع على الموقع. الميعاد بيتحجز باسمك لحد ما يتأكد، والتفاصيل بتوصل للمصور أو فريق المكان على واتساب، وهو بيكلمك على الرقم اللي كتبته.","No payment on the site. The slot is held in your name, your details go to the photographer, and he will contact you on the number you wrote.")}</p>
 </form>`;
   document.body.appendChild(modal);
+  /* زرار «إضافة ملاحظة»: الحقل مخفي لحد ما الزائر يطلبه، فما بيطوّلش الفورم على الفاضي. */
+  (function addNoteToggle(){
+    const btn=modal.querySelector("#bookingAddNote");
+    const field=modal.querySelector("#bookingNotesField");
+    if(!btn||!field)return;
+    btn.addEventListener("click",()=>{
+      field.hidden=false;
+      btn.hidden=true;
+      const input=field.querySelector("input");
+      if(input)input.focus();
+    });
+  })();
 
   const close=event=>{
     if(event){event.preventDefault();event.stopPropagation();}
@@ -2538,6 +2566,9 @@ function openBooking(config){
   }
   const highlight=packages.find(pk=>pk.highlight);
   bookingState.preselected=(config&&config.packagePrice)||(highlight?highlight.price:(packages[0]?packages[0].price:null));
+  /* باقة واحدة = السعر ظاهر في الشريط الثابت، فما نكررش بلوك السعر جوه الفورم. */
+  const pkgBox=modal.querySelector("#bookingPackages");
+  if(pkgBox)pkgBox.hidden=packages.length<2;
   renderBookingPackages();
   renderBookingSummary(modal);
   bookingFillDateSelects(modal);

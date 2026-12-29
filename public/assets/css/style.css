@@ -1907,3 +1907,17 @@ main .s2-bar.is-hidden{display:none}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:8px;padding:16px 5%}
   .gallery figure.ph-landscape{grid-column:1 / -1}
 }
+
+/* شرائح أقرب ٣ أيام فوق التقويم + «كل الأيام» (قرار مسعد ٢٩ ديسمبر) */
+.cal-chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.cal-chip{flex:1 1 auto;min-height:42px;padding:8px 12px;border:1px solid #e3d9c8;border-radius:10px;background:#fff;color:#3f372c;font:inherit;font-size:13px;cursor:pointer}
+.cal-chip:hover{border-color:#A7834D}
+.cal-chip.is-on{background:#A7834D;border-color:#A7834D;color:#fff;font-weight:600}
+.cal-all{min-height:42px;padding:8px 12px;border:1px dashed #d9cfb8;border-radius:10px;background:transparent;color:#8a6a3c;font:inherit;font-size:13px;cursor:pointer}
+/* «+ إضافة ملاحظة» بدل حقل ظاهر على طول */
+.booking-addnote{margin:2px 0 0}
+.booking-addnote button{background:none;border:0;padding:6px 0;color:#8a6a3c;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* رابط صفحة الدليل: تحت كروت الأماكن، وفي الفوتر */
+.places-guide{margin:16px 0 0;font-size:14px;color:#777469}
+.places-guide a{color:#8a6a3c;text-decoration:underline;text-underline-offset:3px}
+footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text-underline-offset:3px}
