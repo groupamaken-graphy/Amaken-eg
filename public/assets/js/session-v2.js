@@ -103,6 +103,12 @@
         ' alt="' + esc_(alt(file, index + 1)) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async"' +
         (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span></figure>';
     };
+    /* حكاية الجلسة في سطرين: المناسبة والمكان واللون العام — من بيانات الجلسة
+       ومن قياس إضاءة صورها نفسها. مفيش سعر ولا وعد. */
+    var storyData = (window.SESSION_STORY || {})[sessionId] || null;
+    var storyHtml = storyData && storyData.text
+      ? '<p class="s2-story">' + esc_(storyData.text) + '</p>'
+      : "";
     var gallery = '<div class="s2-gallery gallery">' + galleryFiles.map(figure).join("") + '</div>';
 
     /* ── كارت الباقة والحجز ───────────────────────────────────────────── */
@@ -261,6 +267,7 @@
       hero +
       '<div class="s2-body' + (hasBook ? '' : ' s2-no-book') + '">' +
         '<div class="s2-main">' +
+          storyHtml +
           '<div class="s2-gallery-head">' +
             '<p class="s2-eyebrow">صور من الجلسة</p>' +
             '<span class="s2-count">' + photoCount + ' صورة</span>' +
