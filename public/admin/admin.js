@@ -2422,7 +2422,7 @@ async function renderCodeSessions() {
   if (msg) msg.textContent = "عدد جلسات الكود: " + items.length + " — التعديل من هنا للمناسبة بس.";
   for (const item of items) {
     const row = document.createElement("article");
-    row.className = "place-row";
+    row.className = "place-row code-session-row";
     const main = document.createElement("div");
     main.className = "place-row-main";
     addText(main, "h3", "", item.name || item.id);
@@ -2430,7 +2430,7 @@ async function renderCodeSessions() {
     addText(main, "p", "place-address", place ? place.name : (item.area || "بدون مكان"));
     addText(main, "small", "place-meta", "من الكود · المعرّف: " + item.id);
     const field = document.createElement("div");
-    field.className = "field";
+    field.className = "code-session-occ";
     const label = document.createElement("label");
     label.htmlFor = "code-occ-" + item.id;
     label.textContent = "المناسبة";
