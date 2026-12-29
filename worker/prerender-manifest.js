@@ -22,7 +22,7 @@ export const PRERENDER = {
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 32944,
+  "bytes": 23104,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -94,7 +94,7 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 29936,
+  "bytes": 22364,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -256,7 +256,7 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-pink-dress/": {
   "file": "/prerender/sessions__desert-rose-pink-dress.html",
-  "bytes": 5805,
+  "bytes": 5867,
   "dir": "",
   "heading": "Pink Dress at Desert Rose"
  },
