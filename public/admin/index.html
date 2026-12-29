@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=66">
-<script defer src="/admin/admin.js?v=70"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=67">
+<script defer src="/admin/admin.js?v=71"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -70,6 +70,16 @@
       <p class="muted">كل حجز جاي من الموقع، لكل مكان ولكل مصور، ومؤكد منهم كام. بيتحسب بتوقيت القاهرة، والحجز بيتحسب على الشهر اللي اتطلب فيه.</p>
       <p class="message" id="reportMessage" role="status" aria-live="polite"></p>
       <div class="stats-grid" id="reportGrid"><p class="muted">جارٍ تحميل الحجوزات…</p></div>
+    </section>
+
+    <section class="panel" id="siteCheckPanel" aria-labelledby="siteCheckTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">AFTER DEPLOY</p><h2 id="siteCheckTitle">فحص الموقع بعد النشر</h2></div>
+        <a class="small-button" href="/site-check.json" target="_blank" rel="noopener">الملف الخام</a>
+      </div>
+      <p class="muted">الفحص بيشتغل لوحده بعد كل نشر: بيفتح كل صفحات الأماكن والجلسات والمصورين والدليل، ويتأكد إنها ٢٠٠، وإن التاج مطابق لآخر نشر، وإن مفيش صورة أو لينك داخلي مكسور، وإن صفحة حجز فيها فورم. قراءة بس — مفيش أي كتابة على الموقع أو البيانات.</p>
+      <div class="stats-grid" id="siteCheckLatest"><p class="muted">جارٍ تحميل نتيجة آخر فحص…</p></div>
+      <div class="section-list" id="siteCheckHistory"></div>
     </section>
 
     <section class="panel requests-panel" aria-labelledby="planTitle">

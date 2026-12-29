@@ -1,0 +1,64 @@
+{
+ "latest": {
+  "at": "2026-12-29T19:35:42.845Z",
+  "tag": "site600-20261226",
+  "ok": true,
+  "pages": 53,
+  "images": 698,
+  "links": 58,
+  "failures": []
+ },
+ "history": [
+  {
+   "at": "2026-12-29T19:35:42.845Z",
+   "tag": "site600-20261226",
+   "ok": true,
+   "pages": 53,
+   "images": 698,
+   "links": 58,
+   "failures": []
+  },
+  {
+   "at": "2026-12-29T19:34:11.790Z",
+   "tag": "site600-20261226",
+   "ok": false,
+   "pages": 51,
+   "images": 709,
+   "links": 58,
+   "failures": [
+    {
+     "page": "/places/el-makan/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    },
+    {
+     "page": "/places/hawa-palace/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    },
+    {
+     "page": "/places/salahdin-citadel/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    },
+    {
+     "page": "/sessions/panorama/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    },
+    {
+     "page": "/sessions/al-azhar-park/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    },
+    {
+     "page": "/sessions/happiness/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    },
+    {
+     "page": "/sessions/desert-rose-family/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    },
+    {
+     "page": "/photographers/ibrahim-matr/",
+     "reason": "الصفحة رجّعت كود 404 بدل 200"
+    }
+   ]
+  }
+ ]
+}
