@@ -486,22 +486,6 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 .s2-q[aria-expanded="true"] .s2-chev { transform: rotate(180deg); }
 .s2-a { padding: 0 0 13px; }
 .s2-a p { margin: 0; font-size: 12.5px; line-height: 1.8; color: #6f6b60; }
-.s2-wa {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 18px;
-  min-height: 46px;
-  padding: 12px 20px;
-  border: 1px solid #d9cfb8;
-  border-radius: 999px;
-  background: #fffdf8;
-  color: #292820;
-  font: 700 14px "Cairo", sans-serif;
-  text-decoration: none;
-}
-.s2-wa:hover { background: #f7f2e8; }
-.s2-wa:focus-visible { outline: 3px solid rgba(167, 131, 77, .55); outline-offset: 2px; }
 
 /* ── شريط الحجز الثابت على الموبايل ─────────────────────────────────── */
 .s2-bar {
