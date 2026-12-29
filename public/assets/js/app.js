@@ -2529,6 +2529,20 @@ function renderBookingSummary(modal){
  box.innerHTML='<b>'+bx("ملخص الجلسة","Session summary")+'</b><span>'+parts.join(" · ")+'</span>';
  box.hidden=false;
 }
+/* الشريط الثابت بياخد سعر الباقة المختارة — مستمع واحد على المستند،
+   عشان يشتغل مع أي نسخة من الفورم (بعض الصفحات بتعمل أكتر من نسخة). */
+document.addEventListener("change",event=>{
+  const radio=event.target;
+  if(!radio||radio.name!=="package")return;
+  if(!radio.checked)return;
+  bookingState.preselected=radio.value;
+  const chosen=(bookingState.packages||[]).find(pk=>String(pk.price)===String(radio.value));
+  if(!chosen)return;
+  const note=chosen.note?chosen.note:"";
+  document.querySelectorAll(".s2-bar-price").forEach(bar=>{
+    bar.innerHTML='<b>'+escapePlaceHtml(chosen.price)+'</b><span>'+bx("جنيه","EGP")+'</span>'+(note?'<i>'+escapePlaceHtml(note)+'</i>':'');
+  });
+},true);
 function renderBookingPackages(){
   const box=document.querySelector("#bookingPackages");
   if(!box)return;
