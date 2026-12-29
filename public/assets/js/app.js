@@ -1767,8 +1767,17 @@ const sessionFooterStrip=(()=>{
   const hero=document.querySelector("main .s2-hero")||document.querySelector("main .cover-v2")||document.querySelector("main .detail-hero");
   if(hero)hero.insertAdjacentHTML("afterend",block);
  })();
- /* زرار الحجز واحد بس في الصفحة: الشريط الثابت تحت، ظاهر طول الوقت (قرار مسعد ٢٩ ديسمبر).
-    مفيش زرار تاني جوه كارت الباقات. */
+ /* زرار واحد ظاهر في أي لحظة: زرار الكارت باين والشريط الثابت مختفي،
+    ولما زرار الكارت يطلع بره الشاشة الشريط يظهر. (قرار مسعد ٢٩ ديسمبر.) */
+ (function oneBookingButton(){
+  const bar=document.querySelector("main .s2-bar");
+  const card=document.querySelector("main .s2-book .s2-cta");
+  if(!bar||!card||!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>bar.classList.toggle("is-hidden",entry.isIntersecting));
+  },{threshold:0.2});
+  io.observe(card);
+ })();
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  /* عدّاد الحجوزات: بيقرا من السيرفر، ولو مفيش حجوزات السطر بيفضل مخفي (مفيش مكان فاضي ولا وعد كداب). */
  (function bookedLine(){

@@ -204,6 +204,7 @@
 
     var bookCard = '<aside class="s2-book" id="s2Book">' +
       packagesHtml + slots +
+      '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
       '<p class="s2-fine">من غير دفع على الموقع · الميعاد بيتحجز باسمك · الحجز بيوصل للمصور أو فريق المكان</p>' +
       '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
     '</aside>';
