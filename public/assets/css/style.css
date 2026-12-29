@@ -1945,3 +1945,7 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 .booking-addnote{margin:0}
 .booking-addnote button{padding:4px 0}
 .booking-box-wide .tile-row{margin-top:8px}
+
+.booking-box label{margin:7px 0 3px}
+.booking-box input{padding:10px}
+.booking-box-wide h2{font-size:18px}

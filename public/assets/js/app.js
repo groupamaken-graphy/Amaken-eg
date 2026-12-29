@@ -1977,7 +1977,7 @@ function bookingCalendarRender(modal,monthKey,state){
      ?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>'
      :'<div class="cal-full" hidden><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cells+'</div></div>')
    +(state.loading?'':chipsRow)
-   +(!state.loading&&available.size?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
+   +(!state.loading&&available.size&&!chips?'<p class="cal-count">'+(BOOKING_EN?(available.size===1?'1 open day':available.size+' open days'):(available.size===1?'يوم واحد فيه مواعيد فاضية':available.size===2?'يومين فيهم مواعيد فاضية':(available.size<=10?available.size+' أيام فيها مواعيد فاضية':available.size+' يوم فيها مواعيد فاضية')))+bx(' في ',' in ')+bookingMonthNames[month-1]+'</p>':'')
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
   const all=box.querySelector("[data-cal-all]");
   const full=box.querySelector(".cal-full");
