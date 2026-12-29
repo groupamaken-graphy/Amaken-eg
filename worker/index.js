@@ -174,6 +174,14 @@ async function ensureContentSchema(env) {
       await env.DB.prepare("ALTER TABLE admin_places ADD COLUMN section_id TEXT").run();
     } catch {}
   }
+  /* «أقرب علامة»: حقل في اللوحة بيغلب القيمة المكتوبة في الكود، وفاضي = مفيش سطر. */
+  try {
+    await env.DB.prepare("SELECT landmark FROM admin_places LIMIT 1").first();
+  } catch {
+    try {
+      await env.DB.prepare("ALTER TABLE admin_places ADD COLUMN landmark TEXT NOT NULL DEFAULT ''").run();
+    } catch {}
+  }
   await env.DB.batch(LEGACY_SECTIONS.map(section => env.DB.prepare(
     "UPDATE admin_places SET section_id = ? WHERE (section_id IS NULL OR section_id = '') AND category = ?"
   ).bind(section.id, section.name)));
@@ -490,6 +498,7 @@ function placeRow(row) {
     sectionId: row.section_id || null,
     area: row.area,
     description: row.description,
+    landmark: row.landmark || "",
     coordinates: row.latitude == null || row.longitude == null
       ? null
       : [Number(row.latitude), Number(row.longitude)],
@@ -505,6 +514,7 @@ async function validatePlace(body, env) {
     sectionId: "",
     area: typeof body?.area === "string" ? body.area.trim() : "",
     description: typeof body?.description === "string" ? body.description.trim() : "",
+    landmark: typeof body?.landmark === "string" ? body.landmark.trim().slice(0, 80) : "",
     latitude: body?.latitude === "" || body?.latitude == null ? null : Number(body.latitude),
     longitude: body?.longitude === "" || body?.longitude == null ? null : Number(body.longitude),
     published: body?.published === true
@@ -545,7 +555,7 @@ async function handlePlaceApi(request, env) {
   }
 
   if (request.method === "GET") {
-    const columns = "id, name, kind, category, section_id, area, description, latitude, longitude, published";
+    const columns = "id, name, kind, category, section_id, area, description, landmark, latitude, longitude, published";
     const query = isPublicList
       ? "SELECT " + columns + " FROM admin_places WHERE published = 1 ORDER BY name COLLATE NOCASE"
       : "SELECT " + columns + " FROM admin_places ORDER BY name COLLATE NOCASE";
@@ -592,8 +602,8 @@ async function handlePlaceApi(request, env) {
       id = "place-" + suffix;
     }
     await env.DB.prepare(
-      "INSERT INTO admin_places (id, name, kind, category, section_id, area, description, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-    ).bind(id, p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0).run();
+      "INSERT INTO admin_places (id, name, kind, category, section_id, area, description, landmark, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(id, p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.landmark || "", p.latitude, p.longitude, p.published ? 1 : 0).run();
     return json({ ok: true, place: { id, ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } }, 201);
   }
 
@@ -605,8 +615,8 @@ async function handlePlaceApi(request, env) {
   }
   if (request.method !== "PUT" || !match) return json({ error: "المكان غير موجود." }, 404);
   const result = await env.DB.prepare(
-    "UPDATE admin_places SET name = ?, kind = ?, category = ?, section_id = ?, area = ?, description = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
-  ).bind(p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.latitude, p.longitude, p.published ? 1 : 0, match[1]).run();
+    "UPDATE admin_places SET name = ?, kind = ?, category = ?, section_id = ?, area = ?, description = ?, landmark = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
+  ).bind(p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.landmark || "", p.latitude, p.longitude, p.published ? 1 : 0, match[1]).run();
   if ((result.meta?.changes || 0) !== 1) return json({ error: "المكان غير موجود." }, 404);
   return json({ ok: true, place: { id: match[1], ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } });
 }

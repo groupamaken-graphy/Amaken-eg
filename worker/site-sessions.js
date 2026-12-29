@@ -38,6 +38,14 @@ export async function ensureSiteSessionsTable(env) {
     )
   `).run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_site_sessions_status ON site_sessions (status, created_at)").run();
+  /* «المناسبة»: حقل في اللوحة، وفاضي = مفيش وسم مناسبة على الجلسة. */
+  try {
+    await env.DB.prepare("SELECT occasion FROM site_sessions LIMIT 1").first();
+  } catch {
+    try {
+      await env.DB.prepare("ALTER TABLE site_sessions ADD COLUMN occasion TEXT NOT NULL DEFAULT ''").run();
+    } catch {}
+  }
   schemaReady = true;
 }
 
@@ -74,6 +82,7 @@ export function siteSessionApi(row) {
     bookingPhone: row.booking_phone,
     packages: parseList(row.packages),
     driveLink: row.drive_link,
+    occasion: row.occasion || "",
     status: row.status,
     coupleConfirmed: Boolean(row.couple_confirmed),
     createdAt: row.created_at,
@@ -96,6 +105,7 @@ export function siteSessionSite(row) {
     photoFiles: hero ? [hero, ...files.filter(file => file !== hero)] : files,
     addedFromPanel: true
   };
+  if (row.occasion) session.occasion = row.occasion;
   if (row.latitude !== null && row.longitude !== null) {
     session.coordinates = [row.latitude, row.longitude];
     session.map = "https://www.google.com/maps/search/?api=1&query=" +
@@ -212,6 +222,7 @@ async function validate(body, env, currentId) {
     if (!packages.length) return { error: "لو عرض الباقات مفتوح، لازم باقة واحدة على الأقل باسم وسعر." };
   }
 
+  const occasion = text(body?.occasion, 40);
   const status = STATUSES.has(body?.status) ? body.status : "draft";
   const coupleConfirmed = Boolean(body?.coupleConfirmed);
 
@@ -238,6 +249,7 @@ async function validate(body, env, currentId) {
       photoFiles,
       heroPhoto,
       bookingPhone: phone,
+      occasion,
       packages,
       driveLink: text(body?.driveLink, 300),
       status,
@@ -291,12 +303,12 @@ export async function handleSiteSessionsApi(request, env, deps) {
     }
     const value = checked.value;
     await env.DB.prepare(
-      "INSERT INTO site_sessions (id, name, place_id, photographer, kind, category, area, latitude, longitude, image_folder, photo_files, hero_photo, booking_phone, packages, drive_link, status, couple_confirmed) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO site_sessions (id, name, place_id, photographer, kind, category, area, latitude, longitude, image_folder, photo_files, hero_photo, booking_phone, packages, drive_link, occasion, status, couple_confirmed) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(
       id, value.name, value.placeId, value.photographer, value.kind, value.category, value.area,
       value.latitude, value.longitude, value.imageFolder, JSON.stringify(value.photoFiles), value.heroPhoto,
-      value.bookingPhone, JSON.stringify(value.packages), value.driveLink, value.status,
+      value.bookingPhone, JSON.stringify(value.packages), value.driveLink, value.occasion || "", value.status,
       value.coupleConfirmed ? 1 : 0
     ).run();
     invalidateSessionCache();
@@ -322,11 +334,11 @@ export async function handleSiteSessionsApi(request, env, deps) {
   const value = checked.value;
   const result = await env.DB.prepare(
     "UPDATE site_sessions SET name = ?, place_id = ?, photographer = ?, kind = ?, category = ?, area = ?, latitude = ?, longitude = ?, " +
-    "image_folder = ?, photo_files = ?, hero_photo = ?, booking_phone = ?, packages = ?, drive_link = ?, status = ?, couple_confirmed = ?, updated_at = datetime('now') WHERE id = ?"
+    "image_folder = ?, photo_files = ?, hero_photo = ?, booking_phone = ?, packages = ?, drive_link = ?, occasion = ?, status = ?, couple_confirmed = ?, updated_at = datetime('now') WHERE id = ?"
   ).bind(
     value.name, value.placeId, value.photographer, value.kind, value.category, value.area,
     value.latitude, value.longitude, value.imageFolder, JSON.stringify(value.photoFiles), value.heroPhoto,
-    value.bookingPhone, JSON.stringify(value.packages), value.driveLink, value.status,
+    value.bookingPhone, JSON.stringify(value.packages), value.driveLink, value.occasion || "", value.status,
     value.coupleConfirmed ? 1 : 0, match[1]
   ).run();
   invalidateSessionCache();

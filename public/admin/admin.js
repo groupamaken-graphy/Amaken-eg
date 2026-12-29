@@ -165,6 +165,7 @@ function openEditor(place = null) {
   populateSectionSelect(place?.sectionId || sectionIdForName(place?.category) || "");
   document.querySelector("#placeAddress").value = place?.area || "";
   document.querySelector("#placeDescription").value = place?.description || "";
+  document.querySelector("#placeLandmark").value = place?.landmark || "";
   document.querySelector("#placeLatitude").value = place?.coordinates?.[0] ?? "";
   document.querySelector("#placeLongitude").value = place?.coordinates?.[1] ?? "";
   document.querySelector("#placePublished").checked = place ? Boolean(place.published) : false;
@@ -187,6 +188,7 @@ function formPayload() {
     sectionId: document.querySelector("#placeSection").value,
     area: value("placeAddress"),
     description: value("placeDescription"),
+    landmark: value("placeLandmark"),
     latitude: value("placeLatitude"),
     longitude: value("placeLongitude"),
     published: document.querySelector("#placePublished").checked
@@ -2667,6 +2669,7 @@ async function openSessionEditor(item = null) {
   document.querySelector("#sessionKind").value = item?.kind || "PHOTOGRAPHY SESSION";
   document.querySelector("#sessionPhone").value = item?.bookingPhone || "";
   document.querySelector("#sessionDrive").value = item?.driveLink || "";
+  document.querySelector("#sessionOccasion").value = item?.occasion || "";
   document.querySelector("#sessionCouple").checked = Boolean(item?.coupleConfirmed);
   const packages = item?.packages || [];
   document.querySelector("#sessionPackagesToggle").checked = packages.length > 0;
@@ -2694,6 +2697,7 @@ function sessionPayload(status) {
     showPackages: state.showPackages,
     packages: state.packages,
     driveLink: document.querySelector("#sessionDrive").value.trim(),
+    occasion: document.querySelector("#sessionOccasion").value.trim(),
     coupleConfirmed: state.couple,
     status
   };

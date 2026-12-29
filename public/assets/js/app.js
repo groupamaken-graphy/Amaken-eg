@@ -240,7 +240,7 @@ const v2Card=(s,eager,title,sizes)=>{const load=eager?'loading="eager" fetchprio
  const who=sessionPhotographer(s);
  const cardName=title?publicCopy(title):placeName;
  /* «مناسب لـ»: من بيانات المكان نفسه (المناسبات)، وأول تلاتة بس عشان الكارت يفضل هادي */
- const occ=occasionsOf(place).slice(0,3);
+ const occ=(s&&s.occasion?[s.occasion]:occasionsOf(place)).slice(0,3);
  return '<a class="card-v2" href="/sessions/'+s.id+'/"><div class="c2-photo"><img src="'+photo+'"'+respAttrs(photo,(sizes&&sizes[0])||48,(sizes&&sizes[1])||32)+fullAttr(photo)+' alt="'+escapePlaceHtml(cardName)+'" '+load+' onerror="this.remove()"><span class="c2-veil"></span><div class="c2-copy"><div class="c2-place">'+V2PIN+'<h3>'+escapePlaceHtml(cardName)+'</h3></div><p class="c2-by">'+escapePlaceHtml(who)+'</p>'+(occ.length?'<p class="c2-fit"><span class="c2-fit-k">مناسب لـ</span>'+occ.map(o=>'<span class="c2-fit-t">'+escapePlaceHtml(o)+'</span>').join("")+'</p>':"")+'</div></div></a>';
 };
 const TILE={
@@ -1349,7 +1349,8 @@ if(placeMatch){
   const placeFactsMarkup=(()=>{
     const facts=[];
     const kindLabel=kindAr(p.kind||"");
-    const landmark=PLACE_LANDMARK[p.id]||"";
+    /* قيمة اللوحة بتغلب المكتوبة في الكود؛ فاضي = مفيش سطر خالص. */
+    const landmark=(p.landmark||PLACE_LANDMARK[p.id]||"").trim();
     if(landmark)facts.push(["أقرب علامة",landmark]);
     if(kindLabel)facts.push(["نوع المكان",kindLabel]);
     const extra=placeFactsFor(p.id);
