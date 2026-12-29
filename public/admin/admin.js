@@ -146,6 +146,8 @@ async function loadPlaces() {
     const data = await api("/api/admin/places");
     places = Array.isArray(data.places) ? data.places : [];
     renderPlaces();
+    /* الأقسام بتتحسب من الأماكن، فلازم تترسم تاني بعد ما الأماكن توصل. */
+    if (sections.length) renderSections();
     refreshSessionPlaceOptions();
     placesMessage.textContent = "تم تحميل " + places.length + " مكانًا.";
   } catch (error) {
@@ -822,8 +824,8 @@ async function loadPlan() {
     const count = Array.isArray(settings.queue) ? settings.queue.length : 0;
     if (line) {
       /* السطر ده عن قايمة الموقع بس. لو فيه بنود في أي مجموعة مينفعش يقول «فاضية». */
-      const groups = Array.isArray(settings.groups) ? settings.groups : [];
-      const items = groups.reduce((sum, group) => sum + ((group.items || []).length), 0);
+      const groups = Array.isArray(planGroups) ? planGroups : [];
+      const items = (Array.isArray(planItems) ? planItems.length : 0) || groups.reduce((sum, group) => sum + ((group.items || []).length), 0);
       if (count) line.textContent = "في قايمة الموقع دلوقتي " + count + " مشاركة، أولها: " + settings.queue[0].place + ".";
       else if (items) line.textContent = "قايمة الموقع فاضية، وفيه " + items + " بند في المجموعات تحت.";
       else line.textContent = "القايمة فاضية دلوقتي.";
