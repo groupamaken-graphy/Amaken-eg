@@ -104,12 +104,12 @@ const extraStyle = `<style>
 .guide-card p{margin:0;font-size:13px;color:#6b6459}
 .guide-hero{min-height:340px;margin-bottom:4px}
 .guide-hero .cv-place h1{font-size:clamp(23px,3.4vw,42px)}
-.guide-lines{list-style:none;margin:20px 0 0;padding:0}
-.guide-lines li{position:relative;padding-inline-start:17px;margin:0 0 5px;font-size:15px;line-height:1.95;color:#3f3a33}
-.guide-lines li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:5px;height:5px;border-radius:50%;background:#A7834D}
+.guide-text{margin:22px 0 0}
+.guide-text p{margin:0 0 10px;font-size:15px;line-height:1.95;color:#3f3a33}
+@media (max-width:720px){.guide-text{margin-top:16px}.guide-text p{font-size:14px}}
 .guide-book{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 .guide-book a{padding:10px 16px;border-radius:999px;border:1px solid #d9cfb8;color:#8a6a2f;text-decoration:none;font-size:14px}
-@media (max-width:720px){.guide-hero{min-height:270px}.guide-lines{margin-top:16px}.guide-lines li{font-size:14px}}
+@media (max-width:720px){.guide-hero{min-height:270px}}
 </style>`;
 
 /* الدليل الوحيد دلوقتي: الفرح. أي مناسبة تانية بتتضاف هنا بنفس الشكل. */
@@ -148,7 +148,6 @@ for (const guide of GUIDES) {
       + '<span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'
       + '<p class="eyebrow">أماكن · دليل</p>'
       + '<div class="cv-place"><h1>' + esc(guide.h1) + '</h1></div>'
-      + '<p class="cv-area">' + esc(guide.lead) + '</p>'
       + '</div></div></section>'
     : '';
 
@@ -170,7 +169,7 @@ for (const guide of GUIDES) {
     + '\n' + header
     + '\n' + hero + '\n'
     + '<main class="about-page">\n'
-    + '<ul class="guide-lines">' + lines.map(line => '<li>' + esc(line) + '</li>').join('') + '</ul>\n'
+    + '<div class="guide-text">' + [guide.lead].concat(lines).map(line => '<p>' + esc(line) + '</p>').join('') + '</div>\n'
     + (bookLinks ? '<div class="guide-book">' + bookLinks + '</div>\n' : '')
     + '<h2>الأماكن</h2>\n'
     + '<div class="guide-grid">' + cards + '</div>\n'

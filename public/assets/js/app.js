@@ -1747,17 +1747,8 @@ const sessionFooterStrip=(()=>{
   const hero=document.querySelector("main .s2-hero")||document.querySelector("main .cover-v2")||document.querySelector("main .detail-hero");
   if(hero)hero.insertAdjacentHTML("afterend",block);
  })();
- /* زرار واحد للحجز في الشاشة: الشريط الثابت بيختفي وهو زرار الكارت باين،
-    ويرجع لما الكارت يطلع بره الشاشة. (قاعدته: ممنوع زرارين لنفس الغرض.) */
- (function oneBookingButton(){
-  const bar=document.querySelector("main .s2-bar");
-  const card=document.querySelector("main .s2-book .s2-cta");
-  if(!bar||!card||!("IntersectionObserver" in window))return;
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>bar.classList.toggle("is-hidden",entry.isIntersecting));
-  },{threshold:0.2});
-  io.observe(card);
- })();
+ /* زرار الحجز واحد بس في الصفحة: الشريط الثابت تحت، ظاهر طول الوقت (قرار مسعد ٢٩ ديسمبر).
+    مفيش زرار تاني جوه كارت الباقات، فمفيش داعي لأي تبديل بينهم. */
  {const slotSection=document.querySelector("#sessionSlots");if(slotSection)loadSessionSlots(slotSection);}
  /* عدّاد الحجوزات: بيقرا من السيرفر، ولو مفيش حجوزات السطر بيفضل مخفي (مفيش مكان فاضي ولا وعد كداب). */
  (function bookedLine(){

@@ -537,14 +537,13 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   border-radius: 12px;
   font-size: 15px;
 }
+/* الشريط ظاهر على كل المقاسات (قرار مسعد ٢٩ ديسمبر): زرار واحد للحجز طول الوقت. */
 @media (min-width: 1000px) {
-  .s2-bar { display: none; }
+  .s2-bar { padding-inline: max(var(--s2-pad), calc((100% - 1160px) / 2)); }
 }
 
-/* الفوتر مايتغطاش بالشريط الثابت على الموبايل */
-@media (max-width: 999px) {
-  body.s2-page footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-}
+/* الفوتر مايتغطاش بالشريط الثابت */
+body.s2-page footer { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 
 /* الشريط الثابت بيغيب لما فورم الحجز أو عارض الصور يفتحوا */
 body.booking-open .s2-bar,
