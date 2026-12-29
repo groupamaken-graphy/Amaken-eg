@@ -588,3 +588,11 @@ body.s2-page .s2-slots .next-slot-chip {
 }
 body.s2-page .s2-slots .next-slot-chip b { font-size: 13.5px; white-space: nowrap; }
 body.s2-page .s2-slots .next-slot-chip span { font-size: 12px; white-space: nowrap; }
+
+/* ترتيب الموبايل: كارت الباقات يطلع فوق الجاليري (بعد بلوك المواعيد) بدل ما يكون مدفون تحته.
+   على الشاشات الكبيرة الكارت بيفضل في عموده الجانبي زي ما هو. */
+@media (max-width: 999px) {
+  .s2-body > .s2-book { order: -1; }
+  .s2-body > .s2-main { order: 0; }
+  .s2-book { margin-top: 4px; margin-bottom: 4px; }
+}
