@@ -2546,6 +2546,13 @@ function renderBookingPackages(){
       box.querySelectorAll(".booking-package").forEach(label=>label.classList.toggle("selected",label.querySelector("input").checked));
       if(radio.checked)bookingState.preselected=radio.value;
       renderBookingSummary(document.querySelector("#bookingModal"));
+      /* الشريط الثابت بيعرض سعر الباقة المختارة، مش «من كذا» بس. */
+      const bar=document.querySelector("main .s2-bar-price");
+      const chosen=(bookingState.packages||[]).find(pk=>String(pk.price)===String(bookingState.preselected));
+      if(bar&&chosen){
+        const note=chosen.note?chosen.note:"";
+        bar.innerHTML='<b>'+escapePlaceHtml(chosen.price)+'</b><span>'+bx("جنيه","EGP")+'</span>'+(note?'<i>'+escapePlaceHtml(note)+'</i>':'');
+      }
     });
   });
 }
