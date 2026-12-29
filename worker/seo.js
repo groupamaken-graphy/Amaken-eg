@@ -98,7 +98,7 @@ function trimForRoute(html, path) {
 const SESSION_V2_PATH = /^\/sessions\/[^/]+\/$/;
 function sessionV2Assets(html, path) {
   if (!SESSION_V2_PATH.test(path)) return html;
-  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261229w"></head>');
+  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261229x"></head>');
   out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-20261229m"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
   return out;
 }
@@ -263,27 +263,6 @@ export async function handleSeo(request, env, url, ctx) {
   const shortLink = await shortLinkResponse(env, url, url.pathname);
   if (shortLink) return shortLink;
 
-  /* صفحة صور الجلسة: صور بس على شاشة كاملة + شريط الحجز. noindex عشان ما تنافسش
-     صفحة الجلسة في البحث، ومش بتتضاف في الـsitemap. */
-  const photosMatch = /^\/sessions\/([^/]+)\/photos\/$/.exec(normalise(url.pathname));
-  if (photosMatch) {
-    const sessionId = decodeURIComponent(photosMatch[1]);
-    const meta = await sessionRouteMeta("/sessions/" + sessionId + "/", env).catch(() => null);
-    const baseTitle = meta && meta.title ? String(meta.title).split("|")[0].trim() : "جلسة تصوير";
-    const photosRoute = {
-      title: "صور " + baseTitle + " | Amaken",
-      description: "صور جلسة التصوير كاملة على شاشة واحدة.",
-      image: (meta && meta.image) || "",
-      jsonld: []
-    };
-    const photosHead = headTags(photosRoute, (SEO.base || url.origin) + normalise(url.pathname), true);
-    const shell = await env.ASSETS.fetch(new URL("/index.html", url.origin));
-    if (!shell.ok) return shell;
-    let photosHtml = applyHead(await shell.text(), photosHead);
-    photosHtml = photosHtml.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-photos.css?v=ph-20261229a"></head>');
-    photosHtml = photosHtml.replace("</body>", '<script defer src="/assets/js/session-photos.js?v=ph-20261229a"></script></body>');
-    return htmlResponse(photosHtml);
-  }
 
   const path = normalise(url.pathname);
   let route = SEO.routes[path];

@@ -1864,6 +1864,13 @@ galleryFigures.forEach((figure,i)=>{
  figure.setAttribute("aria-label","افتح الصورة "+(i+1)+" من "+galleryFigures.length);
  figure.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLightbox(i);}});
 });
+/* زرار «شوف الجلسة» على الهيرو: بيفتح نفس العارض على أول صورة. */
+document.addEventListener("click",e=>{
+ const trigger=e.target&&e.target.closest?e.target.closest("[data-open-gallery]"):null;
+ if(!trigger)return;
+ e.preventDefault();
+ openLightbox(0);
+});
 lightbox.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
 lightbox.querySelector(".lightbox-prev").addEventListener("click",()=>showPhoto(photoIndex-1));
 lightbox.querySelector(".lightbox-next").addEventListener("click",()=>showPhoto(photoIndex+1));
