@@ -2221,7 +2221,16 @@ async function loadSessionSlots(section){
    section.hidden=false;
    return;
   }
-  box.innerHTML=chips.map(c=>'<button type="button" class="slot-chip" data-book-session="'+escapePlaceHtml(id)+'" data-slot-date="'+c.date+'" data-slot-time="'+c.time+'"><b>'+escapePlaceHtml(cairoDayLabel(c.date))+'</b><span>'+escapePlaceHtml(bookingTimeLabel(c.time))+'</span></button>').join("");
+  /* شريحة مضغوطة: يوم الأسبوع ورقمه + الساعة، في سطر واحد أو اتنين على الموبايل. */
+  const shortSlot=c=>{
+   const d=new Date(c.date+"T12:00:00");
+   if(Number.isNaN(d.getTime()))return {day:c.date,time:c.time};
+   const wd=bookingCalWeekdays[(d.getDay()+1)%7];
+   const [hh,mm]=String(c.time).split(":").map(Number);
+   const h12=hh%12||12;
+   return {day:wd+" "+arDigits(d.getDate()),time:arDigits(h12)+":"+String(mm||0).padStart(2,"0")+" "+(hh<12?"ص":"م")};
+  };
+  box.innerHTML=chips.map(c=>{const v=shortSlot(c);return '<button type="button" class="slot-chip" data-book-session="'+escapePlaceHtml(id)+'" data-slot-date="'+c.date+'" data-slot-time="'+c.time+'" aria-label="'+escapePlaceHtml(cairoDayLabel(c.date)+" "+bookingTimeLabel(c.time))+'"><b>'+escapePlaceHtml(v.day)+'</b><span>'+escapePlaceHtml(v.time)+'</span></button>';}).join("");
   section.hidden=false;
  }catch{}
 }
