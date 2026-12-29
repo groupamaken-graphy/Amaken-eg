@@ -356,10 +356,13 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   }
   .s2-slots .slot-chip {
     display: inline-flex;
+    flex-direction: row;
     align-items: center;
     gap: 6px;
     width: auto;
-    padding: 7px 11px;
+    height: auto;
+    min-height: 0;
+    padding: 7px 12px;
     border: 1px solid var(--s2-line);
     border-radius: 999px;
     background: #f8f4ec;
@@ -368,8 +371,8 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
     cursor: pointer;
     white-space: nowrap;
   }
-  .s2-slots .slot-chip b { font-size: 12.5px; font-weight: 700; color: var(--s2-ink); }
-  .s2-slots .slot-chip span { font-size: 12px; color: var(--s2-muted); }
+  .s2-slots .slot-chip b { font-size: 12.5px; font-weight: 700; color: var(--s2-ink); line-height: 1.2; }
+  .s2-slots .slot-chip span { font-size: 12px; color: var(--s2-muted); line-height: 1.2; }
   .s2-slots .slot-chip span::before { content: "·"; margin-inline-end: 5px; color: #c9bda6; }
 .s2-slots .slot-chip:hover { border-color: var(--s2-gold); }
 .s2-slots .muted { margin: 0; font-size: 12.5px; color: var(--s2-muted); }
