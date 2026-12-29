@@ -1969,3 +1969,8 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 .booking-package-price{font-size:12.5px;font-weight:600;white-space:nowrap;flex:0 0 auto}
 .booking-package-note{display:none}
 .booking-package.selected{border-color:#A7834D;background:#fdf7ec}
+
+.cal-head[hidden]{display:none!important}
+.booking-package{min-height:38px;max-height:40px;padding:4px 10px;font-size:12px}
+.booking-package-name,.booking-package-price{font-size:12px}
+.booking-slots button,.slot-chip{min-height:36px;padding:6px 10px;font-size:12.5px}

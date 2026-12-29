@@ -1985,7 +1985,11 @@ function bookingCalendarRender(modal,monthKey,state){
     full.hidden=false;
     const row=box.querySelector(".cal-chips");
     if(row)row.hidden=true;
+    const head=box.querySelector(".cal-head");
+    if(head)head.hidden=false;
   });
+  /* الشرائح بتغني عن رأس الشهر (اسم الشهر وأسهم التنقل) لحد ما الزائر يطلب كل الأيام. */
+  if(chips&&!state.loading){const head=box.querySelector(".cal-head");if(head)head.hidden=true;}
 }
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
