@@ -241,3 +241,5 @@ a.small-button:hover{background:#96713e}
 .check-failures li{padding:7px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.7}
 .check-history{margin-top:12px}
 .check-history li{padding:6px 0;border-top:1px solid var(--line);font-size:12.5px;color:#5f5a50}
+
+.check-run{color:#8a6d1f;font-weight:600}

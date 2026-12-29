@@ -2920,36 +2920,45 @@ if (closureForm) closureForm.addEventListener("submit", async event => {
   }
 });
 
-/* فحص الموقع بعد النشر: بيقرا public/site-check.json اللي الـworkflow بيكتبه بعد كل نشر. */
+/* فحص الموقع بعد النشر: بيقرا /api/site-check — الفحص بيشتغل من كرون الـworker نفسه.
+   الأساسيات بتتفحص في أول دورة بعد كل نشر، والباقي بيكمّل على دورات. */
 (function siteCheckPanel(){
   const latest=document.querySelector("#siteCheckLatest");
   const history=document.querySelector("#siteCheckHistory");
   if(!latest||!history)return;
   const when=iso=>{
     if(!iso)return "";
-    const d=new Date(iso);
+    const d=new Date(iso.replace(" ","T")+"Z");
     if(Number.isNaN(d.getTime()))return "";
     return d.toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"});
   };
-  fetch("/site-check.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{
-    if(!data||!data.latest){latest.innerHTML='<p class="muted">مفيش فحص مسجل لسه. أول نشر جديد هيشغّل الفحص لوحده.</p>';return;}
+  const badge=ok=>ok?'<span class="check-ok">نجح</span>':'<span class="check-bad">فشل</span>';
+  const overall=row=>{
+    if(row.status==="running")return '<span class="check-ok">لسه شغال</span>';
+    if(row.status==="failed")return '<span class="check-bad">فشل</span>';
+    if(row.status==="stopped")return '<span class="check-bad">اتوقف</span>';
+    return '<span class="check-ok">نجح</span>';
+  };
+  fetch("/api/site-check",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{
+    if(!data||!data.latest){latest.innerHTML='<p class="muted">مفيش فحص مسجل لسه. أول دورة بعد النشر هتشغّله لوحده.</p>';return;}
     const l=data.latest;
-    const state=l.ok?'<span class="check-ok">نجح</span>':'<span class="check-bad">فشل</span>';
+    const full=l.status==="running"
+      ? '<span class="check-run">لسه شغال · '+l.pagesDone+' من '+l.pagesTotal+' صفحة</span>'
+      : (l.status==="stopped"?'<span class="check-bad">اتوقف (الموقع بيرجع أخطاء سيرفر)</span>':(l.status==="failed"?'<span class="check-bad">خلص وفيه مشاكل</span>':'<span class="check-ok">خلص · '+l.pagesTotal+' صفحة</span>'));
     const rows=[
-      ["النتيجة",state],
+      ["النتيجة",overall(l)],
+      ["الأساسيات",l.essentialOk===null?'<span class="muted">لسه</span>':badge(l.essentialOk)],
+      ["الفحص الكامل",full],
       ["آخر نشر",l.tag||"—"],
-      ["وقت الفحص",when(l.at)],
-      ["صفحات",String(l.pages||0)],
-      ["صور",String(l.images||0)],
-      ["لينكات داخلية",String(l.links||0)]
+      ["وقت الفحص",when(l.at)]
     ];
     const failures=(l.failures||[]).length
-      ? '<div class="check-failures"><h3>اللي فشل</h3><ul>'+l.failures.map(f=>'<li><b>'+f.page+'</b> — '+f.reason+'</li>').join("")+'</ul></div>'
+      ? '<div class="check-failures"><h3>اللي فشل ('+l.failures.length+')</h3><ul>'+l.failures.map(f=>'<li><b>'+f.page+'</b> — '+f.reason+'</li>').join("")+'</ul></div>'
       : "";
     latest.innerHTML=rows.map(([k,v])=>'<div class="stat-card"><span class="stat-k">'+k+'</span><span class="stat-v">'+v+'</span></div>').join("")+failures;
     const list=(data.history||[]).slice(1);
     history.innerHTML=list.length
-      ? '<h3>آخر ١٠ نتائج</h3><ul class="check-history">'+list.map(h=>'<li><b>'+(h.ok?'نجح':'فشل')+'</b> · '+(h.tag||"—")+' · '+when(h.at)+' · '+(h.pages||0)+' صفحة · '+((h.failures||[]).length)+' مشكلة</li>').join("")+'</ul>'
+      ? '<h3>آخر ١٠ نتائج</h3><ul class="check-history">'+list.map(h=>'<li><b>'+(h.status==="running"?"لسه شغال":(h.status==="passed"?"نجح":(h.status==="stopped"?"اتوقف":"فشل")))+'</b> · '+(h.tag||"—")+' · '+when(h.at)+' · '+h.pagesDone+' من '+h.pagesTotal+' صفحة · '+((h.failures||[]).length)+' مشكلة</li>').join("")+'</ul>'
       : "";
   }).catch(()=>{latest.innerHTML='<p class="muted">مش قادرين نقرا نتيجة الفحص.</p>';});
 })();

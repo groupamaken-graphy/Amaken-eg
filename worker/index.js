@@ -4,6 +4,7 @@ import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js
 import { SEO } from "./seo-data.js";
 import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
+import { handleSiteCheckApi, runSiteCheckSlice } from "./site-check.js";
 import { handleBlocksApi } from "./calendar-blocks.js";
 import { recordEvent, statsSummary } from "./stats.js";
 import { bookingReport } from "./reports.js";
@@ -981,6 +982,7 @@ export default {
           .catch(() => {})
           .then(() => retryPendingRequests(env))
           .catch(() => {})
+          .then(() => runSiteCheckSlice(env, new URL("https://ph.groupamaken.workers.dev")).catch(() => {}))
       );
       return;
     }
@@ -1088,6 +1090,13 @@ export default {
         return await handleBlocksApi(request, env, { validSession, sameOrigin });
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/site-check") {
+      try {
+        return await handleSiteCheckApi(request, env, url);
+      } catch {
+        return json({ error: "تعذر قراءة نتيجة الفحص." }, 500);
       }
     }
     if (url.pathname === "/api/admin/live-check") {

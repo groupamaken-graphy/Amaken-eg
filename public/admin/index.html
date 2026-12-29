@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
-<link rel="stylesheet" href="/admin/admin.css?v=67">
-<script defer src="/admin/admin.js?v=71"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=68">
+<script defer src="/admin/admin.js?v=72"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -75,9 +75,9 @@
     <section class="panel" id="siteCheckPanel" aria-labelledby="siteCheckTitle">
       <div class="section-head">
         <div><p class="eyebrow">AFTER DEPLOY</p><h2 id="siteCheckTitle">فحص الموقع بعد النشر</h2></div>
-        <a class="small-button" href="/site-check.json" target="_blank" rel="noopener">الملف الخام</a>
+        <a class="small-button" href="/api/site-check" target="_blank" rel="noopener">الملف الخام</a>
       </div>
-      <p class="muted">الفحص بيشتغل لوحده بعد كل نشر: بيفتح كل صفحات الأماكن والجلسات والمصورين والدليل، ويتأكد إنها ٢٠٠، وإن التاج مطابق لآخر نشر، وإن مفيش صورة أو لينك داخلي مكسور، وإن صفحة حجز فيها فورم. قراءة بس — مفيش أي كتابة على الموقع أو البيانات.</p>
+      <p class="muted">الفحص بيشتغل لوحده من كرون الموقع بعد كل نشر، من غير أي تدخل. أول حاجة بتتفحص هي الأساسيات (الرئيسية، كل الجلسات، كل الأماكن، الدليل، وصفحة حجز فيها فورم) في أول ٥ دقايق — لو واحدة فيهم وقعت النتيجة تبقى «فشل» على طول. بعدها بيكمّل باقي الصفحات وصورها ولينكاتها ٧ صفحات كل دورة، ويتأكد إن التاج مطابق لآخر نشر. قراءة بس — مفيش أي كتابة على الموقع أو البيانات.</p>
       <div class="stats-grid" id="siteCheckLatest"><p class="muted">جارٍ تحميل نتيجة آخر فحص…</p></div>
       <div class="section-list" id="siteCheckHistory"></div>
     </section>
