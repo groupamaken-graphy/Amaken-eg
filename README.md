@@ -28,3 +28,24 @@ commit it with the change:
 
 Pages are served for the routes listed in `run_worker_first` in `wrangler.jsonc`;
 add any new page pattern there too.
+
+## مستند البوت (دستور بوت الواتساب)
+
+مستند البوت مش مكتوب بإيد. القسم ١ فيه (جدول الحقائق) بيتولّد من بيانات الموقع
+نفسها، وباقي الأقسام (القواعد والرد والتحويل) هي اللي مسعد كتبها وبتفضل زي ما هي.
+
+    node scripts/bot-doc.mjs              # يطبع القسم
+    node scripts/bot-doc.mjs --json       # عدّاد + بصمة البيانات
+    node scripts/bot-doc.mjs --routes     # لينكات كل صفحة منشورة (مكان/جلسة)
+    node scripts/bot-doc.mjs --live       # يقارن الريبو بـ /api/places اللايف
+
+المصدر: `public/assets/js/amaken-data.js` (الأماكن والجلسات والأسعار والأسماء
+البديلة)، و`PLACE_FACTS` + `PLACE_INTROS` من `app.js` (المواعيد والأوصاف)،
+و`PLACE_HOURS_SEED` من `worker/bookings.js` (مواعيد الحجز). نفس قواعد الموقع:
+المكان المنشور `published===true` واللي ليه صور، والجلسة الحية اللي ليها صور.
+أي مكان أو جلسة مخفية ما بتتكتبش.
+
+بعد كل نشر: شغّل المولّد وحدّث بيه القسم ١ في المستند
+(https://docs.google.com/document/d/14hQ2WpTBaC9EwgnEuLTdDtCR3x_qVNiiy9zQQTk80AQ/edit).
+علامة إن القسم محدّث: سطر «بصمة البيانات» جوه القسم لازم يساوي
+`node scripts/bot-doc.mjs --json | jq -r .fingerprint`.
