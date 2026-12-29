@@ -223,7 +223,9 @@ const KAREM_EN_SHELL = [
   ["قائمة التنقل", "Menu"],
   ["روابط الموقع", "Site links"],
   ["جلسات إبراهيم مطر", "Ibrahim Matar's sessions"],
-  ["جلسات محمود عادل", "Mahmoud Adel's sessions"]
+  ["جلسات محمود عادل", "Mahmoud Adel's sessions"],
+  ["مواعيد المكان", "Opening hours"],
+  ["من ١٢ الضهر لـ ١٠ بالليل", "12:00 – 22:00"]
 ];
 const KAREM_EN_AREAS = [["المعادي", "Maadi"], ["مدينة نصر", "Nasr City"], ["الجيزة", "Giza"]];
 function karemEnglishShell(html, path) {
