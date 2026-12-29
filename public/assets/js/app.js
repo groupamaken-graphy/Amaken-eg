@@ -2543,6 +2543,23 @@ document.addEventListener("change",event=>{
     bar.innerHTML='<b>'+escapePlaceHtml(chosen.price)+'</b><span>'+bx("جنيه","EGP")+'</span>'+(note?'<i>'+escapePlaceHtml(note)+'</i>':'');
   });
 },true);
+/* بعض المتصفحات بتغيّر اختيار الباقة من غير ما تطلق change (الراديو مخفي)،
+   فبنمسك الضغطة على الصف نفسه ونحدّث الشريط من هنا. */
+document.addEventListener("click",event=>{
+  const label=event.target&&event.target.closest?event.target.closest(".booking-package"):null;
+  if(!label)return;
+  const radio=label.querySelector('input[name="package"]');
+  if(!radio)return;
+  radio.checked=true;
+  bookingState.preselected=radio.value;
+  const chosen=(bookingState.packages||[]).find(pk=>String(pk.price)===String(radio.value));
+  if(!chosen)return;
+  const note=chosen.note?chosen.note:"";
+  document.querySelectorAll(".s2-bar-price").forEach(bar=>{
+    bar.innerHTML='<b>'+escapePlaceHtml(chosen.price)+'</b><span>'+bx("جنيه","EGP")+'</span>'+(note?'<i>'+escapePlaceHtml(note)+'</i>':'');
+  });
+  document.querySelectorAll(".booking-package").forEach(el=>el.classList.toggle("selected",el===label));
+},true);
 function renderBookingPackages(){
   const box=document.querySelector("#bookingPackages");
   if(!box)return;
