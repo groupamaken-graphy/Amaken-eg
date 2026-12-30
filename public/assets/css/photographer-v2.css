@@ -288,13 +288,17 @@ body.photographer-page .team-join .team-join-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding-bottom: 4px;
+  padding: 11px 20px;
   font-size: 14px;
   font-weight: 700;
   color: var(--s2-ink);
   white-space: nowrap;
-  border-bottom: 1px solid var(--s2-gold);
+  border: 1px solid var(--s2-gold);
+  border-radius: 999px;
+  background: #fff;
+  transition: background .18s ease;
 }
+body.photographer-page .team-join:hover .team-join-btn { background: #f6efe1; }
 body.photographer-page .team-join .tj-arrow { color: var(--s2-gold); transition: transform .18s ease; }
 body.photographer-page .team-join:hover .tj-arrow { transform: translateX(-4px); }
 @media (max-width: 480px) {
