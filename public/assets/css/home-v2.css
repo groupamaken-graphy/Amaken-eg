@@ -132,6 +132,13 @@ body.home .next-slot-chip {
 body.home .next-slot-chip b { font-size: 14px; font-weight: 700; }
 body.home .next-slot-chip span { font-size: 12.5px; color: var(--s2-muted); }
 /* كارت أو كارتين: يتوسّطوا بعرض مريح بدل ما الشريط يبان مقطوع أو فاضي من ناحية. */
+/* الشريط بيتحرك أفقيًا: تدرّج خفيف على الحرف بيقول «فيه باقي» بدل ما يبان مقطوع. */
+@media (max-width: 900px) {
+  body.home .next-slots-row:not(.is-few) {
+    -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 26px), transparent 100%);
+  }
+}
 body.home .next-slots-row.is-few { justify-content: center; }
 body.home .next-slots-row.is-few .next-slot-chip { flex: 0 1 auto; max-width: 100%; }
 @media (max-width: 720px) {
