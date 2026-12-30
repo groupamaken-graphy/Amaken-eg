@@ -3712,13 +3712,6 @@ async function applyDayFilter(root,date){
    const search=query.toString();
    history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
    dayMeta(state.mode==="day"&&state.day?state.day:"");
-   /* الشريط بيتزحلق لوحده لليوم المختار، عشان اللينك اللي فيه ?day= يفتح واليوم ظاهر
-      مش مخفي على جنب الشريط. */
-   const activeChip=main.querySelector('.day-chip.is-on[data-day]');
-   const stripEl=main.querySelector('.day-strip');
-   if(activeChip&&activeChip.dataset.day&&stripEl){
-    try{stripEl.scrollLeft=activeChip.offsetLeft-(stripEl.clientWidth-activeChip.offsetWidth)/2;}catch{}
-   }
   }
   main.innerHTML='<section class="section-wrap all-sessions-head"><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
@@ -3730,6 +3723,13 @@ async function applyDayFilter(root,date){
    +(shown.length
      ?'<section class="section-wrap"><h2 class="sr-only">الجلسات المنشورة</h2><div class="sessions-grid" aria-label="كل الجلسات">'+shown.map((i,index)=>v2Card(i.s,index<3)).join("")+'</div></section>'
      :'<section class="section-wrap sessions-empty"><p>مفيش جلسات بالفلتر ده. جرّب مصور تاني أو محافظة تانية.</p></section>');
+  /* الشريط بيتزحلق لوحده لليوم المختار، عشان اللينك اللي فيه ?day= يفتح واليوم ظاهر
+     مش مخفي على جنب الشريط. */
+  const activeChip=main.querySelector('.day-chip.is-on[data-day]');
+  const stripEl=main.querySelector('.day-strip');
+  if(activeChip&&activeChip.dataset.day&&stripEl){
+   try{stripEl.scrollLeft=activeChip.offsetLeft-(stripEl.clientWidth-activeChip.offsetWidth)/2;}catch{}
+  }
   /* يوم مختار: بنسأل عن اليوم ده بس (طلب واحد) بدل ما نجيب أقرب ميعاد لكل جلسة. */
   if(state.mode==="week")applyWeekFilter(main);
   else if(state.mode&&state.day)applyDayFilter(main,state.day);
