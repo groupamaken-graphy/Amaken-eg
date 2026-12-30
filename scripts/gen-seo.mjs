@@ -120,6 +120,10 @@ const placePhotosOf = (p, max = 6) => {
 };
 const abs = p => (p && /^https?:/.test(p) ? p : BASE + p);
 const photoWord = n => (n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n >= 3 && n <= 10 ? `${n} صور` : `${n} صورة`);
+/* صفحات كريم أحمد الإنجليزية: عنوانها ووصفها إنجليزي، فالميتا لازم تكون إنجليزي برضه. */
+const KAREM_EN_SESSION = /^\/sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)\/$/;
+const photoWordEn = n => (n === 1 ? '1 photograph' : `${n} photographs`);
+const EN_PLACE_NAME = 'Desert Rose Resort';
 const sessionWord = n => (n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n >= 3 && n <= 10 ? `${n} جلسات` : `${n} جلسة`);
 const placeWord = n => (n === 1 ? 'مكان واحد' : n === 2 ? 'مكانين' : n >= 3 && n <= 10 ? `${n} أماكن` : `${n} مكان`);
 const photographerWord = n => (n === 1 ? 'مصور واحد' : n === 2 ? 'مصورين' : n >= 3 && n <= 10 ? `${n} مصورين` : `${n} مصور`);
@@ -184,7 +188,9 @@ for (const s of liveSessions) {
   const path = `/sessions/${s.id}/`;
   const kindPhrase = /زفاف/.test(variant) ? 'من جلسة عروسين' : '';
   const variantPhrase = !kindPhrase && variant ? `، ${variant}` : '';
-  const description = clip(`${photoWord(photoCount)}${kindPhrase ? ' ' + kindPhrase : ''} داخل ${baseName}${variantPhrase}. شوف الصور${bookable(s) ? ' والمواعيد المتاحة للحجز' : ''}.`, 165);
+  const description = KAREM_EN_SESSION.test(path)
+    ? clip(`${photoWordEn(photoCount)} from a photo session at ${EN_PLACE_NAME}. See the photos${bookable(s) ? ' and the times you can book' : ' and the details'}.`, 165)
+    : clip(`${photoWord(photoCount)}${kindPhrase ? ' ' + kindPhrase : ''} داخل ${baseName}${variantPhrase}. شوف الصور${bookable(s) ? ' والمواعيد المتاحة للحجز' : ''}.`, 165);
   const geo = Array.isArray((place && place.coordinates) || s.coordinates) && ((place && place.coordinates) || s.coordinates).every(Number.isFinite)
     ? (place && place.coordinates) || s.coordinates : null;
   const about = {
@@ -245,9 +251,11 @@ for (const p of places) {
   const placeFolders = [...new Set(linked.map(folder))];
   const placePhotos = placeFolders.reduce((sum, f) => sum + (placePhotoCount[f] || 0), 0)
     || placePhotoCount[p.folder || p.id] || photos.length;
-  const description = clip(
-    `${linked.length ? sessionWord(linked.length) + ' داخل ' + name : photoWord(placePhotos) + ' داخل ' + name}. ` +
-    'شوف المكان.', 165);
+  const description = path === '/places/desert-rose-place/'
+    ? clip(`${linked.length ? (linked.length === 1 ? '1 photo session' : linked.length + ' photo sessions') + ' at ' + EN_PLACE_NAME + ', Hurghada' : photoWordEn(placePhotos) + ' at ' + EN_PLACE_NAME}. See the place.`, 165)
+    : clip(
+      `${linked.length ? sessionWord(linked.length) + ' داخل ' + name : photoWord(placePhotos) + ' داخل ' + name}. ` +
+      'شوف المكان.', 165);
   const geo = Array.isArray(p.coordinates) && p.coordinates.every(Number.isFinite) ? p.coordinates : null;
   addRoute({
     path,
@@ -296,8 +304,11 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
   const cover = firstExisting([pg.cover, ...mine.map(coverOf)]);
   if (!cover) continue;
   const description = clip(mine.length
-    ? `${sessionWord(mine.length)} في ${placeWord(minePlaces.length)}${minePlaces.length ? ': ' + minePlaces.slice(0, 3).join('، ') + (minePlaces.length > 3 ? ' وغيره' : '') : ''}. ` +
-      `${minePhotos ? photoWord(minePhotos) + ' تشوفها.' : 'شوف الأعمال.'}`
+    ? (slug === 'karem-ahmed'
+      ? `${mine.length === 1 ? '1 session' : mine.length + ' sessions'} in one place: ${EN_PLACE_NAME}. ` +
+        `${minePhotos ? photoWordEn(minePhotos) + ' to see.' : 'See the work.'}`
+      : `${sessionWord(mine.length)} في ${placeWord(minePlaces.length)}${minePlaces.length ? ': ' + minePlaces.slice(0, 3).join('، ') + (minePlaces.length > 3 ? ' وغيره' : '') : ''}. ` +
+        `${minePhotos ? photoWord(minePhotos) + ' تشوفها.' : 'شوف الأعمال.'}`)
     : `صفحة المصور ${pg.name} على أماكن: جلسات تصوير وأماكن تصوير في مصر.`, 165);
   addRoute({
     path,

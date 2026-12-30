@@ -2053,7 +2053,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-pink-dress/",
    "type": "session",
    "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-   "description": "5 صور داخل Desert Rose Resort. شوف الصور.",
+   "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/cover.webp",
@@ -2068,7 +2068,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-     "description": "5 صور داخل Desert Rose Resort. شوف الصور.",
+     "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-pink-dress/",
      "inLanguage": "ar",
      "image": [
@@ -2157,7 +2157,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-couples/",
    "type": "session",
    "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-   "description": "4 صور داخل Desert Rose Resort. شوف الصور.",
+   "description": "4 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-couples/cover.webp",
@@ -2171,7 +2171,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-     "description": "4 صور داخل Desert Rose Resort. شوف الصور.",
+     "description": "4 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-couples/",
      "inLanguage": "ar",
      "image": [
@@ -2255,7 +2255,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-mother-and-son/",
    "type": "session",
    "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-   "description": "5 صور داخل Desert Rose Resort. شوف الصور.",
+   "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/cover.webp",
@@ -2270,7 +2270,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-     "description": "5 صور داخل Desert Rose Resort. شوف الصور.",
+     "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-mother-and-son/",
      "inLanguage": "ar",
      "image": [
@@ -2359,7 +2359,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-family-sunset/",
    "type": "session",
    "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-   "description": "6 صور داخل Desert Rose Resort. شوف الصور.",
+   "description": "6 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/cover.webp",
@@ -2375,7 +2375,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
-     "description": "6 صور داخل Desert Rose Resort. شوف الصور.",
+     "description": "6 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-family-sunset/",
      "inLanguage": "ar",
      "image": [
@@ -2550,7 +2550,7 @@ export const SEO = {
    "path": "/places/desert-rose-place/",
    "type": "place",
    "title": "Desert Rose Resort | مكان تصوير في البحر الأحمر",
-   "description": "4 جلسات داخل Desert Rose Resort. شوف المكان.",
+   "description": "4 photo sessions at Desert Rose Resort, Hurghada. See the place.",
    "image": "https://ph.groupamaken.workers.dev/images/share/desert-rose-place.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp",
@@ -2565,7 +2565,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
      "name": "Desert Rose Resort",
-     "description": "4 جلسات داخل Desert Rose Resort. شوف المكان.",
+     "description": "4 photo sessions at Desert Rose Resort, Hurghada. See the place.",
      "url": "https://ph.groupamaken.workers.dev/places/desert-rose-place/",
      "inLanguage": "ar",
      "image": [
@@ -3748,7 +3748,7 @@ export const SEO = {
    "path": "/photographers/karem-ahmed/",
    "type": "photographer",
    "title": "Karem Ahmed | جلسات التصوير",
-   "description": "4 جلسات في مكان واحد: Desert Rose Resort. 21 صورة تشوفها.",
+   "description": "4 sessions in one place: Desert Rose Resort. 21 photographs to see.",
    "image": "https://ph.groupamaken.workers.dev/images/share/karem-ahmed.jpg",
    "jsonld": [
     {
