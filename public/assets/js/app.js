@@ -3977,16 +3977,23 @@ async function applyWeekFilter(root){
       من الأوقات الفاضية الحقيقية بس — مفيش ميعاد بيتألف. */
    const seenPlace=new Set();
    const candidates=[];
-   sorted.forEach(item=>{const p=placeOf(item);if(seenPlace.has(p))return;seenPlace.add(p);if(candidates.length<6)candidates.push(item);});
+   sorted.forEach(item=>{const p=placeOf(item);if(seenPlace.has(p))return;seenPlace.add(p);if(candidates.length<8)candidates.push(item);});
+   /* سقف زمن لكل طلب: لو مكانش رد في ثانيتين بنستخدم الميعاد اللي جاي من الرد المجمّع،
+      والشريط ما يعلّقش عشان مكان بطيء. */
+   const withTimeout=(promise,ms)=>Promise.race([promise,new Promise(resolve=>setTimeout(()=>resolve(null),ms))]);
+   const fallback=item=>[{id:item.id,date:item.date,time:item.time}];
    const detailed=await Promise.all(candidates.map(item=>
-    fetch("/api/bookings/availability?session="+encodeURIComponent(item.id)+"&date="+encodeURIComponent(item.date))
-     .then(r=>r.ok?r.json():null)
-     .then(day=>{
-      const list=day&&Array.isArray(day.slots)?day.slots.filter(slot=>slot&&slot.available&&slot.time):[];
-      if(!list.length)return [{id:item.id,date:item.date,time:item.time}];
-      return list.map(slot=>({id:item.id,date:item.date,time:slot.time}));
-     })
-     .catch(()=>[{id:item.id,date:item.date,time:item.time}])
+    withTimeout(
+     fetch("/api/bookings/availability?session="+encodeURIComponent(item.id)+"&date="+encodeURIComponent(item.date))
+      .then(r=>r.ok?r.json():null)
+      .then(day=>{
+       const list=day&&Array.isArray(day.slots)?day.slots.filter(slot=>slot&&slot.available&&slot.time):[];
+       if(!list.length)return fallback(item);
+       return list.map(slot=>({id:item.id,date:item.date,time:slot.time}));
+      })
+      .catch(()=>fallback(item)),
+     2000
+    ).then(value=>value||fallback(item))
    ));
    const pool=[].concat.apply([],detailed).sort(byTime);
    /* ميعاد مختلف في كل كارت، ومكان مختلف الأول؛ وبعدين نكمّل بمواعيد تانية لنفس الأماكن. */
