@@ -226,6 +226,7 @@ const KAREM_EN_SHELL = [
   ["فريق التصوير", "Photographers"],
   ["انضم لفريق التصوير", "Join the team"],
   ["كل الجلسات", "All sessions"],
+  ["لقطات", "Shots"],
   ["خطة النشر", "Publishing plan"],
   ["اقتراح تعديل", "Suggest an edit"],
   ["أماكن تستحق أن تُحكى.", "Places worth telling."],

@@ -3048,6 +3048,12 @@ if (closureForm) closureForm.addEventListener("submit", async event => {
     return d.toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"});
   };
   const badge=ok=>ok?'<span class="check-ok">نجح</span>':'<span class="check-bad">فشل</span>';
+  /* عدّاد اللغات: عدد الصفحات اللي اتفحصت لكل لغة، وعدد الصفحات الإنجليزية اللي فيها عربي. */
+  const langRow=languages=>{
+    if(!languages||(!languages.en&&!languages.ar))return '<span class="muted">لسه</span>';
+    const arInEnglish=Number(languages.arInEnglish)||0;
+    return 'إنجليزي '+(Number(languages.en)||0)+' · عربي '+(Number(languages.ar)||0)+' · عربي في إنجليزي '+(arInEnglish?'<span class="check-bad">'+arInEnglish+'</span>':'<span class="check-ok">٠</span>');
+  };
   const overall=row=>{
     if(row.status==="running")return '<span class="check-ok">لسه شغال</span>';
     if(row.status==="failed")return '<span class="check-bad">فشل</span>';
@@ -3063,6 +3069,7 @@ if (closureForm) closureForm.addEventListener("submit", async event => {
     const rows=[
       ["النتيجة",overall(l)],
       ["الأساسيات",l.essentialOk===null?'<span class="muted">لسه</span>':badge(l.essentialOk)],
+      ["اللغة",langRow(l.languages)],
       ["الفحص الكامل",full],
       ["آخر نشر",l.tag||"—"],
       ["وقت الفحص",when(l.at)]

@@ -4222,6 +4222,7 @@ const KAREM_EN_TEXT=[
  ["صفحة المكان","The place page"],
  ["اسحب يمينًا أو يسارًا للتنقل بين الصور","Swipe left or right to move between photos"],
  ["طريق القرى (فيلدج رود)، الغردقة، محافظة البحر الأحمر","Desert Rose Resort, Village Road, Hurghada, Red Sea"],
+ ["لقطات","Shots"],
  ["التنقل الرئيسي","Main navigation"],
  ["قائمة التنقل","Menu"],
  ["المكان والمصور","The place and the photographer"],

@@ -32,6 +32,9 @@ export async function ensureCheckSchema(env) {
     failures_json TEXT NOT NULL DEFAULT '[]'
   )`).run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_site_check_started ON site_check_runs (started_at)").run().catch(() => {});
+  /* عدّاد اللغات: كل صفحة بتتفحص بيتسجل لغتها (من <html lang>) وعدد الحروف العربية
+     في النص الظاهر، عشان «صفر نص عربي في الصفحات الإنجليزية» يبقى رقم في اللوحة مش كلام. */
+  await env.DB.prepare("ALTER TABLE site_check_runs ADD COLUMN lang_json TEXT NOT NULL DEFAULT '{}'").run().catch(() => {});
   /* تشغيل واحد قبل إصلاح المسار جاب ٤٠٤ على كل صفحة (الفحص نفسه كان بيقرا غلط)،
      فاتشال من التاريخ عشان مايفضلش «فشل» مش حقيقي في اللوحة. */
   await env.DB.prepare("DELETE FROM site_check_runs WHERE started_at < '2026-12-29 19:45:00'").run().catch(() => {});
@@ -45,6 +48,39 @@ export async function ensureCheckSchema(env) {
 }
 
 const clean = value => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+
+/* النص الظاهر للزائر بس: السكربتات والستايل والوسوم بتتشال قبل عدّ الحروف،
+   عشان بيانات الجلسات جوه <script> ما تتحسبش نص عربي على صفحة إنجليزية. */
+const ARABIC_CHAR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+function visibleText(html) {
+  return String(html || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<[^>]+>/g, " ");
+}
+function pageLang(html) {
+  const m = String(html || "").match(/<html[^>]*\blang="([^"]*)"/i);
+  return m ? m[1].toLowerCase() : "";
+}
+function arabicCount(text) {
+  const m = String(text || "").match(ARABIC_CHAR);
+  return m ? m.length : 0;
+}
+/* فحص اللغة لكل صفحة بتتقرا: الصفحة اللي <html lang="en"> لازم يكون فيها صفر عربي،
+   وصفحة المكان العربي لازم يبقى فيها عربي. النتيجة بتتسجل في عدّاد اللغات. */
+function checkLanguage(route, html, failures) {
+  const lang = pageLang(html);
+  const arabic = arabicCount(visibleText(html));
+  const bucket = lang.startsWith("en") ? "en" : (lang.startsWith("ar") ? "ar" : "other");
+  if (bucket === "en" && arabic > 0) {
+    failures.push({ page: route, reason: "نص عربي في صفحة إنجليزية (" + arabic + " حرف)" });
+  }
+  if (bucket === "ar" && /^\/places\/[^/]+\/$/.test(route) && arabic < 40) {
+    failures.push({ page: route, reason: "صفحة مكان عربي مفيهاش نص عربي" });
+  }
+  return { bucket, arabic };
+}
 
 async function currentTag(env, origin) {
   try {
@@ -114,6 +150,7 @@ export async function runSiteCheckSlice(env, origin, probe) {
   if (run.status !== "running") return;
 
   const failures = JSON.parse(run.failures_json || "[]");
+  const langTotals = Object.assign({ en: 0, ar: 0, arInEnglish: 0 }, JSON.parse(run.lang_json || "{}"));
   const routes = JSON.parse(run.routes_json || "[]");
   let serverErrors = 0;
 
@@ -134,6 +171,10 @@ export async function runSiteCheckSlice(env, origin, probe) {
         failures.push({ page: route, reason: "أساسي: التاج مش مطابق (المفروض " + tag + " والموجود " + (found || "مفيش") + ")" });
         continue;
       }
+      const lang = checkLanguage(route, page.body, failures);
+      if (lang.bucket === "en") langTotals.en += 1;
+      else if (lang.bucket === "ar") langTotals.ar += 1;
+      if (lang.bucket === "en" && lang.arabic > 0) langTotals.arInEnglish += 1;
       essential.push({ page: route, ok: true, reason: "" });
     }
     /* صفحة حجز فيها فورم: بنجرّب صفحات جلسات حقيقية لحد ما نلاقي فورم،
@@ -150,8 +191,8 @@ export async function runSiteCheckSlice(env, origin, probe) {
       if (!ok) failures.push({ page: "صفحات الجلسات", reason: "أساسي: مفيش فورم حجز في أي صفحة جلسة" });
     }
     const essentialOk = essential.every(item => item.ok);
-    await env.DB.prepare("UPDATE site_check_runs SET essential_ok = ?, essential_json = ?, failures_json = ? WHERE id = ?")
-      .bind(essentialOk ? 1 : 0, JSON.stringify(essential), JSON.stringify(failures), run.id).run();
+    await env.DB.prepare("UPDATE site_check_runs SET essential_ok = ?, essential_json = ?, failures_json = ?, lang_json = ? WHERE id = ?")
+      .bind(essentialOk ? 1 : 0, JSON.stringify(essential), JSON.stringify(failures), JSON.stringify(langTotals), run.id).run();
     run.essential_ok = essentialOk ? 1 : 0;
     run.essential_json = JSON.stringify(essential);
     if (!essentialOk) {
@@ -179,7 +220,12 @@ export async function runSiteCheckSlice(env, origin, probe) {
       failures.push({ page: route, reason: "الصفحة رجّعت كود " + page.status + " بدل 200" });
     } else if (tag && !page.body.includes(tag)) {
       failures.push({ page: route, reason: "التاج مش مطابق" });
-    } else if (checked <= ASSET_PAGES_PER_RUN) {
+    } else {
+      const lang = checkLanguage(route, page.body, failures);
+      if (lang.bucket === "en") { langTotals.en += 1; if (lang.arabic > 0) langTotals.arInEnglish += 1; }
+      else if (lang.bucket === "ar") langTotals.ar += 1;
+    }
+    if (page.status === 200 && tag && page.body.includes(tag) && checked <= ASSET_PAGES_PER_RUN) {
       const images = [...page.body.matchAll(/<img[^>]+src="(\/[^"]+)"/g)].map(m => m[1]).slice(0, 8);
       const links = [...page.body.matchAll(/<a[^>]+href="(\/[^"#]+)"/g)].map(m => m[1]).slice(0, 4);
       const targets = images.map(src => ["صورة مكسورة", src]).concat(links.map(href => ["لينك داخلي مكسور", href]));
@@ -204,15 +250,15 @@ export async function runSiteCheckSlice(env, origin, probe) {
      وتكمّل في الدورة الجاية، من غير ما تتسجل مشاكل مش حقيقية. */
   const status = serverErrors >= 3 ? "stopped" : (finished ? (failures.length ? "failed" : "passed") : "running");
   await env.DB.prepare(
-    "UPDATE site_check_runs SET pages_done = ?, images_checked = images_checked + ?, links_checked = links_checked + ?, failures_json = ?, status = ?, finished_at = CASE WHEN ? = 'running' THEN NULL ELSE datetime('now') END WHERE id = ?"
-  ).bind(pagesDone, heads, 0, JSON.stringify(failures.slice(0, 80)), status, status, run.id).run();
+    "UPDATE site_check_runs SET pages_done = ?, images_checked = images_checked + ?, links_checked = links_checked + ?, failures_json = ?, lang_json = ?, status = ?, finished_at = CASE WHEN ? = 'running' THEN NULL ELSE datetime('now') END WHERE id = ?"
+  ).bind(pagesDone, heads, 0, JSON.stringify(failures.slice(0, 80)), JSON.stringify(langTotals), status, status, run.id).run();
 }
 
 export async function siteCheckReport(env) {
   if (!env?.DB) return { latest: null, history: [] };
   await ensureCheckSchema(env);
   const { results } = await env.DB.prepare(
-    "SELECT id, tag, started_at, finished_at, status, essential_ok, essential_json, pages_done, pages_total, failures_json FROM site_check_runs ORDER BY started_at DESC LIMIT 10"
+    "SELECT id, tag, started_at, finished_at, status, essential_ok, essential_json, pages_done, pages_total, failures_json, lang_json FROM site_check_runs ORDER BY started_at DESC LIMIT 10"
   ).all();
   const shape = row => ({
     id: String(row.id),
@@ -224,7 +270,8 @@ export async function siteCheckReport(env) {
     essential: JSON.parse(row.essential_json || "[]"),
     pagesDone: Number(row.pages_done) || 0,
     pagesTotal: Number(row.pages_total) || 0,
-    failures: JSON.parse(row.failures_json || "[]")
+    failures: JSON.parse(row.failures_json || "[]"),
+    languages: Object.assign({ en: 0, ar: 0, arInEnglish: 0 }, JSON.parse(row.lang_json || "{}"))
   });
   const list = (results || []).map(shape);
   return { latest: list[0] || null, history: list };
