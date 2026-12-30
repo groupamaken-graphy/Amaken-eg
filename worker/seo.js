@@ -109,7 +109,7 @@ const SESSION_V2_PATH = /^\/sessions\/[^/]+\/$/;
 function sessionV2Assets(html, path) {
   if (!SESSION_V2_PATH.test(path)) return html;
   let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261229x"></head>');
-  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310b"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310c"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
   return out;
 }
 
@@ -245,6 +245,17 @@ function karemEnglishShell(html, path) {
   let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
   for (const [ar, en] of KAREM_EN_SHELL) out = out.split(">" + ar + "<").join(">" + en + "<");
   for (const [ar, en] of KAREM_EN_AREAS) out = out.split(">" + ar + "<").join(">" + en + "<");
+  /* نصوص الواجهة اللي جوه الخصائص (قارئ الشاشة) — إنجليزي برضه على الصفحات الإنجليزية. */
+  const KAREM_EN_ATTRS = [
+    ['aria-label="افتح صور الجلسة"', 'aria-label="Open the session photos"'],
+    ['aria-label="ضيف قلب لـ', 'aria-label="Add a heart to '],
+    ['aria-label="أيام فيها مواعيد فاضية"', 'aria-label="Days with free times"'],
+    ['aria-label="خريطة موقع ', 'aria-label="Map of '],
+    ['، اضغط للاتجاهات"', ', click for directions"'],
+    ['aria-label="الصورة السابقة"', 'aria-label="Previous photo"'],
+    ['aria-label="الصورة التالية"', 'aria-label="Next photo"']
+  ];
+  for (const [ar, en] of KAREM_EN_ATTRS) out = out.split(ar).join(en);
   const KAREM_TITLES = {
     "/places/desert-rose-place/": "Desert Rose Resort, Hurghada | Amaken",
     "/photographers/karem-ahmed/": "Karem Ahmed | Photographer | Amaken",
