@@ -22,7 +22,7 @@ export const PRERENDER = {
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 38786,
+  "bytes": 35579,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -82,7 +82,7 @@ export const PRERENDER = {
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 23477,
+  "bytes": 21326,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -94,7 +94,7 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 34562,
+  "bytes": 32147,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
