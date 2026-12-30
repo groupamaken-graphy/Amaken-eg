@@ -54,7 +54,7 @@
     var lqipBg = function (u) {
       var map = window.IMAGE_LQIP || {};
       var ph = map[u];
-      return ph ? ' style="background-image:url(\'' + ph + '\');background-size:cover;background-position:center"' : '';
+      return ph ? ' style="background-image:url(\'' + ph + '\');background-size:cover;background-position:center" onerror="var p=this.parentNode;p.style.backgroundImage=this.style.backgroundImage;p.style.backgroundSize=this.style.backgroundSize;p.style.backgroundPosition=this.style.backgroundPosition;this.remove()"' : '';
     };
 
 
