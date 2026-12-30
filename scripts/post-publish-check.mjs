@@ -9,6 +9,7 @@ const BASE = (process.argv[2] || 'https://ph.groupamaken.workers.dev').replace(/
 const expected = (fs.readFileSync('public/index.html', 'utf8').match(/site\d+-20261226/) || [''])[0];
 const pages = ['/', '/places/', '/sessions/', '/photographers/', '/about/', '/faq/', '/shots/'];
 const problems = [];
+const skipped = [];
 
 async function get(path) {
   const res = await fetch(BASE + path + (path.includes('?') ? '&' : '?') + 'cb=' + Date.now(), {
@@ -38,6 +39,25 @@ for (const path of pages) {
   }
 }
 
+/* حارس نصوص: كلام اتشال بقصد ما يرجعش تاني في الـHTML المسلّم
+   (ده اللي حصل مع بلوك «إزاي الحجز بيمشي»: اتصلح في الملفات وفضل في prerender). */
+const MUST_NOT_APPEAR = {
+  '/sessions/rehana/': ['إزاي أحجز', 'الميعاد بيتحفظ لمدة', 'الصور بتوصل إمتى', 'أقدر أأجل', 'وأسئلة سريعة', 's2-faq'],
+  '/sessions/flamingo/': ['إزاي أحجز', 'الميعاد بيتحفظ لمدة', 'الصور بتوصل إمتى', 'أقدر أأجل', 'وأسئلة سريعة', 's2-faq'],
+  '/sessions/porto/': ['إزاي أحجز', 'الميعاد بيتحفظ لمدة', 'الصور بتوصل إمتى', 'أقدر أأجل', 'وأسئلة سريعة', 's2-faq']
+};
+for (const [route, banned] of Object.entries(MUST_NOT_APPEAR)) {
+  try {
+    const { status, body } = await get(route);
+    if (status !== 200) continue;
+    for (const text of banned) {
+      if (body.includes(text)) problems.push({ page: route, problem: 'نص المفروض يكون اتشال لسه موجود: «' + text + '»' });
+    }
+  } catch (e) {
+    problems.push({ page: route, problem: 'تعذر الوصول: ' + e.message });
+  }
+}
+
 try {
   const { body } = await get('/shots/');
   const ids = [...new Set([...body.matchAll(/"session":"([a-z0-9-]+)"/g)].map(m => m[1]))];
@@ -49,5 +69,5 @@ try {
   problems.push({ page: '/shots/', problem: 'تعذر قراءة روابط الجلسات: ' + e.message });
 }
 
-console.log(JSON.stringify({ base: BASE, expected, checkedAt: new Date().toISOString(), ok: problems.length === 0, problems }, null, 1));
+console.log(JSON.stringify({ base: BASE, expected, checkedAt: new Date().toISOString(), ok: problems.length === 0, problems, notPrerendered: skipped }, null, 1));
 process.exit(problems.length ? 1 : 0);
