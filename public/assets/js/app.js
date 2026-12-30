@@ -3962,39 +3962,56 @@ async function applyWeekFilter(root){
  const NEXT_SLOTS_EMPTY='<p class="next-slots-loading">مفيش مواعيد فاضية معلنة دلوقتي. شوف كل الجلسات.</p>';
  const bookable=sessions.filter(s=>isLiveSession(s)&&(s.heroBookBar||legacyBookingPhone(s))).map(s=>s.id);
  if(!bookable.length){box.hidden=true;return;}
+ const sessionOf=item=>sessions.find(s=>s.id===item.id)||{};
+ const placeOf=item=>{const s=sessionOf(item);const p=getSessionPlace(s)||{};return p.name||s.name||item.id;};
+ const timeKey=item=>item.date+"|"+item.time;
+ const byTime=(x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0"));
  fetch("/api/bookings/calendar?sessions="+encodeURIComponent(bookable.join(",")))
   .then(r=>r.ok?r.json():null)
-  .then(data=>{
+  .then(async data=>{
    if(!data||!Array.isArray(data.items)){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
-   const sorted=data.items
-    .filter(item=>item&&item.date&&item.time)
-    .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")));
-   /* كل كارت بميعاد مختلف فعلًا (يوم وساعة مختلفين) ومكان مختلف.
-      كل ميعاد معروض جاي من نفس مصدر البيانات — مفيش ميعاد بيتألف.
-      لو الأماكن أقل من الكروت، التكرار بيبقى بميعاد تاني مش بنفس الميعاد. */
-   const placeOf=item=>{const s=sessions.find(x=>x.id===item.id)||{};const p=getSessionPlace(s)||{};return p.name||s.name||item.id;};
-   const timeKey=item=>item.date+"|"+item.time;
+   const sorted=data.items.filter(item=>item&&item.date&&item.time).sort(byTime);
+   if(!sorted.length){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
+   /* الرد المجمّع بيدي ميعاد واحد لكل جلسة (الميعاد المفضل للمصور)، مش كل الأوقات الفاضية.
+      عشان كده بنسأل أول ست جلسات (مكان مختلف لكل واحدة) عن يومها كامل، ونبني القايمة
+      من الأوقات الفاضية الحقيقية بس — مفيش ميعاد بيتألف. */
+   const seenPlace=new Set();
+   const candidates=[];
+   sorted.forEach(item=>{const p=placeOf(item);if(seenPlace.has(p))return;seenPlace.add(p);if(candidates.length<6)candidates.push(item);});
+   const detailed=await Promise.all(candidates.map(item=>
+    fetch("/api/bookings/availability?session="+encodeURIComponent(item.id)+"&date="+encodeURIComponent(item.date))
+     .then(r=>r.ok?r.json():null)
+     .then(day=>{
+      const list=day&&Array.isArray(day.slots)?day.slots.filter(slot=>slot&&slot.available&&slot.time):[];
+      if(!list.length)return [{id:item.id,date:item.date,time:item.time}];
+      return list.map(slot=>({id:item.id,date:item.date,time:slot.time}));
+     })
+     .catch(()=>[{id:item.id,date:item.date,time:item.time}])
+   ));
+   const pool=[].concat.apply([],detailed).sort(byTime);
+   /* ميعاد مختلف في كل كارت، ومكان مختلف الأول؛ وبعدين نكمّل بمواعيد تانية لنفس الأماكن. */
    const picks=[];
    const usedTime=new Set();
    const usedPlace=new Set();
-   sorted.forEach(item=>{
+   pool.forEach(item=>{
     if(picks.length>=5)return;
-    const t=timeKey(item), place=placeOf(item);
+    const t=timeKey(item),place=placeOf(item);
     if(usedTime.has(t)||usedPlace.has(place))return;
     usedTime.add(t);usedPlace.add(place);picks.push(item);
    });
-   sorted.forEach(item=>{
+   pool.forEach(item=>{
     if(picks.length>=5)return;
     const t=timeKey(item);
     if(usedTime.has(t))return;
     usedTime.add(t);picks.push(item);
    });
-   const rows=picks
-    .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")));
+   const rows=picks.sort(byTime);
    if(!rows.length){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
+   /* كارتين أو واحد مايتقروش كشريط مقطوع: بيتوسّطوا بعرض كارت مريح. */
+   row.classList.toggle("is-few",rows.length<3);
    row.innerHTML=rows.map(item=>{
-    const session=sessions.find(s=>s.id===item.id)||{};
-    const place=(getSessionPlace(session)||{}).name||session.name||"";
+    const session=sessionOf(item);
+    const place=placeOf(item)||session.name||"";
     const day=typeof cairoDayLabel==="function"?cairoDayLabel(item.date):item.date;
     const clock=typeof bookingTimeLabel==="function"?bookingTimeLabel(item.time):item.time;
     return '<a class="next-slot-chip" href="/sessions/'+encodeURIComponent(item.id)+'/"><b>'+escapePlaceHtml(place)+'</b><span>'+escapePlaceHtml(day)+' · '+escapePlaceHtml(clock)+'</span></a>';

@@ -131,6 +131,15 @@ body.home .next-slot-chip {
 }
 body.home .next-slot-chip b { font-size: 14px; font-weight: 700; }
 body.home .next-slot-chip span { font-size: 12.5px; color: var(--s2-muted); }
+/* كارت أو كارتين: يتوسّطوا بعرض مريح بدل ما الشريط يبان مقطوع أو فاضي من ناحية. */
+body.home .next-slots-row.is-few { justify-content: center; }
+body.home .next-slots-row.is-few .next-slot-chip { flex: 0 1 auto; max-width: 100%; }
+@media (max-width: 720px) {
+  body.home .next-slots-row.is-few .next-slot-chip { flex: 1 1 0; min-width: 0; padding: 11px 12px; }
+  body.home .next-slots-row.is-few .next-slot-chip b,
+  body.home .next-slots-row.is-few .next-slot-chip span { white-space: normal; }
+}
+
 
 /* البحث والفلاتر */
 body.home .place-chooser {
