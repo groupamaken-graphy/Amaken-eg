@@ -1155,6 +1155,15 @@ async function handleRequest(request, env, ctx) {
         return json({ error: "تعذر قراءة تقرير الحجوزات. حاول لاحقًا." }, 500);
       }
     }
+    /* تسجيل «فكّرني قبل المناسبة» بيمشي على مسار مسموح للوركر أصلًا (contributions)،
+       عشان مسار جديد لازم يتضاف في run_worker_first وينتظر ديبلوي كامل. */
+    if (url.pathname === "/api/contributions" && url.searchParams.get("reminder") === "1") {
+      try {
+        return await handleReminderSignup(request, env, { sameOrigin });
+      } catch {
+        return json({ error: "تعذر حفظ التسجيل. حاول لاحقًا." }, 500);
+      }
+    }
     if (url.pathname === "/api/contributions" || url.pathname === "/api/admin/contributions" || url.pathname.startsWith("/api/admin/contributions/")) {
       try {
         return await handleContributionsApi(request, env, { validSession, sameOrigin });

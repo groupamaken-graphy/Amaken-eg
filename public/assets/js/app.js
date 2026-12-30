@@ -1925,7 +1925,7 @@ document.addEventListener("submit", async event => {
  if (!email || !date) { setMsg("اكتب الإيميل وتاريخ المناسبة.", true); return; }
  if (button) button.disabled = true;
  try {
-  const response = await fetch("/api/reminders", {
+  const response = await fetch("/api/contributions?reminder=1", {
    method: "POST",
    headers: { "content-type": "application/json" },
    body: JSON.stringify({ email, date, session, lang: document.documentElement.lang === "en" ? "en" : "ar", place: (sessions.find(s => s.id === session) || {}).placeId || "" })

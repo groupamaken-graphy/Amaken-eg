@@ -10,25 +10,25 @@ export const PRERENDER = {
  },
  "/sessions/flamingo-team-2/": {
   "file": "/prerender/sessions__flamingo-team-2.html",
-  "bytes": 26422,
+  "bytes": 27230,
   "dir": "",
   "heading": "فلامنجو لوكيشن الكابينة"
  },
  "/sessions/flamingo-team/": {
   "file": "/prerender/sessions__flamingo-team.html",
-  "bytes": 42743,
+  "bytes": 41719,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 38276,
+  "bytes": 38786,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 22644,
+  "bytes": 23420,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -40,7 +40,7 @@ export const PRERENDER = {
  },
  "/sessions/maadi-island/": {
   "file": "/prerender/sessions__maadi-island.html",
-  "bytes": 19731,
+  "bytes": 19465,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
@@ -52,13 +52,13 @@ export const PRERENDER = {
  },
  "/sessions/mosheer-2/": {
   "file": "/prerender/sessions__mosheer-2.html",
-  "bytes": 32441,
+  "bytes": 33209,
   "dir": "",
   "heading": "مسجد المشير الغروب"
  },
  "/sessions/mosheer-3/": {
   "file": "/prerender/sessions__mosheer-3.html",
-  "bytes": 31075,
+  "bytes": 30311,
   "dir": "",
   "heading": "مسجد المشير النهار"
  },
@@ -70,25 +70,25 @@ export const PRERENDER = {
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 27409,
+  "bytes": 27923,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/sessions/plaza/": {
   "file": "/prerender/sessions__plaza.html",
-  "bytes": 25640,
+  "bytes": 24908,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 23741,
+  "bytes": 23477,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 20440,
+  "bytes": 21140,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
@@ -112,7 +112,7 @@ export const PRERENDER = {
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 35510,
+  "bytes": 36250,
   "dir": "",
   "heading": "فيلا الوزير"
  },
