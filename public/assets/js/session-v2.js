@@ -64,7 +64,8 @@
     var placeArea = h.publicAddress ? h.publicAddress(place.area || s.area || "") : (place.area || s.area || "");
     var placeIntro = h.placeIntroFor ? h.placeIntroFor(placeId) : "";
     var directions = s.map || place.map || "";
-    var photoCount = files.length;
+    /* رقم واحد للصور في المكانين: العدد اللي العارض بيعرضه فعلًا (الغلاف مش بيتكرر جوه المعرض). */
+    var photoCount = galleryFiles.length;
     var pkgs = h.packages || ((s.packages && s.packages.length) ? s.packages : ((place.packages) || []));
     var bookingOn = pkgs.length > 0;
     var sessionId = esc_(s.id);

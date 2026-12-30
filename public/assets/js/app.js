@@ -1761,7 +1761,7 @@ const sessionFooterStrip=(()=>{
   const bits=[];
   if(s.placeId&&placeLabel)bits.push('<a class="session-meta-place" href="/places/'+encodeURIComponent(s.placeId)+'/">'+V2PIN+'<span>'+escapePlaceHtml(placeLabel)+'</span></a>');
   if(who)bits.push('<span class="session-meta-who">تصوير '+escapePlaceHtml(who)+'</span>');
-  if(photoCount)bits.push('<span class="session-meta-count">'+photoCount+' صورة</span>');
+  if(photoCount)bits.push('<span class="session-meta-count">'+galleryFiles.length+' صورة</span>');
   return bits.length?'<div class="session-meta">'+bits.join('<span class="session-meta-dot" aria-hidden="true">·</span>')+'</div>':"";
  })();
  const s2place=getSessionPlace(s)||{};const s2who=sessionPhotographer(s);
