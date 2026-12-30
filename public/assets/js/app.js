@@ -3660,6 +3660,18 @@ async function applyDayFilter(root,date){
     لينك فيه يوم قديم أو صيغة غلط بيتجاهل، والصفحة تفتح على كل الأيام. */
  const urlDay=String(params.get("day")||"").trim();
  if(/^\d{4}-\d{2}-\d{2}$/.test(urlDay)&&urlDay>=cairoIsoDate(0)){state.day=urlDay;state.mode="day";}
+ /* عنوان الصفحة والوصف بيتكلموا عن اليوم المختار لما اللينك فيه ?day=، وبيرجعوا للعنوان
+    العام لما الفلتر يتشال — نفس فكرة اللينك، بس العنوان كمان بيقول اليوم. */
+ const baseTitle=document.title;
+ const descEl=document.querySelector('meta[name="description"]');
+ const baseDesc=descEl?descEl.getAttribute("content"):"";
+ const dayMeta=iso=>{
+  if(!iso){document.title=baseTitle;if(descEl&&baseDesc)descEl.setAttribute("content",baseDesc);return;}
+  let label=iso;
+  try{label=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(iso+"T12:00:00"));}catch{}
+  document.title="جلسات التصوير يوم "+label+" | أماكن";
+  if(descEl)descEl.setAttribute("content","جلسات تصوير ليها ميعاد فاضي يوم "+label+" — اختار المكان والميعاد واحجز من الموقع. أماكن، دليل أماكن التصوير في مصر.");
+ };
  const tile=(key,value,label,icon)=>{
   const on=state[key]===value;
   return '<button class="tile'+(on?" tile-primary":"")+'" type="button" data-filter="'+key+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'
@@ -3699,6 +3711,7 @@ async function applyDayFilter(root,date){
    if(state.mode==="day"&&state.day)query.set("day",state.day);
    const search=query.toString();
    history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
+   dayMeta(state.mode==="day"&&state.day?state.day:"");
   }
   main.innerHTML='<section class="section-wrap all-sessions-head"><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
