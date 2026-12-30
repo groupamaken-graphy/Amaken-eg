@@ -4,6 +4,26 @@ import fs from 'node:fs';
 const raw = fs.readFileSync('public/assets/js/shots-data.js', 'utf8');
 const data = new Function('return (' + raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1) + ')')();
 
+/* المكان والمصور من بيانات الموقع نفسها — مفيش اسم مكتوب بإيد هنا */
+const siteWindow = {};
+new Function('window', fs.readFileSync('public/assets/js/amaken-data.js', 'utf8'))(siteWindow);
+const SITE = siteWindow.AMAKEN_DATA;
+const sessionsById = new Map(SITE.sessions.map(s => [s.id, s]));
+const placeName = id => (SITE.placeDirectory.find(p => p.id === id) || {}).name || '';
+
+function resolve(s) {
+  const sess = sessionsById.get(s.session);
+  if (!sess) throw new Error('جلسة مش موجودة في بيانات الموقع: ' + s.session);
+  const place = placeName(sess.placeId) || sess.name;
+  const photographer = sess.photographer || '';
+  const alt = (sess.photoAlts && sess.photoAlts[s.file]) || s.alt;
+  if (!place || !photographer) throw new Error('اسم المكان أو المصور ناقص للجلسة: ' + s.session);
+  return Object.assign({}, s, { place, photographer, alt });
+}
+
+data.featured = resolve(data.featured);
+data.shots = data.shots.map(resolve);
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sizes = s => `${s.img}-480.webp 480w, ${s.img}-960.webp 960w`;
 
@@ -39,7 +59,7 @@ const html = `<!doctype html>
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site658-20261226">
+<link rel="stylesheet" href="/assets/css/style.css?v=site659-20261226">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -95,7 +115,7 @@ ${data.shots.map(figure).join('\n')}
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
 <script>window.__SHOTS=${lb};</script>
-<script src="/assets/js/shots-page.js?v=site658-20261226" defer></script>
+<script src="/assets/js/shots-page.js?v=site659-20261226" defer></script>
 </body>
 </html>`;
 fs.writeFileSync('public/shots/index.html', html);
