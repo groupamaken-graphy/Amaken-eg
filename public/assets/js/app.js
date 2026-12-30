@@ -3655,6 +3655,10 @@ async function applyDayFilter(root,date){
  const regions=[...new Set(items.map(i=>i.region))].sort((a,b)=>a.localeCompare(b,"ar"));
  const params=new URLSearchParams(location.search);
  const state=ALL_SESSIONS_FILTERS?{photographer:params.get("photographer")||"",region:params.get("region")||"",day:"",mode:""}:{photographer:"",region:"",day:"",mode:""};
+ /* اليوم المختار بيتحفظ في اللينك (?day=YYYY-MM-DD) عشان ينفع يتبعت لحد ويفتح على نفس الفلتر.
+    لينك فيه يوم قديم أو صيغة غلط بيتجاهل، والصفحة تفتح على كل الأيام. */
+ const urlDay=String(params.get("day")||"").trim();
+ if(/^\d{4}-\d{2}-\d{2}$/.test(urlDay)&&urlDay>=cairoIsoDate(0)){state.day=urlDay;state.mode="day";}
  const tile=(key,value,label,icon)=>{
   const on=state[key]===value;
   return '<button class="tile'+(on?" tile-primary":"")+'" type="button" data-filter="'+key+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'
@@ -3685,10 +3689,13 @@ async function applyDayFilter(root,date){
  };
  const paint=()=>{
   const shown=items.filter(i=>(!state.photographer||i.photographer===state.photographer)&&(!state.region||i.region===state.region));
-  if(ALL_SESSIONS_FILTERS){
+  {
    const query=new URLSearchParams();
-   if(state.photographer)query.set("photographer",state.photographer);
-   if(state.region)query.set("region",state.region);
+   if(ALL_SESSIONS_FILTERS){
+    if(state.photographer)query.set("photographer",state.photographer);
+    if(state.region)query.set("region",state.region);
+   }
+   if(state.mode==="day"&&state.day)query.set("day",state.day);
    const search=query.toString();
    history.replaceState(null,"","/sessions/"+(search?"?"+search:""));
   }
