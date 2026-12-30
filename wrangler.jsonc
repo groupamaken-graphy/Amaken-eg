@@ -32,6 +32,8 @@
       "/api/sections",
       "/api/nav",
       "/api/places",
+      "/api/bot/*",
+      "/bot/*",
       "/api/site-check"
     ]
   },

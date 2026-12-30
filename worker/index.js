@@ -1,5 +1,6 @@
 import { handleSeo } from "./seo.js";
-import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat } from "./bookings.js";
+import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat, BOOKING_CONFIG, BOOKING_MIN_LEAD_MS } from "./bookings.js";
+import { FACTS_PLACES, FACTS_SESSIONS, HIDDEN_PLACES } from "./facts-data.js";
 import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js";
 import { handleReminderSignup, handleRemindersApi } from "./reminders.js";
 import { SEO } from "./seo-data.js";
@@ -1086,6 +1087,14 @@ async function handleRequest(request, env, ctx) {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
+    /* ── مصدر حقائق البوت: كل اللي الموقع عارفه، من نفس مصادره ── */
+    if (url.pathname === "/api/bot/facts" && request.method === "GET") {
+      try {
+        return await botFacts(request, env, ctx);
+      } catch {
+        return json({ error: "تعذر تجهيز الحقائق." }, 500);
+      }
+    }
     if (url.pathname === "/api/ratings") {
       try {
         return await handleRatingsApi(request, env);
@@ -1214,4 +1223,97 @@ async function handleRequest(request, env, ctx) {
       } catch {}
     }
     return assetResponse;
+}
+
+/* ─────────── مصدر حقائق البوت (/api/bot/facts) ───────────
+   كل حاجة من نفس المصادر اللي الموقع بيقرأ منها: worker/facts-data.js (مولّد من
+   بيانات الموقع) + قاعدة البيانات للأماكن المنشورة + محرك المواعيد نفسه.
+   مفيش رقم مكتوب بإيد هنا، والمخفي ما بيظهرش. */
+const BOT_FACTS_TTL_SECONDS = 90;
+
+async function botFacts(request, env, ctx) {
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const cacheKey = new Request(new URL("/api/bot/facts", request.url).toString(), { method: "GET" });
+  if (cache) {
+    const hit = await cache.match(cacheKey).catch(() => null);
+    if (hit) return hit;
+  }
+
+  const hidden = new Set(HIDDEN_PLACES.map(String));
+  const dbPublished = new Map();
+  try {
+    if (env.DB) {
+      const { results } = await env.DB.prepare("SELECT id, published FROM admin_places").all();
+      for (const row of results || []) dbPublished.set(String(row.id), Number(row.published) === 1);
+    }
+  } catch {}
+
+  const placeLive = id => {
+    const key = String(id || "");
+    if (!key || hidden.has(key)) return false;
+    const local = FACTS_PLACES.find(p => p.id === key);
+    if (!local || !local.published) return false;
+    if (dbPublished.has(key) && !dbPublished.get(key)) return false;
+    return true;
+  };
+
+  const places = FACTS_PLACES.filter(p => placeLive(p.id))
+    .map(p => ({ id: p.id, name: p.name, area: p.area, url: p.url }));
+
+  const sessions = FACTS_SESSIONS.filter(s => placeLive(s.placeId)).map(s => {
+    const prices = s.packages.map(pk => Number(String(pk.price).replace(/[^0-9.]/g, ""))).filter(n => n > 0);
+    return {
+      id: s.id,
+      name: s.name,
+      place: s.place,
+      placeId: s.placeId,
+      photographer: s.photographer,
+      url: s.url,
+      bookable: Boolean(s.bookable),
+      packages: s.packages,
+      lowestPrice: prices.length ? Math.min(...prices) : null,
+      durationMin: s.packages.length ? s.packages[0].durationMin : null
+    };
+  });
+
+  /* المواعيد: من محرك الحجز نفسه (نفس الـendpoint اللي الصفحة بتستخدمه). */
+  const bookableIds = sessions.filter(s => s.bookable).map(s => s.id);
+  const slots = {};
+  let slotsStale = false;
+  if (bookableIds.length) {
+    try {
+      const u = new URL("/api/bookings/calendar", request.url);
+      u.searchParams.set("sessions", bookableIds.join(","));
+      u.searchParams.set("window", "14");
+      const res = await handleBookingApi(new Request(u.toString(), { method: "GET" }), env, ctx);
+      const data = await res.json();
+      slotsStale = Boolean(data && data.stale);
+      for (const item of (data && data.items) || []) {
+        if (!item || !item.id) continue;
+        slots[item.id] = item.date ? { date: item.date, time: item.time } : null;
+      }
+    } catch {}
+  }
+
+  const body = {
+    site: "https://ph.groupamaken.workers.dev",
+    generatedAt: new Date().toISOString(),
+    rules: {
+      leadHours: Math.round(BOOKING_MIN_LEAD_MS / 3600000),
+      holdHours: BOOKING_CONFIG.holdHours,
+      onlinePayment: false,
+      deposit: "العربون بيتفق عليه مع المصور بعد ما الحجز يوصل له.",
+      bookingGoesTo: "الحجز بيوصل للمصور أو فريق المكان على رقم صاحب الحجز.",
+      cancel: "التأجيل أو الإلغاء بالاتفاق مع فريق المكان."
+    },
+    counts: { places: places.length, sessions: sessions.length, bookable: bookableIds.length },
+    places,
+    sessions,
+    availability: { windowDays: 14, stale: slotsStale, bySession: slots }
+  };
+
+  const response = json(body);
+  response.headers.set("cache-control", "public, max-age=" + BOT_FACTS_TTL_SECONDS);
+  if (cache) await cache.put(cacheKey, response.clone()).catch(() => {});
+  return response;
 }

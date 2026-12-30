@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حقائق الموقع للنص | Amaken</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="نسخة نصية من حقائق موقع أماكن: الأماكن، الجلسات، الأسعار، المواعيد، وقواعد الحجز.">
+<link rel="canonical" href="https://ph.groupamaken.workers.dev/bot/">
+<style>
+body{margin:0;background:#f7f5f0;color:#141210;font-family:Cairo,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{margin:0 0 18px;color:#4a453c;font-size:14px;line-height:1.9}
+pre{white-space:pre-wrap;word-wrap:break-word;background:#fff;border:1px solid #e2dbcc;border-radius:10px;padding:16px;font-size:13px;line-height:1.9;font-family:ui-monospace,Menlo,monospace;direction:rtl}
+a{color:#8a6a2f}
+</style>
+</head>
+<body>
+<main>
+<h1>حقائق الموقع — نسخة نصية</h1>
+<p class="lead">نفس الحقائق اللي على الموقع، مقروءة من <a href="/api/bot/facts">/api/bot/facts</a>. لو الصفحة دي فاضية، افتح الـendpoint مباشرة.</p>
+<pre id="facts">…</pre>
+</main>
+<script>
+(async function () {
+  var out = document.getElementById("facts");
+  try {
+    var res = await fetch("/api/bot/facts", { headers: { accept: "application/json" } });
+    var d = await res.json();
+    var lines = [];
+    lines.push("الموقع: " + d.site);
+    lines.push("آخر تحديث: " + d.generatedAt);
+    lines.push("");
+    lines.push("قواعد الحجز:");
+    lines.push("• الحجز قبل الموعد بـ" + d.rules.leadHours + " ساعة على الأقل.");
+    lines.push("• الميعاد بيتحفظ " + d.rules.holdHours + " ساعة، ولو ما اتأكدش بيتفك لوحده.");
+    lines.push("• مفيش دفع على الموقع. " + d.rules.deposit);
+    lines.push("• " + d.rules.bookingGoesTo);
+    lines.push("• " + d.rules.cancel);
+    lines.push("");
+    lines.push("الأماكن (" + d.counts.places + "):");
+    for (var i = 0; i < d.places.length; i++) {
+      var p = d.places[i];
+      lines.push("• " + p.name + " — " + p.area + " — " + d.site + p.url);
+    }
+    lines.push("");
+    lines.push("الجلسات (" + d.counts.sessions + "، منها " + d.counts.bookable + " فيها حجز):");
+    for (var j = 0; j < d.sessions.length; j++) {
+      var s = d.sessions[j];
+      var pk = s.packages.map(function (x) { return x.name + " " + x.price + " جنيه" + (x.durationMin ? " / " + x.durationMin + " دقيقة" : ""); }).join("، ");
+      var av = d.availability.bySession[s.id];
+      lines.push("• " + s.name + " — " + s.place + " — " + s.photographer + " — " + d.site + s.url);
+      if (pk) lines.push("   الباقة: " + pk);
+      if (s.bookable) lines.push("   الحجز: متاح" + (av ? " — أقرب ميعاد فاضي: " + av.date + " الساعة " + av.time : " — مفيش ميعاد فاضي في الـ" + d.availability.windowDays + " يوم الجايين"));
+    }
+    out.textContent = lines.join("\n");
+  } catch (e) {
+    out.textContent = "تعذر قراءة الحقائق: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>

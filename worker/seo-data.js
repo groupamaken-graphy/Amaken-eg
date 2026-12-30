@@ -4353,6 +4353,14 @@ export const SEO = {
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": []
   },
+  "/bot/": {
+   "path": "/bot/",
+   "type": "page",
+   "title": "حقائق الموقع للنص | Amaken",
+   "description": "نسخة نصية من حقائق موقع أماكن: الأماكن، الجلسات، الأسعار، المواعيد، وقواعد الحجز.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
+   "jsonld": []
+  },
   "/suggest/": {
    "path": "/suggest/",
    "type": "page",
@@ -4412,6 +4420,7 @@ export const SEO = {
   "/photographers/mahmoud-adel/",
   "/photographers/porto-session/",
   "/add-place/",
+  "/bot/",
   "/publish-plan/",
   "/share/",
   "/shots/",

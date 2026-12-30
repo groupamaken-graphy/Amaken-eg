@@ -1752,4 +1752,4 @@ async function handleBookingApi(request, env, ctx) {
   return json({ ok: true, id: match[1], status });
 }
 
-export { handleBookingApi, ensureSchema, BOOKING_CONFIG };
+export { handleBookingApi, ensureSchema, BOOKING_CONFIG, BOOKING_MIN_LEAD_MS };

@@ -505,6 +505,16 @@ addRoute({
   jsonld: []
 });
 
+/* ── صفحة حقائق البوت (نصية) ── */
+addRoute({
+  path: '/bot/',
+  type: 'page',
+  title: 'حقائق الموقع للنص | Amaken',
+  description: clip('نسخة نصية من حقائق موقع أماكن: الأماكن، الجلسات، الأسعار، المواعيد، وقواعد الحجز.', 160),
+  image: abs(homeCover),
+  jsonld: []
+});
+
 /* ── صفحة «عندك معلومة عن المكان؟» ── */
 addRoute({
   path: '/suggest/',
