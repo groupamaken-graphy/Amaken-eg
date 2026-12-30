@@ -5,6 +5,7 @@
 // Run after changing sessions, places or photographers:  node scripts/gen-seo.mjs
 // The worker uses this for page titles, descriptions, structured data and the sitemap.
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -616,3 +617,10 @@ fs.writeFileSync(homePath, home);
 
 console.log('routes:', Object.keys(routes).length, '| sitemap urls:', sitemap.length);
 console.log(Object.entries(routes).slice(0, 5).map(([p, r]) => `${p} → ${r.title}`).join('\n'));
+
+/* حقائق البوت بتتولد من نفس البيانات، فبتتحدّث مع كل بناء تلقائيًا. */
+try {
+  execFileSync(process.execPath, [new URL('./facts.mjs', import.meta.url).pathname], { stdio: 'ignore' });
+} catch (e) {
+  console.warn('facts.mjs failed:', e.message);
+}
