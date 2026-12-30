@@ -4,10 +4,10 @@ export const SEO = {
  "base": "https://ph.groupamaken.workers.dev",
  "built": "2026-12-30",
  "counts": {
-  "placesLive": 13,
-  "placesHidden": 7,
-  "sessionsLive": 23,
-  "sessionsHidden": 4
+  "placesLive": 14,
+  "placesHidden": 6,
+  "sessionsLive": 24,
+  "sessionsHidden": 3
  },
  "routes": {
   "/": {
@@ -1519,6 +1519,110 @@ export const SEO = {
     }
    ]
   },
+  "/sessions/happiness/": {
+   "path": "/sessions/happiness/",
+   "type": "session",
+   "title": "هابينيس حلوان | جلسة تصوير محمود عادل",
+   "description": "5 صور داخل هابينيس حلوان. شوف الصور.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/happiness.jpg",
+   "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/02.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/03.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/04.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/05.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/06.webp"
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "ImageGallery",
+     "name": "هابينيس حلوان | جلسة تصوير محمود عادل",
+     "description": "5 صور داخل هابينيس حلوان. شوف الصور.",
+     "url": "https://ph.groupamaken.workers.dev/sessions/happiness/",
+     "inLanguage": "ar",
+     "image": [
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/01.webp",
+       "caption": "هابينيس حلوان | جلسة تصوير محمود عادل | صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/02.webp",
+       "caption": "هابينيس حلوان | جلسة تصوير محمود عادل | صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/03.webp",
+       "caption": "هابينيس حلوان | جلسة تصوير محمود عادل | صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/04.webp",
+       "caption": "هابينيس حلوان | جلسة تصوير محمود عادل | صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/05.webp",
+       "caption": "هابينيس حلوان | جلسة تصوير محمود عادل | صورة 5"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/06.webp",
+       "caption": "هابينيس حلوان | جلسة تصوير محمود عادل | صورة 6"
+      }
+     ],
+     "author": {
+      "@type": "Person",
+      "name": "محمود عادل"
+     },
+     "about": {
+      "@type": "Place",
+      "name": "هابينيس حلوان",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",
+       "addressCountry": "EG"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 29.8504869,
+       "longitude": 31.2945054
+      }
+     },
+     "isPartOf": {
+      "@type": "WebSite",
+      "name": "Amaken",
+      "url": "https://ph.groupamaken.workers.dev/"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "هابينيس حلوان",
+       "item": "https://ph.groupamaken.workers.dev/places/happiness-place/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "جلسة محمود عادل",
+       "item": "https://ph.groupamaken.workers.dev/sessions/happiness/"
+      }
+     ]
+    }
+   ]
+  },
   "/sessions/porto/": {
    "path": "/sessions/porto/",
    "type": "session",
@@ -2645,6 +2749,92 @@ export const SEO = {
     }
    ]
   },
+  "/places/happiness-place/": {
+   "path": "/places/happiness-place/",
+   "type": "place",
+   "title": "هابينيس حلوان | مكان تصوير في القاهرة",
+   "description": "جلسة واحدة داخل هابينيس حلوان. شوف المكان.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/happiness.jpg",
+   "images": [
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/cover.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/01.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/02.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/03.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/happiness/04.webp"
+   ],
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "TouristAttraction",
+     "name": "هابينيس حلوان",
+     "description": "جلسة واحدة داخل هابينيس حلوان. شوف المكان.",
+     "url": "https://ph.groupamaken.workers.dev/places/happiness-place/",
+     "inLanguage": "ar",
+     "image": [
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/cover.webp",
+       "caption": "هابينيس حلوان، داخل نادي الإنتاج الحربي | صورة 1"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/01.webp",
+       "caption": "هابينيس حلوان، داخل نادي الإنتاج الحربي | صورة 2"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/02.webp",
+       "caption": "هابينيس حلوان، داخل نادي الإنتاج الحربي | صورة 3"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/03.webp",
+       "caption": "هابينيس حلوان، داخل نادي الإنتاج الحربي | صورة 4"
+      },
+      {
+       "@type": "ImageObject",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/happiness/04.webp",
+       "caption": "هابينيس حلوان، داخل نادي الإنتاج الحربي | صورة 5"
+      }
+     ],
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",
+      "addressCountry": "EG"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 29.8504869,
+      "longitude": 31.2945054
+     },
+     "additionalType": "أماكن مفتوحة"
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "أماكن",
+       "item": "https://ph.groupamaken.workers.dev/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "هابينيس حلوان",
+       "item": "https://ph.groupamaken.workers.dev/places/happiness-place/"
+      }
+     ]
+    }
+   ],
+   "sessions": [
+    {
+     "path": "/sessions/happiness/",
+     "name": "هابينيس حلوان"
+    }
+   ]
+  },
   "/places/porto-session/": {
    "path": "/places/porto-session/",
    "type": "place",
@@ -3590,7 +3780,7 @@ export const SEO = {
    "path": "/photographers/mahmoud-adel/",
    "type": "photographer",
    "title": "محمود عادل | جلسات التصوير",
-   "description": "جلستين في مكانين: فندق اللؤلؤة، فلامنجو لوكيشن. 42 صورة تشوفها.",
+   "description": "3 جلسات في 3 أماكن: فندق اللؤلؤة، هابينيس حلوان، فلامنجو لوكيشن. 48 صورة تشوفها.",
    "image": "https://ph.groupamaken.workers.dev/images/share/loaloa-hotel.jpg",
    "jsonld": [
     {
@@ -3787,7 +3977,7 @@ export const SEO = {
    "path": "/sessions/",
    "type": "session",
    "title": "جلسات التصوير في مصر | أماكن",
-   "description": "كل جلسات التصوير في مكان واحد: 23 جلسة في 13 مكان مع 5 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
+   "description": "كل جلسات التصوير في مكان واحد: 24 جلسة في 14 مكان مع 5 مصورين. فلتر بالمصور أو المحافظة وشوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
@@ -3886,54 +4076,60 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 15,
+        "name": "هابينيس حلوان",
+        "url": "https://ph.groupamaken.workers.dev/sessions/happiness/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 16,
         "name": "بورتو سيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/porto/"
        },
        {
         "@type": "ListItem",
-        "position": 16,
+        "position": 17,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-adel/"
        },
        {
         "@type": "ListItem",
-        "position": 17,
+        "position": 18,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team/"
        },
        {
         "@type": "ListItem",
-        "position": 18,
+        "position": 19,
         "name": "فيلا الوزير",
         "url": "https://ph.groupamaken.workers.dev/sessions/villa-wazir-2/"
        },
        {
         "@type": "ListItem",
-        "position": 19,
+        "position": 20,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/sessions/flamingo-team-2/"
        },
        {
         "@type": "ListItem",
-        "position": 20,
+        "position": 21,
         "name": "Desert Rose Resort",
         "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-pink-dress/"
        },
        {
         "@type": "ListItem",
-        "position": 21,
+        "position": 22,
         "name": "Desert Rose Resort",
         "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-couples/"
        },
        {
         "@type": "ListItem",
-        "position": 22,
+        "position": 23,
         "name": "Desert Rose Resort",
         "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-mother-and-son/"
        },
        {
         "@type": "ListItem",
-        "position": 23,
+        "position": 24,
         "name": "Desert Rose Resort",
         "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-family-sunset/"
        }
@@ -3946,7 +4142,7 @@ export const SEO = {
    "path": "/places/",
    "type": "place",
    "title": "دليل أماكن التصوير في مصر",
-   "description": "كل أماكن التصوير في صفحة واحدة: 13 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
+   "description": "كل أماكن التصوير في صفحة واحدة: 14 مكان في القاهرة، البحر الأحمر، الجيزة. افتح صفحة المكان وشوف جلساته وصوره.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": [
     {
@@ -3973,66 +4169,72 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 3,
+        "name": "هابينيس حلوان",
+        "url": "https://ph.groupamaken.workers.dev/places/happiness-place/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
         "name": "بورتو سيشن",
         "url": "https://ph.groupamaken.workers.dev/places/porto-session/"
        },
        {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "فلامنجو لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/places/flamingo-location/"
        },
        {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "name": "فيلا الوزير",
         "url": "https://ph.groupamaken.workers.dev/places/villa-wazir-place/"
        },
        {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "name": "فيلا ريحانة",
         "url": "https://ph.groupamaken.workers.dev/places/rehana-place/"
        },
        {
         "@type": "ListItem",
-        "position": 7,
+        "position": 8,
         "name": "مدينتي",
         "url": "https://ph.groupamaken.workers.dev/places/madinaty-place/"
        },
        {
         "@type": "ListItem",
-        "position": 8,
+        "position": 9,
         "name": "جزيرة المعادي",
         "url": "https://ph.groupamaken.workers.dev/places/maadi-island-place/"
        },
        {
         "@type": "ListItem",
-        "position": 9,
+        "position": 10,
         "name": "لوكيشن القصر",
         "url": "https://ph.groupamaken.workers.dev/places/qasr-place/"
        },
        {
         "@type": "ListItem",
-        "position": 10,
+        "position": 11,
         "name": "مسجد المشير",
         "url": "https://ph.groupamaken.workers.dev/places/mosheer-place/"
        },
        {
         "@type": "ListItem",
-        "position": 11,
+        "position": 12,
         "name": "قاعة لورا",
         "url": "https://ph.groupamaken.workers.dev/places/laura-place/"
        },
        {
         "@type": "ListItem",
-        "position": 12,
+        "position": 13,
         "name": "بلازا لوكيشن",
         "url": "https://ph.groupamaken.workers.dev/places/plaza-place/"
        },
        {
         "@type": "ListItem",
-        "position": 13,
+        "position": 14,
         "name": "لوكيشن الفيلا",
         "url": "https://ph.groupamaken.workers.dev/places/villa-location/"
        }
@@ -4172,6 +4374,7 @@ export const SEO = {
   "/sessions/flamingo-team-2/",
   "/sessions/flamingo-team/",
   "/sessions/flamingo/",
+  "/sessions/happiness/",
   "/sessions/laura/",
   "/sessions/loaloa-hotel/",
   "/sessions/maadi-island/",
@@ -4190,6 +4393,7 @@ export const SEO = {
   "/places/",
   "/places/desert-rose-place/",
   "/places/flamingo-location/",
+  "/places/happiness-place/",
   "/places/laura-place/",
   "/places/loaloa-hotel-place/",
   "/places/maadi-island-place/",

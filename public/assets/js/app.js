@@ -51,7 +51,7 @@ if(Array.isArray(window.AMAKEN_DB_SESSIONS)&&window.AMAKEN_DB_SESSIONS.length){
 const base="/photographers/ibrahim-matar";
 // Places the owner asked to keep off the live site until their map pins are confirmed exactly.
 // Unpublishing is this list only: no record, photo or folder is removed, so restoring one is deleting its id here.
-const hiddenPlaceIds=["happiness-place","panorama-place","el-makan","hawa-palace","salahdin-citadel","al-azhar-park-place"];
+const hiddenPlaceIds=["panorama-place","el-makan","hawa-palace","salahdin-citadel","al-azhar-park-place"];
 const isHiddenPlace=id=>hiddenPlaceIds.includes(String(id||""));
 const isLiveSession=s=>!isHiddenPlace(s.placeId)&&s.published!==false;
 const photographerPageFor=name=>name==="Karem Ahmed"?"/photographers/karem-ahmed/":name==="محمود عادل"?"/photographers/mahmoud-adel/":name==="فريق بورتو سيشن"?"/photographers/porto-session/":name==="فريق فلامنجو"?"/photographers/flamingo-team/":name==="إبراهيم مطر"?base+"/":null;
