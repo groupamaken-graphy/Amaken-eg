@@ -186,17 +186,15 @@
     var HOW_IDS = { rehana: 1, flamingo: 1, porto: 1 };
     var howBlock = "";
     if (HOW_IDS[s.id]) {
+      /* كل معلومة بتتقال مرة واحدة في الصفحة:
+         الـ٢٤ ساعة في فورم الحجز نفسه (وقت ما الزائر بيحجز)، والعربون والدرايف هنا،
+         والتأجيل في سطر واحد تحتها. الأسئلة المكررة اتشالت. */
       var steps = [
         ["اختار الميعاد", "المواعيد الفاضية ظاهرة على الصفحة وبتتحدّث أول بأول."],
-        ["احجز وأكّد العربون", "الميعاد بيتحفظ باسمك ٢٤ ساعة، ولو العربون ما اتحولش بيرجع للناس."],
+        ["احجز وأكّد العربون", "الحجز بيوصل للمصور على رقمك، والعربون بيتفق عليه قبل ما الميعاد يتأكد."],
         ["استلم صورك", "التسليم على رابط جوجل درايف، والمدة مكتوبة في الباقة اللي فوق."]
       ];
-      var questions = [
-        ["إزاي أحجز؟", "من زرار «احجز ميعادك»: تختار اليوم والميعاد، وتكتب اسمك ورقمك، والحجز بيوصل للمصور نفسه من غير وسيط."],
-        ["الميعاد بيتحفظ لمدة قد إيه؟", "٢٤ ساعة باسمك لحد ما العربون يتأكد. لو ما اتحولش، الميعاد بيرجع للناس."],
-        ["الصور بتوصل إمتى؟", "على رابط جوجل درايف، والمدة مكتوبة في الباقة اللي فوق."],
-        ["أقدر أأجل أو ألغي؟", "التأجيل أو الإلغاء بيتظبط بالاتفاق مع فريق المكان بعد الحجز: اكتب طلبك في خانة الملاحظات جوه فورم الحجز، وهما بيردوا عليك على نفس رقمك."]
-      ];
+      var howNote = "التأجيل أو الإلغاء بالاتفاق مع فريق المكان — اكتب طلبك في خانة الملاحظات جوه فورم الحجز.";
       var CHEV = '<svg class="s2-chev" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       howBlock = '<section class="s2-how" aria-labelledby="s2HowTitle">' +
           '<h2 class="s2-how-title" id="s2HowTitle">إزاي الحجز بيمشي؟</h2>' +
@@ -204,17 +202,7 @@
             return '<li><span class="s2-step-n" aria-hidden="true">' + (i + 1) + '</span>' +
               '<div><b>' + esc(step[0]) + '</b><p>' + esc(step[1]) + '</p></div></li>';
           }).join("") + '</ol>' +
-        '</section>' +
-        '<section class="s2-faq" aria-label="أسئلة عن الحجز">' +
-          questions.map(function (qa, i) {
-            var id = "s2Faq" + (i + 1);
-            return '<div class="s2-faq-item">' +
-              '<h3><button type="button" class="s2-q" aria-expanded="false" aria-controls="' + id + '">' +
-                '<span>' + esc(qa[0]) + '</span>' + CHEV +
-              '</button></h3>' +
-              '<div class="s2-a" id="' + id + '" hidden><p>' + esc(qa[1]) + '</p></div>' +
-            '</div>';
-          }).join("") +
+          '<p class="s2-how-note">' + esc(howNote) + '</p>' +
         '</section>';
     }
 
@@ -226,9 +214,9 @@
     '</aside>';
 
     /* شرح الحجز والأسئلة بره الكارت، في قسم لوحده تحته ومقفول افتراضيًا. */
-    var helpSection = howBlock ? '<section class="s2-help" aria-label="إزاي الحجز بيمشي وأسئلة سريعة">' +
+    var helpSection = howBlock ? '<section class="s2-help" aria-label="إزاي الحجز بيمشي">' +
       '<button type="button" class="s2-help-toggle" id="s2HelpToggle" aria-expanded="false" aria-controls="s2HelpBody">' +
-        '<span>إزاي الحجز بيمشي؟ وأسئلة سريعة</span>' + CHEV +
+        '<span>إزاي الحجز بيمشي؟</span>' + CHEV +
       '</button>' +
       '<div class="s2-help-body" id="s2HelpBody" hidden>' + howBlock + '</div>' +
     '</section>' : "";

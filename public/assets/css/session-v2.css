@@ -441,6 +441,19 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   display: grid;
   gap: 12px;
 }
+.s2-how-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #e6ddca;
+  border-radius: 10px;
+  background: #fbf7ee;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #3f3a31;
+}
+@media (max-width: 560px) {
+  .s2-how-note { font-size: 12px; line-height: 1.8; padding: 11px 12px; }
+}
 .s2-steps li {
   display: flex;
   gap: 10px;

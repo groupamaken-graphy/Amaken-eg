@@ -108,8 +108,8 @@ function trimForRoute(html, path) {
 const SESSION_V2_PATH = /^\/sessions\/[^/]+\/$/;
 function sessionV2Assets(html, path) {
   if (!SESSION_V2_PATH.test(path)) return html;
-  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261230a"></head>');
-  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310f"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
+  let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261231a"></head>');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612311f"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
   return out;
 }
 
