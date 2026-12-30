@@ -4265,8 +4265,14 @@ const KAREM_EN_TEXT=[
  ["المسافة منك","Distance from you"],
  ["الاتجاهات","Directions"],
  ["أماكن قريبة","Nearby places"],
- ["منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed","Desert Rose Resort on the Red Sea coast in Hurghada. The photographs here are from Karem Ahmed's sessions."]
-["شوف الجلسة","See the photos"] ,["فكّرني قبل المناسبة","Remind me before the date"] ,["الإيميل","Email"] ,["تاريخ المناسبة","Event date"] ,["فكّرني","Remind me"] ,["اكتب إيميلك وتاريخ مناسبك، ونبعتلك تذكير قبلها بأسبوعين.","Leave your email and the date, and we will remind you two weeks before."] ,["الإيميل للتذكير بس، ومش بنستخدمه في أي حاجة تانية. ولو غيرت رأيك، رد على الرسالة بكلمة «إلغاء».","We only use the email for this reminder. Changed your mind? Reply with \"stop\"."]
+ ["منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed","Desert Rose Resort on the Red Sea coast in Hurghada. The photographs here are from Karem Ahmed's sessions."],
+["شوف الجلسة","See the photos"],
+ ["فكّرني قبل المناسبة","Remind me before the date"],
+ ["الإيميل","Email"],
+ ["تاريخ المناسبة","Event date"],
+ ["فكّرني","Remind me"],
+ ["اكتب إيميلك وتاريخ مناسبك، ونبعتلك تذكير قبلها بأسبوعين.","Leave your email and the date, and we will remind you two weeks before."],
+ ["الإيميل للتذكير بس، ومش بنستخدمه في أي حاجة تانية. ولو غيرت رأيك، رد على الرسالة بكلمة «إلغاء».","We only use the email for this reminder. Changed your mind? Reply with \"stop\"."]
 ];
 const karemEnMap=new Map(KAREM_EN_TEXT);
 const karemClean=value=>String(value??"").replace(/[\u2066-\u2069\u200e\u200f]/g,"").replace(/\s+/g," ").trim();
