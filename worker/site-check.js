@@ -5,7 +5,9 @@
 import { json } from "./http.js";
 import { SEO } from "./seo-data.js";
 
-const ESSENTIAL = ["/", "/sessions/", "/places/", "/guides/wedding-places-cairo/"];
+/* صفحة إنجليزية مع الأساسيات: قاعدة «صفر نص عربي في الصفحات الإنجليزية» بتتأكد
+   في أول دورة بعد كل نشر، مش بعد ما الفحص يلف الموقع كله. */
+const ESSENTIAL = ["/", "/sessions/", "/places/", "/sessions/desert-rose-couples/", "/guides/wedding-places-cairo/"];
 const FIXED = ["/", "/sessions/", "/places/", "/areas/", "/about/", "/faq/", "/booking/", "/publish-plan/", "/guides/wedding-places-cairo/"];
 const PAGES_PER_RUN = 8;
 /* فحص الصور واللينكات على صفحتين من كل دفعة: عدد طلبات الأصول في التشغيل الواحد
