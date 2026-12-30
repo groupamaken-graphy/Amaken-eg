@@ -3969,19 +3969,28 @@ async function applyWeekFilter(root){
    const sorted=data.items
     .filter(item=>item&&item.date&&item.time)
     .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")));
-   /* مكان مختلف في كل كارت الأول: الزائر يشوف أربع أماكن مش أربع مواعيد لنفس المكان.
-      التكرار يبقى آخر حل بس، ولو حصل يبقى بميعاد تاني مش نفس الميعاد. */
+   /* كل كارت بميعاد مختلف فعلًا (يوم وساعة مختلفين) ومكان مختلف.
+      كل ميعاد معروض جاي من نفس مصدر البيانات — مفيش ميعاد بيتألف.
+      لو الأماكن أقل من الكروت، التكرار بيبقى بميعاد تاني مش بنفس الميعاد. */
    const placeOf=item=>{const s=sessions.find(x=>x.id===item.id)||{};const p=getSessionPlace(s)||{};return p.name||s.name||item.id;};
-   const slotKey=item=>item.id+"|"+item.date+"|"+item.time;
-   const firstPerPlace=[];
-   const seenPlaces=new Set();
-   sorted.forEach(item=>{const key=placeOf(item);if(seenPlaces.has(key))return;seenPlaces.add(key);firstPerPlace.push(item);});
-   let rows=firstPerPlace.slice(0,5);
-   if(rows.length<5){
-    const used=new Set(rows.map(slotKey));
-    sorted.forEach(item=>{if(rows.length>=5)return;if(used.has(slotKey(item)))return;used.add(slotKey(item));rows.push(item);});
-   }
-   rows.sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")));
+   const timeKey=item=>item.date+"|"+item.time;
+   const picks=[];
+   const usedTime=new Set();
+   const usedPlace=new Set();
+   sorted.forEach(item=>{
+    if(picks.length>=5)return;
+    const t=timeKey(item), place=placeOf(item);
+    if(usedTime.has(t)||usedPlace.has(place))return;
+    usedTime.add(t);usedPlace.add(place);picks.push(item);
+   });
+   sorted.forEach(item=>{
+    if(picks.length>=5)return;
+    const t=timeKey(item);
+    if(usedTime.has(t))return;
+    usedTime.add(t);picks.push(item);
+   });
+   const rows=picks
+    .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")));
    if(!rows.length){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
    row.innerHTML=rows.map(item=>{
     const session=sessions.find(s=>s.id===item.id)||{};
