@@ -2415,6 +2415,7 @@ function bookingModalEl(){
 <p class="eyebrow">${bx("احجز جلستك","BOOK A SESSION")}</p>
 <h2>${bx("حجز موعد","Book a session")}</h2>
 <p class="booking-intro">اختار اليوم والميعاد، وبعدها اسمك ورقمك.</p>
+<p class="booking-hold">${bx("الميعاد بيتحفظ باسمك ٢٤ ساعة من وقت ما تبعت الطلب. لو التأكيد ما تمش في المدة دي، الحجز بيتلغي لوحده والميعاد بيرجع متاح للناس.","Your slot is held for 24 hours from the moment you send the request. If it isn't confirmed in that time, the booking is cancelled automatically and the slot goes back to others.")}</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
 <div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="${bx("الباقة","Package")}"></div>
@@ -2428,7 +2429,7 @@ function bookingModalEl(){
 <label class="wide" id="bookingNotesField" hidden>${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
 </div>
 <p class="booking-error" id="bookingError" hidden>${bx("راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.","Please check the name, phone, date, time and package.")}</p>
-<p class="booking-rule">${bx("الميعاد محفوظ باسمك ٢٤ ساعة لحد تأكيد العربون.","Your slot is held for 24 hours until the deposit is confirmed.")}</p>
+
 <div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
 </form>`;
   document.body.appendChild(modal);

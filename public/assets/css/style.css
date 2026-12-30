@@ -1776,6 +1776,8 @@ button.agree-wa{cursor:pointer;appearance:none;-webkit-appearance:none}
 
 /* قاعدة الـ٢٤ ساعة: سطر واضح عند الزرار، مش دفين في الكلام */
 .booking-rule{margin:14px 0 4px;padding:10px 12px;border:1px solid #e2d7bf;border-radius:8px;background:#fdf9ef;font-size:13px;line-height:1.75;color:#3f3a31}
+.booking-hold{margin:10px 0 0;padding:10px 12px;border:1px solid #e2d7bf;border-radius:8px;background:#fdf9ef;font-size:12.5px;line-height:1.8;color:#3f3a31}
+@media(max-width:560px){.booking-hold{font-size:12px;line-height:1.75;padding:9px 11px}}
 
 /* الشريط الثابت بيسيب مكانه لزرار الكارت وهو باين */
 main .s2-bar.is-hidden{display:none}
