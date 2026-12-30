@@ -1908,6 +1908,40 @@ document.addEventListener("keydown",e=>{
 });
 }}
 
+/* ─────────── تحميل تدريجي للصور ───────────
+   بلاسهولدر صغير (٨ بكسل) للصور اللي بتظهر الأول، من image-lqip.js، والصورة الحقيقية
+   بتظهر فوقه بفيد ناعم. الصور اللي تحت الشاشة بتحجز مساحتها من CSS وبس، من غير بايتات زيادة. */
+function paintPlaceholders(root){
+ const map=window.IMAGE_LQIP||{};
+ if(!map||!root)return;
+ const imgs=root.querySelectorAll?root.querySelectorAll("img"):[];
+ imgs.forEach(img=>{
+  if(img.dataset.lqipDone)return;
+  img.dataset.lqipDone="1";
+  const key=img.getAttribute("src")||"";
+  const ph=map[key];
+  if(!ph)return;
+  if(img.complete&&img.naturalWidth){img.classList.add("is-loaded");return;}
+  img.style.backgroundImage="url('"+ph+"')";
+  img.style.backgroundSize="cover";
+  img.style.backgroundPosition="center";
+  img.style.backgroundRepeat="no-repeat";
+  img.classList.add("lqip");
+  img.addEventListener("load",()=>img.classList.add("is-loaded"),{once:true});
+  img.addEventListener("error",()=>{img.classList.remove("lqip");},{once:true});
+ });
+}
+if(window.IMAGE_LQIP){
+ paintPlaceholders(document);
+ new MutationObserver(list=>{
+  for(const change of list)for(const node of change.addedNodes){
+   if(node.nodeType!==1)continue;
+   if(node.tagName==="IMG")paintPlaceholders(node.parentNode||document);
+   else paintPlaceholders(node);
+  }
+ }).observe(document.body,{childList:true,subtree:true});
+}
+
 /* الرئيسية بتوصل ومعاها كروت الأماكن جاهزة، فأول رسم بيستنى دمج /api/places
    (اللي بيتم في initializePlaceViews) علشان الصفحة ما تتغيرش مرتين. */
 if(!nonHomeRoute&&!document.body.classList.contains("home"))renderPlacesSection();

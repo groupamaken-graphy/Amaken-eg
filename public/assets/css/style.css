@@ -1990,3 +1990,8 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 
 /* التقويم: عنوان الشهر الجديد لما يتكمّل تحته في نفس الشبكة */
 .cal-month-head{margin:14px 0 6px;font-size:13px;font-weight:700;color:#8a7c66;text-align:center}
+
+/* تحميل تدريجي: البلاسهولدر بيبان لحد ما الصورة الحقيقية تجهز، وبعدها فيد ناعم */
+img.lqip{opacity:0;transition:opacity .45s ease}
+img.lqip.is-loaded{opacity:1}
+@media (prefers-reduced-motion: reduce){img.lqip{transition:none}}
