@@ -3748,7 +3748,7 @@ export const SEO = {
    "path": "/photographers/karem-ahmed/",
    "type": "photographer",
    "title": "Karem Ahmed | جلسات التصوير",
-   "description": "4 sessions in one place: Desert Rose Resort. 21 photographs to see.",
+   "description": "4 sessions in one place: Desert Rose Resort. 13 photographs to see.",
    "image": "https://ph.groupamaken.workers.dev/images/share/karem-ahmed.jpg",
    "jsonld": [
     {

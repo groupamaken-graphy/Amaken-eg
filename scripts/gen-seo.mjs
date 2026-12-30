@@ -124,6 +124,14 @@ const photoWord = n => (n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتي�
 const KAREM_EN_SESSION = /^\/sessions\/desert-rose-(pink-dress|couples|mother-and-son|family-sunset|family)\/$/;
 const photoWordEn = n => (n === 1 ? '1 photograph' : `${n} photographs`);
 const EN_PLACE_NAME = 'Desert Rose Resort';
+/* عدد صور البورتفوليو اللي صفحة كريم بتعرضه (هيرو الصفحة بيقوله بنفس الرقم). */
+const karemShowcasePhotos = (() => {
+  try {
+    const src = fs.readFileSync(path.join(root, 'public/assets/js/karem-showcase.js'), 'utf8');
+    const block = (src.match(/photos\s*:\s*\[([\s\S]*?)\]/) || [])[1] || '';
+    return (block.match(/\{src:/g) || []).length;
+  } catch { return 0; }
+})();
 const sessionWord = n => (n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n >= 3 && n <= 10 ? `${n} جلسات` : `${n} جلسة`);
 const placeWord = n => (n === 1 ? 'مكان واحد' : n === 2 ? 'مكانين' : n >= 3 && n <= 10 ? `${n} أماكن` : `${n} مكان`);
 const photographerWord = n => (n === 1 ? 'مصور واحد' : n === 2 ? 'مصورين' : n >= 3 && n <= 10 ? `${n} مصورين` : `${n} مصور`);
@@ -306,7 +314,7 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
   const description = clip(mine.length
     ? (slug === 'karem-ahmed'
       ? `${mine.length === 1 ? '1 session' : mine.length + ' sessions'} in one place: ${EN_PLACE_NAME}. ` +
-        `${minePhotos ? photoWordEn(minePhotos) + ' to see.' : 'See the work.'}`
+        `${karemShowcasePhotos ? photoWordEn(karemShowcasePhotos) + ' to see.' : 'See the work.'}`
       : `${sessionWord(mine.length)} في ${placeWord(minePlaces.length)}${minePlaces.length ? ': ' + minePlaces.slice(0, 3).join('، ') + (minePlaces.length > 3 ? ' وغيره' : '') : ''}. ` +
         `${minePhotos ? photoWord(minePhotos) + ' تشوفها.' : 'شوف الأعمال.'}`)
     : `صفحة المصور ${pg.name} على أماكن: جلسات تصوير وأماكن تصوير في مصر.`, 165);

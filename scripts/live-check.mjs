@@ -5,7 +5,7 @@
 // «مشاكل» وهمية كل مرة.
 //
 //   node scripts/live-check.mjs
-//   node scripts/live-check.mjs --wait-for-tag site639-20261226
+//   node scripts/live-check.mjs --wait-for-tag site640-20261226
 //   LIVE_BASE=http://127.0.0.1:8787 node scripts/live-check.mjs
 //
 // بيرجع بكود خروج ١ لو لقى مشكلة.
