@@ -54,7 +54,10 @@
     var lqipBg = function (u) {
       var map = window.IMAGE_LQIP || {};
       var ph = map[u];
-      return ph ? ' style="background-image:url(\'' + ph + '\');background-size:cover;background-position:center" onerror="var p=this.parentNode;p.style.backgroundImage=this.style.backgroundImage;p.style.backgroundSize=this.style.backgroundSize;p.style.backgroundPosition=this.style.backgroundPosition;this.remove()"' : '';
+      if (ph) return ' style="background-image:url(\'' + ph + '\');background-size:cover;background-position:center" onerror="var p=this.parentNode;p.style.backgroundImage=this.style.backgroundImage;p.style.backgroundSize=this.style.backgroundSize;p.style.backgroundPosition=this.style.backgroundPosition;this.remove()"';
+      /* مفيش نسخة مموّهة؟ على الأقل لون الصورة نفسها، عشان المربع ما يبقاش أبيض. */
+      var color = (window.IMAGE_COLORS || {})[u];
+      return color ? ' style="background-color:' + color + '"' : '';
     };
 
 
@@ -120,7 +123,7 @@
       /* شكل الصورة الحقيقي من ملفها (window.IMAGE_SHAPE)، مش من اسم الملف:
          العرضية بتاخد الصف كله، والطولية بتقف اتنين في الصف. */
       var shape = (window.IMAGE_SHAPE && window.IMAGE_SHAPE[full]) || "portrait";
-      return '<figure class="ph-' + shape + '"><img src="' + full + '"' + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
+      return '<figure class="ph-' + shape + '"><img src="' + full + '"' + lqipBg(full) + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
         ' alt="' + esc_(alt(file, index + 1)) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async"' +
         (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span></figure>';
     };

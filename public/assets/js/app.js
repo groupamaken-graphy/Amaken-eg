@@ -335,7 +335,7 @@ const actionStrip=(items,extra,opts)=>items&&items.length?'<section class="actio
  return '<a class="tile" href="'+it.href+'"'+(it.blank?' target="_blank" rel="noopener"':'')+(it.share?' data-share="'+escapePlaceHtml(it.share)+'"':'')+'>'+inner+'</a>';
 }).join('')+'</div></section>':"";
 /* بلاسهولدر مكتوب في الـHTML (data URI) للصور اللي فوق الشاشة — مش مستني ملف. */
-const lqipStyle=u=>{const ph=(window.IMAGE_LQIP||{})[u];return ph?' style="background-image:url(\''+ph+'\');background-size:cover;background-position:center" onerror="var p=this.parentNode;p.style.backgroundImage=this.style.backgroundImage;p.style.backgroundSize=this.style.backgroundSize;p.style.backgroundPosition=this.style.backgroundPosition;this.remove()"':'';};
+const lqipStyle=u=>{const ph=(window.IMAGE_LQIP||{})[u];if(ph)return ' style="background-image:url(\''+ph+'\');background-size:cover;background-position:center" onerror="var p=this.parentNode;p.style.backgroundImage=this.style.backgroundImage;p.style.backgroundSize=this.style.backgroundSize;p.style.backgroundPosition=this.style.backgroundPosition;this.remove()"';const c=(window.IMAGE_COLORS||{})[u];return c?' style="background-color:'+c+'"':'';};
 const coverV2=o=>{
  const pos=o.pos?' style="--cv-pos:'+o.pos+'"':'';
  const cls='cover-v2'+(o.labelTop?' cv-lt':'');
