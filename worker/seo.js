@@ -109,7 +109,7 @@ const SESSION_V2_PATH = /^\/sessions\/[^/]+\/$/;
 function sessionV2Assets(html, path) {
   if (!SESSION_V2_PATH.test(path)) return html;
   let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261229x"></head>');
-  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310c"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310d"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
   return out;
 }
 
@@ -252,6 +252,9 @@ function karemEnglishShell(html, path) {
     ['aria-label="أيام فيها مواعيد فاضية"', 'aria-label="Days with free times"'],
     ['aria-label="خريطة موقع ', 'aria-label="Map of '],
     ['، اضغط للاتجاهات"', ', click for directions"'],
+    ['aria-label="التنقل الرئيسي"', 'aria-label="Main navigation"'],
+    ['aria-label="قائمة التنقل"', 'aria-label="Navigation menu"'],
+    ['aria-label="روابط الموقع"', 'aria-label="Site links"'],
     ['aria-label="الصورة السابقة"', 'aria-label="Previous photo"'],
     ['aria-label="الصورة التالية"', 'aria-label="Next photo"']
   ];
