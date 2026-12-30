@@ -3966,10 +3966,22 @@ async function applyWeekFilter(root){
   .then(r=>r.ok?r.json():null)
   .then(data=>{
    if(!data||!Array.isArray(data.items)){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
-   const rows=data.items
+   const sorted=data.items
     .filter(item=>item&&item.date&&item.time)
-    .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")))
-    .slice(0,5);
+    .sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")));
+   /* مكان مختلف في كل كارت الأول: الزائر يشوف أربع أماكن مش أربع مواعيد لنفس المكان.
+      التكرار يبقى آخر حل بس، ولو حصل يبقى بميعاد تاني مش نفس الميعاد. */
+   const placeOf=item=>{const s=sessions.find(x=>x.id===item.id)||{};const p=getSessionPlace(s)||{};return p.name||s.name||item.id;};
+   const slotKey=item=>item.id+"|"+item.date+"|"+item.time;
+   const firstPerPlace=[];
+   const seenPlaces=new Set();
+   sorted.forEach(item=>{const key=placeOf(item);if(seenPlaces.has(key))return;seenPlaces.add(key);firstPerPlace.push(item);});
+   let rows=firstPerPlace.slice(0,5);
+   if(rows.length<5){
+    const used=new Set(rows.map(slotKey));
+    sorted.forEach(item=>{if(rows.length>=5)return;if(used.has(slotKey(item)))return;used.add(slotKey(item));rows.push(item);});
+   }
+   rows.sort((x,y)=>(x.date+" "+String(x.time).padStart(5,"0")).localeCompare(y.date+" "+String(y.time).padStart(5,"0")));
    if(!rows.length){row.innerHTML=NEXT_SLOTS_EMPTY;return;}
    row.innerHTML=rows.map(item=>{
     const session=sessions.find(s=>s.id===item.id)||{};
