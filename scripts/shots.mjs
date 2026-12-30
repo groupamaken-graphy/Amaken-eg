@@ -115,7 +115,7 @@ const html = `<!doctype html>
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site662-20261226">
+<link rel="stylesheet" href="/assets/css/style.css?v=site663-20261226">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -141,8 +141,9 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 .karem{margin-top:56px;padding-top:34px;border-top:1px solid #e2dbcc;text-align:left}
 .karem h2{font-family:'DM Sans',Cairo,system-ui,sans-serif;font-size:clamp(20px,3.4vw,28px);margin:0 0 6px;color:#141210;letter-spacing:-.01em}
 .karem-sub{margin:0 0 18px;color:#4a453c;font-size:14px;line-height:1.7}
-.karem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
-@media(max-width:560px){.karem-grid{grid-template-columns:1fr}}
+.karem-grid{column-count:2;column-gap:0}
+.karem-grid .shot{break-inside:avoid;page-break-inside:avoid}
+@media(max-width:560px){.karem-grid{column-count:1}}
 .karem figcaption{justify-content:flex-start}
 .karem .shot-ph:before{margin-inline-end:6px}
 .lightbox{position:fixed;inset:0;background:rgba(12,11,10,.94);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
@@ -179,7 +180,7 @@ ${karemBlock}
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
 <script>window.__SHOTS=${lb};window.__KAREM_COUNT=${karem.shots.length};</script>
-<script src="/assets/js/shots-page.js?v=site662-20261226" defer></script>
+<script src="/assets/js/shots-page.js?v=site663-20261226" defer></script>
 </body>
 </html>`;
 fs.writeFileSync('public/shots/index.html', html);
