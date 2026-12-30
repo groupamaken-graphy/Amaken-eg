@@ -7,6 +7,7 @@
    (نفس دوال الموقع) وبيحجز بـbookSession (نفس جوهر الحجز). يعني ٢٤ ساعة، منع
    التعارض، قفل الميعاد، والتقويم كلهم زي الصفحة بالحرف.
 */
+import { json } from "./http.js";
 import { FACTS_SESSIONS } from "./facts-data.js";
 import { botSessionInfo, botDay, bookSession, bookingTodayCairo } from "./bookings.js";
 
@@ -427,4 +428,33 @@ export async function handleWhatsAppWebhook(request, env, ctx) {
   }
 
   return new Response("ok", { status: 200, headers: { "content-type": "text/plain; charset=utf-8" } });
+}
+
+
+/* ─────────── فحص تشغيلي ───────────
+   بيرد بس لو الطلب جاي بالـverify token، وبيرجّع حالة الرقم والحساب من Graph API
+   من غير ما يظهر أي سر. ?subscribe=1 بيشترك التطبيق في ويبهوكس الـWABA. */
+export async function handleWhatsAppHealth(request, env) {
+  const url = new URL(request.url);
+  const key = url.searchParams.get("key") || request.headers.get("x-wa-key") || "";
+  if (!env.WHATSAPP_VERIFY_TOKEN || key !== env.WHATSAPP_VERIFY_TOKEN) return json({ error: "forbidden" }, 403);
+  if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID || !env.WHATSAPP_WABA_ID) return json({ error: "not_configured" }, 503);
+
+  const call = async (path, init = {}) => {
+    const response = await fetch(GRAPH + path, {
+      ...init,
+      headers: { authorization: "Bearer " + env.WHATSAPP_TOKEN, "content-type": "application/json" }
+    }).catch(error => null);
+    if (!response) return { status: 0, body: { error: "network" } };
+    let body = null;
+    try { body = await response.json(); } catch { body = null; }
+    return { status: response.status, body };
+  };
+
+  const number = await call("/" + env.WHATSAPP_PHONE_NUMBER_ID + "?fields=display_phone_number,verified_name,platform_type,code_verification_status,quality_rating,account_mode");
+  const numbers = await call("/" + env.WHATSAPP_WABA_ID + "/phone_numbers?fields=display_phone_number,verified_name,platform_type,code_verification_status");
+  const subscribed = await call("/" + env.WHATSAPP_WABA_ID + "/subscribed_apps");
+  let subscribe = null;
+  if (url.searchParams.get("subscribe") === "1") subscribe = await call("/" + env.WHATSAPP_WABA_ID + "/subscribed_apps", { method: "POST" });
+  return json({ number, numbers, subscribed, subscribe });
 }
