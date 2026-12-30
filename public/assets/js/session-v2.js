@@ -285,7 +285,7 @@
           storyHtml +
           '<div class="s2-gallery-head">' +
             '<p class="s2-eyebrow">صور من الجلسة</p>' +
-            '<span class="s2-count">' + photoCount + ' صورة</span>' +
+            '<span class="s2-count">' + galleryFiles.length + ' صورة</span>' +
           '</div>' +
           gallery +
           endBlock +
