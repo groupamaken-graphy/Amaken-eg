@@ -495,6 +495,16 @@ addRoute({
   jsonld: []
 });
 
+/* ── صفحة «لقطات» ── */
+addRoute({
+  path: '/shots/',
+  type: 'page',
+  title: 'لقطات | Amaken',
+  description: clip('لقطات من جلسات التصوير على أماكن: صورة واحدة مختارة من كل جلسة، بالمكان والمصور، وتقدر تفتح الجلسة كاملة منها.', 160),
+  image: abs(homeCover),
+  jsonld: []
+});
+
 /* ── صفحة «عندك معلومة عن المكان؟» ── */
 addRoute({
   path: '/suggest/',

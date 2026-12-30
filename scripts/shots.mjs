@@ -1,0 +1,102 @@
+/* يبني صفحة /shots/ من public/assets/js/shots-data.js — عدّل البيانات وبس ثم شغّل: node scripts/shots.mjs */
+import fs from 'node:fs';
+
+const raw = fs.readFileSync('public/assets/js/shots-data.js', 'utf8');
+const data = new Function('return (' + raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1) + ')')();
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const sizes = s => `${s.img}-480.webp 480w, ${s.img}-960.webp 960w`;
+
+function figure(s, i) {
+  const eager = i < 6;
+  return `<figure class="shot" style="--ar:${(s.w / s.h).toFixed(4)};--bg:${s.bg}">
+<button class="shot-btn" type="button" data-i="${i}" aria-label="كبّر الصورة: ${esc(s.place)}">
+<img src="${s.img}-960.webp" srcset="${sizes(s)}" sizes="(max-width:700px) 100vw, 33vw" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
+</button>
+<figcaption><span class="shot-place">${esc(s.place)}</span><span class="shot-ph">${esc(s.photographer)}</span></figcaption>
+</figure>`;
+}
+
+const f = data.featured;
+const hero = `<figure class="week" style="--ar:${(f.w / f.h).toFixed(4)};--bg:${f.bg}">
+<button class="shot-btn" type="button" data-i="week" aria-label="كبّر لقطة الأسبوع: ${esc(f.place)}">
+<img src="${f.img}-960.webp" srcset="${sizes(f)}" sizes="(max-width:1180px) 100vw, 1180px" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="eager" fetchpriority="high">
+</button>
+<figcaption><span class="shot-place">${esc(f.place)}</span><span class="shot-ph">${esc(f.photographer)}</span></figcaption>
+</figure>`;
+
+const all = [f, ...data.shots];
+const lb = JSON.stringify(all.map(s => ({ img: s.img, alt: s.alt, place: s.place, photographer: s.photographer, session: s.session })));
+
+const html = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<title>لقطات | Amaken</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="robots" content="index,follow">
+<meta name="description" content="لقطات من جلسات التصوير على أماكن: صورة واحدة مختارة من كل جلسة، بالمكان والمصور، وتقدر تفتح الجلسة كاملة منها.">
+<meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=site658-20261226">
+<link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#141210;font-family:Cairo,system-ui,sans-serif}
+.shots-wrap{max-width:1180px;margin:0 auto;padding:34px 18px 64px}
+.shots-head{max-width:720px;margin:0 auto 26px;text-align:center}
+.shots-head .eyebrow{font-size:12px;letter-spacing:.14em;color:#8a6a2f;margin:0 0 8px}
+.shots-head h1{font-size:clamp(23px,4.4vw,34px);margin:0 0 10px;line-height:1.35}
+.shots-head p{margin:0;color:#4a453c;font-size:15px;line-height:1.9}
+.week-label{font-size:12px;letter-spacing:.1em;color:#8a6a2f;margin:0 0 8px;text-align:center}
+.week{margin:0 0 34px}
+.shot,.week{margin-inline:0}
+.shot-btn{display:block;width:100%;padding:0;border:0;background:var(--bg,#e6e0d4);cursor:zoom-in;line-height:0}
+.shot-btn img{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 2px 12px;font-size:13px;line-height:1.5;color:#4a453c}
+.shot-place{font-weight:600;color:#141210}
+.shot-ph:before{content:"·";margin-inline-end:6px;color:#8a6a2f}
+.grid{column-count:3;column-gap:0;margin:0}
+.grid .shot{break-inside:avoid;page-break-inside:avoid}
+@media(max-width:900px){.grid{column-count:2}}
+@media(max-width:560px){.grid{column-count:1}.shots-wrap{padding:24px 14px 48px}}
+.lightbox{position:fixed;inset:0;background:rgba(12,11,10,.94);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.lightbox.open{display:flex}
+.lb-inner{max-width:min(94vw,1080px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-img{max-width:100%;max-height:76vh;width:auto;height:auto;display:block;background:#1b1917}
+.lb-cap{margin:0;color:#f0ece2;font-size:14px;text-align:center;line-height:1.6}
+.lb-actions{display:flex;gap:10px;align-items:center}
+.lb-go{display:inline-block;padding:11px 22px;border-radius:999px;background:#f7f5f0;color:#141210;text-decoration:none;font-size:14px;font-weight:600}
+.lb-close{background:transparent;border:1px solid rgba(247,245,240,.45);color:#f7f5f0;border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a>
+<nav id="site-nav" aria-label="التنقل الرئيسي"><a href="/#places">أماكن التصوير</a><a href="/places/">كل الأماكن</a><a href="/about/">عن المشروع</a><a href="/faq/">أسئلة شائعة</a><a href="/shots/">لقطات</a></nav>
+<button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false" aria-controls="site-nav">☰</button>
+</header>
+<main class="shots-wrap">
+<div class="shots-head"><p class="eyebrow">لقطات</p><h1>لقطة واحدة من كل جلسة، مختارة بالعين</h1><p>من كل جلسة على أماكن بنختار صورة واحدة تستاهل تتشاف لوحدها. دوس على أي صورة تكبّرها، ومن هناك تفتح الجلسة كاملة.</p></div>
+<p class="week-label">لقطة الأسبوع</p>
+${hero}
+<div class="grid">
+${data.shots.map(figure).join('\n')}
+</div>
+</main>
+<div class="lightbox" id="shotsLightbox" role="dialog" aria-modal="true" aria-label="عارض اللقطات">
+<div class="lb-inner">
+<img class="lb-img" alt="">
+<p class="lb-cap"></p>
+<div class="lb-actions"><a class="lb-go" href="#">شوف الجلسة</a><button class="lb-close" type="button">إغلاق</button></div>
+</div>
+</div>
+<footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
+<script>window.__SHOTS=${lb};</script>
+<script src="/assets/js/shots-page.js?v=site658-20261226" defer></script>
+</body>
+</html>`;
+fs.writeFileSync('public/shots/index.html', html);
+console.log('shots page written', html.length, 'bytes,', all.length, 'shots');

@@ -4143,6 +4143,14 @@ export const SEO = {
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": []
   },
+  "/shots/": {
+   "path": "/shots/",
+   "type": "page",
+   "title": "لقطات | Amaken",
+   "description": "لقطات من جلسات التصوير على أماكن: صورة واحدة مختارة من كل جلسة، بالمكان والمصور، وتقدر تفتح الجلسة كاملة منها.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
+   "jsonld": []
+  },
   "/suggest/": {
    "path": "/suggest/",
    "type": "page",
@@ -4202,6 +4210,7 @@ export const SEO = {
   "/add-place/",
   "/publish-plan/",
   "/share/",
+  "/shots/",
   "/suggest/"
  ]
 };
