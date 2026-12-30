@@ -28,7 +28,7 @@ export const PRERENDER = {
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 27207,
+  "bytes": 26431,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -46,7 +46,7 @@ export const PRERENDER = {
  },
  "/sessions/madinaty/": {
   "file": "/prerender/sessions__madinaty.html",
-  "bytes": 23393,
+  "bytes": 23893,
   "dir": "",
   "heading": "مدينتي"
  },
@@ -64,13 +64,13 @@ export const PRERENDER = {
  },
  "/sessions/mosheer-4/": {
   "file": "/prerender/sessions__mosheer-4.html",
-  "bytes": 43807,
+  "bytes": 43499,
   "dir": "",
   "heading": "مسجد المشير الليل"
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 28995,
+  "bytes": 28739,
   "dir": "",
   "heading": "مسجد المشير"
  },
@@ -82,7 +82,7 @@ export const PRERENDER = {
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 22144,
+  "bytes": 21062,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -94,7 +94,7 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 31891,
+  "bytes": 32147,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -112,7 +112,7 @@ export const PRERENDER = {
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 40037,
+  "bytes": 39297,
   "dir": "",
   "heading": "فيلا الوزير"
  },

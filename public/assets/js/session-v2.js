@@ -213,20 +213,23 @@
         '</section>';
     }
 
-    var bookCard = '<aside class="s2-book" id="s2Book">' +
-      packagesHtml + slots +
-      '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
-      '<p class="s2-fine">من غير دفع على الموقع · الميعاد بيتحجز باسمك · الحجز بيوصل للمصور أو فريق المكان</p>' +
-      '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
-    '</aside>';
-
-    /* شرح الحجز والأسئلة بره الكارت، في قسم لوحده تحته ومقفول افتراضيًا. */
+    /* شرح الحجز جوه كارت الحجز نفسه، تحت الزرار مباشرة — عشان يظهر تحته
+       في العرض الحقيقي قبل الجاليري، مش آخر الصفحة. */
     var helpSection = howBlock ? '<section class="s2-help" aria-label="إزاي الحجز بيمشي">' +
       '<button type="button" class="s2-help-toggle" id="s2HelpToggle" aria-expanded="false" aria-controls="s2HelpBody">' +
         '<span>إزاي الحجز بيمشي؟</span>' + CHEV +
       '</button>' +
       '<div class="s2-help-body" id="s2HelpBody" hidden>' + howBlock + '</div>' +
     '</section>' : "";
+
+    var bookCard = '<aside class="s2-book" id="s2Book">' +
+      packagesHtml + slots +
+      '<button type="button" class="s2-cta"' + bookAttrs + '>' + ctaLabel + '</button>' +
+      '<p class="s2-fine">من غير دفع على الموقع · الميعاد بيتحجز باسمك · الحجز بيوصل للمصور أو فريق المكان</p>' +
+      '<p class="session-booked" id="sessionBooked" data-session="' + sessionId + '" hidden></p>' +
+      helpSection +
+    '</aside>';
+
 
     /* ── المكان والمصور (آخر الصفحة فوق الفوتر) ────────────────────────── */
     /* صورة كارت المكان من فولدر الجلسة نفسها — مش من فولدر مصور تاني،
@@ -312,7 +315,6 @@
         bookCard +
       '</div>' +
       reminderBlock +
-      helpSection +
       bar +
       lightbox +
     '</div>';
