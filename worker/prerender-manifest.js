@@ -28,7 +28,7 @@ export const PRERENDER = {
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 23420,
+  "bytes": 27207,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -46,7 +46,7 @@ export const PRERENDER = {
  },
  "/sessions/madinaty/": {
   "file": "/prerender/sessions__madinaty.html",
-  "bytes": 20094,
+  "bytes": 23393,
   "dir": "",
   "heading": "مدينتي"
  },
@@ -88,19 +88,19 @@ export const PRERENDER = {
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 21140,
+  "bytes": 24223,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 32147,
+  "bytes": 31891,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 36142,
+  "bytes": 39213,
   "dir": "",
   "heading": "فيلا الوزير يناير"
  },
@@ -112,7 +112,7 @@ export const PRERENDER = {
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 36250,
+  "bytes": 40037,
   "dir": "",
   "heading": "فيلا الوزير"
  },
@@ -277,5 +277,11 @@ export const PRERENDER = {
   "bytes": 5124,
   "dir": "ltr",
   "heading": "The Desert Rose Portfolio"
+ },
+ "/sessions/happiness/": {
+  "file": "/prerender/sessions__happiness.html",
+  "bytes": 13727,
+  "dir": "",
+  "heading": "هابينيس حلوان"
  }
 };

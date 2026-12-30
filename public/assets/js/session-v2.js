@@ -74,7 +74,11 @@
     var directions = s.map || place.map || "";
     /* رقم واحد للصور في المكانين: العدد اللي العارض بيعرضه فعلًا (الغلاف مش بيتكرر جوه المعرض). */
     var photoCount = galleryFiles.length;
-    var pkgs = h.packages || ((s.packages && s.packages.length) ? s.packages : ((place.packages) || []));
+    /* الباقات: بيانات الجلسة الأول (مصفوفة كاملة)، وبعدها باقات المكان.
+       h.packages ممكن يكون كائن ملخص (اسم -> دقايق) مش مصفوفة، فما ينفعش يتحسب جاهز. */
+    var pkgs = (Array.isArray(h.packages) && h.packages.length) ? h.packages
+      : ((s.packages && s.packages.length) ? s.packages
+      : (Array.isArray(place.packages) ? place.packages : []));
     var bookingOn = pkgs.length > 0;
     var sessionId = esc_(s.id);
     var bookAttrs = bookingOn
@@ -143,6 +147,8 @@
     }).join(" ") + " " + (s.packagesFoot || "") + " " + (place.packagesFoot || "");
     var pkgHasPerson = /فرد|أفراد|شخص|أشخاص/.test(pkgPersonText);
     var pkgFacts = function () {
+      /* جلسات اتفق عليها من غير سطر الرسوم: packagesHidePersonNote في بيانات الجلسة. */
+      if (s.packagesHidePersonNote) return "";
       return pkgHasPerson ? "" : '<p class="s2-pkg-fact">أي فرد إضافي بيدفع رسوم دخول المكان</p>';
     };
 

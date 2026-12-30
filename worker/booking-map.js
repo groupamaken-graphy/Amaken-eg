@@ -131,7 +131,9 @@ export const SESSION_BOOKING = {
     "place": "laura-place",
     "photographerKey": "ibrahim-matar",
     "photographerName": "إبراهيم مطر",
-    "packages": {}
+    "packages": {
+      "باقة الساعة": 60
+    }
   },
   "panorama": {
     "place": "panorama-place",
@@ -149,7 +151,9 @@ export const SESSION_BOOKING = {
     "place": "qasr-place",
     "photographerKey": "ibrahim-matar",
     "photographerName": "إبراهيم مطر",
-    "packages": {}
+    "packages": {
+      "باقة الساعة": 60
+    }
   },
   "villa": {
     "place": "villa-location",
@@ -161,7 +165,9 @@ export const SESSION_BOOKING = {
     "place": "madinaty-place",
     "photographerKey": "ibrahim-matar",
     "photographerName": "إبراهيم مطر",
-    "packages": {}
+    "packages": {
+      "باقة الساعة": 60
+    }
   },
   "maadi-island": {
     "place": "maadi-island-place",
@@ -173,7 +179,9 @@ export const SESSION_BOOKING = {
     "place": "villa-wazir-place",
     "photographerKey": "ibrahim-matar",
     "photographerName": "إبراهيم مطر",
-    "packages": {}
+    "packages": {
+      "باقة الساعة": 60
+    }
   },
   "loaloa-hotel": {
     "place": "loaloa-hotel-place",
@@ -191,7 +199,9 @@ export const SESSION_BOOKING = {
     "place": "happiness-place",
     "photographerKey": "mahmoud-adel",
     "photographerName": "محمود عادل",
-    "packages": {}
+    "packages": {
+      "باقة الساعة": 60
+    }
   },
   "porto": {
     "place": "porto-session",
@@ -215,12 +225,44 @@ export const SESSION_BOOKING = {
     "place": "villa-wazir-place",
     "photographerKey": "ibrahim-matar",
     "photographerName": "إبراهيم مطر",
-    "packages": {}
+    "packages": {
+      "باقة الساعة": 60
+    }
   },
   "flamingo-team-2": {
     "place": "flamingo-location",
     "photographerKey": "flamingo-team",
     "photographerName": "فريق فلامنجو",
+    "packages": {}
+  },
+  "desert-rose-pink-dress": {
+    "place": "desert-rose-place",
+    "photographerKey": "karem-ahmed",
+    "photographerName": "Karem Ahmed",
+    "packages": {}
+  },
+  "desert-rose-couples": {
+    "place": "desert-rose-place",
+    "photographerKey": "karem-ahmed",
+    "photographerName": "Karem Ahmed",
+    "packages": {}
+  },
+  "desert-rose-mother-and-son": {
+    "place": "desert-rose-place",
+    "photographerKey": "karem-ahmed",
+    "photographerName": "Karem Ahmed",
+    "packages": {}
+  },
+  "desert-rose-family-sunset": {
+    "place": "desert-rose-place",
+    "photographerKey": "karem-ahmed",
+    "photographerName": "Karem Ahmed",
+    "packages": {}
+  },
+  "desert-rose-family": {
+    "place": "desert-rose-place",
+    "photographerKey": "karem-ahmed",
+    "photographerName": "Karem Ahmed",
     "packages": {}
   }
 };
