@@ -33,8 +33,13 @@
       "/api/nav",
       "/api/places",
       "/api/bot/*",
+      "/api/whatsapp/*",
       "/api/site-check"
     ]
+  },
+  "vars": {
+    "WHATSAPP_PHONE_NUMBER_ID": "1601561913032364",
+    "WHATSAPP_WABA_ID": "1219908014115782"
   },
   "triggers": {
     "crons": ["0 3 * * 1", "*/5 * * * *"]
