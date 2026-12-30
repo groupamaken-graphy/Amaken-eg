@@ -53,10 +53,25 @@ const places = (DATA.placeDirectory || []).map(p => ({
   published: p.published !== false && !hiddenPlaces.includes(String(p.id))
 }));
 
+/* صفحة موجودة فعلًا = مسار في seo-data (نفس اللي الموقع بيخدمه). أي جلسة أو مكان
+   مالوش مسار بيتشال، عشان البوت ما يبعتش لينك ميت. */
+let routes = {};
+try {
+  const seo = await import(path.join(root, 'worker/seo-data.js'));
+  routes = (seo.SEO && seo.SEO.routes) || {};
+} catch {}
+const hasRoute = p => Object.prototype.hasOwnProperty.call(routes, p);
+const liveSessions = sessions.filter(s => hasRoute(s.url));
+const livePlaces = places.filter(p => hasRoute(p.url));
+const droppedSessions = sessions.filter(s => !hasRoute(s.url)).map(s => s.id);
+const droppedPlaces = places.filter(p => !hasRoute(p.url)).map(p => p.id);
+if (droppedSessions.length) console.warn('جلسات اتشالت (مالهاش صفحة): ' + droppedSessions.join(', '));
+if (droppedPlaces.length) console.warn('أماكن اتشالت (مالهاش صفحة): ' + droppedPlaces.join(', '));
+
 const out = '/** مولّد آليًا من scripts/facts.mjs — ممنوع التعديل بإيد. */\n' +
   'export const HIDDEN_PLACES = ' + JSON.stringify(hiddenPlaces) + ';\n' +
-  'export const FACTS_PLACES = ' + JSON.stringify(places, null, 0) + ';\n' +
-  'export const FACTS_SESSIONS = ' + JSON.stringify(sessions, null, 0) + ';\n';
+  'export const FACTS_PLACES = ' + JSON.stringify(livePlaces, null, 0) + ';\n' +
+  'export const FACTS_SESSIONS = ' + JSON.stringify(liveSessions, null, 0) + ';\n';
 
 fs.writeFileSync(path.join(root, 'worker/facts-data.js'), out);
-console.log('facts:', sessions.length, 'جلسة،', places.length, 'مكان،', sessions.filter(s => s.bookable).length, 'جلسة فيها حجز');
+console.log('facts:', liveSessions.length, 'جلسة،', livePlaces.length, 'مكان،', liveSessions.filter(s => s.bookable).length, 'جلسة فيها حجز');
