@@ -52,6 +52,16 @@ data.shots = data.shots.filter(s => {
 
 if (dropped.length) console.warn('تحذير: جلسات اتشالت من الصفحة لأنها مش ظاهرة على الموقع: ' + dropped.join(', '));
 
+/* قسم كارم: إنجليزي، ونفس شرط الظهور */
+const karem = data.karem || { shots: [] };
+const karemDropped = [];
+karem.shots = (karem.shots || []).filter(s => {
+  if (isLive(s.session)) return true;
+  karemDropped.push(s.session);
+  return false;
+});
+if (karemDropped.length) console.warn('تحذير: لقطات اتشالت من قسم كارم لأن جلستها مش ظاهرة على الموقع: ' + karemDropped.join(', '));
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sizes = s => `${s.img}-480.webp 480w, ${s.img}-960.webp 960w`;
 
@@ -73,8 +83,26 @@ const hero = `<figure class="week" style="--ar:${(f.w / f.h).toFixed(4)};--bg:${
 <figcaption><span class="shot-place">${esc(f.place)}</span><span class="shot-ph">${esc(f.photographer)}</span></figcaption>
 </figure>`;
 
+function karemFigure(s, i) {
+  return `<figure class="shot" style="--ar:${(s.w / s.h).toFixed(4)};--bg:${s.bg}">
+<button class="shot-btn" type="button" data-k="${i}" aria-label="Open larger: ${esc(s.label)}">
+<img src="${s.img}-960.webp" srcset="${sizes(s)}" sizes="(max-width:700px) 100vw, 50vw" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" loading="lazy" decoding="async">
+</button>
+<figcaption><span class="shot-place">${esc(s.label)}</span><span class="shot-ph">Karem Ahmed</span></figcaption>
+</figure>`;
+}
+
+const karemBlock = karem.shots.length ? `<section class="karem" dir="ltr" lang="en">
+<h2>${esc(karem.heading)}</h2>
+<p class="karem-sub">${esc(karem.sub)}</p>
+<div class="karem-grid">
+${karem.shots.map(karemFigure).join('\n')}
+</div>
+</section>` : '';
+
 const all = [f, ...data.shots];
-const lb = JSON.stringify(all.map(s => ({ img: s.img, alt: s.alt, place: s.place, photographer: s.photographer, session: s.session })));
+const lb = JSON.stringify(all.map(s => ({ img: s.img, alt: s.alt, place: s.place, photographer: s.photographer, session: s.session, lang: 'ar' }))
+  .concat(karem.shots.map(s => ({ img: s.img, alt: s.alt, place: s.label, photographer: 'Karem Ahmed', session: s.session, lang: 'en' }))));
 
 const html = `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -87,7 +115,7 @@ const html = `<!doctype html>
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site660-20261226">
+<link rel="stylesheet" href="/assets/css/style.css?v=site661-20261226">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -110,6 +138,13 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 .grid .shot{break-inside:avoid;page-break-inside:avoid}
 @media(max-width:900px){.grid{column-count:2}}
 @media(max-width:560px){.grid{column-count:1}.shots-wrap{padding:24px 14px 48px}}
+.karem{margin-top:56px;padding-top:34px;border-top:1px solid #e2dbcc;text-align:left}
+.karem h2{font-family:'DM Sans',Cairo,system-ui,sans-serif;font-size:clamp(20px,3.4vw,28px);margin:0 0 6px;color:#141210;letter-spacing:-.01em}
+.karem-sub{margin:0 0 18px;color:#4a453c;font-size:14px;line-height:1.7}
+.karem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+@media(max-width:560px){.karem-grid{grid-template-columns:1fr}}
+.karem figcaption{justify-content:flex-start}
+.karem .shot-ph:before{margin-inline-end:6px}
 .lightbox{position:fixed;inset:0;background:rgba(12,11,10,.94);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
 .lightbox.open{display:flex}
 .lb-inner{max-width:min(94vw,1080px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -133,6 +168,7 @@ ${hero}
 <div class="grid">
 ${data.shots.map(figure).join('\n')}
 </div>
+${karemBlock}
 </main>
 <div class="lightbox" id="shotsLightbox" role="dialog" aria-modal="true" aria-label="عارض اللقطات">
 <div class="lb-inner">
@@ -142,8 +178,8 @@ ${data.shots.map(figure).join('\n')}
 </div>
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
-<script>window.__SHOTS=${lb};</script>
-<script src="/assets/js/shots-page.js?v=site660-20261226" defer></script>
+<script>window.__SHOTS=${lb};window.__KAREM_COUNT=${karem.shots.length};</script>
+<script src="/assets/js/shots-page.js?v=site661-20261226" defer></script>
 </body>
 </html>`;
 fs.writeFileSync('public/shots/index.html', html);

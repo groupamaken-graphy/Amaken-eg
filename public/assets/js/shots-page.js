@@ -10,6 +10,11 @@
     img.alt = s.alt;
     cap.textContent = s.place + ' · ' + s.photographer;
     go.href = '/sessions/' + s.session + '/';
+    var en = s.lang === 'en';
+    go.textContent = en ? 'View session' : 'شوف الجلسة';
+    box.querySelector('.lb-close').textContent = en ? 'Close' : 'إغلاق';
+    box.setAttribute('dir', en ? 'ltr' : 'rtl');
+    box.setAttribute('lang', en ? 'en' : 'ar');
     box.classList.add('open');
     last = i;
     box.querySelector('.lb-close').focus();
@@ -22,7 +27,11 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.shot-btn');
-    if (b) { var i = b.getAttribute('data-i'); open(i === 'week' ? 0 : Number(i) + 1); return; }
+    if (b) {
+      var i = b.getAttribute('data-i'), k = b.getAttribute('data-k');
+      if (k !== null) { open(list.length - (window.__KAREM_COUNT || 0) + Number(k)); return; }
+      open(i === 'week' ? 0 : Number(i) + 1); return;
+    }
     if (e.target.closest && (e.target.closest('.lb-close') || e.target === box)) close();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
