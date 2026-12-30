@@ -2,7 +2,7 @@
 // Source of truth: public/assets/js/amaken-data.js (sessions, placeDirectory) and app.js (hiddenPlaceIds).
 export const SEO = {
  "base": "https://ph.groupamaken.workers.dev",
- "built": "2026-12-29",
+ "built": "2026-12-30",
  "counts": {
   "placesLive": 13,
   "placesHidden": 7,

@@ -269,6 +269,7 @@
 
     var lightbox = '<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم">' +
       '<button class="lightbox-close" type="button" aria-label="إغلاق">×</button>' +
+      '<span class="lightbox-counter" aria-live="polite" aria-atomic="true">1 / ' + photoCount + '</span>' +
       '<button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button>' +
       '<img class="lightbox-image" alt="">' +
       '<button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button>' +
