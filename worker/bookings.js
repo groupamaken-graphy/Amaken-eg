@@ -1120,61 +1120,55 @@ function cleanText(value, max) {
     .slice(0, max);
 }
 
-async function createBooking(request, env, ctx) {
-  if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
-  if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
-
-  let body;
-  try {
-    const length = Number(request.headers.get("content-length") || 0);
-    if (length > 8000) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
-    body = await request.json();
-  } catch {
-    return json({ error: "بيانات الطلب غير صحيحة." }, 400);
-  }
-
+/* ─────────── جوهر الحجز ───────────
+   نفس القواعد اللي الصفحة بتستخدمها، وبيستخدمها بوت الواتساب كمان:
+   ٢٤ ساعة مقدمًا، مدة الباقة، مكان واحد للمصور في اليوم، فحص التقويم لحظيًا،
+   والقفل الذري (INSERT ... WHERE NOT EXISTS). أي تعديل هنا بيمشي على الاتنين. */
+async function bookSession(env, ctx, input) {
+  const res = (body, status = 200) => ({ status, body });
+  if (!env.DB) return res({ error: "الحجز غير متاح حاليًا." }, 503);
   await ensureSchema(env);
-  const sessionId = cleanText(body?.session, 40);
+  const sessionId = cleanText(input.sessionId, 40);
   const session = await resolveSession(env, sessionId);
   const row = session ? await hoursFor(env, session.placeId, sessionId, session) : null;
-  if (!row) return json({ error: "الحجز غير متاح هنا حاليًا." }, 400);
+  if (!row) return res({ error: "الحجز غير متاح هنا حاليًا." }, 400);
 
-  const date = cleanText(body?.date, 10);
-  const time = cleanText(body?.time, 5);
-  const name = cleanText(body?.name, 80);
-  const phone = String(body?.phone || "").replace(/[^0-9]/g, "");
-  const packageLabel = cleanText(body?.package, 80);
-  const packageName = cleanText(body?.packageName, 80);
-  const notes = cleanText(body?.notes, 300);
-  const place = cleanText(body?.place, 120);
-  const sessionLabel = cleanText(body?.sessionLabel, 120);
-  const extraPeople = cleanText(body?.extra, 10);
+  const date = cleanText(input.date, 10);
+  const time = cleanText(input.time, 5);
+  const name = cleanText(input.name, 80);
+  const phone = String(input.phone || "").replace(/[^0-9]/g, "");
+  const packageLabel = cleanText(input.packageLabel, 80);
+  const packageName = cleanText(input.packageName, 80);
+  const notes = cleanText(input.notes, 300);
+  const place = cleanText(input.place, 120);
+  const sessionLabel = cleanText(input.sessionLabel, 120);
+  const extraPeople = cleanText(input.extra, 10);
 
-  if (!validDate(date)) return json({ error: "اختار تاريخ المناسبة." }, 400);
+  if (!validDate(date)) return res({ error: "اختار تاريخ المناسبة." }, 400);
   const today = bookingTodayCairo();
   const ahead = daysBetween(today, date);
-  if (ahead < 0) return json({ error: "التاريخ فات، اختار يوم جاي." }, 400);
-  if (daysBetween(today, date) > daysBetween(today, BOOKING_CONFIG.lastBookableDay)) return json({ error: "التاريخ بعيد جدًا." }, 400);
-  if (name.length < 3) return json({ error: "اكتب اسمك بالكامل." }, 400);
-  if (!/^01[0-9]{9}$/.test(phone)) return json({ error: "رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم." }, 400);
+  if (ahead < 0) return res({ error: "التاريخ فات، اختار يوم جاي." }, 400);
+  if (daysBetween(today, date) > daysBetween(today, BOOKING_CONFIG.lastBookableDay)) return res({ error: "التاريخ بعيد جدًا." }, 400);
+  if (name.length < 3) return res({ error: "اكتب اسمك بالكامل." }, 400);
+  if (!/^01[0-9]{9}$/.test(phone)) return res({ error: "رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم." }, 400);
   if (!openDays(row).includes(String(weekdayOf(date)))) {
-    return json({ error: closedMessage(row) }, 400);
+    return res({ error: closedMessage(row) }, 400);
   }
 
   await releaseExpiredBookings(env);
 
   const slot = buildSlots(row).find(item => item.time === time);
-  if (!slot) return json({ error: "اختار ميعاد من المواعيد المتاحة." }, 400);
+  if (!slot) return res({ error: "اختار ميعاد من المواعيد المتاحة." }, 400);
   /* قاعدة المسعد: الحجز قبل الميعاد بـ٢٤ ساعة على الأقل. */
   if (slotTooSoon(date, slot.start)) {
-    return json({ error: "الحجز لازم يكون قبل الميعاد بـ٢٤ ساعة على الأقل. اختار ميعاد بعد كده.", code: "too_soon" }, 400);
+    return res({ error: "الحجز لازم يكون قبل الميعاد بـ٢٤ ساعة على الأقل. اختار ميعاد بعد كده.", code: "too_soon" }, 400);
   }
 
   // الباقة اللي ليها مدة (زي «باقة الساعتين») بتقفل الميعاد بمقدتها، مش بمدة المكان.
   const packageMinutes = Number(session.packages?.[packageName] || 0);
   const holdMinutes = packageMinutes >= 30 ? packageMinutes : Number(row.duration_min);
   if (slot.start + holdMinutes > Number(row.close_min)) {
-    return json({ error: "الباقة دي أطول من الوقت الفاضل في اليوم ده. اختار ميعاد بدري أو باقة تانية." }, 400);
+    return res({ error: "الباقة دي أطول من الوقت الفاضل في اليوم ده. اختار ميعاد بدري أو باقة تانية." }, 400);
   }
   slot.end = slot.start + holdMinutes;
   slot.endTime = timeLabel(slot.end);
@@ -1182,20 +1176,20 @@ async function createBooking(request, env, ctx) {
   // قاعدة المصور: لو محجوز في مكان تاني في اليوم ده، مفيش حجز هنا خالص.
   const dayRows = await loadActiveBookings(env, session.photographerKey, date);
   if (bookedElsewhere(dayRows, session.placeId)) {
-    return json({ error: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني.", code: "photographer_elsewhere" }, 409);
+    return res({ error: "المصور محجوز في مكان تاني اليوم ده. اختار يوم تاني.", code: "photographer_elsewhere" }, 409);
   }
   // حجوزات الواتساب والتقويم: بنتأكد لحظيًا قبل ما الميعاد يتقفل.
   const busyNow = await refreshBusyWindow(env, date);
   const busyEvents = busyNow.ok ? busyNow.events : (await readBusyCache(env, date)).events;
   if (busyEventsBlock(busyEvents, slot, slotGap(row), session.placeId, session.photographerName)) {
-    return json({ error: "الميعاد ده محجوز في التقويم. اختار ميعاد تاني.", code: "slot_taken" }, 409);
+    return res({ error: "الميعاد ده محجوز في التقويم. اختار ميعاد تاني.", code: "slot_taken" }, 409);
   }
 
-  const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "bookings");
+  const ipHash = input.ipHash || await hashIp("bot", env.SESSION_SECRET || "bookings");
   const random = crypto.getRandomValues(new Uint8Array(12));
   /* الزائر بيبعت رقم الحجز مع الطلب عشان يبقى في رسالة واتساب اللي بتتفتح قبل الحفظ،
      وبنقبله لو شكله صح، وإلا بنولّد واحد. */
-  const clientId = cleanText(body?.id, 40);
+  const clientId = cleanText(input.clientId, 40);
   const id = /^bk-[a-f0-9]{24}$/.test(clientId) ? clientId : "bk-" + Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("");
   const placeLabel = place || row.place;
 
@@ -1226,13 +1220,13 @@ async function createBooking(request, env, ctx) {
     const rows = await loadActiveBookings(env, session.photographerKey, date);
     const gap = slotGap(row);
     if (overlaps(slot, rows, gap)) {
-      return json({
+      return res({
         error: "الميعاد ده اتحجز. اختار ميعاد تاني.",
         code: "slot_taken",
         slots: buildSlots(row).map(item => ({ time: item.time, endTime: item.endTime, available: !overlaps(item, rows, gap) }))
       }, 409);
     }
-    return json({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
+    return res({ error: "وصلنا طلبات كثيرة من نفس الجهاز. جرّب تاني بعد شوية." }, 429);
   }
 
   // التقويم بعد الحفظ، من غير ما نأخّر رد الموقع على العميل.
@@ -1271,7 +1265,7 @@ async function createBooking(request, env, ctx) {
   }, { ctx, delayMs: 20000 }).catch(() => ({}));
   if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(mail);
 
-  return json({
+  return res({
     ok: true,
     booking: {
       id,
@@ -1283,6 +1277,54 @@ async function createBooking(request, env, ctx) {
       holdUntil: new Date(Date.now() + BOOKING_CONFIG.holdHours * 3600 * 1000).toISOString()
     }
   }, 201);
+}
+
+
+/* مسار الصفحة: نفس الجوهر، والفرق بس إن الطلب لازم ييجي من نفس الدومين. */
+async function createBooking(request, env, ctx) {
+  if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
+  if (!env.DB) return json({ error: "الحجز غير متاح حاليًا." }, 503);
+
+  let body;
+  try {
+    const length = Number(request.headers.get("content-length") || 0);
+    if (length > 8000) return json({ error: "حجم البيانات أكبر من المسموح." }, 413);
+    body = await request.json();
+  } catch {
+    return json({ error: "بيانات الطلب غير صحيحة." }, 400);
+  }
+
+  const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "bookings");
+  const result = await bookSession(env, ctx, {
+    sessionId: body?.session,
+    date: body?.date,
+    time: body?.time,
+    name: body?.name,
+    phone: body?.phone,
+    packageLabel: body?.package,
+    packageName: body?.packageName,
+    notes: body?.notes,
+    place: body?.place,
+    sessionLabel: body?.sessionLabel,
+    extra: body?.extra,
+    clientId: body?.id,
+    ipHash
+  });
+  return json(result.body, result.status);
+}
+
+/* ─────────── قراءة المواعيد للبوت ───────────
+   نفس دوال الموقع بالحرف، فاللي البوت يعرضه هو اللي الصفحة بتعرضه. */
+export async function botSessionInfo(env, sessionId) {
+  await ensureSchema(env);
+  const session = await resolveSession(env, sessionId);
+  const row = session ? await hoursFor(env, session.placeId, sessionId, session) : null;
+  if (!row) return null;
+  return { session, row };
+}
+
+export async function botDay(env, ctx, info, date) {
+  return availabilityForDate(env, ctx, info.session, info.row, date);
 }
 
 function cleanDays(value) {
@@ -1752,4 +1794,4 @@ async function handleBookingApi(request, env, ctx) {
   return json({ ok: true, id: match[1], status });
 }
 
-export { handleBookingApi, ensureSchema, BOOKING_CONFIG, BOOKING_MIN_LEAD_MS };
+export { handleBookingApi, ensureSchema, BOOKING_CONFIG, BOOKING_MIN_LEAD_MS, bookSession, bookingTodayCairo };

@@ -1,5 +1,6 @@
 import { handleSeo } from "./seo.js";
 import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat, BOOKING_CONFIG, BOOKING_MIN_LEAD_MS } from "./bookings.js";
+import { handleWhatsAppWebhook } from "./whatsapp.js";
 import { FACTS_PLACES, FACTS_SESSIONS, HIDDEN_PLACES } from "./facts-data.js";
 import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js";
 import { handleReminderSignup, handleRemindersApi } from "./reminders.js";
@@ -1085,6 +1086,14 @@ async function handleRequest(request, env, ctx) {
         return await handleBookingApi(request, env, ctx);
       } catch {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
+      }
+    }
+    /* ── بوت الواتساب: مسار إضافي، مابيغيّرش أي مسار موجود ── */
+    if (url.pathname === "/api/whatsapp/webhook") {
+      try {
+        return await handleWhatsAppWebhook(request, env, ctx);
+      } catch {
+        return new Response("error", { status: 500 });
       }
     }
     /* ── مصدر حقائق البوت: كل اللي الموقع عارفه، من نفس مصادره ── */
