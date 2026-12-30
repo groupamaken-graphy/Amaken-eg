@@ -207,10 +207,13 @@ for (const s of liveSessions) {
     ...(area ? { address: { '@type': 'PostalAddress', streetAddress: area, addressCountry: 'EG' } } : {}),
     ...(geo ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {})
   };
+  /* الصفحات الإنجليزية (كريم / ديزرت روز): الـJSON-LD إنجليزي برضه. */
+  const enSession = KAREM_EN_SESSION.test(path);
+  const ldName = enSession ? `${EN_PLACE_NAME} | Photo session by ${who}` : `${name} | جلسة تصوير ${who}`;
   addRoute({
     path,
     type: 'session',
-    title: `${name} | جلسة تصوير ${who}`,
+    title: enSession ? `${EN_PLACE_NAME} | Photo session by ${who}` : `${name} | جلسة تصوير ${who}`,
     description,
     image: abs(shareImage(s.id) || photos[0]),
     images: photos.map(abs),
@@ -218,14 +221,14 @@ for (const s of liveSessions) {
       {
         '@context': 'https://schema.org',
         '@type': 'ImageGallery',
-        name: `${name} | جلسة تصوير ${who}`,
+        name: ldName,
         description,
         url: BASE + path,
-        inLanguage: 'ar',
+        inLanguage: enSession ? 'en' : 'ar',
         image: photos.slice(0, 6).map((photo, index) => ({
           '@type': 'ImageObject',
           contentUrl: abs(photo),
-          caption: `${name} | جلسة تصوير ${who} | صورة ${index + 1}`
+          caption: enSession ? `${ldName} | photo ${index + 1}` : `${name} | جلسة تصوير ${who} | صورة ${index + 1}`
         })),
         author: { '@type': 'Person', name: who },
         about,

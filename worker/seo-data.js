@@ -2052,7 +2052,7 @@ export const SEO = {
   "/sessions/desert-rose-pink-dress/": {
    "path": "/sessions/desert-rose-pink-dress/",
    "type": "session",
-   "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+   "title": "Desert Rose Resort | Photo session by Karem Ahmed",
    "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
@@ -2067,40 +2067,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+     "name": "Desert Rose Resort | Photo session by Karem Ahmed",
      "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-pink-dress/",
-     "inLanguage": "ar",
+     "inLanguage": "en",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/cover.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 1"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/01.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 2"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/02.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 3"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/03.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 4"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/04.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 5"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/05.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 6"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 6"
       }
      ],
      "author": {
@@ -2156,7 +2156,7 @@ export const SEO = {
   "/sessions/desert-rose-couples/": {
    "path": "/sessions/desert-rose-couples/",
    "type": "session",
-   "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+   "title": "Desert Rose Resort | Photo session by Karem Ahmed",
    "description": "4 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
@@ -2170,35 +2170,35 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+     "name": "Desert Rose Resort | Photo session by Karem Ahmed",
      "description": "4 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-couples/",
-     "inLanguage": "ar",
+     "inLanguage": "en",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-couples/cover.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 1"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-couples/01.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 2"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-couples/02.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 3"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-couples/03.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 4"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-couples/04.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 5"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 5"
       }
      ],
      "author": {
@@ -2254,7 +2254,7 @@ export const SEO = {
   "/sessions/desert-rose-mother-and-son/": {
    "path": "/sessions/desert-rose-mother-and-son/",
    "type": "session",
-   "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+   "title": "Desert Rose Resort | Photo session by Karem Ahmed",
    "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
@@ -2269,40 +2269,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+     "name": "Desert Rose Resort | Photo session by Karem Ahmed",
      "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-mother-and-son/",
-     "inLanguage": "ar",
+     "inLanguage": "en",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/cover.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 1"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/01.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 2"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/02.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 3"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/03.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 4"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/04.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 5"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/05.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 6"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 6"
       }
      ],
      "author": {
@@ -2358,7 +2358,7 @@ export const SEO = {
   "/sessions/desert-rose-family-sunset/": {
    "path": "/sessions/desert-rose-family-sunset/",
    "type": "session",
-   "title": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+   "title": "Desert Rose Resort | Photo session by Karem Ahmed",
    "description": "6 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
@@ -2374,40 +2374,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "Desert Rose Resort | جلسة تصوير Karem Ahmed",
+     "name": "Desert Rose Resort | Photo session by Karem Ahmed",
      "description": "6 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-family-sunset/",
-     "inLanguage": "ar",
+     "inLanguage": "en",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/cover.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 1"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/01.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 2"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/02.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 3"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/03.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 4"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/04.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 5"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/05.webp",
-       "caption": "Desert Rose Resort | جلسة تصوير Karem Ahmed | صورة 6"
+       "caption": "Desert Rose Resort | Photo session by Karem Ahmed | photo 6"
       }
      ],
      "author": {
