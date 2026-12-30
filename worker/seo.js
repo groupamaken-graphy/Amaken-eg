@@ -109,7 +109,7 @@ const SESSION_V2_PATH = /^\/sessions\/[^/]+\/$/;
 function sessionV2Assets(html, path) {
   if (!SESSION_V2_PATH.test(path)) return html;
   let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261229x"></head>');
-  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310e"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310f"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
   return out;
 }
 
@@ -237,7 +237,13 @@ const KAREM_EN_SHELL = [
   ["مواعيد المكان", "Opening hours"],
   ["من ١٢ الضهر لـ ١٠ بالليل", "12:00 – 22:00"],
   ["شوف الجلسة", "See the photos"],
-  ["دليل أماكن الفرح", "Wedding places guide"]
+  ["دليل أماكن الفرح", "Wedding places guide"],
+  ["فكّرني قبل المناسبة", "Remind me before the date"],
+  ["اكتب إيميلك وتاريخ مناسبك، ونبعتلك تذكير قبلها بأسبوعين.", "Leave your email and the date, and we will remind you two weeks before."],
+  ["الإيميل", "Email"],
+  ["تاريخ المناسبة", "Event date"],
+  ["فكّرني", "Remind me"],
+  ["الإيميل للتذكير بس، ومش بنستخدمه في أي حاجة تانية. ولو غيرت رأيك، رد على الرسالة بكلمة «إلغاء».", "We only use the email for this reminder. Changed your mind? Reply with \"stop\"."]
 ];
 const KAREM_EN_AREAS = [["المعادي", "Maadi"], ["مدينة نصر", "Nasr City"], ["الجيزة", "Giza"]];
 function karemEnglishShell(html, path) {

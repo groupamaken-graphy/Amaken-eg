@@ -1910,6 +1910,37 @@ document.addEventListener("keydown",e=>{
 });
 }}
 
+/* ─────────── «فكّرني قبل المناسبة» ───────────
+   البلوك بيبعت التسجيل لـ /api/reminders، والتذكير نفسه بيتبعت من بريد الموقع قبل المناسبة بأسبوعين. */
+document.addEventListener("submit", async event => {
+ const form = event.target && event.target.closest ? event.target.closest("[data-remind-session]") : null;
+ if (!form) return;
+ event.preventDefault();
+ const msg = form.parentElement.querySelector(".s2-remind-msg");
+ const button = form.querySelector("button[type=submit]");
+ const email = String(form.querySelector("input[name=email]")?.value || "").trim();
+ const date = String(form.querySelector("input[name=date]")?.value || "").trim();
+ const session = form.getAttribute("data-remind-session") || "";
+ const setMsg = (text, isError) => { if (msg) { msg.textContent = text; msg.classList.toggle("is-error", Boolean(isError)); } };
+ if (!email || !date) { setMsg("اكتب الإيميل وتاريخ المناسبة.", true); return; }
+ if (button) button.disabled = true;
+ try {
+  const response = await fetch("/api/reminders", {
+   method: "POST",
+   headers: { "content-type": "application/json" },
+   body: JSON.stringify({ email, date, session, lang: document.documentElement.lang === "en" ? "en" : "ar", place: (sessions.find(s => s.id === session) || {}).placeId || "" })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) { setMsg(data.error || "تعذر حفظ التسجيل. حاول تاني.", true); return; }
+  form.reset();
+  setMsg(data.already ? "إنت مسجل عندنا بالفعل بالتاريخ ده — هنفكرك قبل المناسبة." : "تم — هنبعتلك تذكير قبل المناسبة بأسبوعين.");
+ } catch {
+  setMsg("تعذر حفظ التسجيل. حاول تاني.", true);
+ } finally {
+  if (button) button.disabled = false;
+ }
+});
+
 /* ─────────── تحميل تدريجي للصور ───────────
    بلاسهولدر صغير (٨ بكسل) للصور اللي بتظهر الأول، من image-lqip.js، والصورة الحقيقية
    بتظهر فوقه بفيد ناعم. الصور اللي تحت الشاشة بتحجز مساحتها من CSS وبس، من غير بايتات زيادة. */

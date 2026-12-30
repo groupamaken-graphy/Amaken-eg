@@ -2470,6 +2470,42 @@ async function renderCodeSessions() {
   }
 }
 
+/* تذكيرات المناسبات: عرض التسجيلات وحالتها */
+async function loadReminders() {
+  const list = document.querySelector("#remindersList");
+  const msg = document.querySelector("#remindersMessage");
+  if (!list) return;
+  let rows = [];
+  try {
+    const data = await api("/api/admin/reminders");
+    rows = Array.isArray(data.reminders) ? data.reminders : [];
+  } catch (error) {
+    if (msg) msg.textContent = error.message;
+    return;
+  }
+  list.replaceChildren();
+  const pending = rows.filter(row => row.status === "pending").length;
+  if (msg) msg.textContent = rows.length
+    ? rows.length + " تسجيل · " + pending + " لسه مستني الإرسال"
+    : "لسه مفيش تسجيلات.";
+  const labels = { pending: "منتظر الإرسال", sent: "اتبعت", failed: "فشل", canceled: "ملغي" };
+  for (const row of rows) {
+    const card = document.createElement("article");
+    card.className = "place-row";
+    const main = document.createElement("div");
+    main.className = "place-row-main";
+    addText(main, "h3", "", row.email);
+    addText(main, "p", "place-address", "المناسبة: " + row.occasion_date + " · الجلسة: " + row.session_id);
+    addText(main, "small", "place-meta", "اتسجل: " + (row.created_at || "") + (row.sent_at ? " · اتبعت: " + row.sent_at : "") + (row.error ? " · " + row.error : ""));
+    const state = document.createElement("span");
+    state.className = "place-state" + (row.status === "sent" ? " published" : row.status === "failed" ? " draft" : "");
+    state.textContent = labels[row.status] || row.status;
+    main.append(state);
+    card.append(main);
+    list.append(card);
+  }
+}
+
 async function loadSessions() {
   sessionsMessage.textContent = "جارٍ تحميل الجلسات…";
   try {
@@ -2479,6 +2515,7 @@ async function loadSessions() {
     /* القسم ده بيعرض الجلسات المضافة من اللوحة بس. جلسات الموقع الأساسية
        (اللي في الكود) مش هنا، فلازم نقول ده بالنص عشان الصفر ما يبقاش مضلل. */
     await renderCodeSessions();
+    await loadReminders();
     const liveFromCode = await codeSessionsLive();
     sessionsMessage.textContent = (siteSessions.length
       ? "تم تحميل " + siteSessions.length + " جلسة مضافة من اللوحة."

@@ -285,6 +285,21 @@
       '<p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p>' +
     '</div>';
 
+    /* «فكّرني قبل المناسبة»: حقلين وزرار، تحت كارت الحجز — مش فوق المحتوى. */
+    var reminderBlock = '<section class="s2-remind" aria-label="فكّرني قبل المناسبة">' +
+      '<div class="s2-remind-head">' +
+        '<h2>فكّرني قبل المناسبة</h2>' +
+        '<p>اكتب إيميلك وتاريخ مناسبك، ونبعتلك تذكير قبلها بأسبوعين.</p>' +
+      '</div>' +
+      '<form class="s2-remind-form" data-remind-session="' + sessionId + '">' +
+        '<label class="s2-remind-field"><span>الإيميل</span><input type="email" name="email" required autocomplete="email" placeholder="name@email.com" dir="ltr"></label>' +
+        '<label class="s2-remind-field"><span>تاريخ المناسبة</span><input type="date" name="date" required></label>' +
+        '<button type="submit" class="s2-remind-btn">فكّرني</button>' +
+      '</form>' +
+      '<p class="s2-remind-note">الإيميل للتذكير بس، ومش بنستخدمه في أي حاجة تانية. ولو غيرت رأيك، رد على الرسالة بكلمة «إلغاء».</p>' +
+      '<p class="s2-remind-msg" role="status" aria-live="polite"></p>' +
+    '</section>';
+
     /* من غير بلوك حجز مفيش عمود تاني: المحتوى بياخد العرض كله بدل ما نص الشاشة يفضل فاضي. */
     var hasBook = Boolean(bookCard && String(bookCard).trim());
     return '<div class="s2">' +
@@ -301,6 +316,7 @@
         '</div>' +
         bookCard +
       '</div>' +
+      reminderBlock +
       helpSection +
       bar +
       lightbox +

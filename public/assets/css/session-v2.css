@@ -626,3 +626,45 @@ body.s2-page .s2-slots .next-slot-chip span { font-size: 12px; white-space: nowr
   backdrop-filter: blur(4px);
 }
 .s2-hero-view:hover { background: rgba(0, 0, 0, .48); }
+
+/* «فكّرني قبل المناسبة» — بلوك هادي تحت كارت الحجز، مش مدفوع للأمام */
+.s2-remind {
+  max-width: 1240px;
+  margin: 8px auto 40px;
+  padding: 22px 24px;
+  border: 1px solid #e6ddcc;
+  border-radius: 14px;
+  background: #fbf8f1;
+}
+.s2-remind-head h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; color: #292820; }
+.s2-remind-head p { margin: 0 0 14px; color: #6b6250; font-size: .92rem; line-height: 1.7; }
+.s2-remind-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.s2-remind-field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px; min-width: 0; }
+.s2-remind-field span { font-size: .78rem; color: #8a7c63; }
+.s2-remind-field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #ddd2bd;
+  border-radius: 9px;
+  background: #fff;
+  color: #292820;
+  font: inherit;
+}
+.s2-remind-btn {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #9a7b43;
+  color: #fff;
+  font: 600 .95rem/1 Arial, "Cairo", sans-serif;
+  cursor: pointer;
+}
+.s2-remind-btn[disabled] { opacity: .6; cursor: default; }
+.s2-remind-note { margin: 12px 0 0; color: #8a7c63; font-size: .78rem; line-height: 1.7; }
+.s2-remind-msg { margin: 8px 0 0; font-size: .85rem; color: #356a36; min-height: 1em; }
+.s2-remind-msg.is-error { color: #a33b2b; }
+@media (max-width: 720px) {
+  .s2-remind { margin: 6px 16px 32px; padding: 18px 16px; }
+  .s2-remind-form { flex-direction: column; align-items: stretch; }
+  .s2-remind-btn { width: 100%; }
+}

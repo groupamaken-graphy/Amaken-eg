@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=72">
-<script defer src="/assets/js/amaken-data.js?v=site646-20261226"></script><script defer src="/admin/admin.js?v=74"></script>
+<script defer src="/assets/js/amaken-data.js?v=site647-20261226"></script><script defer src="/admin/admin.js?v=75"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -316,6 +316,15 @@
       <p class="muted">دي الجلسات اللي اتعملت في الكود. اللي بيتعدل من هنا هو «المناسبة» بس؛ الاسم والصور والباقات بتتدار من الكود زي ما هي.</p>
       <p class="message" id="codeSessionsMessage" role="status" aria-live="polite"></p>
       <div class="places-list" id="codeSessionsList"><p class="muted">جارٍ تحميل جلسات الكود…</p></div>
+    </section>
+
+    <section class="panel manager-panel" aria-labelledby="remindersTitle" id="remindersPanel">
+      <div class="section-head">
+        <div><p class="eyebrow">REMINDERS</p><h2 id="remindersTitle">تذكيرات المناسبات</h2></div>
+      </div>
+      <p class="muted">الزوار اللي سجلوا إننا نفكرهم قبل مناسبهم. التذكير بيتبعت من بريد الموقع قبل المناسبة بأسبوعين، ومرة واحدة بس لكل تسجيل.</p>
+      <p class="message" id="remindersMessage" role="status" aria-live="polite"></p>
+      <div class="places-list" id="remindersList"><p class="muted">جارٍ تحميل التسجيلات…</p></div>
     </section>
 
     <section class="panel editor-panel hidden" id="sessionEditor" aria-labelledby="sessionEditorTitle">

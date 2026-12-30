@@ -1,6 +1,7 @@
 import { handleSeo } from "./seo.js";
 import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat } from "./bookings.js";
 import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js";
+import { handleReminderSignup, handleRemindersApi } from "./reminders.js";
 import { SEO } from "./seo-data.js";
 import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
@@ -1094,6 +1095,20 @@ async function handleRequest(request, env, ctx) {
     }
     if (url.pathname === "/api/hit" && request.method === "POST") {
       return handleHit(request, env, ctx);
+    }
+    if (url.pathname === "/api/reminders") {
+      try {
+        return await handleReminderSignup(request, env, { sameOrigin });
+      } catch {
+        return json({ error: "تعذر حفظ التسجيل. حاول لاحقًا." }, 500);
+      }
+    }
+    if (url.pathname === "/api/admin/reminders" || url.pathname.startsWith("/api/admin/reminders/")) {
+      try {
+        return await handleRemindersApi(request, env, { validSession, sameOrigin });
+      } catch {
+        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
+      }
     }
     if (url.pathname === "/api/admin/sessions" || url.pathname.startsWith("/api/admin/sessions/") || url.pathname === "/api/admin/session-overrides" || url.pathname.startsWith("/api/admin/session-overrides/")) {
       try {
