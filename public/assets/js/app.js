@@ -3715,7 +3715,10 @@ async function applyDayFilter(root,date){
    /* الشريط بيتزحلق لوحده لليوم المختار، عشان اللينك اللي فيه ?day= يفتح واليوم ظاهر
       مش مخفي على جنب الشريط. */
    const activeChip=main.querySelector('.day-chip.is-on[data-day]');
-   if(activeChip&&activeChip.dataset.day){try{activeChip.scrollIntoView({block:"nearest",inline:"center"});}catch{}}
+   const stripEl=main.querySelector('.day-strip');
+   if(activeChip&&activeChip.dataset.day&&stripEl){
+    try{stripEl.scrollLeft=activeChip.offsetLeft-(stripEl.clientWidth-activeChip.offsetWidth)/2;}catch{}
+   }
   }
   main.innerHTML='<section class="section-wrap all-sessions-head"><h1>كل الجلسات</h1>'
    +'<p class="sessions-count">'+items.length+' جلسة في '+new Set(items.map(i=>i.placeName)).size+' مكان، من تصوير '+photographers.length+' مصورين.</p>'
