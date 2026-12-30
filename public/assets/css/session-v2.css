@@ -666,5 +666,7 @@ body.s2-page .s2-slots .next-slot-chip span { font-size: 12px; white-space: nowr
 @media (max-width: 720px) {
   .s2-remind { margin: 6px 16px 32px; padding: 18px 16px; }
   .s2-remind-form { flex-direction: column; align-items: stretch; }
+  /* الحقل مش يتمدد طول: في العمود الأساس 200px بيبقى ارتفاع، فيسيب فراغ كبير بين الإيميل والتاريخ. */
+  .s2-remind-field { flex: 0 0 auto; }
   .s2-remind-btn { width: 100%; }
 }

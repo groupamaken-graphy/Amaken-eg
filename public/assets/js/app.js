@@ -1623,7 +1623,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
      ولو النسخة الصغيرة ناقصة بترجع للأصل بدل ما تختفي. */
   const shots=shotList.map(o=>{const thumb=o.photo.replace(/\.webp$/i,".480.webp");return '<img src="'+escapePlaceHtml(thumb)+'" data-full="'+escapePlaceHtml(o.photo)+'" width="120" height="120" alt="'+escapePlaceHtml(o.alt)+'" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=\'\'}else{this.remove()}">';}).join("");
   return `<a class="team-card" href="${g.page}"><span class="team-photo"><img src="${cover}"${respAttrs(cover,45,30)} alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
- }).join("")}<a class="team-join" href="/share/?join=1"><span class="team-join-copy"><b>انضم لفريق أماكن</b><i>اعرض أعمالك على أماكن</i></span><span class="team-join-btn">ابعت طلبك<span class="tj-arrow" aria-hidden="true">←</span></span></a></div></section>`
+ }).join("")}<a class="team-join" href="/share/?join=1"><span class="team-join-copy"><b>انضم لفريق أماكن كشريك</b><i>ابعت شغلك، وبنراجعه قبل النشر</i></span><span class="team-join-btn">ابعت طلبك<span class="tj-arrow" aria-hidden="true">←</span></span></a></div></section>`
   ;
  document.querySelectorAll("[data-rail-scroll]").forEach(b=>{const target=document.getElementById(b.dataset.railScroll);b.addEventListener("click",()=>{if(!target)return;const step=Math.round(target.clientWidth*0.8);target.scrollBy({left:(b.dataset.railDir==="next"?-1:1)*step,behavior:"smooth"});});}); const photographerStrip=document.getElementById("photographerStrip");const stripArrows=document.querySelector(".browse-strip-arrows");const syncStripArrows=()=>{if(!photographerStrip||!stripArrows)return;stripArrows.hidden=photographerStrip.scrollWidth-photographerStrip.clientWidth<=4;};syncStripArrows();window.addEventListener("resize",syncStripArrows);document.querySelectorAll("[data-strip-dir]").forEach(b=>b.addEventListener("click",()=>{if(!photographerStrip)return;const step=Math.round(photographerStrip.clientWidth*0.8);photographerStrip.scrollBy({left:(b.dataset.stripDir==="next"?-1:1)*step,behavior:"smooth"});}));let stripDrag=false,stripStartX=0,stripStartLeft=0;photographerStrip?.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;stripDrag=true;stripStartX=e.clientX;stripStartLeft=photographerStrip.scrollLeft;photographerStrip.classList.add("dragging");});window.addEventListener("pointermove",e=>{if(!stripDrag)return;photographerStrip.scrollLeft=stripStartLeft+(e.clientX-stripStartX);});window.addEventListener("pointerup",()=>{if(!stripDrag)return;stripDrag=false;photographerStrip.classList.remove("dragging");});
 }
@@ -3029,7 +3029,7 @@ if(shareRoute==="/share"){
   const shareJoin=/[?&]join=1/.test(location.search)||location.hash==="#join";
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
   const shareHead=shareJoin
-   ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك في تلات خطوات. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>'+
+   ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك في تلات خطوات. بنراجع كل طلب قبل ما ينزل على الموقع.</p><p class="share-terms">الانضمام لفريق أماكن شراكة بينك وبين الفريق: بنبص على شغلك، وبنحدد الشروط مع بعض قبل أي نشر.</p></section>'+
     '<section class="section-wrap place-how" aria-label="إزاي تشارك شغلك"><h2>إزاي تشارك شغلك</h2><ol class="place-how-steps">'+
     '<li>اعمل فولدر على درايف باسمك، وجواه فولدر لكل جلسة باسمها. مثال: فولدر «المصور أحمد علي» وجواه «سيشن الأزهر».</li>'+
     '<li>شارك الفولدر: يا إما «أي حد عنده اللينك» وتحط اللينك تحت، يا إما تشاركه مع groupamaken@gmail.com وإحنا نقبله.</li>'+
@@ -3045,11 +3045,7 @@ ${shareJoin?"":'<div class="share-field"><label for="shPlace">اسم المكا�
 <div class="share-field"><label for="shWhatsapp">رقم الواتساب <span>*</span></label><input id="shWhatsapp" name="whatsapp" inputmode="tel" dir="ltr" maxlength="20" required placeholder="01xxxxxxxxx"><small>الرقم بيوصل لصاحب الموقع بس، ومش بيتنشر على الموقع، وبنكلمك عليه.</small></div>
 ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress">العنوان <span>*</span></label><input id="shAddress" name="address" maxlength="300" placeholder="الشارع والمنطقة والمحافظة"></div>'}
 <div class="share-field share-field-wide"><label for="shLocation">${shareJoin?"المناطق اللي بتصور فيها":"اللوكيشن الدقيق"} <span>*</span></label><input id="shLocation" name="location" maxlength="500"${shareJoin?"":" dir=\"ltr\""} required placeholder="${shareJoin?"مثال: المعادي، مدينة نصر، التجمع":"https://maps.app.goo.gl/..."}"><small>${shareJoin?"اكتب المناطق أو المحافظات اللي بتشتغل فيها.":"الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول."}</small></div>
-<div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>${shareJoin?"الفولدر لازم يكون متاح للعرض باللينك.":"الفولدر لازم يكون متاح للعرض باللينك، والصور بجودة أصلية."}</small></div>
-${shareJoin?`
-<div class="share-field"><label for="shCost">التكلفة الإجمالية للجلسة</label><input id="shCost" name="cost" maxlength="120" placeholder="مثال: 3500 جنيه"><small>اختياري. بتوصلنا مع الطلب بس، ومش بتتنشر على الموقع.</small></div>
-<div class="share-field"><label for="shDays">الأيام والمواعيد الفاضية</label><input id="shDays" name="freeDays" maxlength="200" placeholder="مثال: السبت والثلاثاء بعد العصر"></div>
-<div class="share-field share-field-wide"><label for="shDetails">تفاصيل عن المكان</label><textarea id="shDetails" name="placeDetails" maxlength="600" placeholder="أي حاجة تساعدنا: المكان، الإضاءة، أحسن وقت للتصوير..."></textarea></div>`:""}
+<div class="share-field"><label for="shDrive">لينك فولدر الصور على جوجل درايف <span>*</span></label><input id="shDrive" name="driveLink" dir="ltr" maxlength="500" required placeholder="https://drive.google.com/drive/folders/..."><small>${shareJoin?"الفولدر لازم يكون متاح للعرض باللينك.":"الفولدر لازم يكون متاح للعرض باللينك، وفيه من ٥ لـ١٠ صور أصلية للجلسة."}</small></div>
 <div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
@@ -3062,8 +3058,7 @@ ${shareJoin?`
   const shareMessage=document.querySelector("#shareMessage");
   const shareFields={
     placeName:"#shPlace",personName:"#shPerson",address:"#shAddress",
-    location:"#shLocation",whatsapp:"#shWhatsapp",driveLink:"#shDrive",
-    cost:"#shCost",freeDays:"#shDays",placeDetails:"#shDetails"
+    location:"#shLocation",whatsapp:"#shWhatsapp",driveLink:"#shDrive"
   };
   const shareValue=id=>String(document.querySelector(shareFields[id])?.value||"").trim();
   const shareDigits=value=>String(value||"").replace(/[^0-9]/g,"");
@@ -3108,14 +3103,7 @@ ${shareJoin?`
       driveLink:shareValue("driveLink"),
       website:String(document.querySelector("#shWebsite")?.value||""),
       agree:Boolean((document.querySelector("#shAgree")||{}).checked),
-      ...(shareJoin?{
-        details:[
-          shareValue("cost")?"التكلفة الإجمالية للجلسة: "+shareValue("cost"):"",
-          shareValue("freeDays")?"الأيام والمواعيد الفاضية: "+shareValue("freeDays"):"",
-          shareValue("placeDetails")?"تفاصيل المكان: "+shareValue("placeDetails"):"",
-          "وافق على نشر الصور على موقع أماكن وفيسبوك وانستجرام"
-        ].filter(Boolean).join("\n")
-      }:{})
+      ...(shareJoin?{ details:"طلب انضمام لفريق أماكن — وافق على نشر الصور على موقع أماكن وفيسبوك وانستجرام" }:{}),
     };
     let data={};
     let ok=false;

@@ -685,6 +685,7 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .share-hero h1{font-size:clamp(32px,5vw,55px);line-height:1.5;font-weight:500;margin:0 0 14px;color:#292820}
 .share-hero h1 em{font-style:normal;color:#a7834d}
 .share-hero p{color:#777469;max-width:640px;line-height:2.1;font-size:14px;margin:0}
+.share-hero .share-terms{margin-top:12px;color:#5d594e;font-size:13.5px;line-height:1.95;border-inline-start:3px solid #d9c7a3;padding-inline-start:12px}
 .share-section{padding:44px 0 96px}
 .share-form{background:#fff;border:1px solid #e7e1d6;border-radius:18px;padding:30px;box-shadow:0 14px 40px #51442b0d;display:grid;gap:18px;max-width:920px}
 .share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
