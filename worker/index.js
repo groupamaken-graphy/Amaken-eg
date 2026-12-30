@@ -1,6 +1,6 @@
 import { handleSeo } from "./seo.js";
 import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat, BOOKING_CONFIG, BOOKING_MIN_LEAD_MS } from "./bookings.js";
-import { handleWhatsAppWebhook } from "./whatsapp.js";
+import { handleWhatsAppWebhook, handleWhatsAppHealth } from "./whatsapp.js";
 import { FACTS_PLACES, FACTS_SESSIONS, HIDDEN_PLACES } from "./facts-data.js";
 import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js";
 import { handleReminderSignup, handleRemindersApi } from "./reminders.js";
@@ -1089,6 +1089,13 @@ async function handleRequest(request, env, ctx) {
       }
     }
     /* ── بوت الواتساب: مسار إضافي، مابيغيّرش أي مسار موجود ── */
+    if (url.pathname === "/api/whatsapp/health") {
+      try {
+        return await handleWhatsAppHealth(request, env);
+      } catch {
+        return json({ error: "تعذر الفحص." }, 500);
+      }
+    }
     if (url.pathname === "/api/whatsapp/webhook") {
       try {
         return await handleWhatsAppWebhook(request, env, ctx);
