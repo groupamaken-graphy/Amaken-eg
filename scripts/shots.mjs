@@ -21,8 +21,36 @@ function resolve(s) {
   return Object.assign({}, s, { place, photographer, alt });
 }
 
+/* ── حماية: الجلسة اللي مش ظاهرة على الموقع متدخلش الصفحة ──
+   نفس شرط الموقع: مش في hiddenPlaceIds، والجلسة مش published:false، والمكان مش published:false. */
+const appSrc = fs.readFileSync('public/assets/js/app.js', 'utf8');
+const hiddenMatch = appSrc.match(/hiddenPlaceIds\s*=\s*(\[[^\]]*\])/);
+if (!hiddenMatch) throw new Error('مش لاقي hiddenPlaceIds في app.js — وقفت عشان أضمن إن مفيش جلسة مخفية هتتنشر.');
+const hiddenPlaceIds = JSON.parse(hiddenMatch[1]);
+const placeById = new Map(SITE.placeDirectory.map(p => [p.id, p]));
+
+function isLive(sessionId) {
+  const sess = sessionsById.get(sessionId);
+  if (!sess) return false;
+  if (hiddenPlaceIds.includes(String(sess.placeId || ''))) return false;
+  if (sess.published === false) return false;
+  const place = placeById.get(sess.placeId);
+  if (!place) return false;
+  if (place.published === false || place.hidden === true) return false;
+  return true;
+}
+
 data.featured = resolve(data.featured);
-data.shots = data.shots.map(resolve);
+if (!isLive(data.featured.session)) throw new Error('لقطة الأسبوع لجلسة مش ظاهرة على الموقع: ' + data.featured.session);
+
+const dropped = [];
+data.shots = data.shots.filter(s => {
+  if (isLive(s.session)) return true;
+  dropped.push(s.session);
+  return false;
+}).map(resolve);
+
+if (dropped.length) console.warn('تحذير: جلسات اتشالت من الصفحة لأنها مش ظاهرة على الموقع: ' + dropped.join(', '));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sizes = s => `${s.img}-480.webp 480w, ${s.img}-960.webp 960w`;
@@ -59,7 +87,7 @@ const html = `<!doctype html>
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site659-20261226">
+<link rel="stylesheet" href="/assets/css/style.css?v=site660-20261226">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -115,7 +143,7 @@ ${data.shots.map(figure).join('\n')}
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
 <script>window.__SHOTS=${lb};</script>
-<script src="/assets/js/shots-page.js?v=site659-20261226" defer></script>
+<script src="/assets/js/shots-page.js?v=site660-20261226" defer></script>
 </body>
 </html>`;
 fs.writeFileSync('public/shots/index.html', html);
