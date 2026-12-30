@@ -176,7 +176,10 @@ for (const s of liveSessions) {
   const cat = (place && place.category) || s.category || '';
   const photos = photosOf(s, 8);
   if (!photos.length) continue;
-  const photoCount = placePhotoCount[folder(s)] || (s.photoFiles || []).length || photos.length;
+  /* عدد الصور اللي صفحة الجلسة بتعرضه فعلًا: صور الجلسة ناقص الغلاف (الغلاف مش بيتكرر
+     جوه المعرض). نفس قاعدة الهيرو والعارض، عشان الوصف في الميتا ما يخالفش الصفحة. */
+  const shownFiles = (s.photoFiles && s.photoFiles.length) ? s.photoFiles : (FOLDER_FILES[folder(s)] || []);
+  const photoCount = Math.max(0, shownFiles.length - 1) || photos.length;
   const category = cat;
   const path = `/sessions/${s.id}/`;
   const kindPhrase = /زفاف/.test(variant) ? 'من جلسة عروسين' : '';
