@@ -49,6 +49,14 @@
     var HERO_PICK = { "flamingo-adel": "35.webp", "loaloa-hotel": "IMG_0295.webp", "rehana": "03.webp" };
     var heroFile = (HERO_PICK[s.id] && files.indexOf(HERO_PICK[s.id]) >= 0) ? HERO_PICK[s.id] : files[0];
     var galleryFiles = files.filter(function (file) { return file !== heroFile; });
+    /* بلاسهولدر الغلاف مكتوب في الـHTML نفسه (data URI) مش مستني أي ملف:
+       أول صورة بيشوفها الزائر لازم تبان فورًا حتى على شبكة بطيئة. */
+    var lqipBg = function (u) {
+      var map = window.IMAGE_LQIP || {};
+      var ph = map[u];
+      return ph ? ' style="background-image:url(\'' + ph + '\');background-size:cover;background-position:center"' : '';
+    };
+
 
     var src = function (file) { return "/images/sessions/" + folder + "/" + file; };
     var alt = function (file, index) {
@@ -86,7 +94,7 @@
 
     /* ── الغلاف ───────────────────────────────────────────────────────── */
     var hero = '<section class="s2-hero">' +
-      '<img class="s2-hero-img" src="' + src(heroFile) + '"' + h.respAttrs(src(heroFile), 100, 100) + h.fullAttr(src(heroFile)) +
+      '<img class="s2-hero-img" src="' + src(heroFile) + '"' + lqipBg(src(heroFile)) + h.respAttrs(src(heroFile), 100, 100) + h.fullAttr(src(heroFile)) +
       ' alt="' + esc_(alt(heroFile, 0)) + '" loading="eager" fetchpriority="high" decoding="async">' +
       '<span class="s2-hero-scrim" aria-hidden="true"></span>' +
       '<div class="s2-hero-inner">' +

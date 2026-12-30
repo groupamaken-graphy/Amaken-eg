@@ -109,7 +109,7 @@ const SESSION_V2_PATH = /^\/sessions\/[^/]+\/$/;
 function sessionV2Assets(html, path) {
   if (!SESSION_V2_PATH.test(path)) return html;
   let out = html.replace("</head>", '<link rel="stylesheet" href="/assets/css/session-v2.css?v=s2-20261229x"></head>');
-  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-20261230f"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
+  out = out.replace('<script defer src="/assets/js/app.js', '<script defer src="/assets/js/session-v2.js?v=s2-202612310a"></script><script defer src="/assets/js/session-stories.js?v=ss-20261229a"></script><script defer src="/assets/js/app.js');
   return out;
 }
 
@@ -235,7 +235,9 @@ const KAREM_EN_SHELL = [
   ["جلسات إبراهيم مطر", "Ibrahim Matar's sessions"],
   ["جلسات محمود عادل", "Mahmoud Adel's sessions"],
   ["مواعيد المكان", "Opening hours"],
-  ["من ١٢ الضهر لـ ١٠ بالليل", "12:00 – 22:00"]
+  ["من ١٢ الضهر لـ ١٠ بالليل", "12:00 – 22:00"],
+  ["شوف الجلسة", "See the photos"],
+  ["دليل أماكن الفرح", "Wedding places guide"]
 ];
 const KAREM_EN_AREAS = [["المعادي", "Maadi"], ["مدينة نصر", "Nasr City"], ["الجيزة", "Giza"]];
 function karemEnglishShell(html, path) {

@@ -334,6 +334,8 @@ const actionStrip=(items,extra,opts)=>items&&items.length?'<section class="actio
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';
  return '<a class="tile" href="'+it.href+'"'+(it.blank?' target="_blank" rel="noopener"':'')+(it.share?' data-share="'+escapePlaceHtml(it.share)+'"':'')+'>'+inner+'</a>';
 }).join('')+'</div></section>':"";
+/* بلاسهولدر مكتوب في الـHTML (data URI) للصور اللي فوق الشاشة — مش مستني ملف. */
+const lqipStyle=u=>{const ph=(window.IMAGE_LQIP||{})[u];return ph?' style="background-image:url(\''+ph+'\');background-size:cover;background-position:center"':'';};
 const coverV2=o=>{
  const pos=o.pos?' style="--cv-pos:'+o.pos+'"':'';
  const cls='cover-v2'+(o.labelTop?' cv-lt':'');
@@ -346,7 +348,7 @@ const coverV2=o=>{
  const eyebrow=o.minimal?'':'<p class="eyebrow">'+escapePlaceHtml(o.eyebrow||"أماكن · مكان تصوير")+'</p>';
   const tagLine=o.tag?'<p class="cv-tag">'+escapePlaceHtml(o.tag)+'</p>':"";
   const sub=tagLine+(o.minimal?'':(o.by?'<p class="cv-by">'+escapePlaceHtml(o.by)+'</p>':''))+(o.minimal?'':(o.area?'<p class="'+(o.areaShort?'cv-area cv-area-f':'cv-area')+'">'+escapePlaceHtml(o.area)+'</p>':''))+(o.minimal?'':(o.areaShort?'<p class="cv-area cv-area-s">'+escapePlaceHtml(o.areaShort)+'</p>':''))+(o.minimal?'':(o.status||''))+(o.byLine?'<p class="cv-by cv-by-line">'+escapePlaceHtml(o.byLine)+'</p>':'');
- return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'"'+respAttrs(o.img,100,100)+fullAttr(o.img)+' alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'+eyebrow+'<div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+sub+'</div>'+cta+'</div></section>';
+ return '<section class="'+cls+'"'+pos+'><img class="cv-img" src="'+o.img+'"'+lqipStyle(o.img)+respAttrs(o.img,100,100)+fullAttr(o.img)+' alt="'+escapePlaceHtml(o.alt||o.name)+'" loading="eager" fetchpriority="high"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text">'+eyebrow+'<div class="cv-place">'+V2PIN+'<h1>'+escapePlaceHtml(o.name)+'</h1></div>'+sub+'</div>'+cta+'</div></section>';
 };
 function fitCardNames(){
  const els=document.querySelectorAll(".c2-place h3");

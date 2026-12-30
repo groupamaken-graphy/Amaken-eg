@@ -24,6 +24,20 @@ for (const p of d.placeDirectory || []) {
   const files = (d.FOLDER_FILES || {})[p.folder || p.id] || [];
   files.slice(0, 2).forEach(f => wanted.add('/images/sessions/' + (p.folder || p.id) + '/' + f));
 }
+/* أغلفة الجلسات على الديسك (cover.webp وأخواتها) — دي أول صورة بيشوفها الزائر. */
+const walk = dir => {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(full));
+    else if (/\.webp$/.test(entry.name) && !/\.(480|960)\.webp$/.test(entry.name) && /^cover/i.test(entry.name)) {
+      out.push('/' + path.relative(path.join(root, 'public'), full).split(path.sep).join('/'));
+    }
+  }
+  return out;
+};
+walk(path.join(root, 'public/images')).forEach(f => wanted.add(f));
+
 const photographerCovers = (d.PHOTOGRAPHER_PAGES && Object.values(d.PHOTOGRAPHER_PAGES).map(p => p.cover).filter(Boolean)) || [];
 photographerCovers.forEach(f => wanted.add(f));
 
