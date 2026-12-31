@@ -2172,3 +2172,9 @@ img.lqip.is-loaded{opacity:1}
   .pp-how-grid{grid-template-columns:1fr}
   .pp-thumb,.pp-thumb-empty{flex-basis:52px;width:52px;height:52px}
 }
+.pp-channels{margin:18px 0 22px;padding:14px 16px;border:1px solid #e7e1d6;border-radius:14px;background:#fff}
+.pp-channels-line{margin:0 0 10px;font-size:13.5px;color:#4a443b}
+.pp-channel-row{display:flex;flex-wrap:wrap;gap:8px}
+.pp-channel{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.6;padding:8px 14px;border-radius:999px;border:1px solid #d9cdb4;background:#faf7f0;color:#6a5a3a;text-decoration:none}
+.pp-channel:hover,.pp-channel:focus-visible{background:#f2ebdc;color:#4a3d21}
+.pp-channel-soon{border-style:dashed;color:#8a8377;background:#fcfaf5}
