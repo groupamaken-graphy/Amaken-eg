@@ -3053,7 +3053,8 @@ if(planRoute==="/publish-plan"){
     const doneHtml=done.length
       ? '<section class="plan-group plan-done"><h2>اتنشر</h2><ul class="plan-list">'+done.map(item=>'<li class="plan-item"><span class="plan-num">✓</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p><p class="plan-meta"><span class="plan-chip plan-chip-done">اتنشر</span>'+(item.groupLabel?'<span class="plan-when">'+escapePlaceHtml(item.groupLabel)+'</span>':'')+'</p></div></li>').join("")+'</ul></section>'
       : "";
-    section.innerHTML=queueHtml+group("بينزل الأسبوع ده",week)+group("وبعدها",next)+doneHtml+'<p class="plan-foot">عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
+    /* الترتيب اللي جاي الأول، وبعده قايمة المشاركات — عشان الزائر يشوف الخطة قبل الكلام عن القايمة. */
+    section.innerHTML=group("بينزل الأسبوع ده",week)+group("وبعدها",next)+doneHtml+queueHtml+'<p class="plan-foot">عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
   })();
 }
 
