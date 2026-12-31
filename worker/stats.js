@@ -11,7 +11,10 @@ const EVENT_LABELS = {
   book: "ضغطات «احجز الجلسة»",
   whatsapp: "ضغطات واتساب",
   share: "ضغطات المشاركة",
-  call: "ضغطات الاتصال"
+  call: "ضغطات الاتصال",
+  book_open: "فتح فورم الحجز",
+  book_slot: "اختيار ميعاد في الفورم",
+  book_try: "محاولات تأكيد الحجز"
 };
 
 const today = () => new Date().toISOString().slice(0, 10);

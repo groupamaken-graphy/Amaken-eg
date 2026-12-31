@@ -957,7 +957,7 @@ async function handleSubmissionsApi(request, env) {
   return json({ ok: true, submission: row ? submissionRow(row) : null });
 }
 
-const HIT_NAMES = new Set(["book", "whatsapp", "share", "call"]);
+const HIT_NAMES = new Set(["book", "whatsapp", "share", "call", "book_open", "book_slot", "book_try"]);
 
 async function handleHit(request, env, ctx) {
   if (!env?.DB) return json({ ok: false }, 503);

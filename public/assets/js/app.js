@@ -2100,53 +2100,81 @@ function bookingCalendarRender(modal,monthKey,state){
   const box=modal.querySelector("#bookingCalendar");
   if(!box)return;
   const [year,month]=monthKey.split("-").map(Number);
-  const first=new Date(year,month-1,1);
-  const startPad=(first.getDay()+1)%7; // الأسبوع عندنا يبدأ بالسبت
-  const daysInMonth=new Date(year,month,0).getDate();
   const available=new Set(state.dates||[]);
   const canPrev=monthKey>bookingMonthKey(new Date());
   const canNext=monthKey<BOOKING_LAST_MONTH;
-  let cells="";
-  for(let i=0;i<startPad;i++)cells+='<span class="cal-blank" aria-hidden="true"></span>';
-  for(let day=1;day<=daysInMonth;day++){
-    const iso=monthKey+"-"+String(day).padStart(2,"0");
-    if(!available.has(iso))continue;
-    const on=state.selected===iso;
-    cells+='<button type="button" class="cal-day'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'"><span class="cal-day-num">'+day+'</span></button>';
-  }
-  /* وأحنا بنجيب الأيام من السيرفر مفيش رسالة «مفيش مواعيد»: الأيام مش ناقصة،
-     هي بس لسه واصلة. الرسالة كانت بتظهر ثانية أو اتنين وتقلق العميل بلا سبب. */
-  const empty=!available.size&&!state.loading;
-  /* التقويم بيعرض الشهر كامل على طول، ومفيش شرائح ولا زرار «كل الأيام».
-     ولو الشهر الحالي فاضل فيه ٨ أيام أو أقل، بنكمّل أيام الشهر اللي بعده تحتيه
-     في نفس الشبكة بعنوان الشهر الجديد. */
-  const thisMonthKey=bookingMonthKey(new Date());
-  const daysLeft=monthKey===thisMonthKey?daysInMonth-new Date().getDate()+1:99;
-  const cellsFor=(key,days)=>{
+  const todayIso=cairoDayIso(0);
+  /* كل أيام الشهر بتظهر: اللي فات واللي مش فيه مواعيد بيتعلّموا معطّلين
+     بدل ما يختفوا ويسيبوا فراغ — الزائر يشوف الشهر كامل ويعرف ليه مش قادر يدوس. */
+  const cellsFor=key=>{
     const [y,m]=key.split("-").map(Number);
     const first=new Date(y,m-1,1);
-    const pad=(first.getDay()+1)%7;
+    const pad=(first.getDay()+1)%7; // الأسبوع عندنا يبدأ بالسبت
     const total=new Date(y,m,0).getDate();
     let out="";
     for(let i=0;i<pad;i++)out+='<span class="cal-blank" aria-hidden="true"></span>';
     for(let day=1;day<=total;day++){
       const iso=key+"-"+String(day).padStart(2,"0");
-      if(!available.has(iso))continue;
       const on=state.selected===iso;
-      out+='<button type="button" class="cal-day'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'"><span class="cal-day-num">'+day+'</span></button>';
+      if(iso<todayIso)out+='<button type="button" class="cal-day is-off is-past" disabled aria-disabled="true"><span class="cal-day-num">'+day+'</span></button>';
+      else if(!available.has(iso))out+='<button type="button" class="cal-day is-off" disabled aria-disabled="true"><span class="cal-day-num">'+day+'</span></button>';
+      else out+='<button type="button" class="cal-day'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'"><span class="cal-day-num">'+day+'</span></button>';
     }
     return out;
   };
-  const nextKey=(()=>{const [y,m]=monthKey.split("-").map(Number);const d=new Date(y,m,1);return bookingMonthKey(d);})();
-  const extraMonth=(daysLeft<=8&&!empty)?('<div class="cal-month-head">'+bookingMonthNames[Number(nextKey.split("-")[1])-1]+" "+nextKey.split("-")[0]+'</div><div class="cal-grid">'+cellsFor(nextKey)+'</div>'):"";
+  const thisMonthKey=bookingMonthKey(new Date());
+  const daysLeft=monthKey===thisMonthKey?new Date(year,month,0).getDate()-new Date().getDate()+1:99;
+  const nextKey=(()=>{const [y,m]=monthKey.split("-").map(Number);return bookingMonthKey(new Date(y,m,1));})();
+  const extraMonth=(daysLeft<=8)?('<div class="cal-month-head">'+bookingMonthNames[Number(nextKey.split("-")[1])-1]+" "+nextKey.split("-")[0]+'</div><div class="cal-grid">'+cellsFor(nextKey)+'</div>'):"";
+  const empty=!available.size&&!state.loading;
   box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="${bx("الشهر السابق","Previous month")}">‹</button>'
    +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
    +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="${bx("الشهر التالي","Next month")}">›</button></div>'
-   +(empty
-     ?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>'
-     :'<div class="cal-full"><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cellsFor(monthKey)+'</div>'+extraMonth+'</div>')
+   +'<div class="cal-full"><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cellsFor(monthKey)+'</div>'+extraMonth+'</div>'
+   +(empty?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>':"")
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
 }
+/* شريط أقرب أسبوع: أول ٧ أيام فيها ميعاد فاضي، من نفس واجهة المواعيد.
+   الفورم بيفتح على الشريط ده، والشهر كله بيبقى اختياري لو الزائر عايز يوم أبعد. */
+async function bookingWeekLoad(modal){
+  const box=modal.querySelector("#bookingWeek");
+  if(!box||!bookingState.sessionId)return;
+  box.hidden=false;
+  box.innerHTML='<p class="bk-week-hint">بنجيب أقرب المواعيد…</p>';
+  try{
+    const response=await fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&window=15",{cache:"no-store"});
+    const data=await response.json().catch(()=>null);
+    if(!response.ok||!data||data.blocking===false){box.hidden=true;return;}
+    const days=(Array.isArray(data.days)?data.days:[]).slice(0,7);
+    if(!days.length){box.innerHTML='<p class="bk-week-hint">مفيش مواعيد فاضية في الأسبوعين الجايين. شوف الشهر كله تحت.</p>';return;}
+    box.innerHTML='<div class="bk-week-row">'+days.map(item=>{
+      const d=new Date(item.date+"T12:00:00");
+      const wd=WEEKDAY_AR[d.getDay()]||"";
+      return '<button type="button" class="bk-week-day" data-week-date="'+escapePlaceHtml(item.date)+'" data-week-time="'+escapePlaceHtml(item.time||"")+'"><b>'+escapePlaceHtml(wd)+'</b><span>'+escapePlaceHtml(String(d.getDate()))+'</span></button>';
+    }).join("")+'</div>';
+    box.querySelectorAll("[data-week-date]").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        box.querySelectorAll(".bk-week-day").forEach(node=>node.classList.remove("is-on"));
+        btn.classList.add("is-on");
+        const date=btn.dataset.weekDate,time=btn.dataset.weekTime;
+        const [y,m,d]=date.split("-");
+        const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
+        if(day&&month&&year){
+          day.value=String(Number(d));month.value=String(Number(m));year.value=y;
+          bookingState.suppressSlots=true;
+          [day,month,year].forEach(el=>el.dispatchEvent(new Event("change",{bubbles:true})));
+          bookingState.suppressSlots=false;
+        }
+        bookingLoadSlots(modal).then(()=>{
+          if(!time)return;
+          const pick=modal.querySelector('#bookingSlots .booking-slot[data-slot="'+time+'"]');
+          if(pick)pick.click();
+        });
+      });
+    });
+  }catch{box.hidden=true;}
+}
+
 async function bookingMonthDates(monthKey){
   bookingState.monthCache=bookingState.monthCache||{};
   bookingState.monthInFlight=bookingState.monthInFlight||{};
@@ -2282,6 +2310,7 @@ function bookingApplySlots(root,slots){
       box.querySelectorAll(".booking-slot").forEach(node=>node.classList.remove("selected"));
       button.classList.add("selected");
       bookingState.slot=button.dataset.slot;
+      if(window.amakenTrack)window.amakenTrack("book_slot",bookingState.sessionId||bookingState.placeId||"");
       const input=root.querySelector("#bkTime");
       if(input){input.value=button.dataset.slot;input.classList.remove("field-invalid");}
       box.classList.remove("field-invalid");
@@ -2446,19 +2475,20 @@ function bookingModalEl(){
 <p class="booking-hold">${bx("الميعاد بيتحفظ باسمك ٢٤ ساعة من وقت ما تبعت الطلب. لو التأكيد ما تمش في المدة دي، الحجز بيتلغي لوحده والميعاد بيرجع متاح للناس.","Your slot is held for 24 hours from the moment you send the request. If it isn't confirmed in that time, the booking is cancelled automatically and the slot goes back to others.")}</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
-<div class="booking-packages" id="bookingPackages" role="radiogroup" aria-label="${bx("الباقة","Package")}"></div>
 <div class="booking-grid">
-<label>${bx("الاسم","Name")}<input id="bkName" name="name" required autocomplete="name" placeholder="${bx("اسمك بالكامل","Your full name")}"></label>
-<label>${bx("رقم الموبايل","Phone")}<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="${bx("رقم للتواصل","Your phone number")}"></label>
-<label class="booking-date-field"><span class="bk-lbl">${bx("تاريخ المناسبة","Date")}</span><span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
-<label class="booking-time wide"><span class="bk-lbl">${bx("الوقت","Time")}</span><span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
-<label class="booking-extra">${bx("عدد الأفراد الإضافيين","Extra guests")}<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
-<p class="booking-addnote"><button type="button" id="bookingAddNote">${bx("+ إضافة ملاحظة","+ Add a note")}</button></p>
-<label class="wide" id="bookingNotesField" hidden>${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
+<label class="booking-date-field bk-s1"><span class="bk-lbl">${bx("تاريخ المناسبة","Date")}</span><div class="bk-week" id="bookingWeek" hidden></div><button type="button" class="bk-month-toggle" id="bookingMonthToggle">${bx("شوف الشهر كله","See the whole month")}</button><span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
+<label class="booking-time wide bk-s1"><span class="bk-lbl">${bx("الوقت","Time")}</span><span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
+<div class="booking-packages bk-s2" id="bookingPackages" role="radiogroup" aria-label="${bx("الباقة","Package")}"></div>
+<label class="bk-s2">${bx("الاسم","Name")}<input id="bkName" name="name" required autocomplete="name" placeholder="${bx("اسمك بالكامل","Your full name")}"></label>
+<label class="bk-s2">${bx("رقم الموبايل","Phone")}<input id="bkPhone" name="phone" type="tel" inputmode="tel" required placeholder="${bx("رقم للتواصل","Your phone number")}"></label>
+<label class="booking-extra bk-s2">${bx("عدد الأفراد الإضافيين","Extra guests")}<input id="bkExtra" name="extra" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<p class="booking-addnote bk-s2"><button type="button" id="bookingAddNote">${bx("+ إضافة ملاحظة","+ Add a note")}</button></p>
+<label class="wide bk-s2" id="bookingNotesField" hidden>${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
 </div>
+<div class="bk-steps"><button type="button" class="bk-step-next" id="bkStepNext">${bx("التالي: بياناتك","Next: your details")}</button><button type="button" class="bk-step-back" id="bkStepBack">${bx("رجوع للميعاد","Back to the time")}</button></div>
 <p class="booking-error" id="bookingError" hidden>${bx("راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.","Please check the name, phone, date, time and package.")}</p>
 
-<div class="tile-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
+<div class="tile-row booking-submit-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
 </form>`;
   document.body.appendChild(modal);
   /* زرار «إضافة ملاحظة»: الحقل مخفي لحد ما الزائر يطلبه، فما بيطوّلش الفورم على الفاضي. */
@@ -2474,6 +2504,51 @@ function bookingModalEl(){
     });
   })();
 
+  /* خطوتين على الموبايل: الميعاد الأول، وبعده البيانات — وزرار التأكيد ثابت تحت.
+     على الشاشة الكبيرة الخطوتين ظاهرين مع بعض (CSS بس). */
+  (function stepNav(){
+    const form=modal.querySelector("#bookingForm");
+    const next=modal.querySelector("#bkStepNext");
+    const back=modal.querySelector("#bkStepBack");
+    const err=modal.querySelector("#bookingError");
+    if(!form||!next||!back)return;
+    next.addEventListener("click",()=>{
+      const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
+      const dateOk=Boolean(day&&day.value&&month&&month.value&&year&&year.value);
+      const time=bookingState.slotsMode?bookingState.slot:String((modal.querySelector("#bkTime")||{}).value||"");
+      if(!dateOk||!time){
+        if(err){err.textContent="اختار اليوم والميعاد الأول.";err.hidden=false;}
+        const target=dateOk?modal.querySelector("#bookingSlots"):modal.querySelector(".booking-date-field");
+        if(target)target.scrollIntoView({block:"center",behavior:"smooth"});
+        return;
+      }
+      if(err)err.hidden=true;
+      form.classList.add("step-2");
+      form.scrollTop=0;
+      const name=modal.querySelector("#bkName");
+      if(name)setTimeout(()=>{try{name.focus({preventScroll:true});}catch{}},220);
+    });
+    back.addEventListener("click",()=>{
+      form.classList.remove("step-2");
+      form.scrollTop=0;
+    });
+  })();
+  /* «شوف الشهر كله»: التقويم الشهري اختياري، والشريط هو الافتراضي. */
+  (function monthToggle(){
+    const btn=modal.querySelector("#bookingMonthToggle");
+    const cal=modal.querySelector("#bookingCalendar");
+    if(!btn||!cal)return;
+    btn.addEventListener("click",()=>{
+      const open=cal.hidden;
+      cal.hidden=!open;
+      btn.textContent=open?"اخفي الشهر":(BOOKING_EN?"See the whole month":"شوف الشهر كله");
+      if(open){
+        const chosen=bookingChosenIsoDate(modal)||"";
+        const key=chosen?chosen.slice(0,7):(bookingState.calMonth||bookingMonthKey(new Date()));
+        bookingCalendarLoad(modal,key,chosen);
+      }
+    });
+  })();
   const close=event=>{
     if(event){event.preventDefault();event.stopPropagation();}
     modal.classList.remove("open");
@@ -2535,11 +2610,13 @@ function bookingModalEl(){
       if(el){el.classList.add("field-invalid");el.focus({preventScroll:true});}
       if(error)error.scrollIntoView({block:"center",behavior:"smooth"});
     };
-    if(name.length<3)return fail(form.querySelector("#bkName"),bx("اكتب اسمك بالكامل.","Please write your full name."));
-    if(!/^01[0-9]{9}$/.test(phone))return fail(form.querySelector("#bkPhone"),bx("رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم.","The phone number must be 11 digits and start with 01."));
-    if(!dateOk)return fail(form.querySelector("#bkDay"),bx("اختار تاريخ المناسبة، من النهارده وطالع.","Choose the session date, today or later."));
-    if(!time)return fail(bookingState.slotsMode?form.querySelector("#bookingSlots"):form.querySelector("#bkTime"),bookingState.slotsMode?"اختار ميعاد من المواعيد المتاحة.":"اختار وقت المناسبة.");
-    if(bookingState.packages.length&&!chosen)return fail(form.querySelector("#bookingPackages"),bx("اختار الباقة الأول.","Choose a package first."));
+    /* كل محاولة تأكيد بتتسجل بسببها: ok لو المشي عدّى، أو اسم الحقل اللي وقف عنده. */
+    const trackTry=reason=>{if(window.amakenTrack)window.amakenTrack("book_try",(bookingState.sessionId||bookingState.placeId||"")+"-"+reason);};
+    if(name.length<3){trackTry("name");return fail(form.querySelector("#bkName"),bx("اكتب اسمك بالكامل.","Please write your full name."));}
+    if(!/^01[0-9]{9}$/.test(phone)){trackTry("phone");return fail(form.querySelector("#bkPhone"),bx("رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم.","The phone number must be 11 digits and start with 01."));}
+    if(!dateOk){trackTry("date");return fail(form.querySelector("#bkDay"),bx("اختار تاريخ المناسبة، من النهارده وطالع.","Choose the session date, today or later."));}
+    if(!time){trackTry("time");return fail(bookingState.slotsMode?form.querySelector("#bookingSlots"):form.querySelector("#bkTime"),bookingState.slotsMode?"اختار ميعاد من المواعيد المتاحة.":"اختار وقت المناسبة.");}
+    if(bookingState.packages.length&&!chosen){trackTry("package");return fail(form.querySelector("#bookingPackages"),bx("اختار الباقة الأول.","Choose a package first."));}
     if(error)error.hidden=true;
     const lines=[bx("طلب حجز موعد — Amaken","Booking request — Amaken")];
     if(bookingState.place)lines.push(bx("المكان: ","Place: ")+bookingState.place);
@@ -2648,8 +2725,12 @@ function bookingModalEl(){
         return fail(form.querySelector("#bookingSlots"),"الميعاد ده اتحجز للتو. اختار ميعاد تاني من المتاح. لو اتفتح واتساب، اتجاهل الرسالة — الميعاد ده مش ليك.");
       }
       if(!response.ok){
+        /* سبب رفض السيرفر (ميعاد محجوز، مصور مشغول، قاعدة ٢٤ ساعة…) بيتسجل بالكود. */
+        const code=response.status===409?(data.code==="photographer_elsewhere"?"elsewhere":"taken"):(data.code==="too_soon"?"too_soon":"srv"+response.status);
+        if(window.amakenTrack)window.amakenTrack("book_try",(bookingState.sessionId||bookingState.placeId||"")+"-"+code);
         return fail(null,data.error||"تعذر تأكيد الميعاد. جرّب تاني.");
       }
+      if(window.amakenTrack)window.amakenTrack("book_try",(bookingState.sessionId||bookingState.placeId||"")+"-saved");
       const mineUrl=location.origin+"/booking/?id="+data.booking.id;
       lines.push("رقم الحجز: "+data.booking.id,"الميعاد محفوظ لحد ما يتأكد العربون","متابعة الحجز أو إلغائه من هنا: "+mineUrl);
       bookingShowDone(modal,{
@@ -2769,6 +2850,8 @@ function openBooking(config){
   if(formEl)formEl.classList.remove("booking-success");
   if(doneEl){doneEl.hidden=true;doneEl.innerHTML="";}
   const packages=(config&&config.packages)||[];
+  /* أول خطوة في القمع: الفورم اتفتح. */
+  if(window.amakenTrack)window.amakenTrack("book_open",(config&&(config.sessionId||config.placeId))||"");
   bookingState.place=(config&&config.place)||null;
   bookingState.session=(config&&config.session)||null;
   bookingState.sessionId=(config&&config.sessionId)||null;
@@ -2798,7 +2881,9 @@ function openBooking(config){
   renderBookingPackages();
   renderBookingSummary(modal);
   bookingFillDateSelects(modal);
+  if(formEl)formEl.classList.remove("step-2");
   renderBookingSunset(modal);
+  bookingWeekLoad(modal);
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
@@ -3399,6 +3484,9 @@ document.addEventListener("click",async event=>{
   }catch{}
   fetch("/api/hit",{method:"POST",body,headers:{"content-type":"application/json"},keepalive:true}).catch(()=>{});
  };
+ /* عدّادات فورم الحجز: فتح، اختيار ميعاد، محاولة تأكيد (والسبب لو فشلت).
+    نفس المسار ونفس القاعدة: من غير أي بيانات شخصية. */
+ window.amakenTrack=(name,detail)=>{try{send(name,detail);}catch{}};
  document.addEventListener("click",event=>{
   const target=event.target.closest("[data-share],[data-book-session],[data-book-place],a[href*='wa.me'],a[href*='api.whatsapp.com']");
   if(!target)return;
