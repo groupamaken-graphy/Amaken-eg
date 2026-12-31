@@ -247,7 +247,7 @@
        عشان مايظهرش شغل حد تحت اسم حد. */
     var placePhoto = files[1] ? src(files[1]) : "";
     var placeBlock = '<article class="s2-endcard s2-endcard-place">' +
-      (placePhoto ? '<a class="s2-endcard-photo" href="/places/' + encodeURIComponent(placeId) + '/" tabindex="-1" aria-hidden="true"><img src="' + esc_(placePhoto) + '" alt="" loading="lazy" decoding="async"></a>' : "") +
+      (placePhoto ? '<a class="s2-endcard-photo" href="/places/' + encodeURIComponent(placeId) + '/" tabindex="-1" aria-hidden="true"><img src="' + esc_(placePhoto) + '" alt="' + esc_(placeName || '') + '" loading="lazy" decoding="async"></a>' : "") +
       '<div class="s2-endcard-body">' +
         '<p class="s2-eyebrow">المكان</p>' +
         '<h2 class="s2-h2">' + esc_(placeName) + '</h2>' +

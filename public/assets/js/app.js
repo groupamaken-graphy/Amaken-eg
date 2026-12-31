@@ -4682,6 +4682,10 @@ const KAREM_EN_TEXT=[
  ["منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed","Desert Rose Resort on the Red Sea coast in Hurghada. The photographs here are from Karem Ahmed's sessions."],
 ["شوف الجلسة","See the photos"],["افتح صور الجلسة","Open the session photos"],["إزاي الحجز بيمشي","How booking works"],["إغلاق","Close"],["الصورة التالية","Next photo"],["الصورة السابقة","Previous photo"],["المكان والمصور","The place and the photographer"],["عارض صور الألبوم","Photo viewer"],["أيام فيها مواعيد فاضية","Days with free times"],["إزاي تحجز","How to book"],["الميعاد محفوظ ليك","Your time is held for you"],
  ["فكّرني قبل المناسبة","Remind me before the date"],
+ ["اكتب التاريخ: يوم / شهر / سنة","Date: day / month / year"],
+ ["صورة من الجلسة","Photo from the session"],
+ ["القاهرة","Cairo"],
+ ["الجيزة وأوسيم","Giza and Ausim"],
  ["الإيميل","Email"],
  ["تاريخ المناسبة","Event date"],
  ["فكّرني","Remind me"],
@@ -4742,6 +4746,15 @@ function translateKaremPage(){
  document.querySelectorAll("[aria-label]").forEach(el=>{
    const done=karemEnglish(el.getAttribute("aria-label"));
    if(done!==null)el.setAttribute("aria-label",done);
+ });
+ /* الصور وحقول التاريخ كمان: alt إنجليزي، وlang إنجليزي على input التاريخ. */
+ document.querySelectorAll("img[alt]").forEach(el=>{
+   const done=karemEnglish(el.getAttribute("alt"));
+   if(done!==null)el.setAttribute("alt",done);
+ });
+ document.querySelectorAll('input[type="date"]').forEach(el=>{
+   el.setAttribute("lang","en-GB");
+   el.removeAttribute("aria-describedby");
  });
  /* عنوان التاب إنجليزي كمان: setPageTitle بيرجّعه عربي بعد التحميل. */
  const karemTitle=(()=>{
