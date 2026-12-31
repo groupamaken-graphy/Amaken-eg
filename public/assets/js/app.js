@@ -1345,6 +1345,8 @@ async function initializePlaceViews() {
             features: record.features && typeof record.features === "object" ? record.features : {},
             rules: record.rules && typeof record.rules === "object" ? record.rules : {},
             verified: record.verified === true,
+            confirmed: record.confirmed === true,
+            faq: Array.isArray(record.faq) ? record.faq : [],
             coordinates,
             sectionId: record.sectionId || null,
             published: record.published === true
@@ -1361,6 +1363,8 @@ async function initializePlaceViews() {
             features: record.features && typeof record.features === "object" ? record.features : {},
             rules: record.rules && typeof record.rules === "object" ? record.rules : {},
             verified: record.verified === true,
+            confirmed: record.confirmed === true,
+            faq: Array.isArray(record.faq) ? record.faq : [],
             coordinates,
             sectionId: record.sectionId || null,
             published: record.published === true,
