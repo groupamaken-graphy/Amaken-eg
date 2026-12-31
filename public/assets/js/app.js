@@ -129,7 +129,11 @@ const respAttrs=(src,phoneVw,deskVw,onlySmall)=>{
  return ' srcset="'+cand+'" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
 };
 const fullAttr=src=>imgSize(src)?' data-full="'+src+'"':"";
-const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}"${respAttrs(cardImg(s),42,20)}${fullAttr(cardImg(s))} alt="${s.name} | جلسة تصوير ${s.photographer||"إبراهيم مطر"}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
+/* مسارات الصور: المسافة في اسم الملف لازم تتحول %20 في src كمان، مش في srcset بس. */
+const encPath=u=>{let v=String(u||"");try{v=decodeURIComponent(v);}catch{}return encodeURI(v).replace(/#/g,"%23");};
+/* جمع عربي صح: ١، ٢، ٣–١٠، ١١+. */
+const arCount=(n,one,two,many,single)=>n===1?one:n===2?two:(n>=3&&n<=10?n+" "+many:n+" "+single);
+const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${encPath(cardImg(s))}"${respAttrs(cardImg(s),42,20)}${fullAttr(cardImg(s))} alt="${s.name} | جلسة تصوير ${s.photographer||"إبراهيم مطر"}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${escapePlaceHtml(s.name)}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${escapePlaceHtml(s.kind)}</small><h3>${escapePlaceHtml(s.name)}</h3><p>${escapePlaceHtml(s.area)}</p><div class="card-open"><span>View session</span><span>→</span></div></div></a>`;
 /* ===== v2 design (approved 21 Dec 2026): photo-first card + full-width cover ===== */
 ;
@@ -1420,7 +1424,7 @@ if(placeMatch){
     /* سطر «الحجز: متاح من الموقع» بيظهر بس للأماكن اللي ليها مواعيد فعلية على الموقع
        (جدول booking_place_hours). باقي الأماكن مبيقولش حاجة عن الحجز. */
     const bookingRow='<div class="place-fact" data-book-fact="'+escapePlaceHtml(p.id)+'" hidden><span class="place-fact-k">الحجز</span><span class="place-fact-v">متاح من الموقع</span></div>';
-    if(linked.length)facts.push(["جلسات مصورة هنا",linked.length+(linked.length===1?" جلسة":" جلسات")]);
+    if(linked.length)facts.push(["جلسات مصورة هنا",arCount(linked.length,"جلسة واحدة","جلستين","جلسات","جلسة")]);
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
     const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">اقتراح تعديل عن المكان</button></p>';
@@ -1680,7 +1684,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   +`<section class="section-wrap team-block" id="photographers"><div class="section-heading"><div><h2>المصورون</h2><p class="team-lede">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div><div class="team-grid">${groups.map(g=>{
   const cover=phCover(g.page.split("/")[2]);
   const places=new Set(g.items.map(x=>x.placeId||x.id)).size;
-  const count=g.items.length?(g.items.length+" "+(g.items.length>=3&&g.items.length<=10?"جلسات":"جلسة")+" · "+places+" "+(places>=3&&places<=10?"أماكن":"مكان")):(g.slug==="karem"?(karemPhotoCount+" photographs · Desert Rose"):"لسه مفيش جلسات منشورة");
+  const count=g.items.length?(arCount(g.items.length,"جلسة واحدة","جلستين","جلسات","جلسة")+" · "+arCount(places,"مكان واحد","مكانين","أماكن","مكان")):(g.slug==="karem"?(karemPhotoCount+" photographs · Desert Rose"):"لسه مفيش جلسات منشورة");
   /* تلات صور صغيرة من شغله تحت الاسم: الزائر يشوف أسلوبه قبل ما يفتح صفحته. */
   /* شريط شغله: تلات صور من جلساته المنشورة. كريم ملهوش جلسات على الموقع،
      فشريطه من صور البورتفوليو بتاعه عشان كارت مش يفضل من غير شغل. */
@@ -2941,7 +2945,7 @@ function bookingConfigForPlace(id){
  return bookingConfigForSession(bookable[0].id);
 }
 /* مسار «اتفق مع المصور»: جلسة من غير باقة. مفيش أرقام للمصورين في البيانات،
-   فالطلب بيروح على واتساب الموقع (نفس رقم صفحتي «شارك بجلساتك» و«اضافة مكان»)
+   فالطلب بيروح على واتساب الموقع (نفس رقم صفحتي «شارك بجلساتك» و«إضافة مكان»)
    وهو اللي بيرتّب مع المصور. الرقم عمره ما بيظهر على الصفحة. */
 function bookingConfigForSessionAgree(id){
   const session=sessions.find(x=>x.id===id);
@@ -3193,7 +3197,7 @@ if(shareRoute==="/share"){
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
   /* سطر الإيقاع بيتعبّى من /api/plan عشان الأرقام والأيام تفضل مطابقة لإعدادات الخطة. */
   const shareRhythm='<p class="share-terms" id="shareRhythm" data-subject="صفحتك">بعد الموافقة: صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p>';
-  /* «بنختار على إيه»: المعايير معلنة قبل ما أي حد يبعت، بنفس اللينك على صفحة «اضافة مكان». */
+  /* «بنختار على إيه»: المعايير معلنة قبل ما أي حد يبعت، بنفس اللينك على صفحة «إضافة مكان». */
   const pickCriteria='<section class="section-wrap pick-criteria" aria-label="بنختار على إيه"><h2>بنختار على إيه</h2><ul class="pick-list"><li>صور حقيقية بجودة كاملة، من المكان نفسه — مش صور مبعوتة أو مضغوطة.</li><li>المكان متاح للتصوير فعلًا، ومواعيده معروفة.</li><li>بيانات صحيحة ومؤكدة: العنوان والسعة والتفاصيل.</li><li>قواعد المكان واضحة: مسموح إيه، وممنوع إيه، وشروط التصوير.</li></ul><p class="pick-note">اللي مش واضح بنسأل عليه، ومفيش حاجة بتتنشر قبل ما نتأكد منها.</p></section>';
   const shareHead=shareJoin
    ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك في تلات خطوات. بنراجع كل طلب قبل ما ينزل على الموقع.</p>'+shareRhythm+'<p class="share-terms">الانضمام لفريق أماكن شراكة بينك وبين الفريق: بنبص على شغلك، وبنحدد الشروط مع بعض قبل أي نشر.</p></section>'+
@@ -3202,7 +3206,7 @@ if(shareRoute==="/share"){
     '<li>شارك الفولدر: يا إما «أي حد عنده اللينك» وتحط اللينك تحت، يا إما تشاركه مع groupamaken@gmail.com وإحنا نقبله.</li>'+
     '<li>ابعت بياناتك، وإحنا نختار المناسب وننشره على الموقع وفيسبوك وانستجرام.</li>'+
     '</ol></section>'
-   :'<section class="share-hero"><h1>شارك <em>شغلك مع أماكن</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، أو عايز تبقى ضمن فريق أماكن، ابعت بياناتك من هنا. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p>'+shareRhythm+'</section>';
+   :'<section class="share-hero"><h1>شارك <em>شغلك مع أماكن</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، أو عايز تبقى ضمن فريق أماكن، ابعت بياناتك من هنا. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «إضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p>'+shareRhythm+'</section>';
   document.querySelector("main").innerHTML=shareHead+pickCriteria+`
 <section class="section-wrap share-section">
 <form class="share-form" id="shareForm" novalidate>
@@ -3304,11 +3308,11 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
   });
 }
 
-/* ─────────── «اضافة مكان»: form for whoever runs a photo location ─────────── */
+/* ─────────── «إضافة مكان»: form for whoever runs a photo location ─────────── */
 const placeAddRoute=path.replace(/\/+$/,"");
 if(placeAddRoute==="/add-place"){
   /* طلبات الأماكن بتروح لصاحب أماكن على الإيميل — مفيش رقم بيتفتح ولا واتساب. */
-  setPageTitle("/add-place/","اضافة مكان | Amaken");
+  setPageTitle("/add-place/","إضافة مكان | Amaken");
   document.querySelector("main").innerHTML=`<section class="share-hero"><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p><p class="share-terms" id="placeRhythm" data-subject="صفحة المكان">بعد الموافقة: صفحة المكان بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p></section>
 <section class="section-wrap pick-criteria" aria-label="بنختار على إيه"><h2>بنختار على إيه</h2><ul class="pick-list"><li>صور حقيقية بجودة كاملة، من المكان نفسه — مش صور مبعوتة أو مضغوطة.</li><li>المكان متاح للتصوير فعلًا، ومواعيده معروفة.</li><li>بيانات صحيحة ومؤكدة: العنوان والسعة والتفاصيل.</li><li>قواعد المكان واضحة: مسموح إيه، وممنوع إيه، وشروط التصوير.</li></ul><p class="pick-note">اللي مش واضح بنسأل عليه، ومفيش حاجة بتتنشر قبل ما نتأكد منها.</p></section>
 <section class="section-wrap place-how" aria-label="إزاي بتشتغل"><h2>إزاي بتشتغل</h2><ol class="place-how-steps"><li>تبعت بيانات المكان وصوره من الفورم.</li><li>نراجعها ونتأكد من الصور والإحداثيات.</li><li>صفحة المكان تتنشر على الموقع، وتبعتلك لينكها.</li></ol><p class="place-how-line">ينفع فيلا، حديقة، قاعة، مكان مفتوح، أو أي مكان بيتصوّر فيه.</p></section>
@@ -3678,7 +3682,8 @@ function bandTopAreas(){
   const hit=AREA_PAGES.find(a=>a.match.test(text));
   if(hit)list.find(x=>x.slug===hit.slug).n++;
  });
- return list.filter(a=>a.n>0).slice(0,5);
+ /* الأكبر عددًا الأول، وبعدين أبجديًا لو اتساووا — ترتيب منطقي للزائر. */
+ return list.filter(a=>a.n>0).sort((a,b)=>b.n-a.n||a.label.localeCompare(b.label,'ar')).slice(0,5);
 }
 function renderBandAreas(){
  const line=document.querySelector(".audience-band .ab-areas");

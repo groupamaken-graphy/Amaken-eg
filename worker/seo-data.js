@@ -4356,8 +4356,17 @@ export const SEO = {
   "/bot/": {
    "path": "/bot/",
    "type": "page",
+   "noindex": true,
    "title": "حقائق الموقع للنص | Amaken",
    "description": "نسخة نصية من حقائق موقع أماكن: الأماكن، الجلسات، الأسعار، المواعيد، وقواعد الحجز.",
+   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
+   "jsonld": []
+  },
+  "/guides/wedding-places-cairo/": {
+   "path": "/guides/wedding-places-cairo/",
+   "type": "page",
+   "title": "دليل أماكن الفرح في القاهرة | Amaken",
+   "description": "دليل أماكن تصوير الفرح في القاهرة والجيزة على أماكن: فيلات وقاعات ومساجد وحدائق، بصور من جلسات حقيقية وميعاد كل مكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "jsonld": []
   },
@@ -4420,7 +4429,7 @@ export const SEO = {
   "/photographers/mahmoud-adel/",
   "/photographers/porto-session/",
   "/add-place/",
-  "/bot/",
+  "/guides/wedding-places-cairo/",
   "/publish-plan/",
   "/share/",
   "/shots/",

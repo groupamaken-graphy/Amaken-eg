@@ -512,8 +512,19 @@ addRoute({
 addRoute({
   path: '/bot/',
   type: 'page',
+  noindex: true,
   title: 'حقائق الموقع للنص | Amaken',
   description: clip('نسخة نصية من حقائق موقع أماكن: الأماكن، الجلسات، الأسعار، المواعيد، وقواعد الحجز.', 160),
+  image: abs(homeCover),
+  jsonld: []
+});
+
+/* ── دليل أماكن الفرح (صفحة ثابتة في /guides/) ── */
+addRoute({
+  path: '/guides/wedding-places-cairo/',
+  type: 'page',
+  title: 'دليل أماكن الفرح في القاهرة | Amaken',
+  description: clip('دليل أماكن تصوير الفرح في القاهرة والجيزة على أماكن: فيلات وقاعات ومساجد وحدائق، بصور من جلسات حقيقية وميعاد كل مكان.', 165),
   image: abs(homeCover),
   jsonld: []
 });
