@@ -37,7 +37,7 @@ const TAG = arg('--tag') || (fs.readFileSync(path.join(root, 'public/index.html'
 
 /* قايمة الصفحات بتيجي من الموقع نفسه: الأماكن من /api/places، والجلسات والمصورين
    من لينكات صفحتي «كل الجلسات» و«فريق التصوير». كده أي 404 حقيقي مش صفحة مخفية. */
-const fixed = ['/', '/places/', '/sessions/', '/areas/', '/areas/maadi/', '/areas/nasr-city/', '/areas/giza/', '/about/', '/faq/', '/booking/', '/publish-plan/', '/guides/wedding-places-cairo/'];
+const fixed = ['/', '/places/', '/sessions/', '/areas/', '/areas/maadi/', '/areas/nasr-city/', '/areas/giza/', '/about/', '/faq/', '/booking/', '/guides/wedding-places-cairo/'];
 
 async function liveRoutes() {
   const out = { places: [], sessions: [], photographers: [] };

@@ -35,7 +35,7 @@ const routes = Object.keys(SEO.routes)
     || p === "/share/"
     || p === "/add-place/"
     || p === "/suggest/"
-    || p === "/publish-plan/")
+    )
   .filter(p => !ONLY.length || ONLY.includes(p))
   .sort();
 

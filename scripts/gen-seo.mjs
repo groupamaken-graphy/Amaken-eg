@@ -491,16 +491,6 @@ addRoute({
   jsonld: []
 });
 
-/* ── صفحة خطة النشر (الترتيب اللي جاي) ── */
-addRoute({
-  path: '/publish-plan/',
-  type: 'page',
-  title: 'خطة النشر | Amaken',
-  description: clip('ترتيب اللي جاي على أماكن: الأماكن والجلسات اللي بتنزل الأسبوع ده، واللي بعدها. الترتيب بس، من غير تواريخ.', 160),
-  image: abs(homeCover),
-  jsonld: []
-});
-
 /* ── صفحة «لقطات» ── */
 addRoute({
   path: '/shots/',

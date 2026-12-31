@@ -4337,14 +4337,6 @@ export const SEO = {
    "image": "https://ph.groupamaken.workers.dev/images/share/invite-venues.jpg",
    "jsonld": []
   },
-  "/publish-plan/": {
-   "path": "/publish-plan/",
-   "type": "page",
-   "title": "خطة النشر | Amaken",
-   "description": "ترتيب اللي جاي على أماكن: الأماكن والجلسات اللي بتنزل الأسبوع ده، واللي بعدها. الترتيب بس، من غير تواريخ.",
-   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
-   "jsonld": []
-  },
   "/shots/": {
    "path": "/shots/",
    "type": "page",
@@ -4430,7 +4422,6 @@ export const SEO = {
   "/photographers/porto-session/",
   "/add-place/",
   "/guides/wedding-places-cairo/",
-  "/publish-plan/",
   "/share/",
   "/shots/",
   "/suggest/"
