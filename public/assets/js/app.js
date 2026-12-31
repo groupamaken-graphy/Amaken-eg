@@ -1472,7 +1472,7 @@ if(placeMatch){
   const sameAreaMarkup=(()=>{
     if(!sameAreaList.length)return "";
     const group=placeAreaGroup(p);
-    return '<section class="section-wrap same-area"><h2>أماكن تانية في '+escapePlaceHtml(group)+'</h2><p class="same-area-line">'
+    return '<section class="section-wrap same-area" style="padding-top:4px;padding-bottom:28px"><h2>أماكن تانية في '+escapePlaceHtml(group)+'</h2><p class="same-area-line">'
       +sameAreaList.map(x=>'<a href="/places/'+escapePlaceHtml(x.id)+'/">'+escapePlaceHtml(publicCopy(placeDisplayName(x.name)))+'</a>').join('<span class="sa-dot" aria-hidden="true">·</span>')
       +'</p></section>';
   })();
