@@ -149,6 +149,10 @@
       return [pk.name, pk.note].concat(pk.features || []).join(" ");
     }).join(" ") + " " + (s.packagesFoot || "") + " " + (place.packagesFoot || "");
     var pkgHasPerson = /فرد|أفراد|شخص|أشخاص/.test(pkgPersonText);
+    /* سطر واحد جنب الباقة (طلب مسعد ٣١ ديسمبر): الباقة شاملة حجز مكان التصوير مع المصور.
+       بيتساب لو الباقة نفسها بتقول إنها شاملة حجز المكان/الدخول، عشان مايتكررش. */
+    var pkgMentionsPlace = /يشمل حجز|حجز (دخول )?(المكان|مكان|لوكيشن)|دخول (العروسين|المكان)|لوكيشن الفيلا/.test(pkgPersonText);
+    var pkgPlaceLine = pkgMentionsPlace ? "" : '<p class="s2-pkg-place">الباقة شاملة حجز مكان التصوير مع المصور.</p>';
     var pkgFacts = function () {
       /* جلسات اتفق عليها من غير سطر الرسوم: packagesHidePersonNote في بيانات الجلسة. */
       if (s.packagesHidePersonNote) return "";
@@ -168,7 +172,7 @@
         '<p class="s2-price"><b>' + esc_(one.price) + '</b><span>جنيه</span></p>' +
         (one.name ? '<p class="s2-pack-name">' + esc_(one.name) + '</p>' : "") +
         (one.note ? '<p class="s2-pack-note">' + esc_(one.note) + '</p>' : "") +
-      '</div>' + featuresOf(one) + pkgFacts() +
+      '</div>' + featuresOf(one) + pkgFacts() + pkgPlaceLine +
       (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");
     } else {
       packagesHtml = '<div class="s2-book-head">' +
@@ -181,7 +185,7 @@
           featuresOf(pk) +
           pkgFacts() +
         '</article>';
-      }).join("") + '</div>' +
+      }).join("") + '</div>' + pkgPlaceLine +
       (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");
     }
 

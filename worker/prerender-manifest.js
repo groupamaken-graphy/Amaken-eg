@@ -28,7 +28,7 @@ export const PRERENDER = {
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 30174,
+  "bytes": 30584,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -46,7 +46,7 @@ export const PRERENDER = {
  },
  "/sessions/madinaty/": {
   "file": "/prerender/sessions__madinaty.html",
-  "bytes": 27487,
+  "bytes": 27756,
   "dir": "",
   "heading": "مدينتي"
  },
@@ -70,13 +70,13 @@ export const PRERENDER = {
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 32280,
+  "bytes": 32448,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/sessions/plaza/": {
   "file": "/prerender/sessions__plaza.html",
-  "bytes": 30201,
+  "bytes": 30369,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
@@ -88,19 +88,19 @@ export const PRERENDER = {
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 27738,
+  "bytes": 27700,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 36242,
+  "bytes": 36437,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 43796,
+  "bytes": 43897,
   "dir": "",
   "heading": "فيلا الوزير يناير"
  },
@@ -112,7 +112,7 @@ export const PRERENDER = {
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 43966,
+  "bytes": 44067,
   "dir": "",
   "heading": "فيلا الوزير"
  },
@@ -280,7 +280,7 @@ export const PRERENDER = {
  },
  "/sessions/happiness/": {
   "file": "/prerender/sessions__happiness.html",
-  "bytes": 15743,
+  "bytes": 16012,
   "dir": "",
   "heading": "هابينيس حلوان"
  },
