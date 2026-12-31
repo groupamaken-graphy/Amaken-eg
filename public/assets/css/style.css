@@ -1226,9 +1226,24 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .booking-submit-row .booking-submit .tile-ico{width:100%;background:none;box-shadow:none;justify-content:center;color:#fff}
 .bk-step-back{flex:0 0 auto;border:1px solid #e3d9c8;background:#fff;color:#8a6a3c;border-radius:14px;padding:13px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:none}
 @media(max-width:640px){
- /* الشكل الجديد: شاشة واحدة. التقويم والمواعيد والبيانات مع بعض، وزرار واحد ثابت تحت. */
+ /* الشكل الجديد: شاشة واحدة. التقويم والمواعيد والبيانات مع بعض، وزرار واحد ثابت تحت.
+    كل حاجة مضغوطة شوية عشان تدخل في شاشة موبايل قصيرة من غير ما حد يحتاج يدوّر. */
  .booking-box-wide .booking-date{display:none}
- .booking-box-wide .booking-intro{font-size:13px}
+ .booking-box-wide{padding:16px 14px 0}
+ .booking-box-wide .booking-intro{font-size:12.5px;margin:2px 0 4px}
+ .booking-box-wide .booking-hold{font-size:11px;line-height:1.55;margin:6px 0 4px;padding:8px 10px}
+ .booking-box-wide h2{font-size:19px;margin:0 0 4px}
+ .booking-box-wide .eyebrow{font-size:10px;margin:0}
+ .booking-box-wide label{margin:9px 0 4px;font-size:11.5px}
+ .booking-box-wide input{padding:10px}
+ .booking-box-wide .cal-week,.booking-box-wide .cal-grid{gap:4px}
+ .booking-box-wide .cal-grid{grid-auto-rows:34px}
+ .booking-box-wide .cal-day{height:34px;min-height:34px;font-size:13px;border-radius:9px}
+ .booking-box-wide .cal-nav{width:32px;height:32px}
+ .booking-box-wide .cal-head{margin:4px 0 6px}
+ .booking-box-wide .booking-package{padding:8px 12px}
+ .booking-box-wide .booking-slots{margin-top:2px}
+ .booking-submit-row{padding:8px 0 8px}
 }
 .cal-empty,.cal-loading{margin:6px 2px;font-size:12.5px;color:#7a6a55}
 /* التقويم بياخد عرض الصف كله، عشان على الديسكتوب ما يبقاش محشور في عمود */
