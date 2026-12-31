@@ -2281,3 +2281,8 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 .plg-cap{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:min(92%,660px);margin:0;text-align:center;color:#efe6d4;font-size:12.5px;line-height:1.65;pointer-events:none}
 @media(max-width:600px){.plg-cap{bottom:48px;font-size:12px;width:min(94%,520px)}}
 @media(min-width:601px){.dec-lb{padding-bottom:88px}.dec-lb-count{bottom:26px}.plg-cap{bottom:58px}}
+/* الصفحات الإنجليزية: مفيش دليل إنجليزي، فلينك الدليل العربي بيتشال من الفوتر */
+html[lang="en"] .footer-guide{display:none}
+/* الزرار الثابت في فورم الحجز ما يغطيش آخر حقل: مساحة قبله قد ارتفاعه */
+.booking-box{scroll-padding-bottom:74px}
+.booking-box .booking-submit-row{margin-top:64px}
