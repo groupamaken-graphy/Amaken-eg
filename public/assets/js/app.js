@@ -4714,6 +4714,11 @@ function karemEnglish(value){
  if((m=t.match(/^كريم أحمد · (\d+) صورة$/)))return "Karem Ahmed · "+m[1]+" photographs";
  if((m=t.match(/^(\d+)\s*جلسات$/)))return m[1]+" sessions";
  if((m=t.match(/^([\u0660-\u0669\d]+) كم من هنا$/)))return karemDigits(m[1])+" km away";
+ /* aria-labels اللي بتتبني ببادئة عربية: زرار القلب وخريطة المكان. */
+ if((m=t.match(/^ضيف قلب لـ(.+)$/)))return "Rate "+m[1];
+ if((m=t.match(/^شيل القلب من (.+)$/)))return "Remove rating for "+m[1];
+ if((m=t.match(/^خريطة موقع (.+?)، اضغط للاتجاهات$/)))return "Map of "+m[1]+", tap for directions";
+ if((m=t.match(/^خريطة موقع (.+)$/)))return "Map of "+m[1];
  if(/^[\u0660-\u0669\d]{1,2}:[\u0660-\u0669\d]{2}\s*(صباحًا|عصرًا|مساءً|ظهرًا)$/.test(t))return karemClock(t);
  return null;
 }
