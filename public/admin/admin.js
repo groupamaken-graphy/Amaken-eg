@@ -606,6 +606,7 @@ const planMessage = document.querySelector("#planMessage");
 const addPlanForm = document.querySelector("#addPlanForm");
 let planItems = [];
 let planGroups = [];
+let planRhythmData = null;
 let planBusy = false;
 
 function renderPlan() {
@@ -614,6 +615,18 @@ function renderPlan() {
   if (!planGroups.length) {
     addText(planList, "p", "muted", "مفيش مجموعات. ضيف مجموعة من تحت.");
     return;
+  }
+  if (planRhythmData) {
+    const box = document.createElement("section");
+    box.className = "plan-group";
+    addText(box, "h3", "", "إيقاع النشر");
+    const site = planRhythmData.site || {};
+    const media = planRhythmData.media || {};
+    addText(box, "p", "row-count", "منشورات الموقع: " + (site.perWeek || 0) + " في الأسبوع — " + ((site.days || []).join(" و")) + "، بداية من " + (site.startLabel || "") + ".");
+    if (Array.isArray(media.channels) && media.channels.length) {
+      addText(box, "p", "row-count", media.channels.join(" · ") + ": منشور كل " + (media.day || "") + "، بداية من " + (media.startLabel || "") + ".");
+    }
+    planList.append(box);
   }
   planGroups.forEach(group => {
     const items = planItems.filter(item => (item.groupKey || "site") === group.key);
@@ -642,7 +655,10 @@ function renderPlan() {
       main.className = "section-row-main";
       main.append(nameInput(item.title, "نص البند", input => savePlan(item, input)));
       if (item.note) addText(main, "small", "row-count", item.note);
-      addText(main, "small", "row-count", item.published ? "اتنشر" : (item.thisWeek ? "الأسبوع ده" : "بعد كده"));
+      /* اليوم التقديري والقنوات: عشان الخطة تتنفذ من غير ما ترجع للصفحة العامة. */
+      const stateLine = item.published ? "اتنشر" : (item.thisWeek ? "الأسبوع ده" : "بعد كده");
+      const extra = [item.day ? "بينزل " + item.day : "", Array.isArray(item.channels) && item.channels.length ? "على: " + item.channels.join(" · ") : ""].filter(Boolean).join(" · ");
+      addText(main, "small", "row-count", extra ? stateLine + " · " + extra : stateLine);
 
       const done = document.createElement("button");
       done.type = "button";
@@ -836,6 +852,8 @@ async function loadPlan() {
     planGroups = Array.isArray(queue.groups) && queue.groups.length ? queue.groups : [{ key: "site", label: "منشورات الموقع" }];
     renderPlan();
     const s = settings.settings || {};
+    planRhythmData = settings.rhythm || null;
+    renderPlan();
     const siteInput = document.querySelector("#planSitePerWeek");
     const mediaInput = document.querySelector("#planMediaPerWeek");
     const startInput = document.querySelector("#planMediaStart");

@@ -3028,12 +3028,13 @@ if(planRoute==="/publish-plan"){
     const queueHtml=queue.length
       ? '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><ol class="plan-list">'+queue.map(item=>{
           const ahead=Number(item.siteAfter)||0;
-          const site=item.siteLabel?('على الموقع حوالي '+item.siteLabel):(ahead<=0?'دورها دلوقتي':'بعد '+ahead+' مشاركة');
-          const media=item.mediaLabel?('على الميديا حوالي '+item.mediaLabel):('بعد '+(Number(item.mediaWeeks)||1)+' أسابيع');
           const ch=item.channels||{};
-          const chLine=[ch.page?'صفحة فيسبوك':'',ch.group?'جروب فيسبوك':'',ch.instagram?'إنستجرام':''].filter(Boolean).join(' · ');
+          const chLine=item.mediaChannelsLabel||[ch.page?'الصفحة':'',ch.group?'الجروب':'',ch.instagram?'إنستجرام':''].filter(Boolean).join(' و');
+          const site=item.siteLabel?('الموقع حوالي '+item.siteLabel):'';
+          const media=(chLine&&item.mediaLabel)?(chLine+' حوالي '+item.mediaLabel):'';
           const aheadLine=ahead<=0?'دورها دلوقتي':'قبلها '+ahead+' مشاركة';
-          return '<li class="plan-item"><span class="plan-num">'+item.position+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.place||'طلب مشاركة')+'</p><p class="plan-note">'+escapePlaceHtml(item.person||'')+(item.person?' · ':'')+aheadLine+' · '+site+' · '+media+(chLine?' · بينزل على: '+chLine:'')+'</p></div></li>';
+          const parts=[escapePlaceHtml(item.person||''),aheadLine,site,media].filter(Boolean);
+          return '<li class="plan-item"><span class="plan-num">'+item.position+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.place||'طلب مشاركة')+'</p><p class="plan-note">'+parts.join(' · ')+'</p></div></li>';
         }).join('')+'</ol><p class="plan-foot">الترتيب بالأسبقية: اللي بيبعت الأول بياخد الدور الأول، وكل طلب جديد بيتحط في آخر القايمة لوحده. المواعيد تقديرية ومحسوبة من سرعة النشر الحالية، وبتتغير لو دخل حد قبل دورك. الموقع بينشر أسرع من الميديا.</p></section>'
       : '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><p class="plan-empty">مفيش مشاركات في القايمة دلوقتي — القايمة بتبدأ بأول طلب حقيقي، مش بترتيب متخيّل.</p><p class="plan-foot">لو بعت شغلك: طلبك بيدخل آخر القايمة بنفس يوم وصوله، وبيظهر هنا برقمه وكام واحد قبله وموعده التقديري على الموقع وعلى الميديا. ولو لسه ما بعتّش، ابعت من <a href="/share/?join=1">صفحة المشاركة</a>، وهتلاقي دورك في الصفحة دي.</p></section>';
     if(!week.length&&!next.length&&!queue.length){
@@ -3046,15 +3047,23 @@ if(planRoute==="/publish-plan"){
       n+=1;
       const chip=item.groupLabel?('<span class="plan-chip plan-chip-'+(item.group==="media"?"media":"site")+'">'+escapePlaceHtml(item.groupLabel)+'</span>'):"";
       const when=item.estimate?('<span class="plan-when">'+escapePlaceHtml(item.estimate)+'</span>'):"";
+      const chans=(Array.isArray(item.channels)&&item.channels.length)?('<span class="plan-when">بينزل على: '+escapePlaceHtml(item.channels.join(' · '))+'</span>'):"";
       return '<li class="plan-item"><span class="plan-num">'+n+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p>'
-        +'<p class="plan-meta">'+chip+when+(item.note?'<span class="plan-note">'+escapePlaceHtml(item.note)+'</span>':'')+'</p></div></li>';
+        +'<p class="plan-meta">'+chip+when+(item.note?'<span class="plan-note">'+escapePlaceHtml(item.note)+'</span>':'')+chans+'</p></div></li>';
     };
     const group=(title,items)=>items.length?('<section class="plan-group"><h2>'+title+'</h2><ol class="plan-list">'+items.map(itemHtml).join("")+'</ol></section>'):"";
     const doneHtml=done.length
       ? '<section class="plan-group plan-done"><h2>اتنشر</h2><ul class="plan-list">'+done.map(item=>'<li class="plan-item"><span class="plan-num">✓</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p><p class="plan-meta"><span class="plan-chip plan-chip-done">اتنشر</span>'+(item.groupLabel?'<span class="plan-when">'+escapePlaceHtml(item.groupLabel)+'</span>':'')+'</p></div></li>').join("")+'</ul></section>'
       : "";
-    /* الترتيب اللي جاي الأول، وبعده قايمة المشاركات — عشان الزائر يشوف الخطة قبل الكلام عن القايمة. */
-    section.innerHTML=group("بينزل الأسبوع ده",week)+group("وبعدها",next)+doneHtml+queueHtml+'<p class="plan-foot">عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
+    /* إيقاع النشر: أيام كل قناة، عشان اللي بيبعت يعرف صوره هتنزل فين وامتى. */
+    const ar=v=>String(v).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+    const rhythm=(data&&data.rhythm)||null;
+    const rhythmHtml=rhythm?('<section class="plan-group plan-rhythm"><h2>إيقاع النشر</h2><ul class="plan-rhythm-list">'
+      +'<li><span class="plan-chip">منشورات الموقع</span><span>'+ar(rhythm.site.perWeek)+' جلسات كل أسبوع — '+(rhythm.site.days||[]).join(" و")+'. البداية من '+escapePlaceHtml(rhythm.site.startLabel)+'.</span></li>'
+      +((rhythm.media&&rhythm.media.channels.length)?('<li><span class="plan-chip plan-chip-media">'+escapePlaceHtml(rhythm.media.channels.join(' · '))+'</span><span>منشور واحد كل '+escapePlaceHtml(rhythm.media.day)+'. البداية من '+escapePlaceHtml(rhythm.media.startLabel)+'.</span></li>'):'')
+      +'</ul><p class="plan-foot">الترتيب بالأسبقية، واليوم اللي جنب كل بند تقديري بيتحسب من الإيقاع ده — بيتقدّم أو يتأخر لو دخل حد قبلك.</p></section>'):"";
+    /* الإيقاع الأول، وبعده الترتيب اللي جاي، وبعده قايمة المشاركات. */
+    section.innerHTML=rhythmHtml+group("بينزل الأسبوع ده",week)+group("وبعدها",next)+doneHtml+queueHtml+'<p class="plan-foot">عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
   })();
 }
 

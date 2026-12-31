@@ -68,6 +68,27 @@ async function allItems(env) {
   return (results || []).map(rowToItem);
 }
 
+/* إيقاع النشر: الأيام اللي بتنزل فيها كل قناة، عشان أي حد يبعت طلب يعرف دوره. */
+export function planRhythm(settings) {
+  const base = siteBase(settings);
+  const mediaStart = parseDay(settings.mediaStart) || base;
+  const siteDays = [];
+  for (let i = 0; i < Math.min(7, Math.max(1, settings.sitePerWeek)); i += 1) {
+    const day = AR_DAYS[slotDay(base, settings.sitePerWeek, i).getUTCDay()];
+    if (!siteDays.includes(day)) siteDays.push(day);
+  }
+  return {
+    site: { perWeek: settings.sitePerWeek, days: siteDays, startLabel: dayLabel(base), startIso: isoDay(base) },
+    media: {
+      perWeek: settings.mediaPerWeek,
+      day: AR_DAYS[mediaStart.getUTCDay()],
+      startLabel: dayLabel(mediaStart),
+      startIso: isoDay(mediaStart),
+      channels: mediaChannelList(settings).map(c => c.label)
+    }
+  };
+}
+
 /* اللي بيظهر للناس: المخفي مش بيطلع، والبند الفاضي مش بيطلع. */
 export async function publicPlan(env) {
   if (!env?.DB) return { week: [], next: [], queue: [], settings: DEFAULT_SETTINGS };
@@ -83,8 +104,7 @@ export async function publicPlan(env) {
     const isMedia = item.groupKey === "media";
     const perWeek = Math.max(1, isMedia ? settings.mediaPerWeek : settings.sitePerWeek);
     const start = isMedia ? mediaStart : base;
-    const weeks = Math.floor(indexInGroup / perWeek);
-    const estimateDay = addWeeks(start, weeks);
+    const estimateDay = slotDay(start, perWeek, indexInGroup);
     return {
       id: item.id,
       title: item.title,
@@ -93,7 +113,8 @@ export async function publicPlan(env) {
       groupLabel: groupLabel(item.groupKey),
       thisWeek: item.thisWeek,
       estimate: item.thisWeek ? "الأسبوع ده" : "حوالي " + dayLabel(estimateDay),
-      estimateIso: isoDay(estimateDay)
+      estimateIso: isoDay(estimateDay),
+      channels: isMedia ? mediaChannelList(settings).map(c => c.label) : []
     };
   };
   const todayIso = isoDay(new Date());
@@ -107,11 +128,13 @@ export async function publicPlan(env) {
     return { ...decorate(item, index), groupCount: countIn(key) };
   });
   const queue = await submissionQueue(env, settings);
+  const rhythm = planRhythm(settings);
   return {
     week: decorated.filter(item => item.thisWeek),
     next: decorated.filter(item => !item.thisWeek),
-    done: done.map(item => ({ id: item.id, title: item.title, note: item.note, group: item.groupKey, groupLabel: groupLabel(item.groupKey) })),
+    done: done.map(item => ({ id: item.id, title: item.title, note: item.note, group: item.groupKey, groupLabel: groupLabel(item.groupKey), channels: item.groupKey === "media" ? mediaChannelList(settings).map(c => c.label) : [] })),
     queue,
+    rhythm,
     settings
   };
 }
@@ -191,6 +214,24 @@ const siteBase = settings => {
   return new Date(today.getTime() + (ahead || 7) * 86400000);
 };
 
+/* موعد البند جوه الأسبوع: أول بند في أول يوم من بداية القناة، واللي بعده
+   بيتوزّع على أيام الأسبوع (٣ في الأسبوع = الأحد والثلاثاء والخميس). */
+const slotDay = (start, perWeek, index) => {
+  const per = Math.max(1, Math.min(7, Number(perWeek) || 1));
+  const week = Math.floor(index / per);
+  const within = index % per;
+  const gap = Math.max(1, Math.floor(7 / per));
+  return new Date(addWeeks(start, week).getTime() + within * gap * 86400000);
+};
+
+/* أسماء قنوات الميديا اللي بتتنشر عليها المنشورات. */
+const mediaChannelList = settings => [
+  settings.mediaPage !== false ? { key: "page", label: "صفحة فيسبوك", short: "الصفحة" } : null,
+  settings.mediaGroup !== false ? { key: "group", label: "جروب فيسبوك", short: "الجروب" } : null,
+  settings.mediaInstagram !== false ? { key: "instagram", label: "إنستجرام", short: "إنستجرام" } : null
+].filter(Boolean);
+const joinAr = list => list.length > 1 ? list.slice(0, -1).join(" و") + " و" + list[list.length - 1] : (list[0] || "");
+
 /* القايمة الحقيقية: كل طلب مشاركة اتسجل في اللوحة، بالترتيب اللي وصل بيه.
    اللي اترفض مش بيدخل. الترتيب بالأسبقية في الإرسال، واللي بيشارك بيشوف دوره. */
 export async function submissionQueue(env, settings) {
@@ -204,10 +245,11 @@ export async function submissionQueue(env, settings) {
   return rows.map((row, index) => {
     const position = index + 1;
     const ahead = position - 1;
+    const siteDay = slotDay(base, settings.sitePerWeek, ahead);
+    const mediaDay = slotDay(mediaStart, settings.mediaPerWeek, ahead);
+    const mediaChannels = mediaChannelList(settings);
     const siteWeeks = Math.floor(ahead / Math.max(1, settings.sitePerWeek));
     const mediaWeeks = Math.floor(ahead / Math.max(1, settings.mediaPerWeek));
-    const siteDay = addWeeks(base, siteWeeks);
-    const mediaDay = addWeeks(mediaStart, mediaWeeks);
     return {
       id: String(row.id || ""),
       place: String(row.place_name || ""),
@@ -223,7 +265,9 @@ export async function submissionQueue(env, settings) {
       mediaWeeks,
       mediaDate: isoDay(mediaDay),
       mediaLabel: dayLabel(mediaDay),
-      channels: { page: settings.mediaPage !== false, group: settings.mediaGroup !== false, instagram: settings.mediaInstagram !== false }
+      channels: { page: settings.mediaPage !== false, group: settings.mediaGroup !== false, instagram: settings.mediaInstagram !== false },
+      mediaChannelsLabel: joinAr(mediaChannels.map(c => c.short)),
+      channelList: mediaChannels.map(c => ({ key: c.key, label: c.label, short: c.short, date: isoDay(mediaDay), day: dayLabel(mediaDay) }))
     };
   });
 }
@@ -243,17 +287,39 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
   if (!session) return json({ error: "يلزم تسجيل الدخول." }, 401);
 
   if (path === "/api/admin/plan-settings") {
-    if (request.method === "GET") return json({ settings: await planSettings(env), queue: await submissionQueue(env, await planSettings(env)) });
+    if (request.method === "GET") {
+      const current = await planSettings(env);
+      return json({ settings: current, rhythm: planRhythm(current), queue: await submissionQueue(env, current) });
+    }
     if (request.method !== "PUT") return json({ error: "الطريقة غير مدعومة." }, 405);
     if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
     let body = {};
     try { body = await request.json(); } catch {}
     const settings = await savePlanSettings(env, body);
-    return json({ ok: true, settings, queue: await submissionQueue(env, settings) });
+    return json({ ok: true, settings, rhythm: planRhythm(settings), queue: await submissionQueue(env, settings) });
   }
 
   if (path === "/api/admin/publish-queue") {
-    if (request.method === "GET") return json({ items: await allItems(env), groups: await allGroups(env) });
+    if (request.method === "GET") {
+      /* اللوحة كمان بتشوف اليوم التقديري لكل بند، عشان تنفيذ الخطة يبقى واضح. */
+      const settings = await planSettings(env);
+      const items = await allItems(env);
+      const base = siteBase(settings);
+      const mediaStart = parseDay(settings.mediaStart) || base;
+      const seen = { site: 0, media: 0 };
+      const decorated = items.map(item => {
+        const key = item.groupKey === "media" ? "media" : "site";
+        const index = seen[key]++;
+        const start = key === "media" ? mediaStart : base;
+        const perWeek = Math.max(1, key === "media" ? settings.mediaPerWeek : settings.sitePerWeek);
+        return {
+          ...item,
+          day: dayLabel(slotDay(start, perWeek, index)),
+          channels: key === "media" ? mediaChannelList(settings).map(c => c.label) : []
+        };
+      });
+      return json({ items: decorated, groups: await allGroups(env) });
+    }
     if (request.method !== "POST") return json({ error: "الطريقة غير مدعومة." }, 405);
     if (!sameOrigin(request)) return json({ error: "طلب غير مسموح." }, 403);
     let body = {};
