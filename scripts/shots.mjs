@@ -203,7 +203,7 @@ ${karemBlock}
 <div class="lb-actions"><a class="lb-go" href="#">شوف الجلسة</a><button class="lb-close" type="button">إغلاق</button></div>
 </div>
 </div>
-<footer><a class="brand brand-logo" href="/"><img class="brand-logo-img" src="/images/logo/amaken-logo.png" alt="AMAKEN — Photo Session" width="754" height="518"></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
+<footer><a class="brand brand-logo" href="/"><img class="brand-logo-img" src="/images/logo/amaken-logo.png" alt="AMAKEN — Photo Session" width="754" height="518"></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© أماكن</span></footer>
 <script>window.__SHOTS=${lb};window.__KAREM_COUNT=${karem.shots.length};</script>
 <script src="/assets/js/shots-page.js?v=${SITE_TAG}" defer></script>
 <script>
