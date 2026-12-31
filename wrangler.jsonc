@@ -34,7 +34,8 @@
       "/api/places",
       "/api/bot/*",
       "/api/whatsapp/*",
-      "/api/site-check"
+      "/api/site-check",
+      "/api/reminders"
     ]
   },
   "vars": {
