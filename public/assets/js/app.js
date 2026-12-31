@@ -3673,14 +3673,20 @@ async function applyDayFilter(root,date){
    if(suggest&&!suggest.dataset.done){
     suggest.dataset.done="1";
     try{
-     const nextResponse=await fetch("/api/bookings/calendar?sessions="+encodeURIComponent(ids.join(",")));
-     const nextData=nextResponse.ok?await nextResponse.json().catch(()=>null):null;
-     const counts=new Map();
-     ((nextData&&nextData.items)||[]).forEach(item=>{
-      if(!item||!item.date||item.date<=date)return;
-      counts.set(item.date,(counts.get(item.date)||0)+1);
-     });
-     const days=[...counts.entries()].sort((a,b)=>a[0]<b[0]?-1:1).slice(0,3);
+     /* بنجرّب الأيام اللي بعد اليوم المختار (٤ أيام، بالتوازي) وبناخد اللي فيها
+        مواعيد فعلًا — نفس واجهة اليوم اللي الفلتر بيستخدمها، مش تخمين. */
+     const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);};
+     const probes=[1,2,3,4].map(n=>addDays(date,n));
+     const results=await Promise.all(probes.map(async day=>{
+      try{
+       const response=await fetch("/api/bookings/calendar?sessions="+encodeURIComponent(ids.join(","))+"&date="+encodeURIComponent(day));
+       const data=response.ok?await response.json().catch(()=>null):null;
+       const items=(data&&data.items)||[];
+       const withTime=items.filter(item=>item&&item.time).length;
+       return {day,count:withTime};
+      }catch{return {day,count:0};}
+     }));
+     const days=results.filter(item=>item.count>0).map(item=>[item.day,item.count]).slice(0,3);
      if(!days.length){suggest.remove();}
      else{
       suggest.innerHTML=days.map(([day,count])=>{
