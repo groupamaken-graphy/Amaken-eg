@@ -752,6 +752,31 @@ async function loadPlan() {
     check("#planMediaPage", settings.mediaPage);
     check("#planMediaGroup", settings.mediaGroup);
     check("#planMediaInstagram", settings.mediaInstagram);
+    /* اختيار أول جلسة في الجدول: بتيجي من الجلسات اللي في الخطة نفسها. */
+    const pinSelect = document.querySelector("#planPinSession");
+    if (pinSelect) {
+      const seen = new Set();
+      const options = [];
+      const all = [...((data.plans && data.plans.sessions && data.plans.sessions.posts) || []), ...((data.plans && data.plans.sessions && data.plans.sessions.done) || [])];
+      all.forEach(post => {
+        const id = String(post.item || "").replace(/^session:/, "");
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        options.push({ id, name: post.name || id });
+      });
+      pinSelect.replaceChildren();
+      const none = document.createElement("option");
+      none.value = "";
+      none.textContent = "من غير تثبيت";
+      pinSelect.append(none);
+      options.forEach(option => {
+        const el = document.createElement("option");
+        el.value = option.id;
+        el.textContent = option.name;
+        pinSelect.append(el);
+      });
+      pinSelect.value = settings.pinSession || "";
+    }
     const line = document.querySelector("#planQueueLine");
     const counts = data.counts || {};
     if (line) line.textContent = "على الموقع: " + planAr(counts.places || 0) + " بوست أماكن و" + planAr(counts.sessions || 0) + " بوست جلسات في الجدول الحالي.";
@@ -777,6 +802,7 @@ document.querySelector("#planSettingsForm")?.addEventListener("submit", async ev
         placeMediaPerDay: Number(value("#planPlaceMedia")),
         planStart: value("#planStart"),
         mediaTime: value("#planMediaTime"),
+        pinSession: value("#planPinSession"),
         mediaPage: checked("#planMediaPage"),
         mediaGroup: checked("#planMediaGroup"),
         mediaInstagram: checked("#planMediaInstagram")

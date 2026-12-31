@@ -42,6 +42,8 @@ const DEFAULT_SETTINGS = {
   placeMediaPerDay: 1,
   planStart: "",
   mediaTime: "21:00",
+  /* أول جلسة في جدول الميديا: مسعد طلب إن أول بوست بعد الإعلان يبقى جلسة فيلا ريحانة. */
+  pinSession: "rehana",
   mediaPage: true,
   mediaGroup: true,
   mediaInstagram: true
@@ -80,6 +82,7 @@ export async function planSettings(env) {
     else if (key === "placeMediaPerDay" && Number.isFinite(number) && number > 0) out.placeMediaPerDay = Math.min(5, Math.round(number));
     else if (key === "planStart" && (/^\d{4}-\d{2}-\d{2}$/.test(value) || value === "")) out.planStart = value;
     else if (key === "mediaTime" && /^\d{2}:\d{2}$/.test(value)) out.mediaTime = value;
+    else if (key === "pinSession" && /^[A-Za-z0-9_-]{0,64}$/.test(value)) out.pinSession = value;
     else if (key === "mediaPage") out.mediaPage = value !== "0";
     else if (key === "mediaGroup") out.mediaGroup = value !== "0";
     else if (key === "mediaInstagram") out.mediaInstagram = value !== "0";
@@ -100,6 +103,7 @@ export async function savePlanSettings(env, body) {
   setNumber("placeMediaPerDay", 5);
   if (typeof body?.planStart === "string" && (/^\d{4}-\d{2}-\d{2}$/.test(body.planStart) || body.planStart === "")) next.planStart = body.planStart;
   if (typeof body?.mediaTime === "string" && /^\d{2}:\d{2}$/.test(body.mediaTime)) next.mediaTime = body.mediaTime;
+  if (typeof body?.pinSession === "string" && /^[A-Za-z0-9_-]{0,64}$/.test(body.pinSession)) next.pinSession = body.pinSession;
   for (const key of ["mediaPage", "mediaGroup", "mediaInstagram"]) {
     if (body?.[key] !== undefined) next[key] = Boolean(body[key]);
   }
@@ -248,10 +252,19 @@ export async function buildSchedule(env) {
   const sessions = await siteSessions(env);
   const places = await sitePlaces(env);
 
+  /* الجلسة المثبّتة بتبقى أول الجدول: مسعد طلب إن أول بوست بعد الإعلان يبقى جلسة فيلا ريحانة. */
+  const pinned = String(settings.pinSession || "").trim();
+  if (pinned) {
+    const index = sessions.findIndex(entry => entry.id === pinned);
+    if (index > 0) sessions.unshift(sessions.splice(index, 1)[0]);
+  }
+
   const sessionSiteSlots = weeklySlots(base, settings.sessionSitePerWeek);
   const sessionMediaSlots = weeklySlots(base, settings.sessionMediaPerWeek);
   const placeSiteSlots = dailySlots(base, settings.placeSitePerDay);
-  const placeMediaSlots = dailySlots(base, settings.placeMediaPerDay);
+  /* الأماكن على الميديا بتبدأ بعد أول جلسة بيوم، عشان أول بوست بعد الإعلان يبقى الجلسة. */
+  const placeMediaBase = addDaysIso(base, 1);
+  const placeMediaSlots = dailySlots(placeMediaBase, settings.placeMediaPerDay);
 
   const rows = [];
   for (const session of sessions) {
@@ -293,7 +306,10 @@ export async function buildSchedule(env) {
       mediaState: mark.media ? "done" : "scheduled"
     };
     if (!place.live && !mark.site) row.siteDate = take(placeSiteSlots, base);
-    if (!mark.media) row.mediaDate = take(placeMediaSlots, row.siteDate ? addDaysIso(row.siteDate, 1) : base);
+    if (!mark.media) {
+      const from = row.siteDate ? addDaysIso(row.siteDate, 1) : placeMediaBase;
+      row.mediaDate = take(placeMediaSlots, from > placeMediaBase ? from : placeMediaBase);
+    }
     rows.push(row);
   }
 
