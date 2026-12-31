@@ -712,9 +712,9 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 .plan-item .plan-body{flex:1;min-width:0}
 @media(min-width:900px){
 .plan-item{align-items:baseline}
-.plan-body{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.plan-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .plan-title{margin:0}
-.plan-note{margin:0;text-align:left}
+.plan-note{margin:0;text-align:right}
 }
 .plan-loading{margin:0;color:#6b6459;font-size:14px}
 .plan-group{margin:0 0 28px}
