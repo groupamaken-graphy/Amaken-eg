@@ -310,7 +310,7 @@ export const PRERENDER = {
  },
  "/publish-plan/": {
   "file": "/prerender/publish-plan.html",
-  "bytes": 29844,
+  "bytes": 29868,
   "dir": "",
   "heading": "خطة النشر"
  }

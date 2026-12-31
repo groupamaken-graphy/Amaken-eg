@@ -3189,14 +3189,13 @@ if(planRoute==="/publish-plan"){
         +'<div class="pp-rule"><span class="pp-rule-num">١</span><span class="pp-rule-txt">اللي يوصل الأول بياخد الدور الأول — والصور الحقيقية شرط</span></div>'
         +'</section>';
       const intro='<p class="pp-intro">الأماكن والجلسات اللي على الموقع دلوقتي بقت في الجدول بدورها. وأي مكان أو جلسة جديدة بتدخل آخر الطابور، وبتاخد موعدها على الموقع الأول وبعدها على الميديا.</p>';
-      /* قنوات النشر: لينكات واضحة للناس تتابع عليها. إنستجرام لسه من غير لينك،
-         فمكانه محجوز ومكتوب إنه هيضاف — مفيش حساب مخترع. */
+      /* قنوات النشر: لينكات واضحة للناس تتابع عليها (الصفحة والجروب وإنستجرام). */
       const channelsHtml='<section class="pp-channels" aria-label="قنوات النشر">'
         +'<p class="pp-channels-line">تابعنا على القنوات دي عشان تشوف المنشورات في ميعادها</p>'
         +'<div class="pp-channel-row">'
         +'<a class="pp-channel" href="https://www.facebook.com/share/1KvwkBeSyX/" target="_blank" rel="noopener">صفحة فيسبوك</a>'
         +'<a class="pp-channel" href="https://www.facebook.com/groups/amakensession" target="_blank" rel="noopener">جروب فيسبوك</a>'
-        +'<span class="pp-channel pp-channel-soon">إنستجرام · اللينك هيتضاف قريب</span>'
+        +'<a class="pp-channel" href="https://www.instagram.com/mosad_ahmed_mohamed" target="_blank" rel="noopener">إنستجرام</a>'
         +'</div></section>';
       const counts=data.counts||{};
       const summary=counts.posts?('<p class="pp-summary">'+arNum(counts.posts)+' بوست على '+arNum(counts.weeks)+' أسابيع، من '+esc(dayLabel(counts.first))+' لحد '+esc(dayLabel(counts.last))+'.</p>'):"";
