@@ -289,7 +289,7 @@
     /* «فكّرني قبل المناسبة»: حقلين وزرار، تحت كارت الحجز — مش فوق المحتوى.
        مخفي دلوقتي بقرار من الإدارة (٣١ ديسمبر) لحد ما مسعد يوافق على تجميع إيميلات
        الزوار: الكود والجدول زي ما هما، والفlag ده بيرجّعه في دقيقة. */
-    var REMINDERS_ON = false;
+    var REMINDERS_ON = true;
     var reminderBlock = REMINDERS_ON ? '<section class="s2-remind" aria-label="فكّرني قبل المناسبة">' +
       '<div class="s2-remind-head">' +
         '<h2>فكّرني قبل المناسبة</h2>' +
