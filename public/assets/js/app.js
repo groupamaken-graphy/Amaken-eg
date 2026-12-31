@@ -1437,23 +1437,32 @@ if(placeMatch){
     .map(key=>placeFeatures[key]===true?PLACE_FEATURE_LABELS[key]:eb("No ","مفيش ")+PLACE_FEATURE_LABELS[key]);
   const capacityLine=String(placeFeatures.capacity||"").trim();
   const ruleLines=Object.keys(PLACE_RULE_LABELS).filter(key=>String(placeRules[key]||"").trim()).map(key=>[PLACE_RULE_LABELS[key],String(placeRules[key]).trim()]);
-  /* البلوك كله بيختفي لو مفيش ولا معلومة مؤكدة: مفيش أسطر «غير متاح» ولا بلوك فاضي. */
-  const placeMoreMarkup=(featureList.length||capacityLine||ruleLines.length)
+  /* البلوك كله بيختفي لو مفيش ولا معلومة مؤكدة: مفيش أسطر «غير متاح» ولا بلوك فاضي.
+     معلومة أو اتنين = سطر صغير. البلوك بعنوان بيظهر من ٣ معلومات، أو معلومتين + تصريح تصوير. */
+  const factCount=featureList.length+(capacityLine?1:0)+ruleLines.length;
+  const showBlock=factCount>=3||(factCount>=2&&ruleLines.length>0);
+  const lineParts=featureList.slice();
+  if(capacityLine)lineParts.push(eb("Capacity","السعة")+": "+capacityLine);
+  ruleLines.forEach(rule=>lineParts.push(rule[0]+": "+rule[1]));
+  const placeMoreMarkup=showBlock
    ?'<div class="place-more"><div class="place-more-block"><h3>'+eb("Place features","مميزات المكان وقواعده")+'</h3>'+
       (featureList.length?'<ul class="place-chips">'+featureList.map(item=>'<li>'+escapePlaceHtml(item)+'</li>').join("")+'</ul>':"")+
       (capacityLine?'<p class="place-more-cap">'+eb("Capacity","السعة")+': <b>'+escapePlaceHtml(capacityLine)+'</b></p>':"")+
       (ruleLines.length?'<dl class="place-permits">'+
         ruleLines.map(rule=>'<div class="place-permit"><dt>'+escapePlaceHtml(rule[0])+'</dt><dd>'+escapePlaceHtml(rule[1])+'</dd></div>').join("")+
         '</dl>':"")+
-      '</div></div>':"";
+      '</div></div>'
+   :(lineParts.length?'<p class="place-more-line">'+escapePlaceHtml(lineParts.join(" · "))+'</p>':"");
 
-  /* أسئلة المكان: ٢–٣ سؤال وجواب من اللوحة، والبلوك بيختفي لو مفيش سؤال وجواب كاملين. */
+  /* أسئلة المكان: سؤال واحد = سطر، ٢–٣ = بلوك. ولو مفيش سؤال وجواب كاملين مفيش حاجة خالص. */
   const faqItems=(Array.isArray(p.faq)?p.faq:[]).filter(item=>item&&String(item.q||"").trim()&&String(item.a||"").trim()).slice(0,3);
-  const faqMarkup=faqItems.length
+  const faqMarkup=faqItems.length>=2
     ?'<section class="place-faq" aria-label="أسئلة المكان"><h2>'+eb("Place questions","أسئلة المكان")+'</h2><dl class="place-faq-list">'+
       faqItems.map(item=>'<div class="place-faq-item"><dt>'+escapePlaceHtml(item.q)+'</dt><dd>'+escapePlaceHtml(item.a)+'</dd></div>').join("")+
       '</dl></section>'
-    :"";
+    :(faqItems.length===1
+      ?'<p class="place-faq-line"><b>'+escapePlaceHtml(faqItems[0].q)+'</b> '+escapePlaceHtml(faqItems[0].a)+'</p>'
+      :"");
   /* شارة «مكان متأكد»: مفتاح في اللوحة (confirmed)، مقفول افتراضيًا لكل مكان.
      حقل verified بقى للدبوس بس ومش بيظهر للزائر. */
   const verifiedBadge=p.confirmed===true?'<span class="place-verified" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
