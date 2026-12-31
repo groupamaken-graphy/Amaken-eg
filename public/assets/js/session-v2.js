@@ -133,8 +133,7 @@
       var shape = (window.IMAGE_SHAPE && window.IMAGE_SHAPE[full]) || "portrait";
       return '<figure class="ph-' + shape + '"><img src="' + full + '"' + lqipBg(full) + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
         ' alt="' + esc_(alt(file, index + 1)) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async"' +
-        (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span>' +
-        (who ? '<figcaption class="s2-shot-who">' + esc_(who) + '</figcaption>' : "") + '</figure>';
+        (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span></figure>';
     };
     /* حكاية الجلسة في سطرين: المناسبة والمكان واللون العام — من بيانات الجلسة
        ومن قياس إضاءة صورها نفسها. مفيش سعر ولا وعد. */
@@ -296,7 +295,7 @@
       '<button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button>' +
       '<img class="lightbox-image" alt="صورة من الجلسة">' +
       '<button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button>' +
-      (photographerPage ? '<a class="lightbox-who" href="' + esc_(photographerPage) + '">تصوير ' + esc_(who) + '</a>' : "") +
+      '<span class="lightbox-who">تصوير ' + esc_(who) + '</span>' +
       '<p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p>' +
     '</div>';
 
@@ -328,6 +327,12 @@
           '<div class="s2-gallery-head">' +
             '<p class="s2-eyebrow">صور من الجلسة</p>' +
             '<span class="s2-count">' + galleryFiles.length + ' صورة</span>' +
+            /* سطر واحد بس لاسم المصور فوق الجاليري — الاسم مكتوب على كل صورة في التوقيع نفسه. */
+            '<p class="s2-credit">' +
+              (photographerPage
+                ? 'تصوير <a href="' + esc_(photographerPage) + '">' + esc_(who) + '</a>'
+                : 'تصوير ' + esc_(who)) +
+            '</p>' +
           '</div>' +
           gallery +
           endBlock +
