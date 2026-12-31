@@ -39,7 +39,9 @@ window.AMAKEN_DATA.V2={
  "flamingo-team":{card:"/images/sessions/flamingo-team/36.webp"},
  "loaloa-hotel":{card:"/images/sessions/loaloa-hotel/IMG_0298.webp"},
  "al-azhar-park":{card:"/images/sessions/al-azhar-park/7E7EE9F7-B02C-4218-9634-C60F3CFE3C35.webp"},
- "mahmoud-adel":{cover:"/images/sessions/loaloa-hotel/IMG_0300.webp",pos:"center 40%"}
+ "mahmoud-adel":{cover:"/images/sessions/loaloa-hotel/IMG_0300.webp",pos:"center 40%"},
+ /* غلاف صفحة فيلا الوزير: كادر فيه العروسين كاملين بدل القص القديم (طلب مسعد ٣١ ديسمبر). */
+ "villa-wazir-place":{cover:"/images/sessions/villa-wazir/07.webp",pos:"center 42%"}
 };
 window.AMAKEN_DATA.placeDirectory=[
 {id:"loaloa-hotel-place",published:true,coordinates:[29.9506863,31.2619926],name:"فندق اللؤلؤة",kind:"HOTEL LOCATION",category:"أماكن مفتوحة",area:"12 كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة 4211001",folder:"loaloa-hotel",session:"loaloa-hotel",description:"مكان تصوير فندق اللؤلؤة على كورنيش النيل بالمعادي. الصور المعروضة من جلسة المصور محمود عادل."},

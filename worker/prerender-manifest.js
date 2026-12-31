@@ -220,7 +220,7 @@ export const PRERENDER = {
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 11326,
+  "bytes": 11633,
   "dir": "",
   "heading": "فيلا الوزير"
  },

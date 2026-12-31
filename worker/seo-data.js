@@ -3027,12 +3027,12 @@ export const SEO = {
    "description": "جلستين داخل فيلا الوزير. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/wazir.jpg",
    "images": [
-    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/07.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/01.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/02.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/03.webp",
     "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/04.webp",
-    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/01.webp"
+    "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp"
    ],
    "jsonld": [
     {
@@ -3045,7 +3045,7 @@ export const SEO = {
      "image": [
       {
        "@type": "ImageObject",
-       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir-2/05.webp",
+       "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/villa-wazir/07.webp",
        "caption": "فيلا الوزير، كورنيش النيل | صورة 1"
       },
       {
