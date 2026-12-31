@@ -53,11 +53,11 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 var(--s2-pad) calc(80px + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--s2-pad) calc(80px + env(safe-area-inset-bottom, 12px));
   color: #fff;
 }
 .s2-kicker {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .04em;
@@ -70,7 +70,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   line-height: 1.08;
   letter-spacing: -.02em;
   text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, .28);
+  text-shadow: 0 12px 24px rgba(0, 0, 0, .28);
 }
 .s2-title-main { display: block; }
 .s2-title-sub {
@@ -85,37 +85,37 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 9px;
+  gap: 12px;
   margin: 0;
   font-size: 13.5px;
   color: rgba(255, 255, 255, .9);
 }
 .s2-dot {
-  width: 3px;
-  height: 3px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: currentColor;
   opacity: .6;
   display: inline-block;
 }
 .s2-occ {
-  padding: 2px 9px;
-  border: 1px solid rgba(255, 255, 255, .42);
+  padding: 12px 12px;
+  border: 12px solid rgba(255, 255, 255, .42);
   border-radius: 999px;
   background: rgba(20, 18, 16, .28);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.7;
   white-space: nowrap;
 }
 @media (max-width: 720px) {
-  .s2-occ { font-size: 11px; padding: 2px 8px; }
+  .s2-occ { font-size: 12px; padding: 12px 12px; }
 }
 
 /* ── جسم الصفحة ─────────────────────────────────────────────────────── */
 .s2-body {
   max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(26px, 4vw, 48px) var(--s2-pad) calc(84px + env(safe-area-inset-bottom, 0px));
+  padding: clamp(26px, 4vw, 48px) var(--s2-pad) calc(84px + env(safe-area-inset-bottom, 12px));
   display: grid;
   gap: clamp(30px, 4vw, 56px);
 }
@@ -137,13 +137,13 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 
 .s2-eyebrow {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .14em;
   color: var(--s2-gold);
 }
 .s2-h2 {
-  margin: 8px 0 10px;
+  margin: 12px 0 12px;
   font-size: clamp(21px, 3vw, 28px);
   font-weight: 700;
   letter-spacing: -.01em;
@@ -166,7 +166,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   /* ماسونري بأعمدة: كل صورة بنسبتها الكاملة، والأعمدة بتتوازن، ومفيش فراغ أبيض جوه الجاليري. */
   display: block;
   column-count: 2;
-  column-gap: 9px;
+  column-gap: 12px;
   padding: 0;
   margin: 0;
 }
@@ -175,7 +175,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   break-inside: avoid;
   -webkit-column-break-inside: avoid;
   page-break-inside: avoid;
-  margin: 0 0 9px;
+  margin: 0 0 12px;
   border-radius: 12px;
   overflow: hidden;
   background: #e8e2d6;
@@ -194,8 +194,8 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 .s2 .gallery.s2-gallery figure.ph-portrait,
 .s2 .gallery.s2-gallery figure.ph-square { grid-column: auto; }
 @media (min-width: 760px) {
-  .s2 .gallery.s2-gallery { column-count: 3; column-gap: 11px; }
-  .s2 .gallery.s2-gallery figure { margin-bottom: 11px; }
+  .s2 .gallery.s2-gallery { column-count: 3; column-gap: 12px; }
+  .s2 .gallery.s2-gallery figure { margin-bottom: 12px; }
 }
 @media (min-width: 1200px) {
   .s2 .gallery.s2-gallery { column-count: 4; }
@@ -205,15 +205,15 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 }
 
 /* ── باقات متعددة ───────────────────────────────────────────────────── */
-.s2-pkgs { display: grid; gap: 10px; margin-top: 14px; }
-.s2-pkg { border: 1px solid #eee8db; border-radius: 14px; padding: 12px 14px; background: #fcfaf5; }
+.s2-pkgs { display: grid; gap: 12px; margin-top: 14px; }
+.s2-pkg { border: 12px solid #eee8db; border-radius: 14px; padding: 12px 14px; background: #fcfaf5; }
 .s2-pkg.is-highlight { border-color: #e3d3b6; background: #fbf6ea; }
-.s2-pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.s2-pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .s2-pkg-name { font-size: 13.5px; font-weight: 600; }
 .s2-pkg-price { font-size: 12px; color: var(--s2-muted); white-space: nowrap; }
 .s2-pkg-price b { font-size: 19px; color: var(--s2-ink); }
-.s2-pkg-note { margin: 4px 0 0; font-size: 12px; color: var(--s2-muted); }
-.s2-pkg .s2-feats { margin-top: 10px; padding-top: 10px; }
+.s2-pkg-note { margin: 12px 0 0; font-size: 12px; color: var(--s2-muted); }
+.s2-pkg .s2-feats { margin-top: 12px; padding-top: 12px; }
 .s2-agree-line { font-size: 15px; font-weight: 600; }
 
 /* ── آخر الصفحة: المكان والمصور ─────────────────────────────────────── */
@@ -222,7 +222,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   gap: 14px;
   margin-top: clamp(34px, 5vw, 54px);
   padding-top: clamp(24px, 3vw, 32px);
-  border-top: 1px solid var(--s2-line);
+  border-top: 12px solid var(--s2-line);
 }
 @media (min-width: 1000px) {
   .s2-end { grid-template-columns: 1.35fr 1fr; align-items: start; }
@@ -231,7 +231,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   display: flex;
   gap: 14px;
   padding: 14px;
-  border: 1px solid var(--s2-line);
+  border: 12px solid var(--s2-line);
   border-radius: 18px;
   background: var(--s2-card);
   overflow: hidden;
@@ -247,11 +247,11 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 }
 .s2-endcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .s2-endcard-body { min-width: 0; }
-.s2-endcard .s2-h2 { margin: 6px 0 8px; font-size: clamp(19px, 2.4vw, 24px); }
+.s2-endcard .s2-h2 { margin: 12px 0 12px; font-size: clamp(19px, 2.4vw, 24px); }
 .s2-endcard .s2-text { margin-bottom: 12px; font-size: 13.5px; line-height: 1.85; }
 .s2-who-count { color: var(--s2-muted); }
 @media (max-width: 420px) {
-  .s2-endcard { gap: 11px; padding: 12px; }
+  .s2-endcard { gap: 12px; padding: 12px; }
   .s2-endcard-photo { flex-basis: 76px; width: 76px; height: 100px; }
 }
 
@@ -259,12 +259,12 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 .s2-block {
   margin-top: clamp(34px, 5vw, 54px);
   padding-top: clamp(24px, 3vw, 32px);
-  border-top: 1px solid var(--s2-line);
+  border-top: 12px solid var(--s2-line);
 }
 .s2-area {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
+  gap: 12px;
   margin: 0 0 12px;
   font-size: 13.5px;
   color: var(--s2-muted);
@@ -273,7 +273,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   width: 15px;
   height: 15px;
   flex: 0 0 auto;
-  margin-top: 3px;
+  margin-top: 12px;
   color: var(--s2-gold);
 }
 .s2-text {
@@ -286,15 +286,15 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 .s2-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 12px;
 }
 .s2-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid #ddd5c6;
+  padding: 12px 14px;
+  border: 12px solid #ddd5c6;
   border-radius: 999px;
   background: var(--s2-card);
   color: var(--s2-ink);
@@ -308,7 +308,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 /* ── كارت الباقة والحجز ─────────────────────────────────────────────── */
 .s2-book {
   background: var(--s2-card);
-  border: 1px solid var(--s2-line);
+  border: 12px solid var(--s2-line);
   border-radius: 20px;
   padding: clamp(18px, 2.4vw, 24px);
   box-shadow: 0 24px 60px -38px rgba(38, 32, 22, .5);
@@ -316,12 +316,12 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 @media (min-width: 1000px) {
   .s2-book { position: sticky; top: 18px; }
 }
-.s2-book-head { padding-bottom: 2px; }
+.s2-book-head { padding-bottom: 12px; }
 .s2-price {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin: 8px 0 2px;
+  gap: 12px;
+  margin: 12px 0 12px;
 }
 .s2-price b {
   font-size: clamp(32px, 4vw, 40px);
@@ -329,19 +329,19 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   letter-spacing: -.02em;
 }
 .s2-price span { font-size: 14px; color: var(--s2-muted); }
-.s2-pack-name { margin: 8px 0 2px; font-size: 14px; font-weight: 600; }
+.s2-pack-name { margin: 12px 0 12px; font-size: 14px; font-weight: 600; }
 .s2-pack-note { margin: 0; font-size: 12.5px; color: var(--s2-muted); }
 .s2-feats {
   list-style: none;
   margin: 16px 0 0;
   padding: 16px 0 0;
-  border-top: 1px solid #efe9dc;
+  border-top: 12px solid #efe9dc;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .s2-feats li {
   display: flex;
-  gap: 9px;
+  gap: 12px;
   font-size: 13.5px;
   line-height: 1.65;
   color: #3a362e;
@@ -350,17 +350,17 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
-  margin-top: 3px;
+  margin-top: 12px;
   color: var(--s2-gold);
 }
 .s2-addon { margin: 12px 0 0; font-size: 12.5px; color: var(--s2-muted); }
 /* أقرب مواعيد فاضية: بلوك تحت «أحسن وقت للتصوير»، شرائح مضغوطة اليوم والساعة مع بعض. */
 .s2-slots {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .s2-slots[hidden] { display: none; }
 .s2-slots .s2-slots-title {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--s2-muted);
@@ -368,18 +368,18 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   .s2-slots .slot-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 12px;
   }
   .s2-slots .slot-chip {
     display: inline-flex;
     flex-direction: row;
     align-items: center;
-    gap: 6px;
+    gap: 12px;
     width: auto;
     height: auto;
     min-height: 0;
-    padding: 7px 12px;
-    border: 1px solid var(--s2-line);
+    padding: 12px 12px;
+    border: 12px solid var(--s2-line);
     border-radius: 999px;
     background: #f8f4ec;
     font: inherit;
@@ -389,7 +389,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   }
   .s2-slots .slot-chip b { font-size: 12.5px; font-weight: 700; color: var(--s2-ink); line-height: 1.2; }
   .s2-slots .slot-chip span { font-size: 12px; color: var(--s2-muted); line-height: 1.2; }
-  .s2-slots .slot-chip span::before { content: "·"; margin-inline-end: 5px; color: #c9bda6; }
+  .s2-slots .slot-chip span::before { content: "·"; margin-inline-end: 12px; color: #c9bda6; }
 .s2-slots .slot-chip:hover { border-color: var(--s2-gold); }
 .s2-slots .muted { margin: 0; font-size: 12.5px; color: var(--s2-muted); }
 
@@ -413,16 +413,16 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 }
 .s2-cta:hover { background: #35302a; }
 .s2-cta:active { transform: scale(.995); }
-.s2-cta:focus-visible { outline: 3px solid rgba(167, 131, 77, .55); outline-offset: 2px; }
+.s2-cta:focus-visible { outline: 12px solid rgba(167, 131, 77, .55); outline-offset: 12px; }
 .s2-fine {
-  margin: 10px 0 0;
-  font-size: 11.5px;
+  margin: 12px 0 0;
+  font-size: 12px;
   line-height: 1.7;
   color: #7d7464;
 }
 .s2-book .session-booked {
-  margin: 10px 0 0;
-  font-size: 11.5px;
+  margin: 12px 0 0;
+  font-size: 12px;
   color: var(--s2-gold);
 }
 
@@ -430,7 +430,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 .s2-how {
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px solid #ece7db;
+  border-top: 12px solid #ece7db;
 }
 .s2-how-title {
   margin: 0 0 14px;
@@ -448,30 +448,30 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 .s2-how-note {
   margin: 14px 0 0;
   padding: 12px 14px;
-  border: 1px solid #e6ddca;
-  border-radius: 10px;
+  border: 12px solid #e6ddca;
+  border-radius: 12px;
   background: #fbf7ee;
   font-size: 12.5px;
   line-height: 1.85;
   color: #3f3a31;
 }
 @media (max-width: 560px) {
-  .s2-how-note { font-size: 12px; line-height: 1.8; padding: 11px 12px; }
+  .s2-how-note { font-size: 12px; line-height: 1.8; padding: 12px 12px; }
 }
 .s2-steps li {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
 }
 .s2-step-n {
   flex: 0 0 auto;
   width: 20px;
   height: 20px;
-  margin-top: 2px;
+  margin-top: 12px;
   border-radius: 50%;
   background: #f1ece1;
   color: #8a6d1f;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -482,7 +482,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   font-size: 13.5px;
   font-weight: 700;
   color: #241f17;
-  margin-bottom: 2px;
+  margin-bottom: 12px;
 }
 .s2-steps p {
   margin: 0;
@@ -492,16 +492,16 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 }
 .s2-faq {
   margin-top: 20px;
-  padding-top: 6px;
-  border-top: 1px solid #ece7db;
+  padding-top: 12px;
+  border-top: 12px solid #ece7db;
 }
-.s2-faq-item { border-bottom: 1px solid #f1ede3; }
+.s2-faq-item { border-bottom: 12px solid #f1ede3; }
 .s2-faq-item h3 { margin: 0; font-size: inherit; font-weight: inherit; }
 .s2-q {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   min-height: 46px;
   background: none;
@@ -514,7 +514,7 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   text-align: start;
   cursor: pointer;
 }
-.s2-q:focus-visible { outline: 2px solid rgba(167, 131, 77, .55); outline-offset: 2px; }
+.s2-q:focus-visible { outline: 12px solid rgba(167, 131, 77, .55); outline-offset: 12px; }
 .s2-chev { flex: 0 0 auto; color: #8a8578; transition: transform .18s ease; }
 .s2-q[aria-expanded="true"] .s2-chev { transform: rotate(180deg); }
 .s2-a { padding: 0 0 13px; }
@@ -529,26 +529,26 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px var(--s2-pad) calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 12px var(--s2-pad) calc(12px + env(safe-area-inset-bottom, 12px));
   background: rgba(255, 253, 249, .95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid var(--s2-line);
+  border-top: 12px solid var(--s2-line);
 }
 .s2-bar-price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
+  gap: 12px;
   line-height: 1.05;
 }
 .s2-bar-price b { font-size: 22px; letter-spacing: -.01em; }
 .s2-bar-price span { font-size: 12px; color: var(--s2-muted); }
 .s2-bar-price i {
   flex-basis: 100%;
-  margin-top: 3px;
+  margin-top: 12px;
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 12px;
   color: #8a8171;
 }
 .s2-cta-bar {
@@ -565,15 +565,15 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
 }
 
 /* الفوتر مايتغطاش بالشريط الثابت */
-body.s2-page footer { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+body.s2-page footer { padding-bottom: calc(104px + env(safe-area-inset-bottom, 12px)); }
 
 /* الشريط الثابت بيغيب لما فورم الحجز أو عارض الصور يفتحوا */
 body.booking-open .s2-bar,
 body.lightbox-open .s2-bar { display: none; }
 
 /* سطرين الباقة: الصور غير محدودة، والعرايس بس. سطر صغير تحت السعر، مش بلوك جديد. */
-.s2-pkg-fact{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:#6d6559}
-.s2-pkg-place{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#6d6559}
+.s2-pkg-fact{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:#6d6559}
+.s2-pkg-place{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:#6d6559}
 .s2 .s2-book .s2-pkg-fact{color:#6d6559}
 
 /* حكاية الجلسة: سطرين هادين فوق المعرض، مش بلوك ولا كارت */
@@ -591,9 +591,9 @@ body.lightbox-open .s2-bar { display: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   background: #fff;
-  border: 1px solid var(--s2-line, #e6e1d8);
+  border: 12px solid var(--s2-line, #e6e1d8);
   border-radius: 14px;
   padding: 14px 16px;
   font: inherit;
@@ -603,7 +603,7 @@ body.lightbox-open .s2-bar { display: none; }
 }
 .s2-help-toggle .s2-chev { transition: transform .18s ease; }
 .s2-help-toggle[aria-expanded="true"] .s2-chev { transform: rotate(180deg); }
-.s2-help-body { padding: 6px 2px 0; }
+.s2-help-body { padding: 12px 12px 0; }
 
 
 
@@ -613,7 +613,7 @@ body.s2-page .s2-slots .next-slot-chip {
   width: 152px;
   min-height: 80px;
   justify-content: center;
-  padding: 10px 12px;
+  padding: 12px 12px;
   white-space: nowrap;
 }
 body.s2-page .s2-slots .next-slot-chip b { font-size: 13.5px; white-space: nowrap; }
@@ -624,49 +624,49 @@ body.s2-page .s2-slots .next-slot-chip span { font-size: 12px; white-space: nowr
 @media (max-width: 999px) {
   .s2-body > .s2-book { order: -1; }
   .s2-body > .s2-main { order: 0; }
-  .s2-book { margin-top: 4px; margin-bottom: 4px; }
+  .s2-book { margin-top: 12px; margin-bottom: 12px; }
 }
 
 /* زرار «شوف الجلسة» على صورة الهيرو: واضح وصغير، فوق الصورة. */
 .s2-hero-view {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   margin-top: 14px;
-  padding: 9px 18px;
+  padding: 12px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .55);
+  border: 12px solid rgba(255, 255, 255, .55);
   background: rgba(0, 0, 0, .32);
   color: #fff;
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(12px);
 }
 .s2-hero-view:hover { background: rgba(0, 0, 0, .48); }
 
 /* «فكّرني قبل المناسبة» — بلوك هادي تحت كارت الحجز، مش مدفوع للأمام */
 .s2-remind {
   max-width: 1240px;
-  margin: 8px auto 40px;
+  margin: 12px auto 40px;
   padding: 22px 24px;
-  border: 1px solid #e6ddcc;
+  border: 12px solid #e6ddcc;
   border-radius: 14px;
   background: #fbf8f1;
 }
-.s2-remind-head h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; color: #292820; }
+.s2-remind-head h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 700; color: #292820; }
 .s2-remind-head p { margin: 0 0 14px; color: #6b6250; font-size: .92rem; line-height: 1.7; }
-.s2-remind-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
-.s2-remind-field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px; min-width: 0; }
+.s2-remind-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.s2-remind-field { display: flex; flex-direction: column; gap: 12px; flex: 1 1 200px; min-width: 0; }
 .s2-remind-field span { font-size: .78rem; color: #8a7c63; }
 /* خانة التاريخ: الاتجاه LTR عشان تلميح المتصفح (يوم/شهر/سنة) مايتقلبش، والتلميح العربي تحت الخانة. */
 .s2-remind-field input[type="date"] { direction: ltr; text-align: left; }
 .s2-remind-field .s2-remind-hint { font-size: .74rem; color: #8a7c63; line-height: 1.5; direction: rtl; text-align: right; }
 .s2-remind-field input {
   width: 100%;
-  padding: 11px 12px;
-  border: 1px solid #ddd2bd;
-  border-radius: 9px;
+  padding: 12px 12px;
+  border: 12px solid #ddd2bd;
+  border-radius: 12px;
   background: #fff;
   color: #292820;
   font: inherit;
@@ -682,10 +682,10 @@ body.s2-page .s2-slots .next-slot-chip span { font-size: 12px; white-space: nowr
 }
 .s2-remind-btn[disabled] { opacity: .6; cursor: default; }
 .s2-remind-note { margin: 12px 0 0; color: #8a7c63; font-size: .78rem; line-height: 1.7; }
-.s2-remind-msg { margin: 8px 0 0; font-size: .85rem; color: #356a36; min-height: 1em; }
+.s2-remind-msg { margin: 12px 0 0; font-size: .85rem; color: #356a36; min-height: 1em; }
 .s2-remind-msg.is-error { color: #a33b2b; }
 @media (max-width: 720px) {
-  .s2-remind { margin: 6px 16px 32px; padding: 18px 16px; }
+  .s2-remind { margin: 12px 16px 32px; padding: 18px 16px; }
   .s2-remind-form { flex-direction: column; align-items: stretch; }
   /* الحقل مش يتمدد طول: في العمود الأساس 200px بيبقى ارتفاع، فيسيب فراغ كبير بين الإيميل والتاريخ. */
   .s2-remind-field { flex: 0 0 auto; }
