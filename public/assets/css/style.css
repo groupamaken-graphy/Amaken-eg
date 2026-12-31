@@ -2221,3 +2221,17 @@ small{font-size:max(12px,0.85em)}
 .request-done-wa .tile{width:100%;max-width:360px;display:block}
 .request-done-wa .tile-ico{width:100%;height:auto;min-height:56px;flex-direction:row;gap:10px;border-radius:16px;padding:14px 16px;box-sizing:border-box}
 .request-done-wa .tile-lbl{font-size:15px;line-height:1.45;font-weight:700;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+
+/* مميزات المكان وقواعده: سطر التصريح جوه البلوك نفسه */
+.place-permits{margin:10px 0 0;display:grid;gap:6px}
+.place-permit{display:flex;gap:8px;align-items:baseline;margin:0;font-size:13px;line-height:1.7;color:#3f372c}
+.place-permit dt{font-weight:600;color:#141210;flex:none}
+.place-permit dd{margin:0}
+/* أسئلة المكان: بلوك بيظهر بس لما يكون فيه سؤال وجواب */
+.place-faq{margin-top:22px}
+.place-faq h2{font-size:17px;margin:0 0 10px}
+.place-faq-list{margin:0;display:grid;gap:12px}
+.place-faq-item{margin:0;padding:12px 14px;border:1px solid #ece5d8;border-radius:12px;background:#fffdf9}
+.place-faq-item dt{font-weight:600;font-size:13.5px;line-height:1.6;color:#141210}
+.place-faq-item dd{margin:4px 0 0;font-size:13px;line-height:1.8;color:#4a453c}
+@media(max-width:720px){.place-faq h2{font-size:16px}.place-faq-item{padding:11px 12px}}

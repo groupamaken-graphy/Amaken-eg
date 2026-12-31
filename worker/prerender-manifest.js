@@ -118,7 +118,7 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 12961,
+  "bytes": 12976,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -184,19 +184,19 @@ export const PRERENDER = {
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 9925,
+  "bytes": 9940,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/places/madinaty-place/": {
   "file": "/prerender/places__madinaty-place.html",
-  "bytes": 9006,
+  "bytes": 9021,
   "dir": "",
   "heading": "مدينتي"
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 13784,
+  "bytes": 13799,
   "dir": "",
   "heading": "مسجد المشير"
  },
@@ -208,7 +208,7 @@ export const PRERENDER = {
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 9475,
+  "bytes": 9490,
   "dir": "",
   "heading": "سيشن فيو (القصر)"
  },

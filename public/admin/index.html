@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=73">
-<script defer src="/assets/js/amaken-data.js?v=site793-20261231"></script><script defer src="/admin/admin.js?v=78"></script>
+<script defer src="/assets/js/amaken-data.js?v=site794-20261231"></script><script defer src="/admin/admin.js?v=78"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -291,21 +291,30 @@
           <div class="field field-wide"><label for="placeDescription">وصف المكان</label><textarea id="placeDescription" rows="3" maxlength="600" required></textarea></div>
           <div class="field"><label for="placeLandmark">أقرب علامة (اختياري)</label><input id="placeLandmark" maxlength="80" placeholder="مثال: كورنيش النيل"></div>
           <div class="field field-wide">
-            <label>مميزات المكان (اللي متأكد منه بس)</label>
+            <label>مميزات المكان — كل حقل: فيه / مفيش / مش متأكد</label>
             <div class="place-flag-grid">
-              <label class="place-flag"><input type="checkbox" id="placeFeatNaturalLight"> نور طبيعي</label>
-              <label class="place-flag"><input type="checkbox" id="placeFeatIndoor"> داخلي</label>
-              <label class="place-flag"><input type="checkbox" id="placeFeatOutdoor"> خارجي</label>
-              <label class="place-flag"><input type="checkbox" id="placeFeatDressing"> غرفة تجهيز</label>
-              <label class="place-flag"><input type="checkbox" id="placeFeatParking"> باركينج</label>
-              <label class="place-flag"><input type="checkbox" id="placeFeatAc"> تكييف</label>
+              <label class="place-flag"><span>نور طبيعي</span><select id="placeFeatNaturalLight" data-tri><option value="">مش متأكد</option><option value="yes">فيه</option><option value="no">مفيش</option></select></label>
+              <label class="place-flag"><span>داخلي</span><select id="placeFeatIndoor" data-tri><option value="">مش متأكد</option><option value="yes">فيه</option><option value="no">مفيش</option></select></label>
+              <label class="place-flag"><span>خارجي</span><select id="placeFeatOutdoor" data-tri><option value="">مش متأكد</option><option value="yes">فيه</option><option value="no">مفيش</option></select></label>
+              <label class="place-flag"><span>غرفة تجهيز</span><select id="placeFeatDressing" data-tri><option value="">مش متأكد</option><option value="yes">فيه</option><option value="no">مفيش</option></select></label>
+              <label class="place-flag"><span>باركينج</span><select id="placeFeatParking" data-tri><option value="">مش متأكد</option><option value="yes">فيه</option><option value="no">مفيش</option></select></label>
+              <label class="place-flag"><span>تكييف</span><select id="placeFeatAc" data-tri><option value="">مش متأكد</option><option value="yes">فيه</option><option value="no">مفيش</option></select></label>
             </div>
-            <p class="form-note">اللي مش متأكد منه سيب علامته مقفولة — الموقع بيكتب اللي متأكد منه بس.</p>
+            <p class="form-note">«مش متأكد» مش بتظهر للزائر خالص. البلوك كله مابيظهرش على الموقع غير لما يبقى فيه معلومة واحدة مؤكدة على الأقل.</p>
           </div>
           <div class="field"><label for="placeCapacity">السعة (اختياري)</label><input id="placeCapacity" maxlength="60" placeholder="مثال: حتى ٥٠ شخص"></div>
           <div class="field field-wide"><label for="placeRuleAllowed">قواعد المكان: مسموح (اختياري)</label><textarea id="placeRuleAllowed" rows="2" maxlength="200" placeholder="مثال: تصوير العروسين وجلسات الفرح"></textarea></div>
           <div class="field field-wide"><label for="placeRuleBanned">ممنوع (اختياري)</label><textarea id="placeRuleBanned" rows="2" maxlength="200" placeholder="مثال: تصوير أكل أو دوشة"></textarea></div>
           <div class="field field-wide"><label for="placeRuleConditions">شروط التصوير (اختياري)</label><textarea id="placeRuleConditions" rows="2" maxlength="200" placeholder="مثال: التصوير جوه القاعة بس لو القاعة محجوزة"></textarea></div>
+          <div class="field field-wide">
+            <label>أسئلة المكان (٢–٣ أسئلة، اختياري)</label>
+            <div class="place-faq-editor">
+              <div class="faq-row"><input id="placeFaqQ1" maxlength="120" placeholder="السؤال الأول"><textarea id="placeFaqA1" rows="2" maxlength="300" placeholder="الجواب"></textarea></div>
+              <div class="faq-row"><input id="placeFaqQ2" maxlength="120" placeholder="السؤال الثاني"><textarea id="placeFaqA2" rows="2" maxlength="300" placeholder="الجواب"></textarea></div>
+              <div class="faq-row"><input id="placeFaqQ3" maxlength="120" placeholder="السؤال الثالث"><textarea id="placeFaqA3" rows="2" maxlength="300" placeholder="الجواب"></textarea></div>
+            </div>
+            <p class="form-note">البلوك مابيظهرش على الموقع غير لما يبقى فيه سؤال وجواب كاملين. ممنوع أي سؤال جوابه «كلم المكان».</p>
+          </div>
           <div class="field"><label for="placeLatitude">خط العرض (اختياري)</label><input id="placeLatitude" type="number" step="any" min="-90" max="90" inputmode="decimal"></div>
           <div class="field"><label for="placeLongitude">خط الطول (اختياري)</label><input id="placeLongitude" type="number" step="any" min="-180" max="180" inputmode="decimal"></div>
         </div>

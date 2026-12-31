@@ -255,3 +255,8 @@ a.small-button:hover{background:#96713e}
 .code-session-occ input{flex:1 1 200px;max-width:260px}
 .code-session-occ .place-state{flex:0 0 auto;white-space:nowrap;margin:0;padding:4px 10px;background:#f4efe6;color:#80643b}
 .code-session-occ .place-state.published{background:#edf6eb;color:#356a36}
+
+/* محرر أسئلة المكان: صف لكل سؤال + جوابه */
+.place-faq-editor{display:grid;gap:10px;margin-top:6px}
+.faq-row{display:grid;gap:6px;padding:10px;border:1px solid #e8e1d4;border-radius:10px;background:#fdfbf6}
+.faq-row input,.faq-row textarea{width:100%}

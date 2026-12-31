@@ -1432,19 +1432,28 @@ if(placeMatch){
   const PLACE_RULE_LABELS={allowed:eb("Allowed","مسموح"),banned:eb("Not allowed","ممنوع"),conditions:eb("Shooting rules","شروط التصوير")};
   const placeFeatures=p.features&&typeof p.features==="object"?p.features:{};
   const placeRules=p.rules&&typeof p.rules==="object"?p.rules:{};
-  const featureList=Object.keys(PLACE_FEATURE_LABELS).filter(key=>placeFeatures[key]===true).map(key=>PLACE_FEATURE_LABELS[key]);
+  /* مميزات المكان: بنكتب اللي متأكد منه بس — فيه أو مفيش. «مش متأكد» مش بتظهر خالص. */
+  const featureList=Object.keys(PLACE_FEATURE_LABELS).filter(key=>placeFeatures[key]===true||placeFeatures[key]===false)
+    .map(key=>placeFeatures[key]===true?PLACE_FEATURE_LABELS[key]:eb("No ","مفيش ")+PLACE_FEATURE_LABELS[key]);
   const capacityLine=String(placeFeatures.capacity||"").trim();
   const ruleLines=Object.keys(PLACE_RULE_LABELS).filter(key=>String(placeRules[key]||"").trim()).map(key=>[PLACE_RULE_LABELS[key],String(placeRules[key]).trim()]);
+  /* البلوك كله بيختفي لو مفيش ولا معلومة مؤكدة: مفيش أسطر «غير متاح» ولا بلوك فاضي. */
   const placeMoreMarkup=(featureList.length||capacityLine||ruleLines.length)
-   ?'<div class="place-more">'+
-    ((featureList.length||capacityLine)?'<div class="place-more-block"><h3>'+eb("Place features","مميزات المكان")+'</h3>'+
+   ?'<div class="place-more"><div class="place-more-block"><h3>'+eb("Place features","مميزات المكان وقواعده")+'</h3>'+
       (featureList.length?'<ul class="place-chips">'+featureList.map(item=>'<li>'+escapePlaceHtml(item)+'</li>').join("")+'</ul>':"")+
       (capacityLine?'<p class="place-more-cap">'+eb("Capacity","السعة")+': <b>'+escapePlaceHtml(capacityLine)+'</b></p>':"")+
-      '</div>':"")+
-    (ruleLines.length?'<div class="place-more-block"><h3>'+eb("Place rules","قواعد المكان")+'</h3><dl class="place-rules">'+
-      ruleLines.map(rule=>'<div class="place-rule"><dt>'+escapePlaceHtml(rule[0])+'</dt><dd>'+escapePlaceHtml(rule[1])+'</dd></div>').join("")+
-      '</dl></div>':"")+
-    '</div>':"";
+      (ruleLines.length?'<dl class="place-permits">'+
+        ruleLines.map(rule=>'<div class="place-permit"><dt>'+escapePlaceHtml(rule[0])+'</dt><dd>'+escapePlaceHtml(rule[1])+'</dd></div>').join("")+
+        '</dl>':"")+
+      '</div></div>':"";
+
+  /* أسئلة المكان: ٢–٣ سؤال وجواب من اللوحة، والبلوك بيختفي لو مفيش سؤال وجواب كاملين. */
+  const faqItems=(Array.isArray(p.faq)?p.faq:[]).filter(item=>item&&String(item.q||"").trim()&&String(item.a||"").trim()).slice(0,3);
+  const faqMarkup=faqItems.length
+    ?'<section class="place-faq" aria-label="أسئلة المكان"><h2>'+eb("Place questions","أسئلة المكان")+'</h2><dl class="place-faq-list">'+
+      faqItems.map(item=>'<div class="place-faq-item"><dt>'+escapePlaceHtml(item.q)+'</dt><dd>'+escapePlaceHtml(item.a)+'</dd></div>').join("")+
+      '</dl></section>'
+    :"";
   /* شارة «مكان متأكد»: مفتاح في اللوحة (confirmed)، مقفول افتراضيًا لكل مكان.
      حقل verified بقى للدبوس بس ومش بيظهر للزائر. */
   const verifiedBadge=p.confirmed===true?'<span class="place-verified" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
@@ -1478,7 +1487,7 @@ if(placeMatch){
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
     const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">اقتراح تعديل عن المكان</button></p>';
-    if(!facts.length)return '<div class="place-facts-col">'+verifiedNote+placeMoreMarkup+'</div>'+suggestRow;
+    if(!facts.length)return '<div class="place-facts-col">'+verifiedNote+placeMoreMarkup+'</div>'+faqMarkup+suggestRow;
     /* المسافة منك: سطر بيظهر بس بعد ما الزاير يدوس «قريب مني». لو رفض الإذن
        مفيش أي سطر ومفيش أي بديل فاضي. */
     const km=placeDistance(p);
@@ -1486,7 +1495,7 @@ if(placeMatch){
     const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
     /* كل حاجة عن المكان في عمود واحد (حقائق + مميزات وقواعد + سطر الشارة) عشان
        شبكة الصفحة على الديسكتوب تفضل زي ما هي: العمود ده يمين، والخريطة شمال. */
-    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+suggestRow+nearBtn;
+    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+faqMarkup+suggestRow+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{

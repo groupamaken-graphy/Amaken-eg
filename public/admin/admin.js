@@ -117,9 +117,12 @@ const FEATURE_FIELDS = {
 };
 
 function placeFeaturePayload() {
+  /* تلات حالات: yes = فيه، no = مفيش، فاضي = مش متأكد (مش بيتحفظ ولا بيظهر للزائر). */
   const features = {};
   for (const [key, selector] of Object.entries(FEATURE_FIELDS)) {
-    if (document.querySelector(selector).checked) features[key] = true;
+    const value = String(document.querySelector(selector).value || "");
+    if (value === "yes") features[key] = true;
+    else if (value === "no") features[key] = false;
   }
   const capacity = document.querySelector("#placeCapacity").value.trim();
   if (capacity) features.capacity = capacity;
@@ -189,7 +192,14 @@ function openEditor(place = null) {
   document.querySelector("#placeDescription").value = place?.description || "";
   document.querySelector("#placeLandmark").value = place?.landmark || "";
   const features = place && place.features && typeof place.features === "object" ? place.features : {};
-  for (const [key, selector] of Object.entries(FEATURE_FIELDS)) document.querySelector(selector).checked = features[key] === true;
+  for (const [key, selector] of Object.entries(FEATURE_FIELDS)) {
+    document.querySelector(selector).value = features[key] === true ? "yes" : (features[key] === false ? "no" : "");
+  }
+  const faq = place && Array.isArray(place.faq) ? place.faq : [];
+  for (let i = 1; i <= 3; i += 1) {
+    document.querySelector("#placeFaqQ" + i).value = faq[i - 1]?.q || "";
+    document.querySelector("#placeFaqA" + i).value = faq[i - 1]?.a || "";
+  }
   document.querySelector("#placeCapacity").value = features.capacity || "";
   const rules = place && place.rules && typeof place.rules === "object" ? place.rules : {};
   document.querySelector("#placeRuleAllowed").value = rules.allowed || "";
@@ -227,6 +237,10 @@ function formPayload() {
       conditions: value("placeRuleConditions")
     },
     confirmed: document.querySelector("#placeConfirmed").checked,
+    faq: [1, 2, 3].map(i => ({
+      q: document.querySelector("#placeFaqQ" + i).value.trim(),
+      a: document.querySelector("#placeFaqA" + i).value.trim()
+    })).filter(item => item.q && item.a),
     verified: document.querySelector("#placeVerified").checked,
     latitude: value("placeLatitude"),
     longitude: value("placeLongitude"),
@@ -247,6 +261,7 @@ async function togglePublished(place) {
     rules: place.rules && typeof place.rules === "object" ? place.rules : {},
     verified: place.verified === true,
     confirmed: place.confirmed === true,
+    faq: Array.isArray(place.faq) ? place.faq : [],
     latitude: place.coordinates?.[0] ?? null,
     longitude: place.coordinates?.[1] ?? null,
     published: !place.published
