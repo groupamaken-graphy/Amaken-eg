@@ -1,12 +1,14 @@
 :root{--ink:#11100f;--panel:#191816;--panel2:#211f1b;--cream:#eee9df;--muted:#a9a195;--gold:#c5a46d;--line:#39352e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:"Cairo",sans-serif}a{color:inherit;text-decoration:none}
 .site-header{height:82px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#11100ff2;position:relative;z-index:5}
-.brand{display:flex;align-items:center;gap:11px;font:700 15px "DM Sans",sans-serif;letter-spacing:2px}.brand small{display:block;color:var(--gold);font:500 12px "DM Sans",sans-serif;letter-spacing:2.6px;margin-top:4px}.brand-mark{width:37px;height:37px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:italic 24px Georgia}
+.brand{display:flex;align-items:center;gap:14px;font:700 15px "DM Sans",sans-serif;letter-spacing:2px}.brand small{display:block;color:var(--gold);font:500 12px "DM Sans",sans-serif;letter-spacing:2.6px;margin-top:4px}.brand-mark{width:37px;height:37px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:italic 24px Georgia}
 /* لوجو أماكن: علامة الكاميرا في الهيدر (نفس حجم المربع القديم)، واللوجو الكامل في الفوتر بهدوء. */
-.brand-img{display:block;width:auto;height:31px}
+.brand-img{display:block;width:auto;height:25px}
 .brand.brand-logo{gap:0}
 .brand-logo-img{display:block;width:auto;height:46px;opacity:.82}
-@media(min-width:900px){.brand-img{height:35px}.brand-logo-img{height:52px}}
+/* هامش الهيدر متساوي بالعين: الهامبرجر جواه بادينج ٦px، فبنزّقه ٦px عشان الحرف يبقى على نفس خط علامة الكاميرا. */
+.site-header .menu-toggle{margin-inline-end:-6px}
+@media(min-width:900px){.brand-img{height:28px}.brand-logo-img{height:52px}}
 .site-header nav{display:flex;gap:36px;color:#d0c9bd;font-size:13px}.site-header nav a:hover,.text-link:hover{color:var(--gold)}.header-cta,.primary-link{border:1px solid var(--gold);padding:11px 18px;color:var(--cream);font-size:12px}.header-cta span,.primary-link span{color:var(--gold);margin-right:15px}.menu-toggle{display:none;background:none;border:0;color:white;font-size:22px}
 .hero{height:min(720px,78vw);min-height:570px;position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 68% 45%,#65513a 0,#29231b 28%,#11100f 70%)}
 .hero-art{position:absolute;inset:0;background:linear-gradient(270deg,#11100fdd 0%,#11100f77 38%,transparent 78%),linear-gradient(0deg,#11100f88,transparent 58%),url("/images/hero/flamingo-hero.webp") center 46%/cover no-repeat;opacity:.92}.hero-shade{position:absolute;inset:0;background:linear-gradient(270deg,#11100f 0%,#11100f99 24%,transparent 72%),linear-gradient(0deg,#11100f55,transparent 52%)}
