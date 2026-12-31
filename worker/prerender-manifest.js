@@ -100,7 +100,7 @@ export const PRERENDER = {
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 43378,
+  "bytes": 43533,
   "dir": "",
   "heading": "فيلا الوزير يناير"
  },
@@ -112,7 +112,7 @@ export const PRERENDER = {
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 43548,
+  "bytes": 43703,
   "dir": "",
   "heading": "فيلا الوزير"
  },

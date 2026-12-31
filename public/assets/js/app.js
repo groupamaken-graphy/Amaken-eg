@@ -1352,7 +1352,9 @@ if(placeMatch){
   const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'"'+respAttrs(src,47,100)+fullAttr(src)+' alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
-  const bookMarkup=bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div>'+bookTrustLine()+'</section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'';
+  /* شرط حجز القاعة في فيلا الوزير: بيتكتب في ماركب صفحة المكان نفسه قبل زرار الحجز. */
+  const hallNotice=entity&&entity.id==="villa-wazir-place"?'<p class="booking-notice">التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا.</p>':"";
+  const bookMarkup=hallNotice+(bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div>'+bookTrustLine()+'</section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'');
   const packagesMarkup=packagesSection(p,{payNote:p.packagesNote});
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'"'+respAttrs(hero,100,100)+fullAttr(hero)+' alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
@@ -1800,7 +1802,38 @@ const sessionFooterStrip=(()=>{
  const v2Html=(window.AmakenSessionV2&&window.AmakenSessionV2.covers(s))?window.AmakenSessionV2.markup(s,s2ctx):null;
  /* جلسة من غير حجز: كارت الباقة والزرار بيتشالوا من الماركب النهائي — الصفحة تفضل معلومات. */
  document.querySelector("main").innerHTML=v2Html||`${sessionHeroMarkup}${sessionMetaMarkup}${heroBookMarkup}${bookedLineMarkup}${bookStepsMarkup(s)}${heroLineMarkup}${photoStripMarkup}${s.offer?sessionOfferMarkup(s,s.offer):sessionTiles}${(bookingAllowed(s)&&!s.offer&&!sessionHasPackages(s))?sessionAgreeMarkup(s):''}${packagesSection(s,{bookAttr:' data-book-session="'+escapePlaceHtml(s.id)+'"',bookLabel:"احجز جلسة التصوير مع إبراهيم مطر",lead:s.packagesLead,payNote:s.packagesNote,foot:s.packagesFoot,inline:true,bar:true,noCta:!!s.heroBookBar,slider:!!s.packagesSlider})}${s.heroBookBar?sessionSlotsMarkup:""}${galleryMarkup}<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="عارض صور الألبوم"><button class="lightbox-close" type="button" aria-label="إغلاق">×</button><span class="lightbox-counter" aria-live="polite" aria-atomic="true"></span><button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button><img class="lightbox-image" alt=""><button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button><p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p></div>${s.hideGalleryNote?"":`<p class="gallery-note">${photoCount?"معرض الصور":"سيتم إضافة صور هذه الجلسة قريبًا."}</p>`}${relatedRows}${s.notes&&s.notes.length?`<section class="section-wrap place-about session-notes"><p class="eyebrow">صورك</p><h2>استلام الصور</h2>${s.notes.map(n=>`<p class="place-description">${escapePlaceHtml(n)}</p>`).join("")}</section>`:""}${v2s?sessionIntro(s):`<section class="section-wrap session-location"><div class="session-map"><h2>موقع المكان</h2>${venueMap(hasVerifiedCoordinates(sessionPlace||{})?sessionPlace:s,sessionPlace?.id,true,true)}</div></section>`}${sessionFooterStrip}${sessionCloseMarkup}`;
- /* جلسة من غير حجز: كارت الباقة والزرار الثابت بيتشالوا بعد الرسم — الصفحة تفضل معلومات. */
+ /* ملاحظة شرط الحجز: التصوير جوّه فيلا الوزير مش متاح إلا لو القاعة نفسها محجوزة.
+   بتتحط قبل أول زرار حجز في الصفحة، وبتشتغل على التصميمين (القديم والجديد) لأنها بتتحقن بعد الرسم. */
+(function wazirHallNotice(){
+  const path=location.pathname.replace(/\/+$/,"")+"/";
+  const isSession=/^\/sessions\/(wazir|villa-wazir-2)\/$/.test(path);
+  const isPlace=/^\/places\/villa-wazir-place\/$/.test(path);
+  if(!isSession&&!isPlace)return;
+  const text="التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا.";
+  const insert=()=>{
+    const main=document.querySelector("main");
+    if(!main||main.querySelector(".booking-notice"))return false;
+    const notice=document.createElement("p");
+    notice.className="booking-notice";
+    notice.textContent=text;
+    const anchor=main.querySelector(".book-bar-hero,.s2-bar,.s2-book,.place-book,.book-bar,.packages-cta");
+    if(anchor&&anchor.parentElement)anchor.parentElement.insertBefore(notice,anchor);
+    else if(anchor)main.insertBefore(notice,anchor);
+    else {
+      const hero=main.querySelector(".s2-hero,.session-hero,.place-hero,section");
+      if(hero&&hero.parentElement)hero.parentElement.insertBefore(notice,hero.nextSibling);
+      else main.insertBefore(notice,main.firstChild);
+    }
+    return true;
+  };
+  if(insert())return;
+  /* الصفحة ممكن تترسم بعد كده (تصميم الجلسة الجديد) — بنحاول تاني بعد ما الرسم يخلص. */
+  let tries=0;
+  const tick=()=>{if(insert()||++tries>40)return;setTimeout(tick,120);};
+  setTimeout(tick,120);
+})();
+
+/* جلسة من غير حجز: كارت الباقة والزرار الثابت بيتشالوا بعد الرسم — الصفحة تفضل معلومات. */
  if(v2Html&&!bookingAllowed(s)){document.querySelectorAll("main .s2-book,main .s2-bar").forEach(el=>el.remove());}
  /* مرحلة ٢: كارت أحسن وقت للتصوير على صفحة الجلسة كمان. بيتحط بعد الغلاف
     من بره ماركب التصميم بتاع الجلسة، فمفيش أي تعديل جواه. */
