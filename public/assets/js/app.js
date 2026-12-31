@@ -1408,15 +1408,26 @@ if(placeMatch){
   const mapMarkup=venueMap(p,p.id,true,true);
   const sessionMarkup=linkedSessions.length?'<section class="section-wrap place-linked-session"><div class="section-heading"><div><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="place-session-list">'+linkedSessions.map(linked=>'<a class="vertical-card place-session-card" href="/sessions/'+linked.id+'/"><div class="card-photo"><img src="'+cardImg(linked)+'" alt="غلاف جلسة '+escapePlaceHtml(publicCopy(linked.name))+'" loading="eager" decoding="async" onerror="this.remove()"><span class="card-photo-tag">'+eb("AMAKEN · SESSION","جلسة تصوير")+'</span></div><div class="card-meta"><small>'+escapePlaceHtml(publicCopy(sessionPhotographer(linked)))+' · '+(placePhotoCount[imageFolder(linked)]||(linked.photoFiles||[]).length)+' صورة</small><h3>'+escapePlaceHtml(publicCopy(linked.name))+'</h3><div class="card-open"><span>عرض صفحة الجلسة</span><span>←</span></div></div></a>').join('')+'</div></section>':'';
   const sessionMarkupV2=v2Cover?(linkedSessions.length?'<section class="section-wrap place-linked-session" id="sessions"><div class="section-heading"><div><h2>جلسات التصوير في <em>'+safePlaceName+'</em></h2></div></div><div class="sessions-grid place-session-grid">'+linkedSessions.map((s,i)=>v2Card(s,i<3,linkedSessions.length>1?s.name:"",[100,50])).join("")+'</div></section>':''):sessionMarkup;
-  const stripPhotos=[];
+  /* معرض صور المكان: كل صورة منسوبة للمصور صاحب الجلسة اللي جاية منها.
+     لو الجلسة مالهاش مصور معروف، الصورة بتظهر من غير اسم — مفيش نسبة لحد بالغلط. */
+  const placeGalleryItems=[];
+  const seenPhotos=new Set();
   for(const ls of linkedSessions){
+   const by=String(ls.photographer||"").trim();
+   const byPage=photographerPageFor(by);
+   const files=(ls.photoFiles&&ls.photoFiles.length?ls.photoFiles:[]);
    for(const src of sessionPhotos(ls)){
-    if(stripPhotos.length>=6)break;
-    if(/cover\.webp$/.test(src))continue;
-    if(!stripPhotos.includes(src))stripPhotos.push(src);
+    if(placeGalleryItems.length>=12)break;
+    if(/cover\.webp$/i.test(src)||seenPhotos.has(src))continue;
+    seenPhotos.add(src);
+    const file=src.split("/").pop();
+    const alt=(ls.photoAlts&&ls.photoAlts[file])||"";
+    placeGalleryItems.push({src,alt,by,byPage:byPage||"",sessionId:ls.id});
    }
   }
-  const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'"'+respAttrs(src,47,100)+fullAttr(src)+' alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
+  const placeGalleryMarkup=placeGalleryItems.length>=3?'<section class="section-wrap place-gallery-sec" aria-label="صور من المكان"><div class="section-heading"><div><h2>صور من <em>'+safePlaceName+'</em></h2><p class="section-description">صور من جلسات حقيقية في المكان — دوس على أي صورة تكبّرها.</p></div></div><div class="place-gallery">'+placeGalleryItems.map((it,i)=>'<button class="pg-cell" type="button" data-pg="'+i+'" aria-label="كبّر الصورة '+(i+1)+' من '+placeGalleryItems.length+'"><img src="'+it.src+'"'+respAttrs(it.src,46,24)+fullAttr(it.src)+' alt="'+escapePlaceHtml(it.alt||("صورة من "+safePlaceName))+(it.by?" — تصوير "+escapePlaceHtml(it.by):"")+'" loading="lazy" decoding="async" onerror="this.closest(\'button\').remove()"></button>').join('')+'</div></section>':'';
+  const placeGalleryLb=placeGalleryItems.length>=3?'<div class="dec-lb" id="pgLb" role="dialog" aria-modal="true" aria-label="صور من '+escapePlaceHtml(safePlaceName)+'" tabindex="-1"><button class="dec-lb-close" type="button" aria-label="إغلاق">×</button><button class="dec-lb-nav dec-lb-prev" type="button" aria-label="الصورة السابقة">‹</button><img alt=""><button class="dec-lb-nav dec-lb-next" type="button" aria-label="الصورة التالية">›</button><span class="dec-lb-count" dir="ltr"></span><p class="dec-lb-cap" aria-live="polite"></p></div>':"";
+  const stripMarkup=placeGalleryMarkup;
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
   const bookMarkup=bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div>'+bookTrustLine()+'</section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'';
@@ -1601,15 +1612,51 @@ if(placeMatch){
       +'</p></section>';
   })();
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+decorCardMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack+decorAlbumMarkup;
+  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+decorCardMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack+decorAlbumMarkup+placeGalleryLb;
   initInlineMaps();
   if(decorAlbum)initDecorAlbum(decorAlbum);
+  if(placeGalleryItems.length>=3)initPlaceGallery(placeGalleryItems);
   initPlaceDays(p);
  }else{
   document.title="المكان غير متاح | Amaken";
   document.querySelector("main").innerHTML=`<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>`;
  }
 }
+}
+
+/* معرض صور المكان: عارض واحد، وكل صورة بوصفها واسم مصورها (من جلستها). */
+function initPlaceGallery(items){
+  const lb=document.getElementById("pgLb");
+  if(!lb||!items.length)return;
+  const img=lb.querySelector("img"), cnt=lb.querySelector(".dec-lb-count"), cap=lb.querySelector(".dec-lb-cap");
+  const cells=[].slice.call(document.querySelectorAll("[data-pg]"));
+  let i=0, y0=0, x0=null;
+  const show=n=>{
+    i=(n+items.length)%items.length;
+    const it=items[i];
+    img.src=it.src.replace(/\.webp$/i,"")+".960.webp";
+    img.alt=it.alt||"صورة من المكان";
+    cnt.textContent=(i+1)+" / "+items.length;
+    const who=it.by?(document.documentElement.lang==="en"?("Photography by "+it.by):("تصوير "+it.by)):"";
+    const desc=String(it.alt||"").trim();
+    cap.textContent=[desc,who].filter(Boolean).join(" · ");
+    cap.hidden=!cap.textContent;
+  };
+  const open=n=>{show(n);y0=window.scrollY;lb.classList.add("open");lb.focus();document.body.style.overflow="hidden";};
+  const close=()=>{lb.classList.remove("open");document.body.style.overflow="";window.scrollTo(0,y0);};
+  cells.forEach(c=>c.addEventListener("click",()=>open(Number(c.getAttribute("data-pg"))||0)));
+  lb.querySelector(".dec-lb-close").addEventListener("click",close);
+  lb.querySelector(".dec-lb-prev").addEventListener("click",e=>{e.stopPropagation();show(i-1);});
+  lb.querySelector(".dec-lb-next").addEventListener("click",e=>{e.stopPropagation();show(i+1);});
+  lb.addEventListener("click",e=>{if(e.target===lb)close();});
+  document.addEventListener("keydown",e=>{
+    if(!lb.classList.contains("open"))return;
+    if(e.key==="Escape")close();
+    else if(e.key==="ArrowLeft")show(i+1);
+    else if(e.key==="ArrowRight")show(i-1);
+  });
+  lb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx>0?i-1:i+1);x0=null;},{passive:true});
 }
 
 /* عارض ألبوم الديكورات: شاشة كاملة، أسهم على الكمبيوتر، سحب على الموبايل، والعدّاد «1 / 21». */
