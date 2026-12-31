@@ -4669,3 +4669,22 @@ if(KAREM_EN_ROUTE.test(location.pathname)){
     setTimeout(()=>seen.disconnect(),20000);
   }
 })();
+
+/* حماية الصور (طلب مسعد، ١ يناير): كليك يمين وسحب مقفولين على الصور بس.
+   مش بنلمس تحديد النص ولا السكرول ولا اللايتبوكس ولا السحب بين الصور. */
+(function(){
+  var isImg = function(t){ return !!(t && t.tagName === "IMG"); };
+  document.addEventListener("contextmenu", function(e){ if(isImg(e.target)) e.preventDefault(); }, true);
+  document.addEventListener("dragstart", function(e){ if(isImg(e.target)) e.preventDefault(); }, true);
+  var harden = function(img){ if(img && img.tagName === "IMG" && !img.hasAttribute("draggable")) img.setAttribute("draggable", "false"); };
+  document.addEventListener("DOMContentLoaded", function(){
+    [].forEach.call(document.images, harden);
+    if(window.MutationObserver){
+      new MutationObserver(function(muts){
+        muts.forEach(function(m){ [].forEach.call(m.addedNodes || [], function(n){
+          if(n && n.nodeType === 1){ if(n.tagName === "IMG") harden(n); else if(n.querySelectorAll) [].forEach.call(n.querySelectorAll("img"), harden); }
+        }); });
+      }).observe(document.documentElement, {childList:true, subtree:true});
+    }
+  });
+})();

@@ -2262,3 +2262,6 @@ small{font-size:max(12px,0.85em)}
 .dec-lb-count{position:absolute;bottom:16px;inset-inline-start:0;inset-inline-end:0;text-align:center;color:#e9e2d2;font-size:12.5px;direction:ltr;unicode-bidi:isolate}
 .dec-lb:focus{outline:none}
 @media(max-width:620px){.dec-lb-nav{display:none}}
+
+/* حماية الصور: قائمة الضغط المطوّل وتحديد الصورة — على الصور بس */
+img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
