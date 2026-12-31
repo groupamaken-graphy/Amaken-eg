@@ -1821,10 +1821,17 @@ const sessionFooterStrip=(()=>{
     return true;
   };
   if(insert())return;
-  /* الصفحة ممكن تترسم بعد كده (تصميم الجلسة الجديد) — بنحاول تاني بعد ما الرسم يخلص. */
+  /* الصفحة ممكن تترسم بعد كده أو تترسم من جديد (التصميم الجديد) — بنراقب المحتوى
+     ونحط الملاحظة أول ما يختفي مكانها، وبنسيب المراقبة بعد ما تثبت. */
   let tries=0;
-  const tick=()=>{if(insert()||++tries>40)return;setTimeout(tick,120);};
+  const tick=()=>{if(insert()||++tries>60)return;setTimeout(tick,120);};
   setTimeout(tick,120);
+  const main=document.querySelector("main");
+  if(main&&typeof MutationObserver!=="undefined"){
+    const seen=new MutationObserver(()=>{insert();});
+    seen.observe(main,{childList:true,subtree:false});
+    setTimeout(()=>seen.disconnect(),8000);
+  }
 })();
 
 /* جلسة من غير حجز: كارت الباقة والزرار الثابت بيتشالوا بعد الرسم — الصفحة تفضل معلومات. */
