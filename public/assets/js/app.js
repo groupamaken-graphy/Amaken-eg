@@ -1135,6 +1135,37 @@ function closePlaceSheet(){
  sheet.classList.remove("is-open");
  document.body.classList.remove("map-sheet-open");
 }
+/* دبابيس على نفس المكان: فلامنجو وريحانة بينهم ٢٧٤ متر، فبيتراكبوا على خريطة القاهرة.
+   الحل إزاحة صغيرة للدبابيس المتقاربة على دايرة حوالين نقطتهم الحقيقية — من غير
+   أرقام تجميع ومن غير فلتر، وكل دبوس بيفضل زرار بيفتح المكان بتاعه.
+   الإزاحة بتتحسب على الشاشة (بالبكسل) عشان تشتغل على أي زوم. */
+function spreadMapPins(pinList, map) {
+  if (!map || !pinList.length) return;
+  const zoom = map.getZoom();
+  const pts = pinList.map(item => ({ marker: item.marker, ll: item.ll, pt: map.project(item.ll, zoom) }));
+  /* كل دبوس بيرجع لمكانه الحقيقي الأول، وبعدين بنعيد التجميع من الأول. */
+  pts.forEach(item => item.marker.setLatLng(item.ll));
+  const taken = new Set();
+  for (let i = 0; i < pts.length; i += 1) {
+    if (taken.has(i)) continue;
+    const group = [i];
+    for (let j = i + 1; j < pts.length; j += 1) {
+      if (taken.has(j)) continue;
+      if (pts[i].pt.distanceTo(pts[j].pt) < 26) group.push(j);
+    }
+    if (group.length < 2) continue;
+    group.forEach(index => taken.add(index));
+    const cx = group.reduce((sum, index) => sum + pts[index].pt.x, 0) / group.length;
+    const cy = group.reduce((sum, index) => sum + pts[index].pt.y, 0) / group.length;
+    const radius = group.length === 2 ? 15 : 17;
+    group.forEach((index, order) => {
+      const angle = (2 * Math.PI * order) / group.length - Math.PI / 2;
+      const point = L.point(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+      pts[index].marker.setLatLng(map.unproject(point, zoom));
+    });
+  }
+}
+
 function renderPlacesMap(){
  const el=document.getElementById("placesMap");
  if(!el||!window.L)return;
@@ -1146,6 +1177,7 @@ function renderPlacesMap(){
  placesMarkers.clearLayers();
  const q=searchInput?.value||"";
  const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ const pinList=[];
  visible.forEach(p=>{
     const pinName=publicCopy(placeDisplayName(p.name));
   /* الدبوس زرار على الخريطة، فلازم يكون ليه اسم يتقرا */
@@ -1153,7 +1185,15 @@ function renderPlacesMap(){
   marker.on("add",()=>{const icon=marker.getElement();if(icon){icon.setAttribute("aria-label",pinName);icon.setAttribute("title",pinName);}});
   marker.on("click",()=>openPlaceSheet(p));
   marker.addTo(placesMarkers);
+  pinList.push({marker,ll:L.latLng(p.coordinates[0],p.coordinates[1])});
  });
+ /* الدبابيس المتقاربة تتفرّق شوية، وبتترتب تاني كل مرة الزوم يتغير. */
+ placesMap._pinList=pinList;
+ spreadMapPins(placesMap._pinList,placesMap);
+ if(!placesMap._pinSpread){
+  placesMap._pinSpread=true;
+  placesMap.on("zoomend",()=>spreadMapPins(placesMap._pinList||[],placesMap));
+ }
 }
 function initInlineMaps(){
  if(!window.L)return;
