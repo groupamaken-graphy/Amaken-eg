@@ -2250,4 +2250,4 @@ small{font-size:max(12px,0.85em)}
 .decor-card-title{font-size:16px;line-height:1.5;color:#141210}
 .decor-card-line{font-size:12.5px;line-height:1.8;color:#6d6659}
 .decor-card:hover{border-color:#c8b48a}
-@media(min-width:760px){.decor-card{grid-template-columns:320px 1fr;align-items:center}.decor-card-img{aspect-ratio:4/3;height:100%}}
+@media(min-width:760px){.decor-card{grid-template-columns:260px minmax(0,1fr);max-width:720px;align-items:center}.decor-card-img{aspect-ratio:4/3;height:100%}.decor-card-body{padding:16px 20px}}
