@@ -2453,7 +2453,10 @@ async function bookingDetectSlots(modal){
     bookingSetSlotsMode(modal,true);
     bookingSyncSubmit(modal);
     bookingCalendarStart(modal);
-    bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),"");
+    /* التقويم الشهري بقى اختياري: الفورم بيفتح على شريط أقرب أسبوع،
+       والشهر بيتفتح بس لما الزائر يدوس «شوف الشهر كله». */
+    const calBox=modal.querySelector("#bookingCalendar");
+    if(calBox)calBox.hidden=true;
     const hint=modal.querySelector(".booking-intro");
     if(hint)hint.textContent="اختار اليوم والميعاد، وبعدها اسمك ورقمك.";
     bookingLoadSlots(modal);
