@@ -3622,10 +3622,15 @@ document.addEventListener("click",async event=>{
 
 /* باند الفوتر: المناطق بتتحسب من الأماكن المنشورة، أعلى خمسة بس، والباقي بيروح على «كل المناطق».
    لو ظهرت منطقة سادسة بتزاحم على الخمسة بعدد أماكنها، ومابتضيفش سطر جديد للباند. */
+/* الترتيب مهم: الأخص الأول، و«القاهرة» آخر واحدة عشان تلم اللي مالقاش منطقة أخص. */
 const AREA_PAGES=[
  {slug:"maadi",label:"المعادي",match:/المعادي/},
  {slug:"nasr-city",label:"مدينة نصر",match:/مدينة نصر/},
- {slug:"giza",label:"الجيزة",match:/الجيزة/}
+ {slug:"new-cairo",label:"القاهرة الجديدة",match:/القاهرة الجديدة/},
+ {slug:"helwan",label:"حلوان",match:/حلوان/},
+ {slug:"hurghada",label:"الغردقة",match:/الغردقة|البحر الأحمر/},
+ {slug:"giza",label:"الجيزة وأوسيم",match:/الجيزة/},
+ {slug:"cairo",label:"القاهرة",match:/القاهرة/}
 ];
 function bandTopAreas(){
  const list=AREA_PAGES.map(a=>({slug:a.slug,label:a.label,n:0}));
@@ -3710,7 +3715,7 @@ function renderAllPlacesPage(){
   +plan.map(card).join("")
   +'</div></section>'
   +'<section class="section-wrap area-links"><h2 class="filter-heading">أماكن التصوير حسب المنطقة</h2><div class="area-list">'
-  +['maadi|المعادي','nasr-city|مدينة نصر','giza|الجيزة وأوسيم'].map(a=>{const [slug,label]=a.split('|');return '<a href="/areas/'+slug+'/">'+label+'</a>';}).join('')
+  +bandTopAreas().map(a=>'<a href="/areas/'+a.slug+'/">'+a.label+'</a>').join('')
   +'<a href="/areas/">كل المناطق</a></div></section>';
 }
 

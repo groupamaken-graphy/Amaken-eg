@@ -67,10 +67,34 @@ const AREAS = [
     match: /مدينة نصر/
   },
   {
+    slug: 'new-cairo',
+    name: 'القاهرة الجديدة',
+    lead: 'أماكن تصوير في القاهرة الجديدة ومدينتي، مداخل واسعة ومساحات مفتوحة.',
+    match: /القاهرة الجديدة|مدينتي/
+  },
+  {
+    slug: 'helwan',
+    name: 'حلوان',
+    lead: 'أماكن تصوير في حلوان، نوادي ومساحات مفتوحة على طرف القاهرة.',
+    match: /حلوان/
+  },
+  {
+    slug: 'hurghada',
+    name: 'الغردقة',
+    lead: 'أماكن تصوير على البحر في الغردقة، منتجعات وشواطئ ولاجونات.',
+    match: /الغردقة|البحر الأحمر/
+  },
+  {
     slug: 'giza',
     name: 'الجيزة وأوسيم',
     lead: 'أماكن تصوير في الجيزة وأوسيم على طرف النيل، فيلات وقاعات وحدائق.',
     match: /الجيزة|أوسيم|الحرانية|الحرانية/
+  },
+  {
+    slug: 'cairo',
+    name: 'القاهرة',
+    lead: 'أماكن تصوير في القاهرة: قاعات وفنادق ومساجد ومساحات مفتوحة.',
+    match: /القاهرة/
   }
 ];
 
@@ -78,6 +102,10 @@ const AREAS = [
    لو الملف مش موجود، الصفحة بتطلع من غير غلاف خالص — مفيش صورة بديلة ضعيفة. */
 const AREA_COVER = {
   maadi: { src: '/images/sessions/maadi-island/cover.webp', pos: 'center 42%', alt: 'جلسة تصوير على كورنيش المعادي والنيل' },
+  'new-cairo': { src: '/images/sessions/madinaty/01.webp', pos: 'center 42%', alt: 'جلسة تصوير في مدينتي بالقاهرة الجديدة' },
+  helwan: { src: '/images/sessions/happiness/01.webp', pos: 'center 42%', alt: 'جلسة تصوير في هابينيس حلوان' },
+  hurghada: { src: '/images/sessions/desert-rose-couples/cover.webp', pos: 'center 45%', alt: 'جلسة تصوير على البحر في الغردقة' },
+  cairo: { src: '/images/sessions/plaza/01.webp', pos: 'center 42%', alt: 'جلسة تصوير في بلازا لوكيشن بمدينة نصر' },
   'nasr-city': { src: '/images/sessions/moshir-tantawy/EMP_3383%20copy.webp', pos: 'center 40%', alt: 'جلسة تصوير في مسجد المشير طنطاوي بمدينة نصر' },
   giza: { src: '/images/sessions/villa/cover.webp', pos: 'center 45%', alt: 'جلسة تصوير في لوكيشن فيلا بالجيزة' }
 };
@@ -170,7 +198,8 @@ const extraStyle = `<style>
 const built = [];
 for (const area of AREAS) {
   const inArea = published.filter(p => area.match.test(p.area || '') || area.match.test(p.name || ''));
-  if (inArea.length < 2) continue;
+  /* منطقة بمكان واحد برضه ليها صفحة — الزائر لازم يوصل للمكان من منطقته. */
+  if (inArea.length < 1) continue;
   const areaSessions = inArea.flatMap(p => sessionsOfPlace(p.id));
   const photographers = [...new Set(areaSessions.map(s => s.photographer).filter(Boolean))];
   const lines = [];
