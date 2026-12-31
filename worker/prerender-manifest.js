@@ -28,7 +28,7 @@ export const PRERENDER = {
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 30407,
+  "bytes": 29921,
   "dir": "",
   "heading": "قاعة لورا"
  },

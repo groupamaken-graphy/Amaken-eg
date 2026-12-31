@@ -36,6 +36,10 @@ body.s2-page { background: var(--s2-bg, #f7f5f0); }
   object-fit: cover;
   object-position: 50% 24%;
 }
+/* على الشاشات العريضة بس: كادر مخصص لبعض الجلسات (واحد-واحد بالعين). */
+@media (min-width: 900px) {
+  .s2-hero-img[style*="--s2-hero-pos"] { object-position: var(--s2-hero-pos); }
+}
 .s2-hero-scrim {
   position: absolute;
   inset: 0;

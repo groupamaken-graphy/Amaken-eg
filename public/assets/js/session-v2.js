@@ -47,6 +47,10 @@
 
     /* غلاف مختار بالعين لجلسات معيّنة، وإلا أول صورة في الجلسة (اللي هي غلافها في كل الموقع). */
     var HERO_PICK = { "flamingo-adel": "35.webp", "loaloa-hotel": "IMG_0295.webp", "rehana": "03.webp" };
+    /* كادر الغلاف على الشاشات العريضة: الافتراضي 50% 24% بيقص وش العروسة في لورا،
+       فبنرفع الكادر شوية للجلسة دي بس. الموبايل زي ما هو. */
+    var HERO_POS = { "laura": "50% 42%" };
+    var heroPos = HERO_POS[s.id] ? ' style="--s2-hero-pos:' + HERO_POS[s.id] + '"' : '';
     var heroFile = (HERO_PICK[s.id] && files.indexOf(HERO_PICK[s.id]) >= 0) ? HERO_PICK[s.id] : files[0];
     var galleryFiles = files.filter(function (file) { return file !== heroFile; });
     /* بلاسهولدر الغلاف مكتوب في الـHTML نفسه (data URI) مش مستني أي ملف:
@@ -101,7 +105,7 @@
 
     /* ── الغلاف ───────────────────────────────────────────────────────── */
     var hero = '<section class="s2-hero">' +
-      '<img class="s2-hero-img" src="' + src(heroFile) + '"' + lqipBg(src(heroFile)) + h.respAttrs(src(heroFile), 100, 100) + h.fullAttr(src(heroFile)) +
+      '<img class="s2-hero-img" src="' + src(heroFile) + '"' + heroPos + '' + lqipBg(src(heroFile)) + h.respAttrs(src(heroFile), 100, 100) + h.fullAttr(src(heroFile)) +
       ' alt="' + esc_(alt(heroFile, 0)) + '" loading="eager" fetchpriority="high" decoding="async">' +
       '<span class="s2-hero-scrim" aria-hidden="true"></span>' +
       '<div class="s2-hero-inner">' +
