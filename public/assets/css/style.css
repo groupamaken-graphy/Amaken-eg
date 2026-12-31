@@ -864,6 +864,14 @@ html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
 @media(max-width:720px){.action-strip.strip-footer .tile-row{gap:6px;max-width:100%;padding-left:12px;padding-right:12px}.action-strip.strip-footer .tile{width:calc((100% - 24px)/5)}.action-strip.strip-footer .tile-ico{width:100%;height:auto;aspect-ratio:1;border-radius:16px}.action-strip.strip-footer .tile-lbl{max-width:100%;font-size:10px}}
 
 .cover-v2 .eyebrow{color:#f0d7ae;margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+/* غلاف تصميمي بالبراند (صفحة المصورين): خلفية هادية واسم الفريق، بدل صورة عرايس. */
+.cover-v2.cover-brand{background:radial-gradient(120% 90% at 82% 8%,#3a3125 0%,#272219 46%,#1a1712 100%)}
+.cover-v2.cover-brand:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 58% at 80% 16%,rgba(167,131,77,.30) 0%,rgba(167,131,77,0) 64%),repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,rgba(255,255,255,0) 1px 10px)}
+.cover-v2.cover-brand .cv-veil{background:linear-gradient(0deg,rgba(10,9,6,.78) 0%,rgba(10,9,6,.34) 42%,rgba(10,9,6,0) 78%)}
+.cover-v2.cover-brand .eyebrow{display:flex;align-items:center;gap:10px;color:#e8d8b8}
+.cover-v2.cover-brand .eyebrow:before{content:"";width:26px;height:1px;background:#a7834d;flex:0 0 auto}
+.cover-v2.cover-brand .cv-area{color:#e9e1d3}
+
 .cover-v2 .cv-place{display:flex;align-items:flex-start;gap:clamp(8px,1.2vw,14px);margin:0}
 .cover-v2 .cv-place .pin{margin-top:.45em;flex:0 0 auto}
 .cover-v2 .cv-place h1{margin:0;font-size:clamp(24px,3.6vw,44px);font-weight:600;color:#fff;text-shadow:0 2px 18px #0009}

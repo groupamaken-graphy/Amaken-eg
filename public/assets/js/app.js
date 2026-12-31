@@ -1635,7 +1635,9 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
  setPageTitle("/photographers/","فريق تصوير أماكن | المصورين");
  const phCover=id=>PHOTOGRAPHER_PAGES[id]?.cover||"/images/sessions/qasr/01.webp";
  document.querySelector("main").innerHTML=
-  coverV2({img:"/images/sessions/qasr/01.webp",pos:"center 40%",name:"فريق تصوير اماكن",eyebrow:"أماكن · مصورون",area:groups.length+" مصورين وفرق تصوير بيصوّروا على أماكن."})
+  /* غلاف الصفحة تصميم براند مش صورة عرايس (طلب مسعد ٣١ ديسمبر): العميل داخل يشوف مين بيصوّر.
+     كل صور الموقع فيها عرايس، فمفيش صورة تليق هنا — خلفية هادية واسم الفريق. */
+  `<section class="cover-v2 cover-brand" aria-label="فريق تصوير اماكن"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text"><p class="eyebrow">أماكن · مصورون</p><div class="cv-place"><h1>فريق تصوير اماكن</h1></div><p class="cv-area">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div></section>`
   +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
   +`<section class="section-wrap team-block" id="photographers"><div class="section-heading"><div><h2>المصورون</h2><p class="team-lede">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div><div class="team-grid">${groups.map(g=>{
   const cover=phCover(g.page.split("/")[2]);
