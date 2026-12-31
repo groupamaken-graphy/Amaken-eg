@@ -1157,7 +1157,8 @@ function spreadMapPins(pinList, map) {
     group.forEach(index => taken.add(index));
     const cx = group.reduce((sum, index) => sum + pts[index].pt.x, 0) / group.length;
     const cy = group.reduce((sum, index) => sum + pts[index].pt.y, 0) / group.length;
-    const radius = group.length === 2 ? 15 : 17;
+    /* نصف قطر يكفي إن دبوسين (٤٠ بكسل) ما يتراكبوش. */
+    const radius = group.length === 2 ? 26 : 28;
     group.forEach((index, order) => {
       const angle = (2 * Math.PI * order) / group.length - Math.PI / 2;
       const point = L.point(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
