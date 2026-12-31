@@ -4355,7 +4355,7 @@ const KAREM_EN_TEXT=[
  ["الاتجاهات","Directions"],
  ["أماكن قريبة","Nearby places"],
  ["منتجع ديزرت روز على ساحل البحر الأحمر في الغردقة. الصور المعروضة من جلسات المصور Karem Ahmed","Desert Rose Resort on the Red Sea coast in Hurghada. The photographs here are from Karem Ahmed's sessions."],
-["شوف الجلسة","See the photos"],
+["شوف الجلسة","See the photos"],["افتح صور الجلسة","Open the session photos"],["إزاي الحجز بيمشي","How booking works"],["إغلاق","Close"],["الصورة التالية","Next photo"],["الصورة السابقة","Previous photo"],["المكان والمصور","The place and the photographer"],["عارض صور الألبوم","Photo viewer"],["أيام فيها مواعيد فاضية","Days with free times"],["إزاي تحجز","How to book"],["الميعاد محفوظ ليك","Your time is held for you"],
  ["فكّرني قبل المناسبة","Remind me before the date"],
  ["الإيميل","Email"],
  ["تاريخ المناسبة","Event date"],

@@ -71,12 +71,25 @@ function arabicCount(text) {
 }
 /* فحص اللغة لكل صفحة بتتقرا: الصفحة اللي <html lang="en"> لازم يكون فيها صفر عربي،
    وصفحة المكان العربي لازم يبقى فيها عربي. النتيجة بتتسجل في عدّاد اللغات. */
+/* نص مخفي كمان: الـaria-label والـalt والـtitle — الزائر مش شايفهم بس قارئ الشاشة
+   بيقراهم، و«صفر عربي في الصفحة الإنجليزية» بيسري عليهم برضه. */
+function attributeText(html) {
+  const out = [];
+  const re = /\b(?:aria-label|aria-description|alt|title|placeholder|aria-placeholder)="([^"]*)"/gi;
+  let m;
+  while ((m = re.exec(String(html || "")))) out.push(m[1]);
+  return out.join(" ");
+}
 function checkLanguage(route, html, failures) {
   const lang = pageLang(html);
   const arabic = arabicCount(visibleText(html));
+  const arabicAttrs = arabicCount(attributeText(html));
   const bucket = lang.startsWith("en") ? "en" : (lang.startsWith("ar") ? "ar" : "other");
   if (bucket === "en" && arabic > 0) {
     failures.push({ page: route, reason: "نص عربي في صفحة إنجليزية (" + arabic + " حرف)" });
+  }
+  if (bucket === "en" && arabicAttrs > 0) {
+    failures.push({ page: route, reason: "نص عربي في وصف/alt صفحة إنجليزية (" + arabicAttrs + " حرف)" });
   }
   if (bucket === "ar" && /^\/places\/[^/]+\/$/.test(route) && arabic < 40) {
     failures.push({ page: route, reason: "صفحة مكان عربي مفيهاش نص عربي" });

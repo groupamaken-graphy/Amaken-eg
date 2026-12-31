@@ -21,7 +21,7 @@ function normalise(pathname) {
   return pathname.endsWith("/") ? pathname : pathname + "/";
 }
 
-function headTags(route, canonical, noindex) {
+function headTags(route, canonical, noindex, ogUrl) {
   const title = esc(route.title);
   const description = esc(route.description);
   const image = esc(route.image || "");
@@ -37,7 +37,7 @@ function headTags(route, canonical, noindex) {
     '<meta property="og:locale" content="ar_EG">',
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
-    `<meta property="og:url" content="${esc(canonical)}">`
+    `<meta property="og:url" content="${esc(ogUrl || canonical)}">`
   ];
   if (image) {
     parts.push(
@@ -55,6 +55,35 @@ function headTags(route, canonical, noindex) {
   );
   if (route.jsonld && route.jsonld.length) parts.push(jsonLd(route.jsonld));
   return parts.join("\n");
+}
+
+/* «?day=YYYY-MM-DD» على «كل الجلسات»: الـHTML المسلّم نفسه بيحمل عنوان ووصف اليوم،
+   عشان معاينة اللينك على واتساب وفيسبوك تبان صح قبل ما أي جافاسكريبت يشتغل. */
+const AR_WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const arDigits = value => String(value).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+function arabicDayLabel(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  if (!m) return "";
+  const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12));
+  if (Number.isNaN(date.getTime())) return "";
+  return AR_WEEKDAYS[date.getUTCDay()] + "، " + arDigits(date.getUTCDate()) + " " + AR_MONTHS[date.getUTCMonth()] + " " + arDigits(date.getUTCFullYear());
+}
+/* تاريخ اليوم بتوقيت القاهرة — نفس تعريف العميل، عشان يوم فات ما ياخدش عنوان. */
+function cairoToday() {
+  const now = new Date();
+  const cairo = new Date(now.getTime() + 2 * 3600 * 1000);
+  return cairo.toISOString().slice(0, 10);
+}
+function dayRoute(route, day) {
+  const label = arabicDayLabel(day);
+  if (!label) return null;
+  if (day < cairoToday()) return null;
+  return {
+    ...route,
+    title: "جلسات التصوير يوم " + label + " | أماكن",
+    description: "جلسات تصوير ليها ميعاد فاضي يوم " + label + " — اختار المكان والميعاد واحجز من الموقع. أماكن، دليل أماكن التصوير في مصر."
+  };
 }
 
 function applyHead(html, head) {
@@ -315,8 +344,20 @@ export async function handleSeo(request, env, url, ctx) {
   if (!route && !dynamic) return null;
 
   const canonical = (SEO.base || url.origin) + (path === "/" ? "/" : path);
-  const head = route
-    ? headTags(route, canonical, false)
+  /* «كل الجلسات» في يوم محدد: العنوان والوصف في الـHTML المسلّم، والكانونيكال بيفضل
+     لينك الصفحة العام (مفيش نسخة تانية لجوجل)، وog:url بيشاور على لينك اليوم. */
+  let headRoute = route;
+  let ogUrl = "";
+  const dayParam = path === "/sessions/" ? String(url.searchParams.get("day") || "").trim() : "";
+  if (route && dayParam) {
+    const variant = dayRoute(route, dayParam);
+    if (variant) {
+      headRoute = variant;
+      ogUrl = canonical + "?day=" + encodeURIComponent(dayParam);
+    }
+  }
+  const head = headRoute
+    ? headTags(headRoute, canonical, false, ogUrl)
     : headTags(FALLBACK_ROUTE, canonical, true);
 
   const assetResponse = await env.ASSETS.fetch(new URL("/index.html", url.origin));
