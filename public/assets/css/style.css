@@ -1474,7 +1474,7 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 /* ---- مقياس واحد للخطوط الصغيرة والأهداف (مراجعة الموبايل، 26 ديسمبر) ----
    كان فيه 8px و9px و10px متفرقة. بقى فيه مقياس واحد بيتطبق من هنا،
    فأي ليبل جديد بياخد المقاس الصح بدل ما نصلحه لوحده. */
-:root{--fs-micro:11px;--fs-mini:12px;--tap-min:44px}
+:root{--fs-micro:12px;--fs-mini:12px;--tap-min:44px}
 .brand small{font-size:var(--fs-micro);letter-spacing:2px}
 .brand-mark{width:var(--tap-min);height:var(--tap-min)}
 .card-meta small{font-size:var(--fs-micro)}
