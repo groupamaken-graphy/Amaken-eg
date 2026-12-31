@@ -3754,7 +3754,7 @@ function renderAllPlacesPage(){
   return '<a class="'+cls+'" href="/places/'+encodeURIComponent(p.id)+'/" style="grid-column:'+(entry.col?entry.col+' / span '+cols:'span '+cols)+';grid-row:'+(entry.row?entry.row+' / span '+entry.rows:'span '+entry.rows)+'">'
    +'<img src="'+escapePlaceHtml(String(src).replace(/ /g,"%20"))+'" alt="'+name+'" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="object-position:'+pos+'" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')||this.src" data-fallback="'+escapePlaceHtml(String(image||"").replace(/ /g,"%20"))+'">'
    +'<span class="pg-shade"></span>'
-   +'<span class="pg-meta"><span class="pg-name">'+name+'</span><span class="pg-region">'+region+'</span></span></a>';
+   +'<span class="pg-meta"><span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+'</span></a>';
  };
  main.innerHTML='<section class="pg-wrap"><div class="pg-grid">'
   +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.</p></div>'
