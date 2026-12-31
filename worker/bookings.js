@@ -1495,6 +1495,14 @@ async function handleBookingApi(request, env, ctx) {
       /* المواعيد الافتراضية (البذرة) بتتحسب كمان، لأنها اللي بتشتغل لما مفيش صفوف في الجدول. */
       const ids = new Set((results || []).map(row => String(row.place_id)).filter(Boolean));
       for (const seed of PLACE_HOURS_SEED) if (seed && seed.placeId) ids.add(String(seed.placeId));
+      /* كل جلسة منشورة بتاخد مواعيد الخطة الافتراضية من المحرك، فمكانها بيبقى فيه حجز فعلًا
+         حتى لو ملوش صف مواعيد. من غير ده صفحة المكان بتخفي سطر «الحجز متاح من الموقع». */
+      for (const [route, entry] of Object.entries(SEO.routes || {})) {
+        const match = /^\/places\/([^/]+)\/$/.exec(route);
+        if (!match) continue;
+        const sessionsOfPlace = Array.isArray(entry && entry.sessions) ? entry.sessions : [];
+        if (sessionsOfPlace.length) ids.add(match[1]);
+      }
       return json({ places: [...ids] });
     } catch {
       return json({ places: [] });
