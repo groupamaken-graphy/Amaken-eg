@@ -3173,6 +3173,11 @@ if(planRoute==="/publish-plan"){
       if(reqs.length)html+='<h3 class="pp-sub-head">طلبات واصلة</h3><ul class="pp-wait-list">'+reqs.map(r=>item(r.place||r.person||"طلب مشاركة",r.person&&r.place?r.person:"")).join("")+'</ul>';
       return html+'</section>';
     };
+    /* «تواصل معانا»: زرار واتساب للبوت. الرقم عايش في SUBMIT_WHATSAPP فوق بس،
+       ومش بيتكتب كنص في الصفحة — الزرار بس (قاعدة الموقع: مفيش أرقام مكتوبة). */
+    const contactHtml=SUBMIT_WHATSAPP?('<section class="pp-block pp-contact"><h2>لو حابب تتواصل معانا</h2>'
+      +'<p class="pp-note">أي سؤال عن مكان أو جلسة أو ميعاد نشر — ابعتلنا على واتساب وهنرد عليك.</p>'
+      +'<a class="pp-wa" href="https://wa.me/'+SUBMIT_WHATSAPP+'?text='+encodeURIComponent("عندي سؤال عن خطة النشر على أماكن")+'" target="_blank" rel="noopener">كلّمنا على واتساب</a></section>'):'';
     const howHtml='<section class="pp-block pp-how"><h2>بيوصل للجدول إزاي</h2><div class="pp-how-grid">'
       +'<div class="pp-how-col"><h3>الجلسة</h3><ol><li>المصور يبعت الجلسة من <a href="/share/?join=1">شارك بجلساتك</a> بصور أصلية من درايف.</li><li>بنراجع الصور وننزّل الجلسة على الموقع — ٣ جلسات في الأسبوع بالكتير.</li><li>بعدها بتاخد دورها على الجروب والصفحة والإنستجرام — ٣ في الأسبوع، في نفس ترتيب الوصول.</li></ol></div>'
       +'<div class="pp-how-col"><h3>المكان</h3><ol><li>صاحب المكان يبعت المكان من <a href="/add-place/">إضافة مكان</a> بالعنوان واللوكيشن والصور.</li><li>المكان بينزل على الموقع في نفس اليوم — مكان واحد في اليوم بالكتير، واللي يوصل الأول بياخد اليوم.</li><li>تاني يوم بياخد دوره على الجروب والصفحة والإنستجرام، في خط لوحده منفصل عن الجلسات.</li></ol></div>'
@@ -3204,7 +3209,8 @@ if(planRoute==="/publish-plan"){
         +sectionHtml("جدول منشورات الجلسات","٣ جلسات في الأسبوع على الموقع، و٣ على الجروب والصفحة والإنستجرام.",sessions.posts||[])
         +waitingHtml(data.waiting,data.waiting&&data.waiting.requests)
         +howHtml
-        +'<p class="plan-foot">الجدول بيتحدّث لوحده كل مرة ينزل مكان أو جلسة جديدة. عايز تدخل؟ <a href="/share/?join=1">ابعت شغلك وانضم للفريق</a>، أو <a href="/add-place/">ضيف مكانك</a>.</p>';
+        +'<p class="plan-foot">الجدول بيتحدّث لوحده كل مرة ينزل مكان أو جلسة جديدة. عايز تدخل؟ <a href="/share/?join=1">ابعت شغلك وانضم للفريق</a>، أو <a href="/add-place/">ضيف مكانك</a>.</p>'
+        +contactHtml;
     }).catch(()=>{
       section.innerHTML='<p class="plan-empty">مقدرناش نحمّل الجدول. جرّب تحديث الصفحة.</p>';
     });
