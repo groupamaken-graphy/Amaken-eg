@@ -1353,7 +1353,7 @@ if(placeMatch){
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
   /* شرط حجز القاعة في فيلا الوزير: بيتكتب في ماركب صفحة المكان نفسه قبل زرار الحجز. */
-  const hallNotice=entity&&entity.id==="villa-wazir-place"?'<p class="booking-notice">التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا.</p>':"";
+  const hallNotice=entity&&entity.id==="villa-wazir-place"?'<p class="booking-notice">التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا. وحجز القاعة بيتم مع المكان مباشرة، مش من خلال أماكن.</p>':"";
   const bookMarkup=hallNotice+(bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div>'+bookTrustLine()+'</section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'');
   const packagesMarkup=packagesSection(p,{payNote:p.packagesNote});
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
