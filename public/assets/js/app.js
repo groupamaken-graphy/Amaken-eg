@@ -3679,7 +3679,10 @@ function renderAllPlacesPage(){
  if(!items.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
  const regionCount={};
  items.forEach(p=>{const r=placeRegionOf(p);regionCount[r]=(regionCount[r]||0)+1;});
- const regionTotal=Object.keys(regionCount).filter(r=>r!=="غير محدد").length;
+ /* عدد المناطق = نفس تقسيم صفحات /areas/ (كل مكان لمنطقة واحدة، الأخص الأول). */
+ const areaSlugs=new Set();
+ items.forEach(p=>{const hit=AREA_PAGES.find(a=>a.match.test(String(p.area||''))||a.match.test(String(p.name||'')));if(hit)areaSlugs.add(hit.slug);});
+ const regionTotal=areaSlugs.size;
  const thumbOf=url=>{const m=String(url||"").match(/\/images\/sessions\/(.+)$/);if(!m)return "";let rel=m[1];try{rel=decodeURIComponent(rel);}catch(e){}return "/images/thumbs/"+rel.replace(/[\/ ]/g,"_");};
  const SHELVES=[[3,4,5],[4,4,4],[6,6]];
  const TAIL={1:[12],2:[6,6],3:[4,4,4],4:[3,3,3,3],5:[3,4,5]};
