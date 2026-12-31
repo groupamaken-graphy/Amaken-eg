@@ -1700,10 +1700,13 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   ;
   /* جدول منشورات الجلسات في آخر قسم الانضمام: المصور يشوف دوره وامتى شغله هينزل. */
   {
-    const mount=document.createElement("div");
-    mount.className="section-wrap";
-    mount.id="teamPlanMount";
-    document.querySelector("main").append(mount);
+    let mount=document.querySelector("#teamPlanMount");
+    if(!mount){
+      mount=document.createElement("div");
+      mount.className="section-wrap";
+      mount.id="teamPlanMount";
+      document.querySelector("main").append(mount);
+    }
     planMiniTable(mount,"session","جدول منشورات الجلسات","نفس ترتيب خطة النشر: ٣ جلسات في الأسبوع على الموقع، و٣ على الجروب والصفحة والإنستجرام.");
   }
  document.querySelectorAll("[data-rail-scroll]").forEach(b=>{const target=document.getElementById(b.dataset.railScroll);b.addEventListener("click",()=>{if(!target)return;const step=Math.round(target.clientWidth*0.8);target.scrollBy({left:(b.dataset.railDir==="next"?-1:1)*step,behavior:"smooth"});});}); const photographerStrip=document.getElementById("photographerStrip");const stripArrows=document.querySelector(".browse-strip-arrows");const syncStripArrows=()=>{if(!photographerStrip||!stripArrows)return;stripArrows.hidden=photographerStrip.scrollWidth-photographerStrip.clientWidth<=4;};syncStripArrows();window.addEventListener("resize",syncStripArrows);document.querySelectorAll("[data-strip-dir]").forEach(b=>b.addEventListener("click",()=>{if(!photographerStrip)return;const step=Math.round(photographerStrip.clientWidth*0.8);photographerStrip.scrollBy({left:(b.dataset.stripDir==="next"?-1:1)*step,behavior:"smooth"});}));let stripDrag=false,stripStartX=0,stripStartLeft=0;photographerStrip?.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;stripDrag=true;stripStartX=e.clientX;stripStartLeft=photographerStrip.scrollLeft;photographerStrip.classList.add("dragging");});window.addEventListener("pointermove",e=>{if(!stripDrag)return;photographerStrip.scrollLeft=stripStartLeft+(e.clientX-stripStartX);});window.addEventListener("pointerup",()=>{if(!stripDrag)return;stripDrag=false;photographerStrip.classList.remove("dragging");});
@@ -3511,10 +3514,15 @@ if(placeAddRoute==="/add-place"){
   fillRhythm(document.querySelector("#placeRhythm"));
   /* جدول منشورات الأماكن في آخر الصفحة: مسؤول المكان يشوف منشوره هينزل امتى. */
   {
-    const mount=document.createElement("div");
-    mount.className="section-wrap";
-    mount.id="placePlanMount";
-    document.querySelector("main").append(mount);
+    /* الصفحة ممكن توصل من السيرفر ومعاها الجدول (prerender)، فبنستخدم نفس المكان
+       بدل ما نضيف جدول تاني فوقه. */
+    let mount=document.querySelector("#placePlanMount");
+    if(!mount){
+      mount=document.createElement("div");
+      mount.className="section-wrap";
+      mount.id="placePlanMount";
+      document.querySelector("main").append(mount);
+    }
     planMiniTable(mount,"place","جدول منشورات الأماكن","نفس ترتيب خطة النشر: مكان واحد في اليوم على الموقع، وتاني يوم على الجروب والصفحة والإنستجرام.");
   }
   const placeForm=document.querySelector("#placeForm");
