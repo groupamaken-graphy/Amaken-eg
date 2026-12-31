@@ -986,6 +986,24 @@ async function loadRangeData(env, session, from, to) {
   };
 }
 
+/* بعد أي حجز أو إلغاء بنمسح كاش المواعيد بتاع اليوم ده، وإلا حد تاني يشوف
+   ميعاد ماخود على إنه متاح لدقايق (الكاش عمره ٤٥ ثانية). */
+async function purgeAvailabilityCache(origin, sessionId, date) {
+  if (!origin || !sessionId || !date) return;
+  const month = String(date).slice(0, 7);
+  const base = origin + "/api/bookings/availability";
+  const keys = [
+    base + "?session=" + encodeURIComponent(sessionId) + "&date=" + encodeURIComponent(date),
+    base + "?session=" + encodeURIComponent(sessionId) + "&month=" + encodeURIComponent(month),
+    base + "?session=" + encodeURIComponent(sessionId) + "&days=" + encodeURIComponent(month),
+    base + "?session=" + encodeURIComponent(sessionId) + "&window=1",
+    base + "?session=" + encodeURIComponent(sessionId)
+  ];
+  for (const key of keys) {
+    try { await caches.default.delete(new Request(key, { method: "GET" })); } catch {}
+  }
+}
+
 /* رد قصير العمر: نفس الطلب بيتكرر كتير (كل مرة يفتح الفورم أو يتنقل شهر)،
    والعمر ٤٥ ثانية بس، والشبكة بتعيد التحقق من الميعاد قبل الحجز على أي حال. */
 function cachedJson(ctx, cacheKey, payload) {
@@ -1126,6 +1144,8 @@ function cleanText(value, max) {
    والقفل الذري (INSERT ... WHERE NOT EXISTS). أي تعديل هنا بيمشي على الاتنين. */
 async function bookSession(env, ctx, input) {
   const res = (body, status = 200) => ({ status, body });
+  /* أصل الموقع بيتنقل هنا عشان نقدر نمسح كاش المواعيد بعد الحجز. */
+  const origin = String(input.origin || "");
   if (!env.DB) return res({ error: "الحجز غير متاح حاليًا." }, 503);
   await ensureSchema(env);
   const sessionId = cleanText(input.sessionId, 40);
@@ -1265,6 +1285,9 @@ async function bookSession(env, ctx, input) {
   }, { ctx, delayMs: 20000 }).catch(() => ({}));
   if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(mail);
 
+  /* الميعاد بقى ماخود: بنمسح كاش المواعيد فورًا بدل ما حد يشوفه «متاح» ٤٥ ثانية. */
+  try { await purgeAvailabilityCache(origin, sessionId, date); } catch {}
+
   return res({
     ok: true,
     booking: {
@@ -1296,6 +1319,7 @@ async function createBooking(request, env, ctx) {
 
   const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET || "bookings");
   const result = await bookSession(env, ctx, {
+    origin: new URL(request.url).origin,
     sessionId: body?.session,
     date: body?.date,
     time: body?.time,
@@ -1466,6 +1490,7 @@ async function handleBookingApi(request, env, ctx) {
     await env.DB.prepare("UPDATE bookings SET status = 'cancelled', updated_at = datetime('now') WHERE id = ? AND status IN ('pending', 'confirmed')").bind(id).run();
     const sync = syncBookingStatusToCalendar(env, { ...row, status: "cancelled" }).catch(() => {});
     if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(sync);
+    await purgeAvailabilityCache(url.origin, row.session_id, row.date);
     return json({ ok: true, status: "cancelled" });
   }
 
@@ -1629,6 +1654,7 @@ async function handleBookingApi(request, env, ctx) {
       catch (error) { calendar = { ok: false, error: String(error?.message || error) }; }
     }
     if (!cancelOnly) await env.DB.prepare("DELETE FROM bookings WHERE id = ?").bind(id).run();
+    await purgeAvailabilityCache(url.origin, row.session_id, row.date);
     return json({ ok: true, id, status: "cancelled", deleted: !cancelOnly, calendar });
   }
 

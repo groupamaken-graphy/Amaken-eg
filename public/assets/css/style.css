@@ -2200,3 +2200,10 @@ img.lqip.is-loaded{opacity:1}
 
 /* قاعدة مسعد: مفيش نص أصغر من ١٢ بكسل. <small> الافتراضي بيطلع ١١ بكسل، فبنرفعه. */
 small{font-size:max(12px,0.85em)}
+
+/* زرار واتساب في شاشة تأكيد الحجز: مستطيل بعرض الشاشة والنص جوّاه (كان مربع ٧٨ بكسل
+   والنص بيطلع برّه ويتقطع). */
+.request-done-wa{margin:16px 0 10px;display:flex;justify-content:center}
+.request-done-wa .tile{width:100%;max-width:360px;display:block}
+.request-done-wa .tile-ico{width:100%;height:auto;min-height:56px;flex-direction:row;gap:10px;border-radius:16px;padding:14px 16px;box-sizing:border-box}
+.request-done-wa .tile-lbl{font-size:15px;line-height:1.45;font-weight:700;white-space:normal;overflow-wrap:anywhere;max-width:100%}
