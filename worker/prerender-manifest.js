@@ -289,5 +289,23 @@ export const PRERENDER = {
   "bytes": 8964,
   "dir": "",
   "heading": "هابينيس حلوان"
+ },
+ "/add-place/": {
+  "file": "/prerender/add-place.html",
+  "bytes": 9124,
+  "dir": "",
+  "heading": "اضافة مكان"
+ },
+ "/share/": {
+  "file": "/prerender/share.html",
+  "bytes": 4780,
+  "dir": "",
+  "heading": "شارك شغلك مع أماكن"
+ },
+ "/suggest/": {
+  "file": "/prerender/suggest.html",
+  "bytes": 3433,
+  "dir": "",
+  "heading": "عندك معلومة عن المكان؟"
  }
 };

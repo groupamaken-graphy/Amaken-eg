@@ -30,7 +30,12 @@ const routes = Object.keys(SEO.routes)
     || /^\/photographers\/[^/]+\/$/.test(p)
     /* صفحة البورتفوليو: كانت بتوصل بهيكل الصفحة الرئيسية (سوق الجلسات كله عربي)،
        وبقت بتوصل بالبورتفوليو نفسه. */
-    || p === "/photographers/karem-ahmed/showcase/")
+    || p === "/photographers/karem-ahmed/showcase/"
+    /* صفحات الطلبات: كانت بتوصل بهيكل الرئيسية (h1 الرئيسية + سكشنين منها)، وبقت توصل بمحتواها. */
+    || p === "/share/"
+    || p === "/add-place/"
+    || p === "/suggest/"
+    || p === "/publish-plan/")
   .filter(p => !ONLY.length || ONLY.includes(p))
   .sort();
 
