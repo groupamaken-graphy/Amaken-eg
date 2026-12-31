@@ -1668,6 +1668,14 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 /* ── أماكن قريبة في آخر صفحة المكان ─────────────────────────────────────── */
 .nearby-places h2{font-size:clamp(18px,2.2vw,24px);margin:0 0 12px}
 /* «أماكن تانية في نفس المنطقة»: سطر واحد بلينكات، تحت «أماكن قريبة» في آخر صفحة المكان. */
+/* «مفيش جلسات في اليوم ده»: سطر واحد + أقرب ٣ أيام فيها مواعيد كاقتراح. */
+.day-empty-line{margin:0 0 12px}
+.day-suggest{display:flex;flex-wrap:wrap;gap:10px}
+.day-suggest-chip{display:inline-flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid rgba(0,0,0,.16);border-radius:12px;text-decoration:none;color:inherit;background:#fff;min-width:96px}
+.day-suggest-chip:hover,.day-suggest-chip:focus-visible{border-color:#000}
+.dsc-day{font-size:15px;line-height:1.5}
+.dsc-count{font-size:13px;color:#6b6355}
+@media(max-width:520px){.day-suggest{gap:8px}.day-suggest-chip{flex:1 1 calc(50% - 8px);padding:9px 12px}}
 .section-wrap.same-area{padding-top:4px;padding-bottom:28px}
 .section-wrap.same-area h2{font-size:clamp(16px,1.9vw,20px);margin:0 0 8px}
 .section-wrap.same-area .same-area-line{margin:0 0 2px;font-size:15px;line-height:2;color:#4a4438}

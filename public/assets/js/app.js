@@ -3661,7 +3661,36 @@ async function applyDayFilter(root,date){
   });
   const old=root.querySelector(".day-empty");
   if(!shown){
-   if(!old){const p=document.createElement("p");p.className="places-empty day-empty";p.textContent="مفيش جلسات فيها ميعاد فاضي في اليوم ده. جرّب يوم تاني.";const grid=root.querySelector(".sessions-grid");if(grid)grid.after(p);}
+   /* اليوم فاضي: بدل صفحة فاضية، بنقترح أقرب ٣ أيام فيها مواعيد فعلية — من نفس
+      طلب الأقرب مواعيد اللي بيستخدمه الكارت (مش طلب لكل يوم). */
+   if(!old){
+    const box=document.createElement("div");
+    box.className="places-empty day-empty";
+    box.innerHTML='<p class="day-empty-line">مفيش جلسات فيها ميعاد فاضي في اليوم ده. أقرب أيام فيها مواعيد:</p><div class="day-suggest" id="daySuggest"></div>';
+    const grid=root.querySelector(".sessions-grid");if(grid)grid.after(box);
+   }
+   const suggest=root.querySelector("#daySuggest");
+   if(suggest&&!suggest.dataset.done){
+    suggest.dataset.done="1";
+    try{
+     const nextResponse=await fetch("/api/bookings/calendar?sessions="+encodeURIComponent(ids.join(",")));
+     const nextData=nextResponse.ok?await nextResponse.json().catch(()=>null):null;
+     const counts=new Map();
+     ((nextData&&nextData.items)||[]).forEach(item=>{
+      if(!item||!item.date||item.date<=date)return;
+      counts.set(item.date,(counts.get(item.date)||0)+1);
+     });
+     const days=[...counts.entries()].sort((a,b)=>a[0]<b[0]?-1:1).slice(0,3);
+     if(!days.length){suggest.remove();}
+     else{
+      suggest.innerHTML=days.map(([day,count])=>{
+       const label=typeof cairoDayLabel==="function"?cairoDayLabel(day):day;
+       const n=arDigits(count);
+       return '<a class="day-suggest-chip" href="/sessions/?day='+escapePlaceHtml(day)+'"><span class="dsc-day">'+escapePlaceHtml(label)+'</span><small class="dsc-count">'+n+(count===1?" جلسة":" جلسات")+'</small></a>';
+      }).join("");
+     }
+    }catch{}
+   }
   }else if(old){old.remove();}
  }catch{}
 }
