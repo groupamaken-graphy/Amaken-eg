@@ -106,6 +106,26 @@ function addText(parent, tag, className, value) {
   return node;
 }
 
+/* مفاتيح مميزات المكان — نفس المفاتيح اللي صفحة المكان بتقراها. */
+const FEATURE_FIELDS = {
+  naturalLight: "#placeFeatNaturalLight",
+  indoor: "#placeFeatIndoor",
+  outdoor: "#placeFeatOutdoor",
+  dressing: "#placeFeatDressing",
+  parking: "#placeFeatParking",
+  ac: "#placeFeatAc"
+};
+
+function placeFeaturePayload() {
+  const features = {};
+  for (const [key, selector] of Object.entries(FEATURE_FIELDS)) {
+    if (document.querySelector(selector).checked) features[key] = true;
+  }
+  const capacity = document.querySelector("#placeCapacity").value.trim();
+  if (capacity) features.capacity = capacity;
+  return features;
+}
+
 function renderPlaces() {
   placesList.replaceChildren();
   if (!places.length) {
@@ -122,6 +142,7 @@ function renderPlaces() {
     addText(main, "small", "place-meta", place.category + " · " + place.kind);
     const status = addText(main, "span", place.published ? "place-state published" : "place-state draft",
       place.published ? "منشور على الموقع" : "مسودة / غير منشور");
+    if (place.verified) addText(main, "span", "place-state verified", "مكان متأكد");
     const actions = document.createElement("div");
     actions.className = "place-row-actions";
     const edit = document.createElement("button");
@@ -166,6 +187,14 @@ function openEditor(place = null) {
   document.querySelector("#placeAddress").value = place?.area || "";
   document.querySelector("#placeDescription").value = place?.description || "";
   document.querySelector("#placeLandmark").value = place?.landmark || "";
+  const features = place && place.features && typeof place.features === "object" ? place.features : {};
+  for (const [key, selector] of Object.entries(FEATURE_FIELDS)) document.querySelector(selector).checked = features[key] === true;
+  document.querySelector("#placeCapacity").value = features.capacity || "";
+  const rules = place && place.rules && typeof place.rules === "object" ? place.rules : {};
+  document.querySelector("#placeRuleAllowed").value = rules.allowed || "";
+  document.querySelector("#placeRuleBanned").value = rules.banned || "";
+  document.querySelector("#placeRuleConditions").value = rules.conditions || "";
+  document.querySelector("#placeVerified").checked = place ? place.verified === true : false;
   document.querySelector("#placeLatitude").value = place?.coordinates?.[0] ?? "";
   document.querySelector("#placeLongitude").value = place?.coordinates?.[1] ?? "";
   document.querySelector("#placePublished").checked = place ? Boolean(place.published) : false;
@@ -189,6 +218,13 @@ function formPayload() {
     area: value("placeAddress"),
     description: value("placeDescription"),
     landmark: value("placeLandmark"),
+    features: placeFeaturePayload(),
+    rules: {
+      allowed: value("placeRuleAllowed"),
+      banned: value("placeRuleBanned"),
+      conditions: value("placeRuleConditions")
+    },
+    verified: document.querySelector("#placeVerified").checked,
     latitude: value("placeLatitude"),
     longitude: value("placeLongitude"),
     published: document.querySelector("#placePublished").checked
@@ -196,12 +232,17 @@ function formPayload() {
 }
 
 async function togglePublished(place) {
+  /* كل الحقول بتتبعت مع تغيير النشر: النشر بيمر على نفس مسار الحفظ، وأي حقل ناقص بيتفضّى. */
   const updated = {
     name: place.name,
     kind: place.kind,
     sectionId: place.sectionId || "",
     area: place.area,
     description: place.description,
+    landmark: place.landmark || "",
+    features: place.features && typeof place.features === "object" ? place.features : {},
+    rules: place.rules && typeof place.rules === "object" ? place.rules : {},
+    verified: place.verified === true,
     latitude: place.coordinates?.[0] ?? null,
     longitude: place.coordinates?.[1] ?? null,
     published: !place.published

@@ -15,9 +15,18 @@ export async function loadPanelPlaces(env) {
   if (!env?.DB) return [];
   if (Date.now() - cache.at < 30000) return cache.list;
   try {
-    const { results } = await env.DB.prepare(
-      "SELECT id, name, kind, category, section_id, area, description, latitude, longitude, published FROM admin_places ORDER BY name COLLATE NOCASE"
-    ).all();
+    let results;
+    try {
+      ({ results } = await env.DB.prepare(
+        "SELECT id, name, kind, category, section_id, area, description, features, rules, verified, latitude, longitude, published FROM admin_places ORDER BY name COLLATE NOCASE"
+      ).all());
+    } catch {
+      /* أول طلب بعد النشر ممكن يسبق إضافة الأعمدة الجديدة (بتتضاف في ensureContentSchema
+         مع أول نداء للـAPI). الصفحة بتكمل ببياناتها القديمة بدل ما تفضل من غير أماكن. */
+      ({ results } = await env.DB.prepare(
+        "SELECT id, name, kind, category, section_id, area, description, latitude, longitude, published FROM admin_places ORDER BY name COLLATE NOCASE"
+      ).all());
+    }
     cache = {
       at: Date.now(),
       list: (results || []).map(row => ({
@@ -28,6 +37,9 @@ export async function loadPanelPlaces(env) {
         sectionId: row.section_id || "",
         area: row.area || "",
         description: row.description || "",
+        features: (() => { try { const v = JSON.parse(row.features || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } })(),
+        rules: (() => { try { const v = JSON.parse(row.rules || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } })(),
+        verified: Number(row.verified) === 1,
         coordinates: row.latitude === null || row.longitude === null ? null : [Number(row.latitude), Number(row.longitude)],
         published: Number(row.published) === 1
       }))

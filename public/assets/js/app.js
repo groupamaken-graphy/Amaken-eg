@@ -24,6 +24,10 @@ const {sessions,heroFiles,V2,placeDirectory,placePhotoCount,placeSearchAliases,S
   if(row.description)place.description=row.description;
   if(row.category)place.category=row.category;
   if(row.kind)place.kind=row.kind;
+  /* مميزات المكان وقواعده وشارة «مكان متأكد» بتيجي من اللوحة بس. */
+  if(row.features&&typeof row.features==="object")place.features=row.features;
+  if(row.rules&&typeof row.rules==="object")place.rules=row.rules;
+  if(row.verified===true)place.verified=true;
   if(Array.isArray(row.coordinates)&&row.coordinates.length===2&&row.coordinates.every(Number.isFinite))place.coordinates=row.coordinates;
   /* النشر: اللوحة تقدر تخفي مكان، لكن ما بتظهرش مكان مخفي في الملف ومالوش صور. */
   if(row.published===false)place.published=false;
@@ -1285,6 +1289,9 @@ async function initializePlaceViews() {
             area: record.area,
             description: record.description,
             landmark: record.landmark || "",
+            features: record.features && typeof record.features === "object" ? record.features : {},
+            rules: record.rules && typeof record.rules === "object" ? record.rules : {},
+            verified: record.verified === true,
             coordinates,
             sectionId: record.sectionId || null,
             published: record.published === true
@@ -1298,6 +1305,9 @@ async function initializePlaceViews() {
             area: record.area,
             description: record.description,
             landmark: record.landmark || "",
+            features: record.features && typeof record.features === "object" ? record.features : {},
+            rules: record.rules && typeof record.rules === "object" ? record.rules : {},
+            verified: record.verified === true,
             coordinates,
             sectionId: record.sectionId || null,
             published: record.published === true,
@@ -1363,7 +1373,29 @@ if(placeMatch){
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   /* هيرو المكان: صورة أكبر على الموبايل، والاسم والمنطقة تحته، وزرار واحد يودّي على الجلسات */
   const heroCta=linkedSessions.length?{tag:"a",href:"#sessions",label:"شوف الجلسات ("+linkedSessions.length+")",variant:"outline"}:null;
-  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:placeTypeTag(p),area:placeShortArea(p),cta:heroCta}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+addressBadge+'<p>'+safePlaceArea+'</p></section>');
+  /* مميزات المكان وقواعده: من اللوحة بس. اللي مش متأكد منه ما بيتكتبش، والمكان اللي
+     مفيهوش بيانات مبيظهرش له القسم خالص — مفيش تخمين ومفيش سطور فاضية. */
+  const PLACE_FEATURE_LABELS={naturalLight:eb("Natural light","نور طبيعي"),indoor:eb("Indoor","داخلي"),outdoor:eb("Outdoor","خارجي"),dressing:eb("Dressing room","غرفة تجهيز"),parking:eb("Parking","باركينج"),ac:eb("Air conditioning","تكييف")};
+  const PLACE_RULE_LABELS={allowed:eb("Allowed","مسموح"),banned:eb("Not allowed","ممنوع"),conditions:eb("Shooting rules","شروط التصوير")};
+  const placeFeatures=p.features&&typeof p.features==="object"?p.features:{};
+  const placeRules=p.rules&&typeof p.rules==="object"?p.rules:{};
+  const featureList=Object.keys(PLACE_FEATURE_LABELS).filter(key=>placeFeatures[key]===true).map(key=>PLACE_FEATURE_LABELS[key]);
+  const capacityLine=String(placeFeatures.capacity||"").trim();
+  const ruleLines=Object.keys(PLACE_RULE_LABELS).filter(key=>String(placeRules[key]||"").trim()).map(key=>[PLACE_RULE_LABELS[key],String(placeRules[key]).trim()]);
+  const placeMoreMarkup=(featureList.length||capacityLine||ruleLines.length)
+   ?'<div class="place-more">'+
+    ((featureList.length||capacityLine)?'<div class="place-more-block"><h3>'+eb("Place features","مميزات المكان")+'</h3>'+
+      (featureList.length?'<ul class="place-chips">'+featureList.map(item=>'<li>'+escapePlaceHtml(item)+'</li>').join("")+'</ul>':"")+
+      (capacityLine?'<p class="place-more-cap">'+eb("Capacity","السعة")+': <b>'+escapePlaceHtml(capacityLine)+'</b></p>':"")+
+      '</div>':"")+
+    (ruleLines.length?'<div class="place-more-block"><h3>'+eb("Place rules","قواعد المكان")+'</h3><dl class="place-rules">'+
+      ruleLines.map(rule=>'<div class="place-rule"><dt>'+escapePlaceHtml(rule[0])+'</dt><dd>'+escapePlaceHtml(rule[1])+'</dd></div>').join("")+
+      '</dl></div>':"")+
+    '</div>':"";
+  /* شارة «مكان متأكد»: مفتاح في اللوحة، مقفول افتراضيًا. مبتظهرش غير لما يتفتح. */
+  const verifiedBadge=p.verified===true?'<span class="place-verified" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
+  const verifiedNote=p.verified===true?'<p class="place-verified-note">'+eb("Verified place: the address, capacity and rules were confirmed with the owner.","مكان متأكد: العنوان والسعة والقواعد اتأكدوا مع صاحب المكان.")+'</p>':"";
+  const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:placeTypeTag(p),area:placeShortArea(p),cta:heroCta,status:verifiedBadge}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+verifiedBadge+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+verifiedBadge+addressBadge+'<p>'+safePlaceArea+'</p></section>');
   /* حقائق المكان: حاجات من بياناتنا نفسها، مش كلام تسويقي. */
   const placeFactsMarkup=(()=>{
     const facts=[];
@@ -1392,13 +1424,15 @@ if(placeMatch){
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
     const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">اقتراح تعديل عن المكان</button></p>';
-    if(!facts.length)return suggestRow;
+    if(!facts.length)return '<div class="place-facts-col">'+verifiedNote+placeMoreMarkup+'</div>'+suggestRow;
     /* المسافة منك: سطر بيظهر بس بعد ما الزاير يدوس «قريب مني». لو رفض الإذن
        مفيش أي سطر ومفيش أي بديل فاضي. */
     const km=placeDistance(p);
     const distRow='<div class="place-fact place-fact-dist" data-dist-fact="'+escapePlaceHtml(p.id)+'"'+(km===null?" hidden":"")+'><span class="place-fact-k">المسافة منك</span><span class="place-fact-v">'+(km===null?"":distanceLabel(km))+'</span></div>';
     const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
-    return '<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+suggestRow+nearBtn;
+    /* كل حاجة عن المكان في عمود واحد (حقائق + مميزات وقواعد + سطر الشارة) عشان
+       شبكة الصفحة على الديسكتوب تفضل زي ما هي: العمود ده يمين، والخريطة شمال. */
+    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+suggestRow+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{
@@ -3159,6 +3193,8 @@ if(shareRoute==="/share"){
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
   /* سطر الإيقاع بيتعبّى من /api/plan عشان الأرقام والأيام تفضل مطابقة لإعدادات الخطة. */
   const shareRhythm='<p class="share-terms" id="shareRhythm" data-subject="صفحتك">بعد الموافقة: صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p>';
+  /* «بنختار على إيه»: المعايير معلنة قبل ما أي حد يبعت، بنفس اللينك على صفحة «اضافة مكان». */
+  const pickCriteria='<section class="section-wrap pick-criteria" aria-label="بنختار على إيه"><h2>بنختار على إيه</h2><ul class="pick-list"><li>صور حقيقية بجودة كاملة، من المكان نفسه — مش صور مبعوتة أو مضغوطة.</li><li>المكان متاح للتصوير فعلًا، ومواعيده معروفة.</li><li>بيانات صحيحة ومؤكدة: العنوان والسعة والتفاصيل.</li><li>قواعد المكان واضحة: مسموح إيه، وممنوع إيه، وشروط التصوير.</li></ul><p class="pick-note">اللي مش واضح بنسأل عليه، ومفيش حاجة بتتنشر قبل ما نتأكد منها.</p></section>';
   const shareHead=shareJoin
    ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك في تلات خطوات. بنراجع كل طلب قبل ما ينزل على الموقع.</p>'+shareRhythm+'<p class="share-terms">الانضمام لفريق أماكن شراكة بينك وبين الفريق: بنبص على شغلك، وبنحدد الشروط مع بعض قبل أي نشر.</p></section>'+
     '<section class="section-wrap place-how" aria-label="إزاي تشارك شغلك"><h2>إزاي تشارك شغلك</h2><ol class="place-how-steps">'+
@@ -3167,7 +3203,7 @@ if(shareRoute==="/share"){
     '<li>ابعت بياناتك، وإحنا نختار المناسب وننشره على الموقع وفيسبوك وانستجرام.</li>'+
     '</ol></section>'
    :'<section class="share-hero"><h1>شارك <em>شغلك مع أماكن</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، أو عايز تبقى ضمن فريق أماكن، ابعت بياناتك من هنا. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «اضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p>'+shareRhythm+'</section>';
-  document.querySelector("main").innerHTML=shareHead+`
+  document.querySelector("main").innerHTML=shareHead+pickCriteria+`
 <section class="section-wrap share-section">
 <form class="share-form" id="shareForm" novalidate>
 <div class="share-grid">
@@ -3274,6 +3310,7 @@ if(placeAddRoute==="/add-place"){
   /* طلبات الأماكن بتروح لصاحب أماكن على الإيميل — مفيش رقم بيتفتح ولا واتساب. */
   setPageTitle("/add-place/","اضافة مكان | Amaken");
   document.querySelector("main").innerHTML=`<section class="share-hero"><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p><p class="share-terms" id="placeRhythm" data-subject="صفحة المكان">بعد الموافقة: صفحة المكان بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p></section>
+<section class="section-wrap pick-criteria" aria-label="بنختار على إيه"><h2>بنختار على إيه</h2><ul class="pick-list"><li>صور حقيقية بجودة كاملة، من المكان نفسه — مش صور مبعوتة أو مضغوطة.</li><li>المكان متاح للتصوير فعلًا، ومواعيده معروفة.</li><li>بيانات صحيحة ومؤكدة: العنوان والسعة والتفاصيل.</li><li>قواعد المكان واضحة: مسموح إيه، وممنوع إيه، وشروط التصوير.</li></ul><p class="pick-note">اللي مش واضح بنسأل عليه، ومفيش حاجة بتتنشر قبل ما نتأكد منها.</p></section>
 <section class="section-wrap place-how" aria-label="إزاي بتشتغل"><h2>إزاي بتشتغل</h2><ol class="place-how-steps"><li>تبعت بيانات المكان وصوره من الفورم.</li><li>نراجعها ونتأكد من الصور والإحداثيات.</li><li>صفحة المكان تتنشر على الموقع، وتبعتلك لينكها.</li></ol><p class="place-how-line">ينفع فيلا، حديقة، قاعة، مكان مفتوح، أو أي مكان بيتصوّر فيه.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="placeForm" novalidate>

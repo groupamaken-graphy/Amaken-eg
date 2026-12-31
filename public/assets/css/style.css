@@ -1239,6 +1239,37 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .place-fact-k{font-size:12px;color:#6d6659}
 .place-fact-v{font-size:14px;font-weight:700;line-height:1.5}
 
+/* مميزات المكان وقواعده: بلوك قصير تحت حقائق المكان، وشاشته بتظهر بس لما يبقى فيه بيانات */
+.place-facts-col{display:block}
+.place-more{display:grid;gap:14px;margin:0 0 14px;padding:14px 16px;border:1px solid #e7e1d5;border-radius:14px;background:#fffdf8;text-align:start}
+.place-more h3{font-size:13.5px;font-weight:600;color:#6d6659;margin:0 0 9px}
+.place-chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:0;padding:0;list-style:none}
+.place-chips li{padding:7px 12px;border-radius:999px;border:1px solid #e7e1d5;background:#fffdf8;font-size:13px;color:#3f372c;line-height:1.4}
+.place-more-cap{margin:9px 0 0;font-size:13px;color:#4a453c;line-height:1.7}
+.place-more-cap b{color:#2a2620;font-weight:700}
+.place-rules{margin:0;display:grid;gap:9px}
+.place-rule{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.75}
+.place-rule dt{color:#8a6a2f;font-weight:600}
+.place-rule dd{margin:0;color:#3f372c}
+@media(min-width:721px){.place-more{grid-template-columns:1fr 1fr;gap:22px}}
+@media(max-width:720px){.place-more{margin:2px 0 14px;padding:13px 14px}.place-rule{grid-template-columns:auto 1fr;gap:8px}}
+
+/* شارة «مكان متأكد» + سطر شرحها. الشارة مابتظهرش غير لما مفتاحها في اللوحة يتفتح */
+.place-verified{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid #d8c9a8;background:#fbf6ea;color:#8a6a2f;font-size:12px;font-weight:600;line-height:1.4;vertical-align:middle}
+.place-verified::before{content:"";width:6px;height:6px;border-radius:50%;background:#A7834D;flex:none}
+.cover-v2 .place-verified{margin:8px 0 0;background:#ffffffeb;border-color:#ffffffa8;color:#3b3222;backdrop-filter:blur(2px)}
+.place-plain-head .place-verified,.place-detail-copy .place-verified{margin:0 0 8px}
+.place-verified-note{margin:0 0 12px;font-size:12.5px;line-height:1.75;color:#6d6659;text-align:start}
+
+/* «بنختار على إيه»: معايير معلنة على صفحات الانضمام */
+.pick-criteria{padding-top:6px}
+.pick-criteria h2{font-size:21px;margin-bottom:10px}
+.pick-list{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.pick-list li{position:relative;padding-inline-start:22px;font-size:14.5px;line-height:1.8;color:#3f372c}
+.pick-list li::before{content:"";position:absolute;inset-inline-start:0;top:11px;width:7px;height:7px;border-radius:50%;background:#A7834D}
+.pick-note{margin:12px 0 0;font-size:12.5px;line-height:1.75;color:#6d6659}
+@media(max-width:720px){.pick-criteria h2{font-size:19px}.pick-list li{font-size:13.5px}}
+
 /* تقويم الحجز: شبكة شهر، بس الأيام اللي فيها ميعاد فاضي */
 .booking-calendar{margin-top:8px}
 .booking-date.is-hidden{display:none}

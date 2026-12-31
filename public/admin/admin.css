@@ -23,6 +23,10 @@
 .place-state{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;font-size:11px}
 .place-state.published{background:#edf6eb;color:#356a36}
 .place-state.draft{background:#f4efe6;color:#80643b}
+.place-state.verified{background:#fbf6ea;color:#8a6a2f;border:1px solid #e5d7b8}
+.place-flag-grid{display:flex;flex-wrap:wrap;gap:10px 18px;padding:11px 13px;border:1px solid #e3d9c8;border-radius:12px;background:#fffdf8}
+.place-flag{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}
+.place-flag input{width:auto;margin:0;accent-color:#96713e}
 .place-row-actions{display:flex;gap:7px;flex-shrink:0}
 .small-button{width:auto;margin:0;padding:9px 12px;font-size:12px}
 .secondary{background:#5c584e}

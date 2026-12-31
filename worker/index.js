@@ -186,6 +186,35 @@ async function ensureContentSchema(env) {
       await env.DB.prepare("ALTER TABLE admin_places ADD COLUMN landmark TEXT NOT NULL DEFAULT ''").run();
     } catch {}
   }
+  /* مميزات المكان وقواعده وشارة «مكان متأكد»: تلات أعمدة في اللوحة، بتتضاف مرة واحدة. */
+  try {
+    await env.DB.prepare("SELECT features FROM admin_places LIMIT 1").first();
+  } catch {
+    for (const statement of [
+      "ALTER TABLE admin_places ADD COLUMN features TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE admin_places ADD COLUMN rules TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE admin_places ADD COLUMN verified INTEGER NOT NULL DEFAULT 0"
+    ]) {
+      try { await env.DB.prepare(statement).run(); } catch {}
+    }
+  }
+  /* القيم الافتراضية للمميزات: بتتزرع مرة واحدة بس، ومن كلام الموقع نفسه عن المكان
+     (أوصاف مسعد في PLACE_INTROS) — مش تخمين. بعد كده اللوحة هي المصدر، وأي مكان
+     مسعد يفضّي مميزاته بيفضل فاضي ومش بيرجع للافتراضي تاني. */
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS content_seed (key TEXT PRIMARY KEY, done_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+  const featureSeed = await env.DB.prepare("INSERT OR IGNORE INTO content_seed (key) VALUES ('place_features_v1')").run();
+  if (Number(featureSeed?.meta?.changes || 0) > 0) {
+    const seeded = {
+      "maadi-island-place": { outdoor: true },
+      "madinaty-place": { outdoor: true },
+      "porto-session": { outdoor: true },
+      "qasr-place": { outdoor: true },
+      "mosheer-place": { indoor: true }
+    };
+    for (const [placeId, features] of Object.entries(seeded)) {
+      await env.DB.prepare("UPDATE admin_places SET features = ?, updated_at = datetime('now') WHERE id = ? AND (features IS NULL OR features = '')").bind(JSON.stringify(features), placeId).run();
+    }
+  }
   await env.DB.batch(LEGACY_SECTIONS.map(section => env.DB.prepare(
     "UPDATE admin_places SET section_id = ? WHERE (section_id IS NULL OR section_id = '') AND category = ?"
   ).bind(section.id, section.name)));
@@ -503,11 +532,46 @@ function placeRow(row) {
     area: row.area,
     description: row.description,
     landmark: row.landmark || "",
+    features: storedJson(row.features),
+    rules: storedJson(row.rules),
+    verified: Number(row.verified) === 1,
     coordinates: row.latitude == null || row.longitude == null
       ? null
       : [Number(row.latitude), Number(row.longitude)],
     published: row.published === 1
   };
+}
+
+/* المفاتيح المسموح بيها في مميزات المكان وقواعده — أي مفتاح بره القايمة بيتشال. */
+const PLACE_FEATURE_KEYS = ["naturalLight", "indoor", "outdoor", "dressing", "parking", "ac"];
+const PLACE_RULE_KEYS = ["allowed", "banned", "conditions"];
+
+function storedJson(text) {
+  try {
+    const parsed = JSON.parse(text || "{}");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch { return {}; }
+}
+
+function cleanFeatures(input) {
+  const out = {};
+  if (input && typeof input === "object") {
+    for (const key of PLACE_FEATURE_KEYS) if (input[key] === true) out[key] = true;
+    const capacity = typeof input.capacity === "string" ? input.capacity.trim().slice(0, 60) : "";
+    if (capacity) out.capacity = capacity;
+  }
+  return out;
+}
+
+function cleanRules(input) {
+  const out = {};
+  if (input && typeof input === "object") {
+    for (const key of PLACE_RULE_KEYS) {
+      const text = typeof input[key] === "string" ? input[key].trim().slice(0, 200) : "";
+      if (text) out[key] = text;
+    }
+  }
+  return out;
 }
 
 async function validatePlace(body, env) {
@@ -519,6 +583,9 @@ async function validatePlace(body, env) {
     area: typeof body?.area === "string" ? body.area.trim() : "",
     description: typeof body?.description === "string" ? body.description.trim() : "",
     landmark: typeof body?.landmark === "string" ? body.landmark.trim().slice(0, 80) : "",
+    features: cleanFeatures(body?.features),
+    rules: cleanRules(body?.rules),
+    verified: body?.verified === true,
     latitude: body?.latitude === "" || body?.latitude == null ? null : Number(body.latitude),
     longitude: body?.longitude === "" || body?.longitude == null ? null : Number(body.longitude),
     published: body?.published === true
@@ -559,7 +626,7 @@ async function handlePlaceApi(request, env) {
   }
 
   if (request.method === "GET") {
-    const columns = "id, name, kind, category, section_id, area, description, landmark, latitude, longitude, published";
+    const columns = "id, name, kind, category, section_id, area, description, landmark, features, rules, verified, latitude, longitude, published";
     const query = isPublicList
       ? "SELECT " + columns + " FROM admin_places WHERE published = 1 ORDER BY name COLLATE NOCASE"
       : "SELECT " + columns + " FROM admin_places ORDER BY name COLLATE NOCASE";
@@ -606,8 +673,8 @@ async function handlePlaceApi(request, env) {
       id = "place-" + suffix;
     }
     await env.DB.prepare(
-      "INSERT INTO admin_places (id, name, kind, category, section_id, area, description, landmark, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-    ).bind(id, p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.landmark || "", p.latitude, p.longitude, p.published ? 1 : 0).run();
+      "INSERT INTO admin_places (id, name, kind, category, section_id, area, description, landmark, features, rules, verified, latitude, longitude, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(id, p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.landmark || "", JSON.stringify(p.features || {}), JSON.stringify(p.rules || {}), p.verified ? 1 : 0, p.latitude, p.longitude, p.published ? 1 : 0).run();
     return json({ ok: true, place: { id, ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } }, 201);
   }
 
@@ -619,8 +686,8 @@ async function handlePlaceApi(request, env) {
   }
   if (request.method !== "PUT" || !match) return json({ error: "المكان غير موجود." }, 404);
   const result = await env.DB.prepare(
-    "UPDATE admin_places SET name = ?, kind = ?, category = ?, section_id = ?, area = ?, description = ?, landmark = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
-  ).bind(p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.landmark || "", p.latitude, p.longitude, p.published ? 1 : 0, match[1]).run();
+    "UPDATE admin_places SET name = ?, kind = ?, category = ?, section_id = ?, area = ?, description = ?, landmark = ?, features = ?, rules = ?, verified = ?, latitude = ?, longitude = ?, published = ?, updated_at = datetime('now') WHERE id = ?"
+  ).bind(p.name, p.kind, p.category, p.sectionId, p.area, p.description, p.landmark || "", JSON.stringify(p.features || {}), JSON.stringify(p.rules || {}), p.verified ? 1 : 0, p.latitude, p.longitude, p.published ? 1 : 0, match[1]).run();
   if ((result.meta?.changes || 0) !== 1) return json({ error: "المكان غير موجود." }, 404);
   return json({ ok: true, place: { id: match[1], ...p, coordinates: p.latitude === null ? null : [p.latitude, p.longitude] } });
 }
