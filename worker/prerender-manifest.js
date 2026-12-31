@@ -130,7 +130,7 @@ export const PRERENDER = {
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 6539,
+  "bytes": 9682,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
