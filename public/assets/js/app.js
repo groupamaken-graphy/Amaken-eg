@@ -117,7 +117,7 @@ const imgSize=src=>{
  if(!hit){try{hit=IMG_SIZES[decodeURIComponent(src)]||0;}catch{hit=0;}}
  return hit||0;
 };
-const respAttrs=(src,phoneVw,deskVw,onlySmall)=>{
+const respAttrs=(src,phoneVw,deskVw,onlySmall,midVw)=>{
  const w=imgSize(src);
  if(!w)return "";
  const base=src.replace(/\.webp$/i,"");
@@ -126,7 +126,8 @@ const respAttrs=(src,phoneVw,deskVw,onlySmall)=>{
     وإلا % بتبقى %25 والنسخة الصغيرة بتطلب عنوان مش موجود. */
  const enc=u=>{let v=u;try{v=decodeURIComponent(u);}catch{}return encodeURI(v).replace(/#/g,"%23");};
  const cand=enc(base)+'.400.webp 400w, '+enc(base)+'.480.webp 480w, '+enc(base)+'.960.webp 960w'+(onlySmall?'':', '+enc(src)+' '+w+'w');
- return ' srcset="'+cand+'" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
+ const sizes=midVw?'(max-width:720px) '+phoneVw+'vw, (max-width:1100px) '+midVw+'vw, '+deskVw+'vw':'(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw';
+ return ' srcset="'+cand+'" sizes="'+sizes+'"';
 };
 const fullAttr=src=>imgSize(src)?' data-full="'+src+'"':"";
 /* مسارات الصور: المسافة في اسم الملف لازم تتحول %20 في src كمان، مش في srcset بس. */
