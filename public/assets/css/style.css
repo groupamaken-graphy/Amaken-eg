@@ -2265,6 +2265,3 @@ small{font-size:max(12px,0.85em)}
 
 /* حماية الصور: قائمة الضغط المطوّل وتحديد الصورة — على الصور بس */
 img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-
-/* <picture> مجرد غلاف للـAVIF — مش بياخد مساحة ولا بيغيّر التخطيط */
-picture{display:contents}
