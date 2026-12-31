@@ -2554,6 +2554,7 @@ async function loadSessions() {
        (اللي في الكود) مش هنا، فلازم نقول ده بالنص عشان الصفر ما يبقاش مضلل. */
     await renderCodeSessions();
     await loadReminders();
+    await loadGuestShots();
     const liveFromCode = await codeSessionsLive();
     sessionsMessage.textContent = (siteSessions.length
       ? "تم تحميل " + siteSessions.length + " جلسة مضافة من اللوحة."
@@ -3122,3 +3123,70 @@ if (closureForm) closureForm.addEventListener("submit", async event => {
       : "";
   }).catch(()=>{latest.innerHTML='<p class="muted">مش قادرين نقرا نتيجة الفحص.</p>';});
 })();
+
+/* صور الزوار: كل صورة مستنية، معاينة بحجم كويس، وقرار نشر أو رفض. */
+async function loadGuestShots() {
+  const list = document.querySelector("#guestShotsAdminList");
+  const msg = document.querySelector("#guestShotsMessage");
+  if (!list) return;
+  let shots = [];
+  try {
+    const data = await api("/api/admin/guest-shots?status=pending");
+    shots = Array.isArray(data.shots) ? data.shots : [];
+  } catch (error) {
+    if (msg) msg.textContent = error.message;
+    return;
+  }
+  if (msg) msg.textContent = shots.length ? shots.length + " صورة مستنية المراجعة" : "مفيش صور مستنية.";
+  list.replaceChildren();
+  for (const shot of shots) {
+    const card = document.createElement("div");
+    card.className = "guest-shot-row";
+    const img = document.createElement("img");
+    img.src = shot.image;
+    img.alt = "صورة من " + shot.name;
+    img.loading = "lazy";
+    img.style.width = "160px";
+    img.style.height = "160px";
+    img.style.objectFit = "cover";
+    img.style.borderRadius = "12px";
+    const meta = document.createElement("div");
+    meta.className = "guest-shot-meta";
+    const title = document.createElement("b");
+    title.textContent = shot.name;
+    const place = document.createElement("span");
+    place.textContent = shot.place + " · " + shot.phone;
+    const when = document.createElement("small");
+    when.textContent = new Date(shot.created_at).toLocaleString("ar-EG");
+    meta.append(title, place, when);
+    const actions = document.createElement("div");
+    actions.className = "guest-shot-actions";
+    const publish = document.createElement("button");
+    publish.type = "button";
+    publish.className = "btn";
+    publish.textContent = "انشر";
+    const reject = document.createElement("button");
+    reject.type = "button";
+    reject.className = "btn ghost";
+    reject.textContent = "ارفض";
+    const decide = async action => {
+      publish.disabled = reject.disabled = true;
+      try {
+        await api("/api/admin/guest-shots/" + encodeURIComponent(shot.id), {
+          method: "POST",
+          body: JSON.stringify({ action })
+        });
+        card.remove();
+      } catch (error) {
+        if (msg) msg.textContent = error.message;
+        publish.disabled = reject.disabled = false;
+      }
+    };
+    publish.addEventListener("click", () => decide("publish"));
+    reject.addEventListener("click", () => decide("reject"));
+    actions.append(publish, reject);
+    card.append(img, meta, actions);
+    card.style.cssText = "display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #eee8db;flex-wrap:wrap";
+    list.append(card);
+  }
+}

@@ -35,7 +35,9 @@
       "/api/bot/*",
       "/api/whatsapp/*",
       "/api/site-check",
-      "/api/reminders"
+      "/api/reminders",
+      "/api/guest-shots",
+      "/api/guest-shots/*"
     ]
   },
   "vars": {
