@@ -82,9 +82,31 @@ try {
   console.error('places snapshot not refreshed: ' + e.message);
 }
 const PLACES = fs.readFileSync(PLACES_SNAPSHOT);
+/* /api/plan المحلي بيرجع جدول فاضي في بيئة التوليد (قاعدة البيانات وهمية)، فصفحة «خطة النشر»
+   كانت بتتولد بهيكل الصفحة الرئيسية (h1 الرئيسية + سكاشنها). بنجيب الجدول من الموقع الحي
+   قبل التوليد، ولو النت قطع بنكمّل زي الأول. */
+const PLAN_SNAPSHOT = '/tmp/preview/api-plan.json';
+const PLAN_SOURCE = process.env.PLAN_API || 'https://ph.groupamaken.workers.dev/api/plan';
+let PLAN = null;
+try {
+  const res = await fetch(PLAN_SOURCE, { headers: { 'User-Agent': 'amaken-prerender' } });
+  if (res.ok) {
+    const body = await res.text();
+    const parsed = JSON.parse(body);
+    if (parsed && parsed.plans) {
+      fs.mkdirSync('/tmp/preview', { recursive: true });
+      fs.writeFileSync(PLAN_SNAPSHOT, body);
+      PLAN = Buffer.from(body);
+      console.error('plan snapshot refreshed: ' + (((parsed.counts || {}).posts) || 0) + ' posts');
+    }
+  }
+} catch (e) {
+  console.error('plan snapshot not refreshed: ' + e.message);
+}
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost:' + PORT);
   if (url.pathname === '/api/places') { res.writeHead(200, { 'content-type': 'application/json' }); res.end(PLACES); return; }
+  if (url.pathname === '/api/plan' && PLAN) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(PLAN); return; }
   let r;
   try { r = await worker.fetch(new Request(url, { method: req.method, headers: req.headers }), env, ctx); }
   catch (e) { res.writeHead(500); res.end(String(e)); return; }
