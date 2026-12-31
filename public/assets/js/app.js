@@ -2488,10 +2488,10 @@ function bookingModalEl(){
 <p class="booking-addnote bk-s2"><button type="button" id="bookingAddNote">${bx("+ إضافة ملاحظة","+ Add a note")}</button></p>
 <label class="wide bk-s2" id="bookingNotesField" hidden>${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
 </div>
-<div class="bk-steps"><button type="button" class="bk-step-next" id="bkStepNext">${bx("التالي: بياناتك","Next: your details")}</button><button type="button" class="bk-step-back" id="bkStepBack">${bx("رجوع للميعاد","Back to the time")}</button></div>
+<div class="bk-steps"><button type="button" class="bk-step-next" id="bkStepNext">${bx("التالي: بياناتك","Next: your details")}</button></div>
 <p class="booking-error" id="bookingError" hidden>${bx("راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.","Please check the name, phone, date, time and package.")}</p>
 
-<div class="tile-row booking-submit-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
+<div class="tile-row booking-submit-row"><button type="button" class="bk-step-back" id="bkStepBack">${bx("رجوع","Back")}</button><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
 </form>`;
   document.body.appendChild(modal);
   /* زرار «إضافة ملاحظة»: الحقل مخفي لحد ما الزائر يطلبه، فما بيطوّلش الفورم على الفاضي. */

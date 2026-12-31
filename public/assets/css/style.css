@@ -1232,8 +1232,9 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .bk-steps{display:none}
 .bk-steps button{width:100%;border-radius:14px;padding:14px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #A7834D;background:#A7834D;color:#fff}
 .bk-steps .bk-step-back{display:none;background:#fff;color:#8a6a3c}
-.booking-submit-row{position:sticky;bottom:-1px;background:#fff;padding:10px 0 6px;margin:6px 0 0;box-shadow:0 -10px 18px #2928201f;z-index:5;display:block}
-.booking-submit-row .booking-submit{width:100%;margin-top:0;display:flex}
+.booking-submit-row{position:sticky;bottom:-1px;background:#fff;padding:10px 0 6px;margin:6px 0 0;box-shadow:0 -10px 18px #2928201f;z-index:5;display:flex;align-items:center;gap:8px}
+.booking-submit-row .booking-submit{flex:1 1 auto;width:auto;margin-top:0;display:flex}
+.bk-step-back{flex:0 0 auto;border:1px solid #e3d9c8;background:#fff;color:#8a6a3c;border-radius:14px;padding:13px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:none}
 @media(max-width:640px){
  .booking-box-wide:not(.step-2) .bk-s2{display:none}
  .booking-box-wide.step-2 .bk-s1{display:none}
