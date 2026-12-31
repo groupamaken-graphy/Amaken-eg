@@ -1039,7 +1039,9 @@ function renderPlacePills(){
   if(hits.length){
    placePills.classList.add("search-cards");
    setPillsHTML(hits.map(s=>{
-    const place=publicCopy(placeDisplayName((getSessionPlace(s)||{}).name||s.name));
+    const placeRef=(getSessionPlace(s)||{}).name||'';
+    /* اسم الجلسة لو مختلف عن اسم المكان، عشان ٤ جلسات في نفس المكان ما يبقوش ٤ كروت بنفس الاسم. */
+    const place=publicCopy(s.name&&placeRef&&s.name!==placeRef?s.name:placeDisplayName(placeRef||s.name));
     const who=publicCopy(sessionPhotographer(s));
     if(s.addedFromPanel){
      const photo=img(s)||("/images/cards/"+encodeURIComponent(s.id)+".270.jpg");
@@ -1049,7 +1051,8 @@ function renderPlacePills(){
     /* بعض الجلسات مالهاش كارت جاهز في /images/cards، فبنرجع لصورة الجلسة نفسها
        بدل ما الكارت يطلع بمربع مكسور. */
     const fallback=img(s);
-    return '<a class="search-card" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.srcset=\'\';this.src=\''+escapePlaceHtml(fallback)+'\';this.onerror=function(){this.remove();}"></a>';
+    /* نفس كارت النتائج الغني للكل: اسم المكان/الجلسة والمصور ظاهرين، مش صورة لوحدها. */
+    return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.srcset=\'\';this.src=\''+escapePlaceHtml(fallback)+'\';this.onerror=function(){this.remove();}"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+SC_PIN+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
    }).join(""));
    return;
   }
@@ -2164,9 +2167,9 @@ function bookingCalendarRender(modal,monthKey,state){
   const nextKey=(()=>{const [y,m]=monthKey.split("-").map(Number);return bookingMonthKey(new Date(y,m,1));})();
   const extraMonth=(daysLeft<=8)?('<div class="cal-month-head">'+bookingMonthNames[Number(nextKey.split("-")[1])-1]+" "+nextKey.split("-")[0]+'</div><div class="cal-grid">'+cellsFor(nextKey)+'</div>'):"";
   const empty=!available.size&&!state.loading;
-  box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="${bx("الشهر السابق","Previous month")}">‹</button>'
+  box.innerHTML='<div class="cal-head"><button type="button" class="cal-nav" data-cal-step="-1"'+(canPrev?"":" disabled")+' aria-label="'+bx("الشهر السابق","Previous month")+'">‹</button>'
    +'<b class="cal-title">'+bookingMonthNames[month-1]+" "+year+'</b>'
-   +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="${bx("الشهر التالي","Next month")}">›</button></div>'
+   +'<button type="button" class="cal-nav" data-cal-step="1"'+(canNext?"":" disabled")+' aria-label="'+bx("الشهر التالي","Next month")+'">›</button></div>'
    +'<div class="cal-full"><div class="cal-week">'+bookingCalWeekdays.map(d=>'<span class="cal-wd">'+d+'</span>').join("")+'</div><div class="cal-grid">'+cellsFor(monthKey)+'</div>'+extraMonth+'</div>'
    +(empty?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>':"")
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
