@@ -2459,7 +2459,7 @@ function bookingModalEl(){
 <p class="eyebrow">${bx("احجز جلستك","BOOK A SESSION")}</p>
 <h2>${bx("حجز موعد","Book a session")}</h2>
 <p class="booking-intro">اختار اليوم والميعاد، وبعدها اسمك ورقمك.</p>
-<p class="booking-hold">${bx("الميعاد بيتحفظ باسمك ٢٤ ساعة من وقت ما تبعت الطلب. لو التأكيد ما تمش في المدة دي، الحجز بيتلغي لوحده والميعاد بيرجع متاح للناس.","Your slot is held for 24 hours from the moment you send the request. If it isn't confirmed in that time, the booking is cancelled automatically and the slot goes back to others.")}</p>
+<p class="booking-hold">${bx("الميعاد بيتحفظ باسمك ٢٤ ساعة، ولو التأكيد ما تمش بيرجع للناس.","Your slot is held for 24 hours, then it goes back to others.")}</p>
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
 <div class="booking-grid">
