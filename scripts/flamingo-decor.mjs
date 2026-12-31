@@ -150,7 +150,7 @@ body{margin:0;background:#f7f5f0;color:#141210;font-family:Cairo,system-ui,sans-
 .dc-lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(20,18,16,.55);border:1px solid rgba(247,245,240,.35);color:#f7f5f0;border-radius:999px;width:46px;height:46px;font-size:22px;cursor:pointer}
 .dc-lb-prev{inset-inline-start:10px}
 .dc-lb-next{inset-inline-end:10px}
-.dc-lb-count{position:absolute;bottom:16px;inset-inline-start:0;inset-inline-end:0;text-align:center;color:#e9e2d2;font-size:12.5px}
+.dc-lb-count{position:absolute;bottom:16px;inset-inline-start:0;inset-inline-end:0;text-align:center;color:#e9e2d2;font-size:12.5px;direction:ltr;unicode-bidi:isolate}
 .dc-lb:focus{outline:none}
 @media(max-width:620px){.dc-lb-nav{display:none}}
 </style>
@@ -171,7 +171,7 @@ ${figures}
 <button class="dc-lb-nav dc-lb-prev" type="button" aria-label="الصورة السابقة">‹</button>
 <img alt="">
 <button class="dc-lb-nav dc-lb-next" type="button" aria-label="الصورة التالية">›</button>
-<span class="dc-lb-count"></span>
+<span class="dc-lb-count" dir="ltr"></span>
 </div>
 <footer><a class="brand brand-logo" href="/"><img class="brand-logo-img" src="/images/logo/amaken-logo.png" alt="AMAKEN — Photo Session" width="754" height="518"></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© أماكن</span></footer>
 <script>
