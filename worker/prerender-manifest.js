@@ -94,7 +94,7 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 36437,
+  "bytes": 36343,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -130,13 +130,13 @@ export const PRERENDER = {
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 6574,
+  "bytes": 6539,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 10054,
+  "bytes": 9773,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  },

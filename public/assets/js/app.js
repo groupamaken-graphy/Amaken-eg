@@ -1376,7 +1376,8 @@ if(placeMatch){
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'"'+respAttrs(hero,100,100)+fullAttr(hero)+' alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
   const addressBadge=addressPending?'<span class="place-hero-status pending">الموقع قيد التأكيد</span>':'<span class="place-hero-status">موقع التصوير</span>';
   /* هيرو المكان: صورة أكبر على الموبايل، والاسم والمنطقة تحته، وزرار واحد يودّي على الجلسات */
-  const heroCta=linkedSessions.length?{tag:"a",href:"#sessions",label:"شوف الجلسات ("+linkedSessions.length+")",variant:"outline"}:null;
+  /* زرار واحد لكل وظيفة: قسم الجلسات تحته بيعرض الجلسات، فمفيش زرار تاني لنفس الحاجة. */
+  const heroCta=null;
   /* مميزات المكان وقواعده: من اللوحة بس. اللي مش متأكد منه ما بيتكتبش، والمكان اللي
      مفيهوش بيانات مبيظهرش له القسم خالص — مفيش تخمين ومفيش سطور فاضية. */
   const PLACE_FEATURE_LABELS={naturalLight:eb("Natural light","نور طبيعي"),indoor:eb("Indoor","داخلي"),outdoor:eb("Outdoor","خارجي"),dressing:eb("Dressing room","غرفة تجهيز"),parking:eb("Parking","باركينج"),ac:eb("Air conditioning","تكييف")};
@@ -1680,7 +1681,7 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   /* غلاف الصفحة تصميم براند مش صورة عرايس (طلب مسعد ٣١ ديسمبر): العميل داخل يشوف مين بيصوّر.
      كل صور الموقع فيها عرايس، فمفيش صورة تليق هنا — خلفية هادية واسم الفريق. */
   `<section class="cover-v2 cover-brand" aria-label="فريق تصوير اماكن"><span class="cv-veil"></span><div class="cv-copy"><div class="cv-text"><p class="eyebrow">أماكن · مصورون</p><div class="cv-place"><h1>فريق تصوير اماكن</h1></div><p class="cv-area">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div></section>`
-  +actionStrip([{icon:TILE.pin,href:"/#places",label:"اكتشف الأماكن"},{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
+  +actionStrip([{icon:TILE.grid,href:"/sessions/",label:"اكتشف الجلسات"}])
   +`<section class="section-wrap team-block" id="photographers"><div class="section-heading"><div><h2>المصورون</h2><p class="team-lede">${groups.length} مصورين وفرق تصوير بيصوّروا على أماكن.</p></div></div><div class="team-grid">${groups.map(g=>{
   const cover=phCover(g.page.split("/")[2]);
   const places=new Set(g.items.map(x=>x.placeId||x.id)).size;
