@@ -1433,8 +1433,16 @@ if(placeMatch){
   const placeFeatures=p.features&&typeof p.features==="object"?p.features:{};
   const placeRules=p.rules&&typeof p.rules==="object"?p.rules:{};
   /* مميزات المكان: بنكتب اللي متأكد منه بس — فيه أو مفيش. «مش متأكد» مش بتظهر خالص. */
-  const featureList=Object.keys(PLACE_FEATURE_LABELS).filter(key=>placeFeatures[key]===true||placeFeatures[key]===false)
-    .map(key=>placeFeatures[key]===true?PLACE_FEATURE_LABELS[key]:eb("No ","مفيش ")+PLACE_FEATURE_LABELS[key]);
+  const FEATURE_TEXT={
+    naturalLight:[eb("Natural light","فيه نور طبيعي"),eb("No natural light","مفيش نور طبيعي")],
+    indoor:[eb("Indoor","المكان داخلي"),eb("No indoor space","مفيش مكان داخلي")],
+    outdoor:[eb("Outdoor","المكان خارجي"),eb("No outdoor space","مفيش مكان خارجي")],
+    dressing:[eb("Dressing room","فيه غرفة تجهيز"),eb("No dressing room","مفيش غرفة تجهيز")],
+    parking:[eb("Parking","فيه باركينج"),eb("No parking","مفيش باركينج")],
+    ac:[eb("Air conditioning","فيه تكييف"),eb("No air conditioning","مفيش تكييف")]
+  };
+  const featureList=Object.keys(FEATURE_TEXT).filter(key=>placeFeatures[key]===true||placeFeatures[key]===false)
+    .map(key=>placeFeatures[key]===true?FEATURE_TEXT[key][0]:FEATURE_TEXT[key][1]);
   const capacityLine=String(placeFeatures.capacity||"").trim();
   const ruleLines=Object.keys(PLACE_RULE_LABELS).filter(key=>String(placeRules[key]||"").trim()).map(key=>[PLACE_RULE_LABELS[key],String(placeRules[key]).trim()]);
   /* البلوك كله بيختفي لو مفيش ولا معلومة مؤكدة: مفيش أسطر «غير متاح» ولا بلوك فاضي.
