@@ -162,6 +162,11 @@ async function sitemapResponse(origin, env) {
     { path: "/areas/maadi/", pr: "0.7" },
     { path: "/areas/nasr-city/", pr: "0.7" },
     { path: "/areas/giza/", pr: "0.7" },
+    { path: "/areas/new-cairo/", pr: "0.7" },
+    { path: "/areas/helwan/", pr: "0.7" },
+    { path: "/areas/hurghada/", pr: "0.7" },
+    { path: "/areas/cairo/", pr: "0.7" },
+    { path: "/guides/wedding-places-cairo/", pr: "0.5" },
     { path: "/about/", pr: "0.4" },
     { path: "/faq/", pr: "0.4" }
   ];
