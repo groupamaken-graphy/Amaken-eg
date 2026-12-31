@@ -2272,3 +2272,11 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 .lightbox{padding-bottom:104px}
 .lightbox-image{max-height:calc(100dvh - 180px)}
 @media(max-width:600px){.lightbox{padding:55px 8px 112px}.lightbox-cap{bottom:50px;font-size:12px;width:min(94%,520px)}.lightbox-image{max-height:calc(100dvh - 190px)}}
+
+/* معرض صور المكان (plg = place gallery) — أسماء خاصة عشان مفيش تعارض مع كلاسات قديمة */
+.plg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.plg-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.plg-cell{display:block;padding:0;border:0;background:#efe9dc;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:3/4}
+.plg-cell img{width:100%;height:100%;object-fit:cover;display:block}
+.plg-cap{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:min(92%,660px);margin:0;text-align:center;color:#efe6d4;font-size:12.5px;line-height:1.65;pointer-events:none}
+@media(max-width:600px){.plg-cap{bottom:48px;font-size:12px;width:min(94%,520px)}}
