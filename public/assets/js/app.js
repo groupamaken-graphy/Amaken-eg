@@ -3074,8 +3074,22 @@ if(shareRoute==="/share"){
   /* الصفحة دي بتخدم حالتين: مشاركة جلسة، والانضمام لفريق أماكن (?join=1).
      نفس الصفحة ونفس الفورم — الحقول بتتغيّر بس. */
   const shareJoin=/[?&]join=1/.test(location.search)||location.hash==="#join";
+  /* تعبئة سطر الإيقاع من إعدادات الخطة نفسها — مفيش رقم مكتوب مرتين. */
+  const fillRhythm=el=>{
+    if(!el)return;
+    fetch("/api/plan",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+      const rh=d&&d.rhythm; if(!rh)return;
+      const site=rh.site||{}, media=rh.media||{};
+      if(!site.perWeek||!media.day)return;
+      const ar=v=>String(v).replace(/[0-9]/g,ch=>"٠١٢٣٤٥٦٧٨٩"[Number(ch)]);
+      const days=(site.days||[]).join(" و");
+      const chans=(media.channels||[]).join(" · ");
+      el.textContent="بعد الموافقة: "+(el.dataset.subject||"صفحتك")+" بتنزل على الموقع في أول موعد فاضي — الموقع بينشر "+ar(site.perWeek)+" جلسات كل أسبوع"+(days?" ("+days+")":"")+"، بداية من "+site.startLabel+"."+(chans?" وعلى "+chans+": منشور واحد كل "+media.day+"، بداية من "+media.startLabel+".":"")+" الترتيب بالأسبقية في الإرسال.";
+    }).catch(()=>{});
+  };
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
-  const shareRhythm='<p class="share-terms">بعد الموافقة: صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p>';
+  /* سطر الإيقاع بيتعبّى من /api/plan عشان الأرقام والأيام تفضل مطابقة لإعدادات الخطة. */
+  const shareRhythm='<p class="share-terms" id="shareRhythm" data-subject="صفحتك">بعد الموافقة: صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p>';
   const shareHead=shareJoin
    ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك في تلات خطوات. بنراجع كل طلب قبل ما ينزل على الموقع.</p>'+shareRhythm+'<p class="share-terms">الانضمام لفريق أماكن شراكة بينك وبين الفريق: بنبص على شغلك، وبنحدد الشروط مع بعض قبل أي نشر.</p></section>'+
     '<section class="section-wrap place-how" aria-label="إزاي تشارك شغلك"><h2>إزاي تشارك شغلك</h2><ol class="place-how-steps">'+
@@ -3102,6 +3116,7 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
 </form>
 </section>`;
 
+  fillRhythm(document.querySelector("#shareRhythm"));
   const shareForm=document.querySelector("#shareForm");
   const shareMessage=document.querySelector("#shareMessage");
   const shareFields={
@@ -3189,7 +3204,7 @@ const placeAddRoute=path.replace(/\/+$/,"");
 if(placeAddRoute==="/add-place"){
   /* طلبات الأماكن بتروح لصاحب أماكن على الإيميل — مفيش رقم بيتفتح ولا واتساب. */
   setPageTitle("/add-place/","اضافة مكان | Amaken");
-  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p><p class="share-terms">بعد الموافقة: صفحة المكان بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>اضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p><p class="share-terms" id="placeRhythm" data-subject="صفحة المكان">بعد الموافقة: صفحة المكان بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p></section>
 <section class="section-wrap place-how" aria-label="إزاي بتشتغل"><h2>إزاي بتشتغل</h2><ol class="place-how-steps"><li>تبعت بيانات المكان وصوره من الفورم.</li><li>نراجعها ونتأكد من الصور والإحداثيات.</li><li>صفحة المكان تتنشر على الموقع، وتبعتلك لينكها.</li></ol><p class="place-how-line">ينفع فيلا، حديقة، قاعة، مكان مفتوح، أو أي مكان بيتصوّر فيه.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="placeForm" novalidate>
@@ -3237,6 +3252,7 @@ if(placeAddRoute==="/add-place"){
 </form>
 </section>`;
 
+  fillRhythm(document.querySelector("#placeRhythm"));
   const placeForm=document.querySelector("#placeForm");
   const placeMessage=document.querySelector("#placeMessage");
   const placeValue=selector=>String(document.querySelector(selector)?.value||"").trim();
