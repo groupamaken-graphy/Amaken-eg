@@ -2197,3 +2197,6 @@ img.lqip.is-loaded{opacity:1}
 .pp-next-card b{color:#2b2620}
 .pp-next-card .pp-channel{margin-top:8px}
 @media (max-width:560px){.pp-next .pp-next-grid{grid-template-columns:1fr}}
+
+/* قاعدة مسعد: مفيش نص أصغر من ١٢ بكسل. <small> الافتراضي بيطلع ١١ بكسل، فبنرفعه. */
+small{font-size:max(12px,0.85em)}
