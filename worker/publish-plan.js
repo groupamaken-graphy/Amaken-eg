@@ -8,7 +8,8 @@
 //
 // مفيش جدول مكتوب بالإيد: الأرقام بتتقرأ من الإعدادات، والتواريخ بتتحسب منها كل مرة،
 // والجلسات والأماكن بتيجي من نفس بيانات الموقع (SEO.plan) واللي بيتضاف من اللوحة.
-// علامة «اتنشر» بتتسجل في plan_marks من اللوحة، وبتشيل البند من الجدول وتزحزح اللي بعده.
+// علامة «اتنشر» بتتسجل في plan_marks من اللوحة: البند بيفضل في الجدول ومكتوب جنبه «تم النشر»
+// (بتاريخ نشره)، ومواعيده بتتحرر للباقي فبيتقدم الدور.
 
 import { json } from "./http.js";
 import { SEO } from "./seo-data.js";
@@ -126,9 +127,16 @@ export async function savePlanSettings(env, body) {
 export async function planMarks(env) {
   if (!env?.DB) return {};
   await ensurePlanSchema(env);
-  const { results } = await env.DB.prepare("SELECT key, site, media FROM plan_marks").all().catch(() => ({ results: [] }));
+  const { results } = await env.DB.prepare("SELECT key, site, media, updated_at FROM plan_marks").all().catch(() => ({ results: [] }));
   const out = {};
-  for (const row of results || []) out[String(row.key)] = { site: Number(row.site) === 1, media: Number(row.media) === 1 };
+  for (const row of results || []) {
+    out[String(row.key)] = {
+      site: Number(row.site) === 1,
+      media: Number(row.media) === 1,
+      /* تاريخ التعليم: أقرب حاجة عندنا لتاريخ النشر الفعلي. */
+      at: String(row.updated_at || "").slice(0, 10) || todayIso()
+    };
+  }
   return out;
 }
 
@@ -288,6 +296,8 @@ export async function buildSchedule(env) {
       siteState: session.live ? "live" : (mark.site ? "done" : "scheduled"),
       siteDate: "",
       mediaDate: "",
+      siteAt: mark.at || "",
+      mediaAt: mark.at || "",
       mediaState: mark.media ? "done" : "scheduled"
     };
     if (!session.live && !mark.site) row.siteDate = take(sessionSiteSlots, base);
@@ -309,6 +319,8 @@ export async function buildSchedule(env) {
       siteState: place.live ? "live" : (mark.site ? "done" : "scheduled"),
       siteDate: "",
       mediaDate: "",
+      siteAt: mark.at || "",
+      mediaAt: mark.at || "",
       mediaState: mark.media ? "done" : "scheduled"
     };
     if (!place.live && !mark.site) row.siteDate = take(placeSiteSlots, base);
@@ -355,6 +367,42 @@ export async function buildSchedule(env) {
           siteLive: row.siteState === "live"
         });
       }
+      /* البند اللي اتعلّم «اتنشر» بيفضل في الجدول ومكتوب جنبه «تم النشر» بتاريع تعليمه،
+         بدل ما يختفي من غير أثر. */
+      if (row.siteState === "done") {
+        out.push({
+          key: row.key + ":site",
+          item: row.key,
+          kind: row.kind,
+          name: row.name,
+          place: row.place,
+          photographer: row.photographer,
+          thumb: row.thumb,
+          channel: "site",
+          date: row.siteAt,
+          time: "",
+          channels: [],
+          siteLive: false,
+          published: true
+        });
+      }
+      if (row.mediaState === "done") {
+        out.push({
+          key: row.key + ":media",
+          item: row.key,
+          kind: row.kind,
+          name: row.name,
+          place: row.place,
+          photographer: row.photographer,
+          thumb: row.thumb,
+          channel: "media",
+          date: row.mediaAt,
+          time: "",
+          channels: [],
+          siteLive: row.siteState === "live",
+          published: true
+        });
+      }
     }
     return out.sort((a, b) => (a.date === b.date ? (a.channel === "site" ? -1 : 1) - (b.channel === "site" ? -1 : 1) : a.date < b.date ? -1 : 1));
   };
@@ -365,7 +413,8 @@ export async function buildSchedule(env) {
 
   const placesPosts = postsOf("place");
   const sessionsPosts = postsOf("session");
-  const allPosts = [...placesPosts, ...sessionsPosts].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  /* الأرقام بتاعة نافذة الخطة بتتحسب من اللي لسه هيتر جدولته، مش من اللي اتنشر خلاص. */
+  const allPosts = [...placesPosts, ...sessionsPosts].filter(post => !post.published).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const lastDate = allPosts.length ? allPosts[allPosts.length - 1].date : start;
   const weeks = Math.max(1, Math.ceil((daysBetween(start, lastDate) + 1) / 7));
 

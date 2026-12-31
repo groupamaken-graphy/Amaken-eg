@@ -3174,9 +3174,10 @@ function planMiniTable(mount, kind, heading, note) {
           ? '<img class="pp-thumb" src="' + esc(encodeURI(row.thumb)) + '" alt="" width="72" height="72" loading="lazy" decoding="async">'
           : '<span class="pp-thumb pp-thumb-empty" aria-hidden="true"></span>';
         const sub = kind === "session" ? [row.photographer, row.place].filter(Boolean).join(" · ") : (row.place || "");
-        const site = row.site ? label(row.site.date) : "اتنشر";
+        const site = row.site ? label(row.site.date) : "تم النشر";
         const media = row.media ? label(row.media.date) + (row.media.time ? " · " + time(row.media.time) : "") : "قريب";
-        return '<li class="pp-row">' + thumb + '<div class="pp-body"><p class="pp-name">' + esc(row.name) + '</p>'
+        const published = Boolean((row.site && row.site.published) || (row.media && row.media.published));
+        return '<li class="pp-row' + (published ? ' pp-row-done' : '') + '">' + thumb + '<div class="pp-body"><p class="pp-name">' + esc(row.name) + (published ? '<span class="pp-done">تم النشر</span>' : '') + '</p>'
           + (sub ? '<p class="pp-sub">' + esc(sub) + '</p>' : '')
           + '<p class="pp-when"><span class="pp-when-label">على الموقع</span><span class="pp-when-val">' + esc(site) + '</span></p>'
           + '<p class="pp-when"><span class="pp-when-label pp-when-label-media">على الميديا</span><span class="pp-when-val">' + esc(media) + '</span></p>'
@@ -3232,19 +3233,19 @@ if(planRoute==="/publish-plan"){
           ? '<img class="pp-thumb" src="'+esc(encodeURI(row.thumb))+'" alt="" width="72" height="72" loading="lazy" decoding="async">'
           : '<span class="pp-thumb pp-thumb-empty" aria-hidden="true"></span>';
         const sub=row.kind==="session"?[row.photographer,row.place].filter(Boolean).join(" · "):(row.place||"");
+        /* «تم النشر» بتظهر جنب البند اللي اتعلّم في اللوحة، والتاريخ اللي جنبه هو تاريخ نشره. */
+        const published=Boolean((row.site&&row.site.published)||(row.media&&row.media.published));
         const siteLine=row.site
           ? esc(dayLabel(row.site.date))
-          : "اتنشر";
+          : "تم النشر";
         const mediaLine=row.media
           ? esc(dayLabel(row.media.date))+(row.media.time?' · '+esc(timeLabel(row.media.time)):'')
           : "قريب";
-        const chips=(row.media&&row.media.channels||[]).map(c=>'<span class="pp-chip">'+esc(c)+'</span>').join("");
-        html+='<li class="pp-row">'+thumb
-          +'<div class="pp-body"><p class="pp-name">'+esc(row.name)+'</p>'
+        html+='<li class="pp-row'+(published?' pp-row-done':'')+'">'+thumb
+          +'<div class="pp-body"><p class="pp-name">'+esc(row.name)+(published?'<span class="pp-done">تم النشر</span>':'')+'</p>'
           +(sub?'<p class="pp-sub">'+esc(sub)+'</p>':'')
           +'<p class="pp-when"><span class="pp-when-label">على الموقع</span><span class="pp-when-val">'+siteLine+'</span></p>'
           +'<p class="pp-when"><span class="pp-when-label pp-when-label-media">على الميديا</span><span class="pp-when-val">'+mediaLine+'</span></p>'
-          +(chips?'<p class="pp-chips">'+chips+'</p>':'')
           +'</div></li>';
       });
       return html;

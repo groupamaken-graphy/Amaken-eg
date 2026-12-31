@@ -687,10 +687,12 @@ function renderPlan() {
     const head = document.createElement("div");
     head.className = "plan-group-head";
     addText(head, "h3", "", title);
-    addText(head, "small", "row-count", (group.posts || []).length + " جاي · " + (group.done || []).length + " اتنشر");
+    /* اللي اتنشر بييجي في posts معلّم published عشان الصفحة العامة، وهنا بيتعرض من done. */
+    const coming = (group.posts || []).filter(post => !post.published);
+    addText(head, "small", "row-count", coming.length + " جاي · " + (group.done || []).length + " اتنشر");
     box.append(head);
-    if (!(group.posts || []).length) addText(box, "p", "muted", "مفيش بوستات جاية في الجدول.");
-    (group.posts || []).forEach(post => box.append(planPostRow(post, false)));
+    if (!coming.length) addText(box, "p", "muted", "مفيش بوستات جاية في الجدول.");
+    coming.forEach(post => box.append(planPostRow(post, false)));
     (group.done || []).forEach(post => box.append(planPostRow(post, true)));
     planList.append(box);
   };
