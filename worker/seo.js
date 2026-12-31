@@ -282,6 +282,8 @@ const KAREM_EN_SHELL = [
 ];
 /* أسماء المناطق في باند الفوتر على الصفحات الإنجليزية. الترتيب مهم: الأطول الأول
    عشان «الجيزة وأوسيم» ما تتقسمش لـ«الجيزة» + «وأوسيم». */
+/* عناصر القايمة الموحّدة على الصفحات الإنجليزية. */
+const KAREM_EN_NAV = [["جلسات إبراهيم مطر", "Ibrahim Matar's sessions"], ["جلسات محمود عادل", "Mahmoud Adel's sessions"]];
 const KAREM_EN_AREAS = [
   ["الجيزة وأوسيم", "Giza and Ausim"],
   ["مدينة نصر", "Nasr City"],
@@ -295,6 +297,7 @@ function karemEnglishShell(html, path) {
   if (!KAREM_EN_ROUTES.test(path)) return html;
   let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
   for (const [ar, en] of KAREM_EN_SHELL) out = out.split(">" + ar + "<").join(">" + en + "<");
+  for (const [ar, en] of KAREM_EN_NAV) out = out.split(">" + ar + "<").join(">" + en + "<");
   for (const [ar, en] of KAREM_EN_AREAS) out = out.split(">" + ar + "<").join(">" + en + "<");
   /* الخصائص اللي مش نص ظاهر (aria-label وalt وtitle) بتتنقل بنفس القاموس،
      عشان قارئ الشاشة والمعاينة على صفحة إنجليزية يفضلوا إنجليزي. */
