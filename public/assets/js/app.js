@@ -1352,9 +1352,7 @@ if(placeMatch){
   const stripMarkup=stripPhotos.length>=3?'<section class="section-wrap place-strip"><div class="section-heading"><div><h2>صور من <em>'+safePlaceName+'</em></h2></div></div><div class="place-strip-grid">'+stripPhotos.map(src=>'<img src="'+src+'"'+respAttrs(src,47,100)+fullAttr(src)+' alt="صورة من '+safePlaceName+'" loading="lazy" decoding="async" onerror="this.remove()">').join('')+'</div></section>':'';
   const bookableHere=sessions.filter(s=>s.placeId===p.id&&isLiveSession(s)&&(s.id==="porto"||sessionBooking(s)));
   const bookTargets=bookableHere.length?bookableHere:linkedSessions;
-  /* شرط حجز القاعة في فيلا الوزير: بيتكتب في ماركب صفحة المكان نفسه قبل زرار الحجز. */
-  const hallNotice=entity&&entity.id==="villa-wazir-place"?'<p class="booking-notice">التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا. وحجز القاعة بيتم مع المكان مباشرة، مش من خلال أماكن.</p>':"";
-  const bookMarkup=hallNotice+(bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div>'+bookTrustLine()+'</section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'');
+  const bookMarkup=bookableHere.length===1?'<section class="section-wrap place-book"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,attrs:' data-book-session="'+escapePlaceHtml(bookableHere[0].id)+'"'})+'</div>'+bookTrustLine()+'</section>':bookableHere.length>1?'':bookTargets.length?'<section class="section-wrap place-book">'+(bookTargets.length>1?'<p class="place-book-label">احجز الجلسة المناسبة لك</p>':'')+'<div class="tile-row place-book-row">'+bookTargets.map(s=>bookableHere.length?actionTile({icon:TILE.calendar,label:publicCopy(s.name),primary:true,attrs:' data-book-session="'+escapePlaceHtml(s.id)+'"'}):actionTile({icon:TILE.calendar,label:"احجز موعد",primary:true,href:"/sessions/"+escapePlaceHtml(s.id)+"/"})).join('')+'</div></section>':'';
   const packagesMarkup=packagesSection(p,{payNote:p.packagesNote});
   const addressPending=/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(p.area);
   const heroVisual=hero?'<img class="place-detail-cover" src="'+hero+'"'+respAttrs(hero,100,100)+fullAttr(hero)+' alt="صورة المكان '+safePlaceName+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">':'';
@@ -1816,14 +1814,10 @@ const sessionFooterStrip=(()=>{
     const notice=document.createElement("p");
     notice.className="booking-notice";
     notice.textContent=text;
-    const anchor=main.querySelector(".book-bar-hero,.s2-bar,.s2-book,.place-book,.book-bar,.packages-cta");
-    if(anchor&&anchor.parentElement)anchor.parentElement.insertBefore(notice,anchor);
-    else if(anchor)main.insertBefore(notice,anchor);
-    else {
-      const hero=main.querySelector(".s2-hero,.session-hero,.place-hero,section");
-      if(hero&&hero.parentElement)hero.parentElement.insertBefore(notice,hero.nextSibling);
-      else main.insertBefore(notice,main.firstChild);
-    }
+    /* المكان الثابت: تحت الغلاف على طول، فوق كل أزرار الحجز (الشريط الثابت تحت مش مكانه). */
+    const hero=main.querySelector(".s2-hero,.session-hero,.place-hero,.hero-v2")||main.querySelector("section");
+    if(hero&&hero.parentElement)hero.parentElement.insertBefore(notice,hero.nextSibling);
+    else main.insertBefore(notice,main.firstChild);
     return true;
   };
   if(insert())return;
