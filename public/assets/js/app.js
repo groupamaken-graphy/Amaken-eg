@@ -125,7 +125,7 @@ const respAttrs=(src,phoneVw,deskVw,onlySmall)=>{
  /* المسار ممكن ييجي مشفّر (%20) أو بمسافة عادية؛ لازم نفكّه الأول قبل ما نشفّره،
     وإلا % بتبقى %25 والنسخة الصغيرة بتطلب عنوان مش موجود. */
  const enc=u=>{let v=u;try{v=decodeURIComponent(u);}catch{}return encodeURI(v).replace(/#/g,"%23");};
- const cand=enc(base)+'.360.webp 360w, '+enc(base)+'.480.webp 480w, '+enc(base)+'.960.webp 960w'+(onlySmall?'':', '+enc(src)+' '+w+'w');
+ const cand=enc(base)+'.400.webp 400w, '+enc(base)+'.480.webp 480w, '+enc(base)+'.960.webp 960w'+(onlySmall?'':', '+enc(src)+' '+w+'w');
  return ' srcset="'+cand+'" sizes="(max-width:720px) '+phoneVw+'vw, '+deskVw+'vw"';
 };
 const fullAttr=src=>imgSize(src)?' data-full="'+src+'"':"";
