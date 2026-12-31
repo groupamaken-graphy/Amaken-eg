@@ -1612,7 +1612,7 @@ if(placeMatch){
       +'</p></section>';
   })();
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+decorCardMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack+decorAlbumMarkup+placeGalleryLb;
+  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+decorCardMarkup+nearbyMarkup+sameAreaMarkup+stripMarkup+placeBack+decorAlbumMarkup+placeGalleryLb;
   initInlineMaps();
   if(decorAlbum)initDecorAlbum(decorAlbum);
   if(placeGalleryItems.length>=3)initPlaceGallery(placeGalleryItems);
