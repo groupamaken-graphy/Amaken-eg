@@ -1,6 +1,8 @@
 /* يبني صفحة /shots/ من public/assets/js/shots-data.js — عدّل البيانات وبس ثم شغّل: node scripts/shots.mjs */
 import fs from 'node:fs';
 
+/* تاج الإصدار بيتقرا من index.html وقت البناء — قبل كده كان مكتوب هنا بإيد وبيقدم. */
+const SITE_TAG = (fs.readFileSync('public/index.html', 'utf8').match(/site\d+-\d{8}/) || ['site'])[0];
 const raw = fs.readFileSync('public/assets/js/shots-data.js', 'utf8');
 const data = new Function('return (' + raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1) + ')')();
 
@@ -118,7 +120,7 @@ const html = `<!doctype html>
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site753-20261231">
+<link rel="stylesheet" href="/assets/css/style.css?v=${SITE_TAG}">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -189,7 +191,19 @@ ${karemBlock}
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
 <script>window.__SHOTS=${lb};window.__KAREM_COUNT=${karem.shots.length};</script>
-<script src="/assets/js/shots-page.js?v=site753-20261231" defer></script>
+<script src="/assets/js/shots-page.js?v=${SITE_TAG}" defer></script>
+<script>
+/* قايمة الموبايل: الصفحة دي مش بتحمّل app.js، فبنفتح القايمة بسكربت صغير هنا. */
+(function(){
+ var h=document.querySelector(".site-header"),t=h&&h.querySelector(".menu-toggle"),n=h&&h.querySelector("nav");
+ if(!h||!t||!n)return;
+ t.addEventListener("click",function(){
+  var open=h.classList.toggle("menu-open");
+  t.setAttribute("aria-expanded",open?"true":"false");
+ });
+ n.addEventListener("click",function(e){ if(e.target.closest("a")){ h.classList.remove("menu-open"); t.setAttribute("aria-expanded","false"); } });
+})();
+</script>
 </body>
 </html>`;
 fs.writeFileSync('public/shots/index.html', html);
