@@ -2157,7 +2157,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-pink-dress/",
    "type": "session",
    "title": "Desert Rose Resort | Photo session by Karem Ahmed",
-   "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+   "description": "5 photographs from Pink Dress, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/cover.webp",
@@ -2172,7 +2172,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | Photo session by Karem Ahmed",
-     "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+     "description": "5 photographs from Pink Dress, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-pink-dress/",
      "inLanguage": "en",
      "image": [
@@ -2261,7 +2261,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-couples/",
    "type": "session",
    "title": "Desert Rose Resort | Photo session by Karem Ahmed",
-   "description": "4 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+   "description": "4 photographs from Couples on the Lagoon, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-couples/cover.webp",
@@ -2275,7 +2275,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | Photo session by Karem Ahmed",
-     "description": "4 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+     "description": "4 photographs from Couples on the Lagoon, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-couples/",
      "inLanguage": "en",
      "image": [
@@ -2359,7 +2359,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-mother-and-son/",
    "type": "session",
    "title": "Desert Rose Resort | Photo session by Karem Ahmed",
-   "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+   "description": "5 photographs from Mother and Son, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-mother-and-son/cover.webp",
@@ -2374,7 +2374,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | Photo session by Karem Ahmed",
-     "description": "5 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+     "description": "5 photographs from Mother and Son, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-mother-and-son/",
      "inLanguage": "en",
      "image": [
@@ -2463,7 +2463,7 @@ export const SEO = {
    "path": "/sessions/desert-rose-family-sunset/",
    "type": "session",
    "title": "Desert Rose Resort | Photo session by Karem Ahmed",
-   "description": "6 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+   "description": "6 photographs from Family at Sunset, Desert Rose, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
    "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-family-sunset/cover.webp",
@@ -2479,7 +2479,7 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
      "name": "Desert Rose Resort | Photo session by Karem Ahmed",
-     "description": "6 photographs from a photo session at Desert Rose Resort. See the photos and the details.",
+     "description": "6 photographs from Family at Sunset, Desert Rose, a photo session at Desert Rose Resort by Karem Ahmed. See the photos and the details.",
      "url": "https://ph.groupamaken.workers.dev/sessions/desert-rose-family-sunset/",
      "inLanguage": "en",
      "image": [

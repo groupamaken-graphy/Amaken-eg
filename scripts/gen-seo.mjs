@@ -198,7 +198,7 @@ for (const s of liveSessions) {
   const kindPhrase = /زفاف/.test(variant) ? 'من جلسة عروسين' : '';
   const variantPhrase = !kindPhrase && variant ? `، ${variant}` : '';
   const description = KAREM_EN_SESSION.test(path)
-    ? clip(`${photoWordEn(photoCount)} from a photo session at ${EN_PLACE_NAME}. See the photos${bookable(s) ? ' and the times you can book' : ' and the details'}.`, 165)
+    ? clip(`${photoWordEn(photoCount)} from ${ownName.replace(/\s+at\s+Desert Rose\s*$/i, '').replace(/^Desert Rose\s*/i, '') || baseName}, a photo session at ${EN_PLACE_NAME}${who ? ' by ' + who : ''}. See the photos${bookable(s) ? ' and the times you can book' : ' and the details'}.`, 165)
     : clip(`${photoWord(photoCount)}${kindPhrase ? ' ' + kindPhrase : ''} داخل ${baseName}${variantPhrase}. شوف الصور${bookable(s) ? ' والمواعيد المتاحة للحجز' : ''}.`, 165);
   const geo = Array.isArray((place && place.coordinates) || s.coordinates) && ((place && place.coordinates) || s.coordinates).every(Number.isFinite)
     ? (place && place.coordinates) || s.coordinates : null;

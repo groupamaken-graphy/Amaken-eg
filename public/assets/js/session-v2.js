@@ -285,7 +285,7 @@
       '<button class="lightbox-close" type="button" aria-label="إغلاق">×</button>' +
       '<span class="lightbox-counter" aria-live="polite" aria-atomic="true">1 / ' + photoCount + '</span>' +
       '<button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button>' +
-      '<img class="lightbox-image" alt="">' +
+      '<img class="lightbox-image" alt="صورة من الجلسة">' +
       '<button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button>' +
       '<p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p>' +
     '</div>';
@@ -294,7 +294,7 @@
        مخفي دلوقتي بقرار من الإدارة (٣١ ديسمبر) لحد ما مسعد يوافق على تجميع إيميلات
        الزوار: الكود والجدول زي ما هما، والفlag ده بيرجّعه في دقيقة. */
     var REMINDERS_ON = true;
-    var reminderBlock = REMINDERS_ON ? '<section class="s2-remind" aria-label="فكّرني قبل المناسبة">' +
+    var reminderBlock = REMINDERS_ON ? '<section class="s2-remind" aria-label="' + (document.documentElement.lang === "en" ? "Remind me before the occasion" : "فكّرني قبل المناسبة") + '">' +
       '<div class="s2-remind-head">' +
         '<h2>فكّرني قبل المناسبة</h2>' +
         '<p>اكتب إيميلك وتاريخ مناسبك، ونبعتلك تذكير قبلها بأسبوعين.</p>' +
