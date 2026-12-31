@@ -7,7 +7,7 @@
 .brand.brand-logo{gap:0}
 .brand-logo-img{display:block;width:auto;height:46px;opacity:.82}
 /* هامش الهيدر متساوي بالعين: الهامبرجر جواه بادينج ٦px، فبنزّقه ٦px عشان الحرف يبقى على نفس خط علامة الكاميرا. */
-.site-header .menu-toggle{margin-inline-end:-6px}
+.site-header .menu-toggle{margin-inline-end:-13px}
 @media(min-width:900px){.brand-img{height:28px}.brand-logo-img{height:52px}}
 .site-header nav{display:flex;gap:36px;color:#d0c9bd;font-size:13px}.site-header nav a:hover,.text-link:hover{color:var(--gold)}.header-cta,.primary-link{border:1px solid var(--gold);padding:11px 18px;color:var(--cream);font-size:12px}.header-cta span,.primary-link span{color:var(--gold);margin-right:15px}.menu-toggle{display:none;background:none;border:0;color:white;font-size:22px}
 .hero{height:min(720px,78vw);min-height:570px;position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 68% 45%,#65513a 0,#29231b 28%,#11100f 70%)}
