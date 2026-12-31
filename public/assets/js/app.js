@@ -2472,10 +2472,9 @@ function bookingModalEl(){
 <p class="booking-addnote bk-s2"><button type="button" id="bookingAddNote">${bx("+ إضافة ملاحظة","+ Add a note")}</button></p>
 <label class="wide bk-s2" id="bookingNotesField" hidden>${bx("ملاحظات (اختياري)","Notes (optional)")}<input id="bkNotes" name="notes" placeholder="${bx("أي تفاصيل تحب تضيفها","Anything we should know")}"></label>
 </div>
-<div class="bk-steps"><button type="button" class="bk-step-next" id="bkStepNext">${bx("التالي: بياناتك","Next: your details")}</button></div>
 <p class="booking-error" id="bookingError" hidden>${bx("راجع الاسم ورقم الموبايل والتاريخ والوقت والباقة.","Please check the name, phone, date, time and package.")}</p>
 
-<div class="tile-row booking-submit-row"><button type="button" class="bk-step-back" id="bkStepBack">${bx("رجوع","Back")}</button><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
+<div class="tile-row booking-submit-row"><button class="tile tile-primary booking-submit" type="submit"><span class="tile-ico">${TILE.calendar}<span class="tile-lbl">${bx("ابعت الطلب","Send request")}</span></span></button></div>
 </form>`;
   document.body.appendChild(modal);
   /* زرار «إضافة ملاحظة»: الحقل مخفي لحد ما الزائر يطلبه، فما بيطوّلش الفورم على الفاضي. */
@@ -2491,35 +2490,6 @@ function bookingModalEl(){
     });
   })();
 
-  /* خطوتين على الموبايل: الميعاد الأول، وبعده البيانات — وزرار التأكيد ثابت تحت.
-     على الشاشة الكبيرة الخطوتين ظاهرين مع بعض (CSS بس). */
-  (function stepNav(){
-    const form=modal.querySelector("#bookingForm");
-    const next=modal.querySelector("#bkStepNext");
-    const back=modal.querySelector("#bkStepBack");
-    const err=modal.querySelector("#bookingError");
-    if(!form||!next||!back)return;
-    next.addEventListener("click",()=>{
-      const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
-      const dateOk=Boolean(day&&day.value&&month&&month.value&&year&&year.value);
-      const time=bookingState.slotsMode?bookingState.slot:String((modal.querySelector("#bkTime")||{}).value||"");
-      if(!dateOk||!time){
-        if(err){err.textContent="اختار اليوم والميعاد الأول.";err.hidden=false;}
-        const target=dateOk?modal.querySelector("#bookingSlots"):modal.querySelector(".booking-date-field");
-        if(target)target.scrollIntoView({block:"center",behavior:"smooth"});
-        return;
-      }
-      if(err)err.hidden=true;
-      form.classList.add("step-2");
-      form.scrollTop=0;
-      const name=modal.querySelector("#bkName");
-      if(name)setTimeout(()=>{try{name.focus({preventScroll:true});}catch{}},220);
-    });
-    back.addEventListener("click",()=>{
-      form.classList.remove("step-2");
-      form.scrollTop=0;
-    });
-  })();
   const close=event=>{
     if(event){event.preventDefault();event.stopPropagation();}
     modal.classList.remove("open");
@@ -2853,7 +2823,6 @@ function openBooking(config){
   renderBookingPackages();
   renderBookingSummary(modal);
   bookingFillDateSelects(modal);
-  if(formEl)formEl.classList.remove("step-2");
   renderBookingSunset(modal);
   /* التقويم ظاهر من أول لحظة، وبيعرض أول شهر فيه مواعيد فعلية. */
   bookingCalendarStart(modal);
