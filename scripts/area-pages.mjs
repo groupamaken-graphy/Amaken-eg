@@ -137,7 +137,11 @@ const coverOf = place => {
 
 const shortArea = value => {
   const first = String(value || '').split('،')[0].replace(/\s*\d{5,7}\s*$/, '').trim();
-  return first.length > 34 ? first.slice(0, 33).trim() + '…' : first;
+  /* بدون «…»: بناخد أول جزء من العنوان ونقصّه عند آخر كلمة كاملة. */
+  if (first.length <= 34) return first;
+  const cut = first.slice(0, 34);
+  const at = cut.lastIndexOf(' ');
+  return (at > 12 ? cut.slice(0, at) : cut).trim();
 };
 
 const LEAFLET_HEAD = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><style>.area-map{height:260px;border-radius:14px;margin:20px 0 0;border:1px solid #e7e1d5}</style>';
