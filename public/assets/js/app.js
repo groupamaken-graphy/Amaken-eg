@@ -3174,20 +3174,17 @@ if(shareRoute==="/share"){
   /* الطلبات بتروح لصاحب أماكن على الإيميل — مفيش رقم بيتفتح ولا واتساب. */
   /* الصفحة دي بتخدم حالتين: مشاركة جلسة، والانضمام لفريق أماكن (?join=1).
      نفس الصفحة ونفس الفورم — الحقول بتتغيّر بس. */
+  /* الصفحة دي بتخدم حالتين: مشاركة جلسة، والانضمام لفريق أماكن (?join=1).
+     نفس الصفحة ونفس الفورم — الحقول بتتغيّر بس. النصوص قصيرة عن قصد (٣١ ديسمبر). */
   const shareJoin=/[?&]join=1/.test(location.search)||location.hash==="#join";
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
-  /* سطر الإيقاع بيتعبّى من /api/plan عشان الأرقام والأيام تفضل مطابقة لإعدادات الخطة. */
-  /* «بنختار على إيه»: المعايير معلنة قبل ما أي حد يبعت، بنفس اللينك على صفحة «إضافة مكان». */
-  const pickCriteria='<section class="section-wrap pick-criteria" aria-label="بنختار على إيه"><h2>بنختار على إيه</h2><ul class="pick-list"><li>صور حقيقية بجودة كاملة، من المكان نفسه — مش صور مبعوتة أو مضغوطة.</li><li>المكان متاح للتصوير فعلًا، ومواعيده معروفة.</li><li>بيانات صحيحة ومؤكدة: العنوان والسعة والتفاصيل.</li><li>قواعد المكان واضحة: مسموح إيه، وممنوع إيه، وشروط التصوير.</li></ul><p class="pick-note">اللي مش واضح بنسأل عليه، ومفيش حاجة بتتنشر قبل ما نتأكد منها.</p></section>';
   const shareHead=shareJoin
-   ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك في تلات خطوات. بنراجع كل طلب قبل ما ينزل على الموقع.</p>'+'<p class="share-terms">الانضمام لفريق أماكن شراكة بينك وبين الفريق: بنبص على شغلك، وبنحدد الشروط مع بعض قبل أي نشر.</p></section>'+
-    '<section class="section-wrap place-how" aria-label="إزاي تشارك شغلك"><h2>إزاي تشارك شغلك</h2><ol class="place-how-steps">'+
-    '<li>اعمل فولدر على درايف باسمك، وجواه فولدر لكل جلسة باسمها. مثال: فولدر «المصور أحمد علي» وجواه «سيشن الأزهر».</li>'+
-    '<li>شارك الفولدر: يا إما «أي حد عنده اللينك» وتحط اللينك تحت، يا إما تشاركه مع groupamaken@gmail.com وإحنا نقبله.</li>'+
-    '<li>ابعت بياناتك، وإحنا نختار المناسب وننشره على الموقع وفيسبوك وانستجرام.</li>'+
-    '</ol></section>'
-   :'<section class="share-hero"><h1>شارك <em>شغلك مع أماكن</em></h1><p>لو انت مصور وعندك جلسة تصوير عايزها تظهر على أماكن، أو عايز تبقى ضمن فريق أماكن، ابعت بياناتك من هنا. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «إضافة مكان» بدل دي. بنراجع كل طلب قبل ما ينزل على الموقع.</p></section>';
-  document.querySelector("main").innerHTML=shareHead+pickCriteria+`
+   ?'<section class="share-hero"><h1>انضم <em>لفريق أماكن</em></h1><p>ابعت شغلك، وإحنا نراجعه قبل النشر. الانضمام شراكة بينك وبين الفريق، والشروط بنتفق عليها مع بعض.</p></section>'
+   :'<section class="share-hero"><h1>شارك <em>شغلك مع أماكن</em></h1><p>لو انت مصور وعندك جلسة عايزها تظهر على أماكن، ابعت بياناتك من هنا. لو انت صاحب مكان أو مسؤول عنه، استخدم صفحة «إضافة مكان».</p></section>';
+  const shareNeeds='<section class="section-wrap pick-criteria" aria-label="محتاجين إيه"><h2>محتاجين إيه</h2><ul class="pick-list"><li>صور أصلية من الجلسة، مش مضغوطة.</li><li>جلسة مصورة في مكان حقيقي.</li><li>اسم المكان والمصور، وبيانات صحيحة.</li><li>موافقتك على النشر على أماكن وفيسبوك وانستجرام.</li></ul></section>';
+  const shareSteps='<section class="section-wrap place-how" aria-label="إزاي بتمشي"><h2>إزاي بتمشي</h2><ol class="place-how-steps"><li>تبعت من الفورم تحت.</li><li>نراجع شغلك ونتأكد منه.</li><li>شغلك ينزل على الموقع، وبنبلّغك باللينك.</li></ol><p class="place-how-line">بنراجع كل طلب قبل النشر.</p></section>';
+  const shareMonth='<section class="section-wrap share-month" aria-label="جلسة الشهر"><h2>جلسة الشهر</h2><p class="share-month-lead">كل شهر بنختار جلسة منشورة على الموقع — ٨ صور على الأقل، كل صورة ليها وصف ونص بديل، والمكان والمصور مؤكدين، ومن غير سعر أو عرض في أي صورة — وتنزل في مقدمة صفحة «لقطات». مفيش مقابل مادي، ومفيش وعد بنشر.</p></section>';
+  document.querySelector("main").innerHTML=shareHead+shareNeeds+shareSteps+`
 <section class="section-wrap share-section">
 <form class="share-form" id="shareForm" novalidate>
 <div class="share-grid">
@@ -3200,12 +3197,10 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
 <div class="share-field share-field-wide share-agree"><label class="share-check"><input type="checkbox" id="shAgree" name="agree" required><span>الصور بتاعتي، وموافق على نشرها على موقع أماكن وصفحات أماكن على فيسبوك وانستجرام.</span></label></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="shWebsite">موقعك</label><input id="shWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وفريق أماكن بيراجعه قبل النشر.</p></div>
+<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل.</p></div>
 <p class="share-message" id="shareMessage" role="alert" aria-live="polite" hidden></p>
 </form>
-</section>
-<section class="section-wrap share-after" aria-label="إيه اللي بيحصل بعد الإرسال"><h2>إيه اللي بيحصل بعد الإرسال</h2><p class="share-after-line">بنستلم طلبك، بنراجعه، وبننشر بالترتيب اللي وصل بيه. وبنبلّغك أول ما شغلك ينزل على الموقع.</p></section>
-<section class="section-wrap share-month" aria-label="جلسة الشهر"><h2>جلسة الشهر</h2><p class="share-month-lead">كل شهر بنختار جلسة واحدة تنزل في مقدمة صفحة «لقطات». الاختيار على الشغل نفسه، ومعاييره معلنة:</p><ul class="pick-list"><li>جلسة منشورة على الموقع.</li><li>٨ صور على الأقل.</li><li>كل صورة ليها وصف ونص بديل.</li><li>المكان والمصور مؤكدين.</li><li>مفيش سعر ولا عرض في أي صورة.</li></ul><p class="pick-note">مفيش مقابل مادي على الاختيار، ومفيش وعد بنشر جلسة معيّنة.</p></section>`;
+</section>`+shareMonth;
 
   const shareForm=document.querySelector("#shareForm");
   const shareMessage=document.querySelector("#shareMessage");
@@ -3277,7 +3272,6 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
     if(waLink){
       try{window.open(waLink,"_blank","noopener");}catch{}
     }
-    const rhythmLine="بعد الموافقة، صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت.\nطلبك بيتحط في القايمة بترتيب وصوله، وتقدر تشوف دورك وموعده التقديري هنا:";
     shareSay(shareJoin?"وصلنا طلبك. فريق أماكن هيراجع شغلك قبل النشر.":"وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.","success");
   });
 }
@@ -3287,9 +3281,9 @@ const placeAddRoute=path.replace(/\/+$/,"");
 if(placeAddRoute==="/add-place"){
   /* طلبات الأماكن بتروح لصاحب أماكن على الإيميل — مفيش رقم بيتفتح ولا واتساب. */
   setPageTitle("/add-place/","إضافة مكان | Amaken");
-  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>إضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — وحابب مكانك يظهر على أماكن، اكتب تفاصيله هنا: العنوان والرسوم والسعة والعروض. بنراجع كل طلب قبل النشر.</p><p class="share-terms" id="placeRhythm" data-subject="صفحة المكان">بعد الموافقة: صفحة المكان بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p></section>
-<section class="section-wrap pick-criteria" aria-label="بنختار على إيه"><h2>بنختار على إيه</h2><ul class="pick-list"><li>صور حقيقية بجودة كاملة، من المكان نفسه — مش صور مبعوتة أو مضغوطة.</li><li>المكان متاح للتصوير فعلًا، ومواعيده معروفة.</li><li>بيانات صحيحة ومؤكدة: العنوان والسعة والتفاصيل.</li><li>قواعد المكان واضحة: مسموح إيه، وممنوع إيه، وشروط التصوير.</li></ul><p class="pick-note">اللي مش واضح بنسأل عليه، ومفيش حاجة بتتنشر قبل ما نتأكد منها.</p></section>
-<section class="section-wrap place-how" aria-label="إزاي بتشتغل"><h2>إزاي بتشتغل</h2><ol class="place-how-steps"><li>تبعت بيانات المكان وصوره من الفورم.</li><li>نراجعها ونتأكد من الصور والإحداثيات.</li><li>صفحة المكان تتنشر على الموقع، وتبعتلك لينكها.</li></ol><p class="place-how-line">ينفع فيلا، حديقة، قاعة، مكان مفتوح، أو أي مكان بيتصوّر فيه.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>إضافة <em>مكان</em></h1><p>لو انت صاحب أو مسؤول عن مكان تصوير — فيلا أو قاعة أو لوكيشن أو فندق — ابعت بياناته من هنا. بنراجع كل طلب قبل النشر.</p></section>
+<section class="section-wrap pick-criteria" aria-label="محتاجين إيه"><h2>محتاجين إيه</h2><ul class="pick-list"><li>صور أصلية من المكان نفسه.</li><li>المكان متاح للتصوير، ومواعيده معروفة.</li><li>بيانات مؤكدة: العنوان والسعة والرسوم.</li><li>قواعد المكان: مسموح إيه وممنوع إيه.</li></ul></section>
+<section class="section-wrap place-how" aria-label="إزاي بتمشي"><h2>إزاي بتمشي</h2><ol class="place-how-steps"><li>تبعت من الفورم تحت.</li><li>نراجع ونتأكد من الصور والبيانات.</li><li>صفحة المكان تنزل، وبنبلّغك بلينكها.</li></ol><p class="place-how-line">بنراجع كل طلب قبل النشر.</p></section>
 <section class="section-wrap share-section">
 <form class="share-form" id="placeForm" novalidate>
 <div class="share-grid">
@@ -3331,7 +3325,7 @@ if(placeAddRoute==="/add-place"){
 <div class="share-field share-field-wide"><label for="plNotes">أي تفاصيل تانية</label><textarea id="plNotes" name="notes" maxlength="800" placeholder="حاجات مهمة: موقف، مدخل، كهربا، تجهيزات، مسؤول التصوير..."></textarea></div>
 </div>
 <div class="share-hp" aria-hidden="true"><label for="plWebsite">موقعك</label><input id="plWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.pin}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وفريق أماكن بيراجعه قبل النشر.</p></div>
+<div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.pin}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل.</p></div>
 <p class="share-message" id="placeMessage" role="alert" aria-live="polite" hidden></p>
 </form>
 </section>`;
@@ -3410,7 +3404,7 @@ if(placeAddRoute==="/add-place"){
     if(waLink){
       try{window.open(waLink,"_blank","noopener");}catch{}
     }
-    placeSay("وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.\nبعد الموافقة، صفحة المكان بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت.\nطلبك بيتحط في القايمة بترتيب وصوله، وتقدر تشوف دوره وموعده التقديري هنا:","success","خطة النشر");
+    placeSay("وصلنا طلبك واتسجل. فريق أماكن هيراجع الطلب قبل النشر.");
     placeForm.reset();
   });
 }

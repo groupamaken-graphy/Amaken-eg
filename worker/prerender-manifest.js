@@ -292,13 +292,13 @@ export const PRERENDER = {
  },
  "/add-place/": {
   "file": "/prerender/add-place.html",
-  "bytes": 9013,
+  "bytes": 7950,
   "dir": "",
   "heading": "إضافة مكان"
  },
  "/share/": {
   "file": "/prerender/share.html",
-  "bytes": 5323,
+  "bytes": 4614,
   "dir": "",
   "heading": "شارك شغلك مع أماكن"
  },
