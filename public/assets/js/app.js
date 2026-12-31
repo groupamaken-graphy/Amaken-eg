@@ -2116,7 +2116,7 @@ function bookingCalendarRender(modal,monthKey,state){
     for(let day=1;day<=total;day++){
       const iso=key+"-"+String(day).padStart(2,"0");
       const on=state.selected===iso;
-      if(iso<todayIso)out+='<button type="button" class="cal-day is-off is-past" disabled aria-disabled="true"><span class="cal-day-num">'+day+'</span></button>';
+      if(iso<todayIso)out+='<span class="cal-blank" aria-hidden="true"></span>';
       else if(!available.has(iso))out+='<button type="button" class="cal-day is-off" disabled aria-disabled="true"><span class="cal-day-num">'+day+'</span></button>';
       else out+='<button type="button" class="cal-day'+(on?" is-on":"")+'" data-cal-date="'+iso+'" aria-pressed="'+on+'"><span class="cal-day-num">'+day+'</span></button>';
     }
@@ -2134,6 +2134,23 @@ function bookingCalendarRender(modal,monthKey,state){
    +(empty?'<p class="cal-empty">'+bx('مفيش مواعيد فاضية في ','No open dates in ')+bookingMonthNames[month-1]+' '+year+bx('. جرّب الشهر اللي بعده.','. Try the next month.')+'</p>':"")
    +(state.loading?'<p class="cal-loading">'+bx('بنجيب الأيام المتاحة…','Loading open dates…')+'</p>':"");
 }
+/* اليوم المختار مصدره واحد: bookingState.selectedDate.
+   الشريط والتقويم بيعرضوا نفس الاختيار، ومفيش أي تمييز تاني يشبهه. */
+function bookingWeekSync(modal){
+  const iso=bookingState.selectedDate||"";
+  modal.querySelectorAll("#bookingWeek .bk-week-day").forEach(node=>{
+    node.classList.toggle("is-on",Boolean(iso)&&node.dataset.weekDate===iso);
+  });
+  const cal=modal.querySelector("#bookingCalendar");
+  if(cal&&!cal.hidden&&iso){
+    cal.querySelectorAll("[data-cal-date]").forEach(node=>{
+      const on=node.dataset.calDate===iso;
+      node.classList.toggle("is-on",on);
+      node.setAttribute("aria-pressed",String(on));
+    });
+  }
+}
+
 /* شريط أقرب أسبوع: أول ٧ أيام فيها ميعاد فاضي، من نفس واجهة المواعيد.
    الفورم بيفتح على الشريط ده، والشهر كله بيبقى اختياري لو الزائر عايز يوم أبعد. */
 async function bookingWeekLoad(modal){
@@ -2147,16 +2164,19 @@ async function bookingWeekLoad(modal){
     if(!response.ok||!data||data.blocking===false){box.hidden=true;return;}
     const days=(Array.isArray(data.days)?data.days:[]).slice(0,7);
     if(!days.length){box.innerHTML='<p class="bk-week-hint">مفيش مواعيد فاضية في الأسبوعين الجايين. شوف الشهر كله تحت.</p>';return;}
+    /* أول يوم فيه مواعيد هو الاختيار الافتراضي، وبيبان في الشريط والتقويم مع بعض. */
+    if(!bookingState.selectedDate)bookingState.selectedDate=days[0].date;
     box.innerHTML='<div class="bk-week-row">'+days.map(item=>{
       const d=new Date(item.date+"T12:00:00");
       const wd=WEEKDAY_AR[d.getDay()]||"";
       return '<button type="button" class="bk-week-day" data-week-date="'+escapePlaceHtml(item.date)+'" data-week-time="'+escapePlaceHtml(item.time||"")+'"><b>'+escapePlaceHtml(wd)+'</b><span>'+escapePlaceHtml(String(d.getDate()))+'</span></button>';
     }).join("")+'</div>';
+    bookingWeekSync(modal);
     box.querySelectorAll("[data-week-date]").forEach(btn=>{
       btn.addEventListener("click",()=>{
-        box.querySelectorAll(".bk-week-day").forEach(node=>node.classList.remove("is-on"));
-        btn.classList.add("is-on");
         const date=btn.dataset.weekDate,time=btn.dataset.weekTime;
+        bookingState.selectedDate=date;
+        bookingWeekSync(modal);
         const [y,m,d]=date.split("-");
         const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
         if(day&&month&&year){
@@ -2195,19 +2215,29 @@ async function bookingMonthDates(monthKey){
 async function bookingCalendarLoad(modal,monthKey,selected){
   const box=modal.querySelector("#bookingCalendar");
   if(!box||!bookingState.sessionId)return;
+  const chosen=selected!==undefined?selected:(bookingState.selectedDate||"");
   bookingState.calMonth=monthKey;
   box.hidden=false;
   modal.querySelector(".booking-date")?.classList.add("is-hidden");
   box.closest(".booking-date-field")?.classList.add("has-calendar");
-  bookingCalendarRender(modal,monthKey,{dates:[],selected:selected||"",loading:true});
-  const dates=await bookingMonthDates(monthKey);
-  /* لو الشهر الحالي قرب يخلص، بنجيب الشهر اللي بعده كمان عشان يتكمّل تحته. */
-  const [yy,mm]=monthKey.split("-").map(Number);
-  const nextKey=bookingMonthKey(new Date(yy,mm,1));
-  const left=monthKey===bookingMonthKey(new Date())?(new Date(yy,mm,0).getDate()-new Date().getDate()+1):99;
-  const extra=left<=8?await bookingMonthDates(nextKey):[];
+  bookingCalendarRender(modal,monthKey,{dates:[],selected:chosen,loading:true});
+  /* الشهر اللي مفيهوش ولا يوم متاح مايتعرضش خالص: بننط على أول شهر فيه مواعيد. */
+  let key=monthKey,dates=await bookingMonthDates(key);
+  for(let hop=0;!dates.length&&hop<4;hop+=1){
+    const [y,m]=key.split("-").map(Number);
+    key=bookingMonthKey(new Date(y,m,1));
+    if(key>BOOKING_LAST_MONTH)break;
+    dates=await bookingMonthDates(key);
+  }
   if(bookingState.calMonth!==monthKey)return;
-  bookingCalendarRender(modal,monthKey,{dates:dates.concat(extra),selected:selected||""});
+  if(!dates.length){bookingCalendarRender(modal,monthKey,{dates:[],selected:chosen,loading:false});return;}
+  bookingState.calMonth=key;
+  const [yy,mm]=key.split("-").map(Number);
+  const nextKey=bookingMonthKey(new Date(yy,mm,1));
+  const left=key===bookingMonthKey(new Date())?(new Date(yy,mm,0).getDate()-new Date().getDate()+1):99;
+  const extra=left<=8?await bookingMonthDates(nextKey):[];
+  if(bookingState.calMonth!==key)return;
+  bookingCalendarRender(modal,key,{dates:dates.concat(extra),selected:bookingState.selectedDate||chosen});
 }
 function bookingCalendarStart(modal){
   const box=modal.querySelector("#bookingCalendar");
@@ -2238,7 +2268,9 @@ function bookingCalendarStart(modal){
        والمواعيد بتتحدّث في نفس اللحظة. */
     const monthDates=[...modal.querySelectorAll("[data-cal-date]")].map(b=>b.dataset.calDate);
     if(monthDates.indexOf(iso)===-1)monthDates.push(iso);
+    bookingState.selectedDate=iso;
     bookingCalendarRender(modal,bookingState.calMonth,{dates:monthDates,selected:iso});
+    bookingWeekSync(modal);
     bookingState.slot=null;
     const timeInput=modal.querySelector("#bkTime");
     if(timeInput)timeInput.value="";
@@ -2860,6 +2892,7 @@ function openBooking(config){
   bookingState.sessionId=(config&&config.sessionId)||null;
   bookingState.duration=0;
   bookingState.slot=null;
+  bookingState.selectedDate="";
   bookingState.slotsMode=false;
   bookingState.packages=packages;
   bookingState.phone=bookingDigits(config&&config.phone);
