@@ -136,7 +136,7 @@ export const PRERENDER = {
  },
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 9804,
+  "bytes": 10054,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  },
