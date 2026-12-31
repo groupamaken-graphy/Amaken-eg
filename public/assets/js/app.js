@@ -4558,19 +4558,19 @@ if(KAREM_EN_ROUTE.test(location.pathname)){
     const notice=document.createElement("p");
     notice.className="booking-notice";
     notice.textContent=text;
+    /* ماينفعش نحطها في main فاضي: الصفحة بترسم بعده والرسم بيمسحها. لازم الغلاف يكون موجود. */
     const hero=main.querySelector(".cover-v2,.place-hero,.hero-v2,.s2-hero,.session-hero")||main.querySelector("section");
-    if(hero&&hero.parentElement)hero.parentElement.insertBefore(notice,hero.nextSibling);
-    else main.insertBefore(notice,main.firstChild);
+    if(!hero||!hero.parentElement)return false;
+    hero.parentElement.insertBefore(notice,hero.nextSibling);
     return true;
   };
-  if(insert())return;
+  insert();
   let tries=0;
-  const tick=()=>{if(insert()||++tries>80)return;setTimeout(tick,120);};
+  const tick=()=>{if(insert()||++tries>120)return;setTimeout(tick,120);};
   tick();
-  const main=document.querySelector("main");
-  if(main&&typeof MutationObserver!=="undefined"){
+  if(typeof MutationObserver!=="undefined"){
     const seen=new MutationObserver(()=>{insert();});
-    seen.observe(main,{childList:true,subtree:false});
-    setTimeout(()=>seen.disconnect(),12000);
+    seen.observe(document.body,{childList:true,subtree:true});
+    setTimeout(()=>seen.disconnect(),20000);
   }
 })();
