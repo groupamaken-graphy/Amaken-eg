@@ -82,7 +82,7 @@ export const PRERENDER = {
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 24155,
+  "bytes": 24323,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -94,13 +94,13 @@ export const PRERENDER = {
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 36074,
+  "bytes": 36242,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 43628,
+  "bytes": 43796,
   "dir": "",
   "heading": "فيلا الوزير يناير"
  },
@@ -112,7 +112,7 @@ export const PRERENDER = {
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 43798,
+  "bytes": 43966,
   "dir": "",
   "heading": "فيلا الوزير"
  },

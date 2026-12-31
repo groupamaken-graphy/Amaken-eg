@@ -654,6 +654,9 @@ body.s2-page .s2-slots .next-slot-chip span { font-size: 12px; white-space: nowr
 .s2-remind-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .s2-remind-field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px; min-width: 0; }
 .s2-remind-field span { font-size: .78rem; color: #8a7c63; }
+/* خانة التاريخ: الاتجاه LTR عشان تلميح المتصفح (يوم/شهر/سنة) مايتقلبش، والتلميح العربي تحت الخانة. */
+.s2-remind-field input[type="date"] { direction: ltr; text-align: left; }
+.s2-remind-field .s2-remind-hint { font-size: .74rem; color: #8a7c63; line-height: 1.5; direction: rtl; text-align: right; }
 .s2-remind-field input {
   width: 100%;
   padding: 11px 12px;
