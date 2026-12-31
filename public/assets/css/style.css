@@ -2178,3 +2178,7 @@ img.lqip.is-loaded{opacity:1}
 .pp-channel{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.6;padding:8px 14px;border-radius:999px;border:1px solid #d9cdb4;background:#faf7f0;color:#6a5a3a;text-decoration:none}
 .pp-channel:hover,.pp-channel:focus-visible{background:#f2ebdc;color:#4a3d21}
 .pp-channel-soon{border-style:dashed;color:#8a8377;background:#fcfaf5}
+.pp-contact{padding:18px 16px;border:1px solid #e7e1d6;border-radius:14px;background:#fff;text-align:center}
+.pp-contact h2{margin:0 0 6px;font-size:17px;color:#2b2620}
+.pp-wa{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:12px 22px;border-radius:999px;background:#25d366;color:#0b3d22;font-weight:700;font-size:14px;text-decoration:none}
+.pp-wa:hover,.pp-wa:focus-visible{background:#1fbe5b}
