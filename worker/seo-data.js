@@ -1055,13 +1055,13 @@ export const SEO = {
       "name": "لوكيشن الفيلا",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "أبو رواش، كرداسة، محافظة الجيزة",
+       "streetAddress": "أبو رواش، كرداسة، الجيزة",
        "addressCountry": "EG"
       },
       "geo": {
        "@type": "GeoCoordinates",
-       "latitude": 30.0598013,
-       "longitude": 31.0972785
+       "latitude": 30.0599977,
+       "longitude": 31.0947482
       }
      },
      "isPartOf": {
@@ -1478,7 +1478,7 @@ export const SEO = {
       "name": "فندق اللؤلؤة",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة",
+       "streetAddress": "كورنيش النيل، معادي الخبيري الشرقية، المعادي",
        "addressCountry": "EG"
       },
       "geo": {
@@ -2614,7 +2614,7 @@ export const SEO = {
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة",
+      "streetAddress": "كورنيش النيل، معادي الخبيري الشرقية، المعادي",
       "addressCountry": "EG"
      },
      "geo": {
@@ -3740,13 +3740,13 @@ export const SEO = {
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "أبو رواش، كرداسة، محافظة الجيزة",
+      "streetAddress": "أبو رواش، كرداسة، الجيزة",
       "addressCountry": "EG"
      },
      "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 30.0598013,
-      "longitude": 31.0972785
+      "latitude": 30.0599977,
+      "longitude": 31.0947482
      },
      "additionalType": "فيلات وحدائق"
     },
@@ -4625,7 +4625,7 @@ export const SEO = {
    {
     "id": "loaloa-hotel-place",
     "name": "فندق اللؤلؤة",
-    "area": "كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة",
+    "area": "كورنيش النيل، معادي الخبيري الشرقية، المعادي",
     "thumb": "/images/sessions/loaloa-hotel/cover.480.webp"
    },
    {
@@ -4703,7 +4703,7 @@ export const SEO = {
    {
     "id": "villa-location",
     "name": "لوكيشن الفيلا",
-    "area": "أبو رواش، كرداسة، محافظة الجيزة",
+    "area": "أبو رواش، كرداسة، الجيزة",
     "thumb": "/images/sessions/villa/cover.480.webp"
    }
   ],

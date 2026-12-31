@@ -34,7 +34,7 @@ export const PRERENDER = {
  },
  "/sessions/loaloa-hotel/": {
   "file": "/prerender/sessions__loaloa-hotel.html",
-  "bytes": 17671,
+  "bytes": 17634,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
@@ -106,7 +106,7 @@ export const PRERENDER = {
  },
  "/sessions/villa/": {
   "file": "/prerender/sessions__villa.html",
-  "bytes": 41677,
+  "bytes": 41664,
   "dir": "",
   "heading": "فيلا لوكيشن"
  },
@@ -124,7 +124,7 @@ export const PRERENDER = {
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 10053,
+  "bytes": 10090,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
@@ -214,7 +214,7 @@ export const PRERENDER = {
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 9467,
+  "bytes": 9635,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
