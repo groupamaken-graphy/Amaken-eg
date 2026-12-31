@@ -1809,7 +1809,7 @@ const sessionFooterStrip=(()=>{
   const isSession=/^\/sessions\/(wazir|villa-wazir-2)\/$/.test(path);
   const isPlace=/^\/places\/villa-wazir-place\/$/.test(path);
   if(!isSession&&!isPlace)return;
-  const text="التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا.";
+  const text="التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا. وحجز القاعة بيتم مع المكان مباشرة، مش من خلال أماكن.";
   const insert=()=>{
     const main=document.querySelector("main");
     if(!main||main.querySelector(".booking-notice"))return false;
