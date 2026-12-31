@@ -3010,7 +3010,7 @@ if(suggestRoute==="/suggest"){
 const planRoute=path.replace(/\/+$/,"");
 if(planRoute==="/publish-plan"){
   setPageTitle("/publish-plan/","خطة النشر | Amaken");
-  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>خطة <em>النشر</em></h1><p>ده ترتيب اللي جاي على أماكن: اللي فوق بينزل الأول، واللي بعده بيمشي وراه. جنب كل مشاركة رقمها وكام واحد قبلها وموعد تقديري على الموقع وعلى الميديا — التقدير بيمشي لو دخل حد قبلك، والترتيب هو اللي بيحكم.</p></section>
+  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>خطة <em>النشر</em></h1><p>ده ترتيب اللي جاي على أماكن: اللي فوق بينزل الأول، واللي بعده بيمشي وراه.</p><p class="plan-promise">مفيش تواريخ متعهد بها — الترتيب هو الوعد.</p></section>
 <section class="section-wrap plan-section" id="planSection"><p class="plan-loading">جارٍ تحميل الخطة…</p></section>`;
   (async()=>{
     let data=null;
@@ -3035,17 +3035,25 @@ if(planRoute==="/publish-plan"){
           const aheadLine=ahead<=0?'دورها دلوقتي':'قبلها '+ahead+' مشاركة';
           return '<li class="plan-item"><span class="plan-num">'+item.position+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.place||'طلب مشاركة')+'</p><p class="plan-note">'+escapePlaceHtml(item.person||'')+(item.person?' · ':'')+aheadLine+' · '+site+' · '+media+(chLine?' · بينزل على: '+chLine:'')+'</p></div></li>';
         }).join('')+'</ol><p class="plan-foot">الترتيب بالأسبقية: اللي بيبعت الأول بياخد الدور الأول، وكل طلب جديد بيتحط في آخر القايمة لوحده. المواعيد تقديرية ومحسوبة من سرعة النشر الحالية، وبتتغير لو دخل حد قبل دورك. الموقع بينشر أسرع من الميديا.</p></section>'
-      : '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><p class="plan-empty">مفيش مشاركات في القايمة دلوقتي. أول طلب يوصل من مصور أو مسؤول مكان بيتحط في آخر القايمة على طول.</p></section>';
+      : '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><p class="plan-empty">مفيش مشاركات في القايمة دلوقتي — القايمة بتبدأ بأول طلب حقيقي، مش بترتيب متخيّل.</p><p class="plan-foot">لو بعت شغلك: طلبك بيدخل آخر القايمة بنفس يوم وصوله، وبيظهر هنا برقمه وكام واحد قبله وموعده التقديري على الموقع وعلى الميديا. ولو لسه ما بعتّش، ابعت من <a href="/share/?join=1">صفحة المشاركة</a>، وهتلاقي دورك في الصفحة دي.</p></section>';
     if(!week.length&&!next.length&&!queue.length){
       section.innerHTML='<p class="plan-empty">مفيش حاجة متجدولة دلوقتي. أول مكان أو جلسة جديدة هتتعلن هنا، وترتيبها هيبان في الصفحة دي.</p>';
       return;
     }
+    const done=(data&&Array.isArray(data.done))?data.done:[];
     let n=0;
-    const group=(title,items)=>items.length?('<section class="plan-group"><h2>'+title+'</h2><ol class="plan-list">'+items.map(item=>{
+    const itemHtml=item=>{
       n+=1;
-      return '<li class="plan-item"><span class="plan-num">'+n+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p>'+(item.note?'<p class="plan-note">'+escapePlaceHtml(item.note)+'</p>':'')+'</div></li>';
-    }).join("")+'</ol></section>'):"";
-    section.innerHTML=queueHtml+group("بينزل الأسبوع ده",week)+group("وبعدها",next)+'<p class="plan-foot">عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
+      const chip=item.groupLabel?('<span class="plan-chip plan-chip-'+(item.group==="media"?"media":"site")+'">'+escapePlaceHtml(item.groupLabel)+'</span>'):"";
+      const when=item.estimate?('<span class="plan-when">'+escapePlaceHtml(item.estimate)+'</span>'):"";
+      return '<li class="plan-item"><span class="plan-num">'+n+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p>'
+        +'<p class="plan-meta">'+chip+when+(item.note?'<span class="plan-note">'+escapePlaceHtml(item.note)+'</span>':'')+'</p></div></li>';
+    };
+    const group=(title,items)=>items.length?('<section class="plan-group"><h2>'+title+'</h2><ol class="plan-list">'+items.map(itemHtml).join("")+'</ol></section>'):"";
+    const doneHtml=done.length
+      ? '<section class="plan-group plan-done"><h2>اتنشر</h2><ul class="plan-list">'+done.map(item=>'<li class="plan-item"><span class="plan-num">✓</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p><p class="plan-meta"><span class="plan-chip plan-chip-done">اتنشر</span>'+(item.groupLabel?'<span class="plan-when">'+escapePlaceHtml(item.groupLabel)+'</span>':'')+'</p></div></li>').join("")+'</ul></section>'
+      : "";
+    section.innerHTML=queueHtml+group("بينزل الأسبوع ده",week)+group("وبعدها",next)+doneHtml+'<p class="plan-foot">عايز شغلك يدخل القايمة؟ <a href="/share/?join=1">ابعت طلبك</a>.</p>';
   })();
 }
 

@@ -35,6 +35,7 @@ export async function ensurePlanSchema(env) {
   }
   await env.DB.prepare("ALTER TABLE publish_queue ADD COLUMN group_key TEXT NOT NULL DEFAULT 'site'").run().catch(() => {});
   await env.DB.prepare("ALTER TABLE publish_queue ADD COLUMN published INTEGER NOT NULL DEFAULT 0").run().catch(() => {});
+  await env.DB.prepare("ALTER TABLE publish_queue ADD COLUMN due_date TEXT NOT NULL DEFAULT ''").run().catch(() => {});
   ready = true;
 }
 
@@ -49,6 +50,7 @@ const rowToItem = row => ({
   visible: Number(row.visible) === 1,
   published: Number(row.published) === 1,
   groupKey: String(row.group_key || "site"),
+  due: String(row.due_date || ""),
   position: Number(row.position) || 0
 });
 
@@ -61,7 +63,7 @@ export async function allGroups(env) {
 async function allItems(env) {
   await ensurePlanSchema(env);
   const { results } = await env.DB.prepare(
-    "SELECT id, title, note, this_week, visible, published, group_key, position FROM publish_queue ORDER BY position, created_at"
+    "SELECT id, title, note, this_week, visible, published, group_key, position, due_date FROM publish_queue ORDER BY position, created_at"
   ).all();
   return (results || []).map(rowToItem);
 }
@@ -69,13 +71,46 @@ async function allItems(env) {
 /* اللي بيظهر للناس: المخفي مش بيطلع، والبند الفاضي مش بيطلع. */
 export async function publicPlan(env) {
   if (!env?.DB) return { week: [], next: [], queue: [], settings: DEFAULT_SETTINGS };
-  const rows = (await allItems(env)).filter(item => item.visible && item.title && !item.published);
-  const strip = item => ({ id: item.id, title: item.title, note: item.note });
+  const rows = (await allItems(env)).filter(item => item.visible && item.title);
   const settings = await planSettings(env);
+  const groups = await allGroups(env);
+  const groupLabel = key => (groups.find(group => group.key === key) || {}).label || (key === "media" ? "منشورات الميديا" : "منشورات الموقع");
+  const base = siteBase(settings);
+  const mediaStart = parseDay(settings.mediaStart) || base;
+  /* الموعد تقديري لكل بند، محسوب من الإعدادات (كام في الأسبوع وبداية كل قناة).
+     الترتيب هو الوعد، والتاريخ تقدير بس. */
+  const decorate = (item, indexInGroup) => {
+    const isMedia = item.groupKey === "media";
+    const perWeek = Math.max(1, isMedia ? settings.mediaPerWeek : settings.sitePerWeek);
+    const start = isMedia ? mediaStart : base;
+    const weeks = Math.floor(indexInGroup / perWeek);
+    const estimateDay = addWeeks(start, weeks);
+    return {
+      id: item.id,
+      title: item.title,
+      note: item.note,
+      group: item.groupKey,
+      groupLabel: groupLabel(item.groupKey),
+      thisWeek: item.thisWeek,
+      estimate: item.thisWeek ? "الأسبوع ده" : "حوالي " + dayLabel(estimateDay),
+      estimateIso: isoDay(estimateDay)
+    };
+  };
+  const todayIso = isoDay(new Date());
+  const live = rows.filter(item => !item.published && !(item.due && item.due < todayIso));
+  const done = rows.filter(item => item.published || (item.due && item.due < todayIso));
+  const countIn = key => live.filter(item => item.groupKey === key).length;
+  const seen = { site: 0, media: 0 };
+  const decorated = live.map(item => {
+    const key = item.groupKey === "media" ? "media" : "site";
+    const index = seen[key]++;
+    return { ...decorate(item, index), groupCount: countIn(key) };
+  });
   const queue = await submissionQueue(env, settings);
   return {
-    week: rows.filter(item => item.thisWeek).map(strip),
-    next: rows.filter(item => !item.thisWeek).map(strip),
+    week: decorated.filter(item => item.thisWeek),
+    next: decorated.filter(item => !item.thisWeek),
+    done: done.map(item => ({ id: item.id, title: item.title, note: item.note, group: item.groupKey, groupLabel: groupLabel(item.groupKey) })),
     queue,
     settings
   };
@@ -232,9 +267,10 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
     const max = await env.DB.prepare("SELECT COALESCE(MAX(position), -1) AS m FROM publish_queue WHERE group_key = ?").bind(groupKey).first();
     const position = (Number(max?.m) || 0) + 1;
     const id = newId();
+    const due = /^\d{4}-\d{2}-\d{2}$/.test(String(body?.due || "")) ? String(body.due) : "";
     await env.DB.prepare(
-      "INSERT INTO publish_queue (id, title, note, this_week, visible, position, group_key) VALUES (?, ?, ?, ?, 1, ?, ?)"
-    ).bind(id, title, note, thisWeek, position, groupKey).run();
+      "INSERT INTO publish_queue (id, title, note, this_week, visible, position, group_key, due_date) VALUES (?, ?, ?, ?, 1, ?, ?, ?)"
+    ).bind(id, title, note, thisWeek, position, groupKey, due).run();
     return json({ ok: true, items: await allItems(env), groups: await allGroups(env) }, 201);
   }
 
@@ -307,9 +343,10 @@ export async function handlePublishPlanApi(request, env, { validSession, sameOri
         const groups = await allGroups(env);
         if (groups.some(g => g.key === body.groupKey)) groupKey = body.groupKey;
       }
+      const due = body?.due === undefined ? (row.due || "") : (/^\d{4}-\d{2}-\d{2}$/.test(String(body.due || "")) ? String(body.due) : "");
       await env.DB.prepare(
-        "UPDATE publish_queue SET title = ?, note = ?, this_week = ?, visible = ?, published = ?, group_key = ?, updated_at = datetime('now') WHERE id = ?"
-      ).bind(title, note, thisWeek, visible, published, groupKey, id).run();
+        "UPDATE publish_queue SET title = ?, note = ?, this_week = ?, visible = ?, published = ?, group_key = ?, due_date = ?, updated_at = datetime('now') WHERE id = ?"
+      ).bind(title, note, thisWeek, visible, published, groupKey, due, id).run();
       return json({ ok: true, items: await allItems(env), groups: await allGroups(env) });
     }
 

@@ -398,6 +398,26 @@ function renderRequests() {
 
     const actions = document.createElement("div");
     actions.className = "request-actions";
+    /* «حطّه في القايمة»: بيضيف الطلب في خطة النشر كبند في «منشورات الموقع»،
+       والترتيب بيفضل ترتيب الوصول. البند بيتضاف مرة واحدة بس. */
+    const queueButton = document.createElement("button");
+    queueButton.type = "button";
+    queueButton.className = "small-button secondary";
+    queueButton.textContent = "حطّه في القايمة";
+    queueButton.addEventListener("click", async () => {
+      queueButton.disabled = true;
+      try {
+        const title = (item.placeName || item.personName || "طلب مشاركة").slice(0, 60);
+        const note = (item.personName || "").slice(0, 40);
+        const data = await api("/api/admin/publish-queue", { method: "POST", body: JSON.stringify({ title, note, groupKey: "site", thisWeek: false }) });
+        if (data && data.error) { queueButton.textContent = data.error; queueButton.disabled = false; return; }
+        queueButton.textContent = "اتحط في القايمة";
+        queueButton.classList.add("is-done");
+      } catch {
+        queueButton.textContent = "مقدرناش نضيفه — جرّب تاني";
+        queueButton.disabled = false;
+      }
+    });
     if (item.status === "pending") {
       const approve = document.createElement("button");
       approve.type = "button";
@@ -409,14 +429,14 @@ function renderRequests() {
       reject.className = "small-button secondary";
       reject.textContent = "رفض";
       reject.addEventListener("click", () => setRequestStatus(item, "rejected", reject));
-      actions.append(approve, reject);
+      actions.append(approve, reject, queueButton);
     } else {
       const reset = document.createElement("button");
       reset.type = "button";
       reset.className = "small-button secondary";
       reset.textContent = "إرجاع لقيد المراجعة";
       reset.addEventListener("click", () => setRequestStatus(item, "pending", reset));
-      actions.append(reset);
+      actions.append(reset, queueButton);
       if (item.status === "rejected") {
         const del = document.createElement("button");
         del.type = "button";
