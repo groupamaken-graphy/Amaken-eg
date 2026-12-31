@@ -1151,7 +1151,7 @@ function spreadMapPins(pinList, map) {
     const group = [i];
     for (let j = i + 1; j < pts.length; j += 1) {
       if (taken.has(j)) continue;
-      if (pts[i].pt.distanceTo(pts[j].pt) < 26) group.push(j);
+      if (pts[i].pt.distanceTo(pts[j].pt) < 44) group.push(j);
     }
     if (group.length < 2) continue;
     group.forEach(index => taken.add(index));
@@ -1191,9 +1191,15 @@ function renderPlacesMap(){
  /* الدبابيس المتقاربة تتفرّق شوية، وبتترتب تاني كل مرة الزوم يتغير. */
  placesMap._pinList=pinList;
  spreadMapPins(placesMap._pinList,placesMap);
+ /* الإزاحة بتتحسب على الشاشة، فأي تغيير في الزوم أو حركة الخريطة بيعيد ترتيبها،
+   وكمان مرة متأخرة بعد ما الخريطة تاخد مقاسها الحقيقي. */
  if(!placesMap._pinSpread){
   placesMap._pinSpread=true;
-  placesMap.on("zoomend",()=>spreadMapPins(placesMap._pinList||[],placesMap));
+  const reapply=()=>spreadMapPins(placesMap._pinList||[],placesMap);
+  placesMap.on("zoomend",reapply);
+  placesMap.on("moveend",reapply);
+  setTimeout(reapply,300);
+  setTimeout(reapply,1200);
  }
 }
 function initInlineMaps(){
