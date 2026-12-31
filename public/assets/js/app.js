@@ -1698,6 +1698,14 @@ const links=(label,items,rail)=>`<nav class="browse-strip${rail?" browse-strip-r
   return `<a class="team-card" href="${g.page}"><span class="team-photo"><img src="${cover}"${respAttrs(cover,45,30)} alt="${escapePlaceHtml(g.name)}" loading="lazy" decoding="async"></span><span class="team-body"><b>${escapePlaceHtml(g.name)}</b><i${g.slug==="karem"?' dir="ltr" style="text-align:right"':""}>${count}</i></span>${shots?'<span class="team-shots">'+shots+'</span>':""}</a>`;
  }).join("")}<a class="team-join" href="/share/?join=1"><span class="team-join-copy"><b>انضم لفريق أماكن كشريك</b><i>ابعت شغلك، وبنراجعه قبل النشر</i></span><span class="team-join-btn">ابعت طلبك<span class="tj-arrow" aria-hidden="true">←</span></span></a></div></section>`
   ;
+  /* جدول منشورات الجلسات في آخر قسم الانضمام: المصور يشوف دوره وامتى شغله هينزل. */
+  {
+    const mount=document.createElement("div");
+    mount.className="section-wrap";
+    mount.id="teamPlanMount";
+    document.querySelector("main").append(mount);
+    planMiniTable(mount,"session","جدول منشورات الجلسات","نفس ترتيب خطة النشر: ٣ جلسات في الأسبوع على الموقع، و٣ على الجروب والصفحة والإنستجرام.");
+  }
  document.querySelectorAll("[data-rail-scroll]").forEach(b=>{const target=document.getElementById(b.dataset.railScroll);b.addEventListener("click",()=>{if(!target)return;const step=Math.round(target.clientWidth*0.8);target.scrollBy({left:(b.dataset.railDir==="next"?-1:1)*step,behavior:"smooth"});});}); const photographerStrip=document.getElementById("photographerStrip");const stripArrows=document.querySelector(".browse-strip-arrows");const syncStripArrows=()=>{if(!photographerStrip||!stripArrows)return;stripArrows.hidden=photographerStrip.scrollWidth-photographerStrip.clientWidth<=4;};syncStripArrows();window.addEventListener("resize",syncStripArrows);document.querySelectorAll("[data-strip-dir]").forEach(b=>b.addEventListener("click",()=>{if(!photographerStrip)return;const step=Math.round(photographerStrip.clientWidth*0.8);photographerStrip.scrollBy({left:(b.dataset.stripDir==="next"?-1:1)*step,behavior:"smooth"});}));let stripDrag=false,stripStartX=0,stripStartLeft=0;photographerStrip?.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;stripDrag=true;stripStartX=e.clientX;stripStartLeft=photographerStrip.scrollLeft;photographerStrip.classList.add("dragging");});window.addEventListener("pointermove",e=>{if(!stripDrag)return;photographerStrip.scrollLeft=stripStartLeft+(e.clientX-stripStartX);});window.addEventListener("pointerup",()=>{if(!stripDrag)return;stripDrag=false;photographerStrip.classList.remove("dragging");});
 }
 const portoTeamPath="/photographers/porto-session/";
@@ -3113,6 +3121,68 @@ if(suggestRoute==="/suggest"){
   mountContribution(document.querySelector("#suggestMount"),{path:"/suggest/",title:"عندك معلومة عن المكان؟",askPlace:true,noHeading:true,owner:false,lead:"اكتب اسم المكان وتفاصيل المعلومة أو التصحيح. لو المكان لسه مش على أماكن، بنراجعه ونضيفه لو مناسب."});
 }
 
+/* جدول مختصر لخطة النشر من نفس مصدر صفحة «خطة النشر» (/api/plan) — مش جدول تاني.
+   بيستخدم في «إضافة مكان» و«انضم لفريق أماكن» عشان صاحب المكان والمصور يشوفوا
+   بوستهم هينزل امتى على الموقع وامتى على الميديا. */
+function planMiniTable(mount, kind, heading, note) {
+  if (!mount) return;
+  const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  const ar = value => String(value).replace(/[0-9]/g, digit => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
+  const thisYear = new Date().getUTCFullYear();
+  const label = value => {
+    const bits = String(value || "").split("-").map(Number);
+    if (bits.length < 3 || !bits[0]) return "";
+    const date = new Date(Date.UTC(bits[0], (bits[1] || 1) - 1, bits[2] || 1));
+    return DAYS[date.getUTCDay()] + " " + ar(bits[2]) + " " + MONTHS[(bits[1] || 1) - 1] + (bits[0] !== thisYear ? " " + ar(bits[0]) : "");
+  };
+  const time = value => {
+    const match = /^(\d{1,2}):(\d{2})$/.exec(String(value || ""));
+    if (!match) return "";
+    const hour = Number(match[1]);
+    return ar(hour % 12 || 12) + ":" + ar(match[2]) + (hour < 12 ? " صباحًا" : hour < 17 ? " بعد الظهر" : " مساءً");
+  };
+  fetch("/api/plan", { cache: "no-store" }).then(response => (response.ok ? response.json() : null)).then(data => {
+    const planKey = kind === "place" ? "places" : "sessions";
+    if (!data || !data.plans || !data.plans[planKey]) return;
+    const posts = data.plans[planKey].posts || [];
+    const order = [];
+    const byItem = new Map();
+    posts.forEach(post => {
+      if (!byItem.has(post.item)) {
+        byItem.set(post.item, { key: post.item, name: post.name, place: post.place, photographer: post.photographer, thumb: post.thumb, site: null, media: null });
+        order.push(post.item);
+      }
+      const entry = byItem.get(post.item);
+      if (post.channel === "site") entry.site = post; else entry.media = post;
+    });
+    const rows = order.map(key => byItem.get(key)).sort((a, b) => {
+      const da = (a.media && a.media.date) || (a.site && a.site.date) || "";
+      const db = (b.media && b.media.date) || (b.site && b.site.date) || "";
+      return da < db ? -1 : da > db ? 1 : 0;
+    });
+    if (!rows.length) return;
+    const esc = escapePlaceHtml;
+    mount.innerHTML = '<section class="pp-block"><div class="pp-head"><h2>' + esc(heading || "") + '</h2><span class="pp-count">' + ar(rows.length) + ' بوست</span></div>'
+      + (note ? '<p class="pp-note">' + note + '</p>' : '')
+      + '<p class="pp-legend"><span class="pp-legend-col">على الموقع</span><span class="pp-legend-col">على الميديا</span></p>'
+      + '<ol class="pp-list">' + rows.map(row => {
+        const thumb = row.thumb
+          ? '<img class="pp-thumb" src="' + esc(encodeURI(row.thumb)) + '" alt="" width="72" height="72" loading="lazy" decoding="async">'
+          : '<span class="pp-thumb pp-thumb-empty" aria-hidden="true"></span>';
+        const sub = kind === "session" ? [row.photographer, row.place].filter(Boolean).join(" · ") : (row.place || "");
+        const site = row.site ? label(row.site.date) : "اتنشر";
+        const media = row.media ? label(row.media.date) + (row.media.time ? " · " + time(row.media.time) : "") : "قريب";
+        return '<li class="pp-row">' + thumb + '<div class="pp-body"><p class="pp-name">' + esc(row.name) + '</p>'
+          + (sub ? '<p class="pp-sub">' + esc(sub) + '</p>' : '')
+          + '<p class="pp-when"><span class="pp-when-label">على الموقع</span><span class="pp-when-val">' + esc(site) + '</span></p>'
+          + '<p class="pp-when"><span class="pp-when-label pp-when-label-media">على الميديا</span><span class="pp-when-val">' + esc(media) + '</span></p>'
+          + '</div></li>';
+      }).join("") + '</ol>'
+      + '<p class="plan-foot">الجدول ده هو نفسه اللي في <a href="/publish-plan/">صفحة خطة النشر</a>، وبيتحسب لوحده كل مرة ينزل مكان أو جلسة جديدة.</p></section>';
+  }).catch(() => {});
+}
+
 /* ─────────── «خطة النشر»: جدول حقيقي بالتواريخ والساعات ─────────── */
 const planRoute=path.replace(/\/+$/,"");
 if(planRoute==="/publish-plan"){
@@ -3217,17 +3287,25 @@ if(planRoute==="/publish-plan"){
         +'<div class="pp-rule"><span class="pp-rule-num">١</span><span class="pp-rule-txt">اللي يوصل الأول بياخد الدور الأول — والصور الحقيقية شرط</span></div>'
         +'</section>';
       const intro='<p class="pp-intro">الأماكن والجلسات اللي على الموقع دلوقتي بقت في الجدول بدورها. وأي مكان أو جلسة جديدة بتدخل آخر الطابور، وبتاخد موعدها على الموقع الأول وبعدها على الميديا.</p>';
-      /* قنوات النشر: لينكات واضحة للناس تتابع عليها (الصفحة والجروب وإنستجرام). */
-      const channelsHtml='<section class="pp-channels" aria-label="قنوات النشر">'
-        +'<p class="pp-channels-line">تابعنا على القنوات دي عشان تشوف المنشورات في ميعادها</p>'
-        +'<div class="pp-channel-row">'
-        +'<a class="pp-channel" href="https://www.facebook.com/share/1KvwkBeSyX/" target="_blank" rel="noopener">صفحة فيسبوك</a>'
-        +'<a class="pp-channel" href="https://www.facebook.com/groups/amakensession" target="_blank" rel="noopener">جروب فيسبوك</a>'
-        +'<a class="pp-channel" href="https://www.instagram.com/mosad_ahmed_mohamed" target="_blank" rel="noopener">إنستجرام</a>'
-        +'</div></section>';
+      /* «لو بعت صورك دلوقتي»: الأرقام دي جاية من الجدول نفسه (data.next)،
+         مش مكتوبة في الكود ولا محسوبة في المتصفح. */
+      const next=data.next||{};
+      const nextBlock=(next.sessionSite||next.sessionMedia||next.placeSite||next.placeMedia)?('<section class="pp-block pp-next">'
+        +'<h2>لو بعت صورك دلوقتي</h2>'
+        +'<p class="pp-note">المواعيد دي محسوبة من الجدول اللي فوق: أول موعد فاضي بعد كل اللي في الطابور.</p>'
+        +'<div class="pp-next-grid">'
+        +'<div class="pp-next-card"><h3>جلسة تصوير</h3>'
+        +(next.sessionSite?'<p>على الموقع حوالي <b>'+esc(dayLabel(next.sessionSite))+'</b></p>':'')
+        +(next.sessionMedia?'<p>وعلى الفيسبوك حوالي <b>'+esc(dayLabel(next.sessionMedia))+'</b>'+(data.time&&data.time.media?' الساعة '+esc(timeLabel(data.time.media)):'')+'</p>':'')
+        +'<a class="pp-channel" href="/share/?join=1">ابعت جلسة</a></div>'
+        +'<div class="pp-next-card"><h3>مكان</h3>'
+        +(next.placeSite?'<p>على الموقع حوالي <b>'+esc(dayLabel(next.placeSite))+'</b></p>':'')
+        +(next.placeMedia?'<p>وعلى الفيسبوك حوالي <b>'+esc(dayLabel(next.placeMedia))+'</b>'+(data.time&&data.time.media?' الساعة '+esc(timeLabel(data.time.media)):'')+'</p>':'')
+        +'<a class="pp-channel" href="/add-place/">ضيف مكان</a></div>'
+        +'</div></section>'):'';
       const counts=data.counts||{};
       const summary=counts.posts?('<p class="pp-summary">'+arNum(counts.posts)+' بوست على '+arNum(counts.weeks)+' أسابيع، من '+esc(dayLabel(counts.first))+' لحد '+esc(dayLabel(counts.last))+'.</p>'):"";
-      section.innerHTML=rulesHtml+intro+channelsHtml+summary
+      section.innerHTML=rulesHtml+intro+summary+nextBlock
         +sectionHtml("جدول منشورات الأماكن","مكان واحد في اليوم على الموقع، وتاني يوم على الجروب والصفحة والإنستجرام.",places.posts||[])
         +sectionHtml("جدول منشورات الجلسات","٣ جلسات في الأسبوع على الموقع، و٣ على الجروب والصفحة والإنستجرام.",sessions.posts||[])
         +waitingHtml(data.waiting,data.waiting&&data.waiting.requests)
@@ -3431,6 +3509,14 @@ if(placeAddRoute==="/add-place"){
 </section>`;
 
   fillRhythm(document.querySelector("#placeRhythm"));
+  /* جدول منشورات الأماكن في آخر الصفحة: مسؤول المكان يشوف منشوره هينزل امتى. */
+  {
+    const mount=document.createElement("div");
+    mount.className="section-wrap";
+    mount.id="placePlanMount";
+    document.querySelector("main").append(mount);
+    planMiniTable(mount,"place","جدول منشورات الأماكن","نفس ترتيب خطة النشر: مكان واحد في اليوم على الموقع، وتاني يوم على الجروب والصفحة والإنستجرام.");
+  }
   const placeForm=document.querySelector("#placeForm");
   const placeMessage=document.querySelector("#placeMessage");
   const placeValue=selector=>String(document.querySelector(selector)?.value||"").trim();

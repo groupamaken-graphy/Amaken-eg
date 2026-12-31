@@ -2188,3 +2188,10 @@ img.lqip.is-loaded{opacity:1}
 .pp-when-label{font-size:11.5px;color:#8a6a2f;background:#f6efe1;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .pp-when-label-media{background:#f4f1ea;color:#6a5a3a}
 .pp-when-val{font-size:13px;color:#3c3730}
+.pp-next .pp-next-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.pp-next-card{border:1px solid #e7e1d6;border-radius:14px;background:#fff;padding:14px 16px}
+.pp-next-card h3{margin:0 0 8px;font-size:15px;color:#2b2620}
+.pp-next-card p{margin:0 0 6px;font-size:13.5px;color:#4a443b;line-height:1.7}
+.pp-next-card b{color:#2b2620}
+.pp-next-card .pp-channel{margin-top:8px}
+@media (max-width:560px){.pp-next .pp-next-grid{grid-template-columns:1fr}}

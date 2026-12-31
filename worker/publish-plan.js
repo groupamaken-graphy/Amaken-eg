@@ -15,6 +15,12 @@ import { SEO } from "./seo-data.js";
 import { loadPublishedSessions } from "./site-sessions.js";
 import { loadPanelPlaces } from "./site-places.js";
 
+/* استبعاد من الجدول (قاعدة في الكود، مش حذف يدوي): مسعد طلب إن ديزرت روز
+   يستبعد من جدول الأماكن، وكل جلسات كريم أحمد من جدول الجلسات. */
+const EXCLUDED_PLACE_IDS = new Set(["desert-rose-place"]);
+const EXCLUDED_PHOTOGRAPHERS = ["karem ahmed"];
+const isExcludedPhotographer = value => EXCLUDED_PHOTOGRAPHERS.includes(String(value || "").trim().toLowerCase());
+
 const DAY_MS = 86400000;
 const AR_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 const iso = date => date.toISOString().slice(0, 10);
@@ -249,8 +255,8 @@ export async function buildSchedule(env) {
   const channels = mediaChannelList(settings);
   const channelLabels = channels.map(channel => channel.label);
 
-  const sessions = await siteSessions(env);
-  const places = await sitePlaces(env);
+  const sessions = (await siteSessions(env)).filter(entry => !isExcludedPhotographer(entry.photographer));
+  const places = (await sitePlaces(env)).filter(entry => !EXCLUDED_PLACE_IDS.has(String(entry.id)));
 
   /* الجلسة المثبّتة بتبقى أول الجدول: مسعد طلب إن أول بوست بعد الإعلان يبقى جلسة فيلا ريحانة. */
   const pinned = String(settings.pinSession || "").trim();
@@ -363,7 +369,15 @@ export async function buildSchedule(env) {
   const lastDate = allPosts.length ? allPosts[allPosts.length - 1].date : start;
   const weeks = Math.max(1, Math.ceil((daysBetween(start, lastDate) + 1) / 7));
 
-  const waiting = (SEO && SEO.plan && SEO.plan.waiting) || { sessions: [], places: [] };
+  const nextFree = slots => {
+    const slot = slots.find(entry => !entry.used);
+    return slot ? slot.date : "";
+  };
+  const waitingRaw = (SEO && SEO.plan && SEO.plan.waiting) || { sessions: [], places: [] };
+  const waiting = {
+    sessions: (Array.isArray(waitingRaw.sessions) ? waitingRaw.sessions : []).filter(entry => !isExcludedPhotographer(entry.photographer)),
+    places: (Array.isArray(waitingRaw.places) ? waitingRaw.places : []).filter(entry => !EXCLUDED_PLACE_IDS.has(String(entry.id)))
+  };
   const submissions = await pendingSubmissions(env);
 
   return {
@@ -382,9 +396,16 @@ export async function buildSchedule(env) {
       places: { posts: placesPosts, done: doneOf("place") },
       sessions: { posts: sessionsPosts, done: doneOf("session") }
     },
+    /* أول موعد فاضي لكل قناة، محسوب من نفس الجدول: اللي بيسأل «لو بعت دلوقتي» بيشوف رقم حقيقي. */
+    next: {
+      sessionSite: nextFree(sessionSiteSlots),
+      sessionMedia: nextFree(sessionMediaSlots),
+      placeSite: nextFree(placeSiteSlots),
+      placeMedia: nextFree(placeMediaSlots)
+    },
     waiting: {
-      sessions: Array.isArray(waiting.sessions) ? waiting.sessions : [],
-      places: Array.isArray(waiting.places) ? waiting.places : [],
+      sessions: waiting.sessions,
+      places: waiting.places,
       requests: submissions
     },
     counts: {

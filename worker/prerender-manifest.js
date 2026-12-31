@@ -136,7 +136,7 @@ export const PRERENDER = {
  },
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 9773,
+  "bytes": 22955,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  },
@@ -292,7 +292,7 @@ export const PRERENDER = {
  },
  "/add-place/": {
   "file": "/prerender/add-place.html",
-  "bytes": 9124,
+  "bytes": 19123,
   "dir": "",
   "heading": "إضافة مكان"
  },
@@ -310,7 +310,7 @@ export const PRERENDER = {
  },
  "/publish-plan/": {
   "file": "/prerender/publish-plan.html",
-  "bytes": 39378,
+  "bytes": 35410,
   "dir": "",
   "heading": "خطة النشر"
  }
