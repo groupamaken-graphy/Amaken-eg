@@ -118,19 +118,19 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 11849,
+  "bytes": 12866,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 9180,
+  "bytes": 9882,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 8623,
+  "bytes": 9474,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -166,31 +166,31 @@ export const PRERENDER = {
  },
  "/places/": {
   "file": "/prerender/places.html",
-  "bytes": 12278,
+  "bytes": 12543,
   "dir": "",
   "heading": "كل الأماكن"
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 13872,
+  "bytes": 14264,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 8668,
+  "bytes": 9098,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 8842,
+  "bytes": 9858,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/places/madinaty-place/": {
   "file": "/prerender/places__madinaty-place.html",
-  "bytes": 8561,
+  "bytes": 8965,
   "dir": "",
   "heading": "مدينتي"
  },
@@ -202,25 +202,25 @@ export const PRERENDER = {
  },
  "/places/plaza-place/": {
   "file": "/prerender/places__plaza-place.html",
-  "bytes": 8550,
+  "bytes": 8970,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 8822,
+  "bytes": 9698,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 8530,
+  "bytes": 9674,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 10447,
+  "bytes": 11282,
   "dir": "",
   "heading": "فيلا الوزير"
  },
@@ -268,7 +268,7 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 11141,
+  "bytes": 11623,
   "dir": "",
   "heading": "Desert Rose Resort"
  },

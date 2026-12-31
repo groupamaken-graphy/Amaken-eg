@@ -1430,26 +1430,54 @@ if(placeMatch){
   
 /* «أماكن قريبة»: ٣ أماكن مرتبة بالمسافة من إحداثيات المكان نفسه — مفيش موقع
      زاير ولا خدمة مدفوعة، ولو المكان مالوش إحداثيات القسم ما يظهرش خالص. */
-  const nearbyMarkup=(()=>{
-    /* صفحة المكان الإنجليزي (ديزرت روز): مفيش «أماكن قريبة» — المكان في الغردقة
-       واللي حواليه على ٤٠٠ كم، فالقسم ده غلط أصلاً مش بس عربي. */
-    if(KAREM_EN_ROUTE.test(location.pathname))return "";
+  /* «أماكن تانية في نفس المنطقة»: نفس تعريف المناطق اللي صفحات المناطق مبنية عليه.
+     لو المنطقة فيها مكانين تانيين على الأقل بنعرضهم، و«أماكن قريبة» بتكمّل من بره
+     المنطقة — عشان مفيش نفس اللينك مرتين في الصفحة. */
+  const placeAreaGroup=place=>{
+    const text=String(place&&place.area||"");
+    const hit=AREA_GROUPS.find(group=>group.match.test(text));
+    return hit?hit.name:"";
+  };
+  const sameAreaList=(()=>{
+    if(KAREM_EN_ROUTE.test(location.pathname))return [];
+    const group=placeAreaGroup(p);
+    if(!group)return [];
+    const list=placeDirectory
+      .filter(x=>x.id!==p.id&&isPublishedPlace(x)&&placeCover(x)&&placeAreaGroup(x)===group)
+      .slice(0,3);
+    return list.length>=2?list:[];
+  })();
+  const sameAreaIds=new Set(sameAreaList.map(x=>x.id));
+  const nearbyList=(()=>{
+    if(KAREM_EN_ROUTE.test(location.pathname))return [];
     const here=placeCoords(p);
-    if(!here)return "";
-    const near=placeDirectory
-      .filter(x=>x.id!==p.id&&isPublishedPlace(x)&&placeCover(x))
+    if(!here)return [];
+    return placeDirectory
+      .filter(x=>x.id!==p.id&&!sameAreaIds.has(x.id)&&isPublishedPlace(x)&&placeCover(x))
       .map(x=>{const c=placeCoords(x);return c?{x,km:kmBetween(here,c)}:null;})
       .filter(Boolean)
       .sort((a,b)=>a.km-b.km)
       .slice(0,3);
+  })();
+  const nearbyMarkup=(()=>{
+    /* صفحة المكان الإنجليزي (ديزرت روز): مفيش «أماكن قريبة» — المكان في الغردقة
+       واللي حواليه على ٤٠٠ كم، فالقسم ده غلط أصلاً مش بس عربي. */
+    const near=nearbyList;
     if(!near.length)return "";
     const kmLabel=km=>km<1?"أقل من ١ كم من هنا":arDigits(km)+" كم من هنا";
     return '<section class="section-wrap nearby-places"><h2>أماكن قريبة</h2><div class="nearby-grid">'
       +near.map(o=>'<a class="nearby-card" href="/places/'+escapePlaceHtml(o.x.id)+'/"><span class="nc-shot"><img src="'+escapePlaceHtml(placeCover(o.x))+'" alt="'+escapePlaceHtml(publicCopy(placeDisplayName(o.x.name)))+'" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="nc-name">'+escapePlaceHtml(publicCopy(placeDisplayName(o.x.name)))+'</span><span class="nc-km">'+kmLabel(o.km)+'</span></a>').join("")
       +'</div></section>';
   })();
+  const sameAreaMarkup=(()=>{
+    if(!sameAreaList.length)return "";
+    const group=placeAreaGroup(p);
+    return '<section class="section-wrap same-area"><h2>أماكن تانية في '+escapePlaceHtml(group)+'</h2><p class="same-area-line">'
+      +sameAreaList.map(x=>'<a href="/places/'+escapePlaceHtml(x.id)+'/">'+escapePlaceHtml(publicCopy(placeDisplayName(x.name)))+'</a>').join('<span class="sa-dot" aria-hidden="true">·</span>')
+      +'</p></section>';
+  })();
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+nearbyMarkup+(v2Cover?'':stripMarkup)+placeBack;
+  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
   initPlaceDays(p);
  }else{
@@ -3513,6 +3541,12 @@ function renderBandAreas(){
 }
 window.amakenBandTopAreas=bandTopAreas;
 
+/* تعريف المناطق نفسه اللي صفحات المناطق مبنية عليه (scripts/area-pages.mjs). */
+const AREA_GROUPS=[
+ {name:"المعادي",match:/المعادي|معادي/},
+ {name:"مدينة نصر",match:/مدينة نصر/},
+ {name:"الجيزة وأوسيم",match:/الجيزة|أوسيم|الحرانية/}
+];
 function placeRegionOf(place){
  const text=String(place&&place.area||"");
  if(/البحر الأحمر|الغردقة/.test(text))return "البحر الأحمر";
