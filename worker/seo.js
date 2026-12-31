@@ -280,7 +280,17 @@ const KAREM_EN_SHELL = [
   ["فكّرني", "Remind me"],
   ["الإيميل للتذكير بس، ومش بنستخدمه في أي حاجة تانية. ولو غيرت رأيك، رد على الرسالة بكلمة «إلغاء».", "We only use the email for this reminder. Changed your mind? Reply with \"stop\"."]
 ];
-const KAREM_EN_AREAS = [["المعادي", "Maadi"], ["مدينة نصر", "Nasr City"], ["الجيزة", "Giza"]];
+/* أسماء المناطق في باند الفوتر على الصفحات الإنجليزية. الترتيب مهم: الأطول الأول
+   عشان «الجيزة وأوسيم» ما تتقسمش لـ«الجيزة» + «وأوسيم». */
+const KAREM_EN_AREAS = [
+  ["الجيزة وأوسيم", "Giza and Ausim"],
+  ["مدينة نصر", "Nasr City"],
+  ["المعادي", "Maadi"],
+  ["القاهرة", "Cairo"],
+  ["الغردقة", "Hurghada"],
+  ["الجيزة", "Giza"],
+  ["كل المناطق", "All areas"]
+];
 function karemEnglishShell(html, path) {
   if (!KAREM_EN_ROUTES.test(path)) return html;
   let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
