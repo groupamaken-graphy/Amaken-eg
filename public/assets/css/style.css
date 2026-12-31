@@ -1268,6 +1268,11 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .pick-list li{position:relative;padding-inline-start:22px;font-size:14.5px;line-height:1.8;color:#3f372c}
 .pick-list li::before{content:"";position:absolute;inset-inline-start:0;top:11px;width:7px;height:7px;border-radius:50%;background:#A7834D}
 .pick-note{margin:12px 0 0;font-size:12.5px;line-height:1.75;color:#6d6659}
+/* «إيه اللي بيحصل بعد الإرسال» و«جلسة الشهر» على صفحة المشاركة */
+.share-after,.share-month{padding-top:22px;max-width:760px}
+.share-after h2,.share-month h2{font-size:21px;margin:0 0 10px}
+.share-after-line,.share-month-lead{margin:0 0 12px;font-size:14.5px;line-height:1.9;color:#3f372c}
+@media(max-width:720px){.share-after h2,.share-month h2{font-size:19px}.share-after-line,.share-month-lead{font-size:13.5px}}
 @media(max-width:720px){.pick-criteria h2{font-size:19px}.pick-list li{font-size:13.5px}}
 
 /* تقويم الحجز: شبكة شهر، بس الأيام اللي فيها ميعاد فاضي */

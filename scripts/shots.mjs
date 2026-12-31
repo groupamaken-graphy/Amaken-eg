@@ -47,6 +47,9 @@ function isLive(sessionId) {
 data.featured = resolve(data.featured);
 if (!isLive(data.featured.session)) throw new Error('لقطة الأسبوع لجلسة مش ظاهرة على الموقع: ' + data.featured.session);
 
+/* جلسة الشهر ليها بلوك لوحده فوق الشبكة — مش بتتكرر في الشبكة عشان مفيش جلسة تظهر مرتين. */
+data.shots = data.shots.filter(s => s.session !== data.featured.session);
+
 const dropped = [];
 data.shots = data.shots.filter(s => {
   if (isLive(s.session)) return true;
@@ -79,13 +82,19 @@ function figure(s, i) {
 </figure>`;
 }
 
+/* جلسة الشهر: بلوك واحد فوق الشبكة — عنوان، صورة، المكان والمصور، ولينك يفتح الجلسة. */
 const f = data.featured;
-const hero = `<figure class="week" style="--ar:${(f.w / f.h).toFixed(4)};--bg:${f.bg}">
-<button class="shot-btn" type="button" data-i="week" aria-label="كبّر لقطة الأسبوع: ${esc(f.place)}">
+const featuredPath = '/sessions/' + encodeURIComponent(f.session) + '/';
+const hero = `<section class="month" aria-label="جلسة الشهر — يناير">
+<p class="month-label">جلسة الشهر — يناير</p>
+<figure class="week" style="--ar:${(f.w / f.h).toFixed(4)};--bg:${f.bg}">
+<button class="shot-btn" type="button" data-i="week" aria-label="كبّر صورة جلسة الشهر: ${esc(f.place)}">
 <img src="${f.img}-960.webp" srcset="${sizes(f)}" sizes="(max-width:1180px) 100vw, 1180px" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="eager" fetchpriority="high">
 </button>
-<figcaption><span class="shot-place">${esc(f.sessionName || f.place)}</span><span class="shot-ph">${esc(f.place)} · ${esc(f.photographer)}</span></figcaption>
-</figure>`;
+<figcaption><span class="shot-place">${esc(f.place)}</span><span class="shot-ph">${esc(f.photographer)}</span></figcaption>
+</figure>
+<p class="month-cta"><a class="month-link" href="${featuredPath}">شوف الجلسة كاملة</a></p>
+</section>`;
 
 function karemFigure(s, i) {
   return `<figure class="shot" style="--ar:${(s.w / s.h).toFixed(4)};--bg:${s.bg}">
@@ -131,6 +140,11 @@ body{margin:0;background:#f7f5f0;color:#141210;font-family:Cairo,system-ui,sans-
 .shots-head h1{font-size:clamp(23px,4.4vw,34px);margin:0 0 10px;line-height:1.35}
 .shots-head p{margin:0;color:#4a453c;font-size:15px;line-height:1.9}
 .week-label{font-size:12px;letter-spacing:.1em;color:#8a6a2f;margin:0 0 8px;text-align:center}
+.month{margin:0 0 30px}
+.month-label{font-size:12px;letter-spacing:.1em;color:#8a6a2f;margin:0 0 8px;text-align:center;font-weight:600}
+.month-cta{margin:10px 0 0;text-align:center}
+.month-link{display:inline-block;font-size:13px;color:#141210;text-decoration:underline;text-underline-offset:3px}
+.month-link:hover{color:#8a6a2f}
 .week{margin:0 0 34px}
 .shot,.week{margin-inline:0}
 .shot-btn{display:block;width:100%;padding:0;border:0;background:var(--bg,#e6e0d4);cursor:zoom-in;line-height:0}

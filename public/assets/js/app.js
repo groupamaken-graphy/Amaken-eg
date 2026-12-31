@@ -3203,7 +3203,9 @@ ${shareJoin?"":'<div class="share-field share-field-wide"><label for="shAddress"
 <div class="share-actions"><div class="tile-row"><button class="tile tile-primary share-submit" type="submit"><span class="tile-ico">${TILE.chat}<span class="tile-lbl">ابعت الطلب</span></span></button></div><p class="share-note">مفيش حسابات ولا تسجيل. الطلب بيتسجل عندنا وفريق أماكن بيراجعه قبل النشر.</p></div>
 <p class="share-message" id="shareMessage" role="alert" aria-live="polite" hidden></p>
 </form>
-</section>`;
+</section>
+<section class="section-wrap share-after" aria-label="إيه اللي بيحصل بعد الإرسال"><h2>إيه اللي بيحصل بعد الإرسال</h2><p class="share-after-line">بنستلم طلبك، بنراجعه، وبننشر بالترتيب اللي وصل بيه. وبنبلّغك أول ما شغلك ينزل على الموقع.</p></section>
+<section class="section-wrap share-month" aria-label="جلسة الشهر"><h2>جلسة الشهر</h2><p class="share-month-lead">كل شهر بنختار جلسة واحدة تنزل في مقدمة صفحة «لقطات». الاختيار على الشغل نفسه، ومعاييره معلنة:</p><ul class="pick-list"><li>جلسة منشورة على الموقع.</li><li>٨ صور على الأقل.</li><li>كل صورة ليها وصف ونص بديل.</li><li>المكان والمصور مؤكدين.</li><li>مفيش سعر ولا عرض في أي صورة.</li></ul><p class="pick-note">مفيش مقابل مادي على الاختيار، ومفيش وعد بنشر جلسة معيّنة.</p></section>`;
 
   const shareForm=document.querySelector("#shareForm");
   const shareMessage=document.querySelector("#shareMessage");

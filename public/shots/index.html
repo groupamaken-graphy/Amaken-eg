@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<head>
 <title>لقطات | Amaken</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f5f0">
@@ -9,7 +9,7 @@
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site779-20261231">
+<link rel="stylesheet" href="/assets/css/style.css?v=site782-20261231">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -20,6 +20,11 @@ body{margin:0;background:#f7f5f0;color:#141210;font-family:Cairo,system-ui,sans-
 .shots-head h1{font-size:clamp(23px,4.4vw,34px);margin:0 0 10px;line-height:1.35}
 .shots-head p{margin:0;color:#4a453c;font-size:15px;line-height:1.9}
 .week-label{font-size:12px;letter-spacing:.1em;color:#8a6a2f;margin:0 0 8px;text-align:center}
+.month{margin:0 0 30px}
+.month-label{font-size:12px;letter-spacing:.1em;color:#8a6a2f;margin:0 0 8px;text-align:center;font-weight:600}
+.month-cta{margin:10px 0 0;text-align:center}
+.month-link{display:inline-block;font-size:13px;color:#141210;text-decoration:underline;text-underline-offset:3px}
+.month-link:hover{color:#8a6a2f}
 .week{margin:0 0 34px}
 .shot,.week{margin-inline:0}
 .shot-btn{display:block;width:100%;padding:0;border:0;background:var(--bg,#e6e0d4);cursor:zoom-in;line-height:0}
@@ -64,12 +69,16 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 </header>
 <main class="shots-wrap">
 <div class="shots-head"><p class="eyebrow">لقطات</p><h1>لقطة واحدة من كل جلسة، مختارة بالعين</h1><p>من كل جلسة على أماكن بنختار صورة واحدة تستاهل تتشاف لوحدها. دوس على أي صورة تكبّرها، ومن هناك تفتح الجلسة كاملة.</p></div>
-<figure class="week" style="--ar:0.6675;--bg:#c1a68e">
-<button class="shot-btn" type="button" data-i="week" aria-label="كبّر لقطة الأسبوع: مسجد المشير">
-<img src="/images/shots/moshir-tantawy-emp-3387-copy-960.webp" srcset="/images/shots/moshir-tantawy-emp-3387-copy-480.webp 480w, /images/shots/moshir-tantawy-emp-3387-copy-960.webp 960w" sizes="(max-width:1180px) 100vw, 1180px" width="1367" height="2048" alt="العروسان جنب بعض تحت نفس الأقواس والفستان مفرود على الأرض" loading="eager" fetchpriority="high">
+<section class="month" aria-label="جلسة الشهر — يناير">
+<p class="month-label">جلسة الشهر — يناير</p>
+<figure class="week" style="--ar:0.6675;--bg:#61544b">
+<button class="shot-btn" type="button" data-i="week" aria-label="كبّر صورة جلسة الشهر: مسجد المشير">
+<img src="/images/shots/moshir-tantawy-4-01-960.webp" srcset="/images/shots/moshir-tantawy-4-01-480.webp 480w, /images/shots/moshir-tantawy-4-01-960.webp 960w" sizes="(max-width:1180px) 100vw, 1180px" width="1367" height="2048" alt="صورة قريبة للعروسين بالليل وإضاءة دافية والباب مشوش وراهم" loading="eager" fetchpriority="high">
 </button>
-<figcaption><span class="shot-place">مسجد المشير</span><span class="shot-ph">مسجد المشير · إبراهيم مطر</span></figcaption>
+<figcaption><span class="shot-place">مسجد المشير</span><span class="shot-ph">إبراهيم مطر</span></figcaption>
 </figure>
+<p class="month-cta"><a class="month-link" href="/sessions/mosheer-4/">شوف الجلسة كاملة</a></p>
+</section>
 <div class="grid">
 <figure class="shot" style="--ar:0.6660;--bg:#362e3c">
 <button class="shot-btn" type="button" data-i="0" aria-label="كبّر الصورة: مسجد المشير">
@@ -83,104 +92,98 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 </button>
 <figcaption><span class="shot-place">مسجد المشير — النهار</span><span class="shot-ph">مسجد المشير · إبراهيم مطر</span></figcaption>
 </figure>
-<figure class="shot" style="--ar:0.6675;--bg:#574335">
-<button class="shot-btn" type="button" data-i="2" aria-label="كبّر الصورة: مسجد المشير">
-<img src="/images/shots/moshir-tantawy-4-10-960.webp" srcset="/images/shots/moshir-tantawy-4-10-480.webp 480w, /images/shots/moshir-tantawy-4-10-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1367" height="2048" alt="لقطة ليلية واسعة والعروسان واقفين تحت الأقواس العالية والطرحة مفرودة" loading="eager" fetchpriority="high">
-</button>
-<figcaption><span class="shot-place">مسجد المشير — الليل</span><span class="shot-ph">مسجد المشير · إبراهيم مطر</span></figcaption>
-</figure>
 <figure class="shot" style="--ar:0.6672;--bg:#334a41">
-<button class="shot-btn" type="button" data-i="3" aria-label="كبّر الصورة: فلامنجو لوكيشن">
+<button class="shot-btn" type="button" data-i="2" aria-label="كبّر الصورة: فلامنجو لوكيشن">
 <img src="/images/shots/flamingo-02-960.webp" srcset="/images/shots/flamingo-02-480.webp 480w, /images/shots/flamingo-02-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1201" height="1800" alt="العروسة واقفة في قاعة حيطانها زرقا والنجفة فوقها" loading="eager" fetchpriority="high">
 </button>
 <figcaption><span class="shot-place">فلامنجو لوكيشن</span><span class="shot-ph">فلامنجو لوكيشن · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6677;--bg:#51452b">
-<button class="shot-btn" type="button" data-i="4" aria-label="كبّر الصورة: فيلا ريحانة">
+<button class="shot-btn" type="button" data-i="3" aria-label="كبّر الصورة: فيلا ريحانة">
 <img src="/images/shots/rehana-20-960.webp" srcset="/images/shots/rehana-20-480.webp 480w, /images/shots/rehana-20-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسان واقفين جنب البيانو تحت قوس حجري في القاعة" loading="eager" fetchpriority="high">
 </button>
 <figcaption><span class="shot-place">فيلا ريحانة</span><span class="shot-ph">فيلا ريحانة · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6677;--bg:#9e8d76">
-<button class="shot-btn" type="button" data-i="5" aria-label="كبّر الصورة: قاعة لورا">
+<button class="shot-btn" type="button" data-i="4" aria-label="كبّر الصورة: قاعة لورا">
 <img src="/images/shots/laura-06-960.webp" srcset="/images/shots/laura-06-480.webp 480w, /images/shots/laura-06-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسان ماشيين في الممشى والفندق وراهم" loading="eager" fetchpriority="high">
 </button>
 <figcaption><span class="shot-place">قاعة لورا</span><span class="shot-ph">قاعة لورا · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6677;--bg:#6c5c57">
-<button class="shot-btn" type="button" data-i="6" aria-label="كبّر الصورة: بلازا لوكيشن">
-<img src="/images/shots/plaza-06-960.webp" srcset="/images/shots/plaza-06-480.webp 480w, /images/shots/plaza-06-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسان على السلم والمدخل الكبير وراهم" loading="lazy" decoding="async">
+<button class="shot-btn" type="button" data-i="5" aria-label="كبّر الصورة: بلازا لوكيشن">
+<img src="/images/shots/plaza-06-960.webp" srcset="/images/shots/plaza-06-480.webp 480w, /images/shots/plaza-06-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسان على السلم والمدخل الكبير وراهم" loading="eager" fetchpriority="high">
 </button>
 <figcaption><span class="shot-place">بلازا لوكيشن</span><span class="shot-ph">بلازا لوكيشن · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:1.4977;--bg:#999290">
-<button class="shot-btn" type="button" data-i="7" aria-label="كبّر الصورة: لوكيشن القصر">
+<button class="shot-btn" type="button" data-i="6" aria-label="كبّر الصورة: لوكيشن القصر">
 <img src="/images/shots/qasr-06-960.webp" srcset="/images/shots/qasr-06-480.webp 480w, /images/shots/qasr-06-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1920" height="1282" alt="نفس الشارع والعروسان بيتحركوا والطرحة مفرودة وراهم" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">لوكيشن القصر</span><span class="shot-ph">لوكيشن القصر · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6677;--bg:#7e6450">
-<button class="shot-btn" type="button" data-i="8" aria-label="كبّر الصورة: لوكيشن الفيلا">
+<button class="shot-btn" type="button" data-i="7" aria-label="كبّر الصورة: لوكيشن الفيلا">
 <img src="/images/shots/villa-01-960.webp" srcset="/images/shots/villa-01-480.webp 480w, /images/shots/villa-01-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسان واقفين جوه المدخل الأحمر المقوّس بين الشجر" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">فيلا لوكيشن</span><span class="shot-ph">لوكيشن الفيلا · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6677;--bg:#718889">
-<button class="shot-btn" type="button" data-i="9" aria-label="كبّر الصورة: مدينتي">
+<button class="shot-btn" type="button" data-i="8" aria-label="كبّر الصورة: مدينتي">
 <img src="/images/shots/madinaty-01-960.webp" srcset="/images/shots/madinaty-01-480.webp 480w, /images/shots/madinaty-01-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسان قدام المسجد الكبير والفستان مفرود على الأرض" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">مدينتي</span><span class="shot-ph">مدينتي · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6677;--bg:#9a9a8d">
-<button class="shot-btn" type="button" data-i="10" aria-label="كبّر الصورة: جزيرة المعادي">
+<button class="shot-btn" type="button" data-i="9" aria-label="كبّر الصورة: جزيرة المعادي">
 <img src="/images/shots/maadi-island-02-960.webp" srcset="/images/shots/maadi-island-02-480.webp 480w, /images/shots/maadi-island-02-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسان في حضن بعض جنب السور" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">جزيرة المعادي</span><span class="shot-ph">جزيرة المعادي · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6677;--bg:#c3bfb5">
-<button class="shot-btn" type="button" data-i="11" aria-label="كبّر الصورة: فيلا الوزير">
+<button class="shot-btn" type="button" data-i="10" aria-label="كبّر الصورة: فيلا الوزير">
 <img src="/images/shots/villa-wazir-43-960.webp" srcset="/images/shots/villa-wazir-43-480.webp 480w, /images/shots/villa-wazir-43-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1282" height="1920" alt="العروسة لوحدها قدام القوس والفستان مفرود على السلم" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">فيلا الوزير</span><span class="shot-ph">فيلا الوزير · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:1.5004;--bg:#4b4448">
-<button class="shot-btn" type="button" data-i="12" aria-label="كبّر الصورة: فندق اللؤلؤة">
+<button class="shot-btn" type="button" data-i="11" aria-label="كبّر الصورة: فندق اللؤلؤة">
 <img src="/images/shots/loaloa-hotel-img-0295-960.webp" srcset="/images/shots/loaloa-hotel-img-0295-480.webp 480w, /images/shots/loaloa-hotel-img-0295-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="2048" height="1365" alt="لقطة ليلية واسعة للعروسين قدام واجهة الفندق المضيئة والانعكاس على الفسقية" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">فندق اللؤلؤة</span><span class="shot-ph">فندق اللؤلؤة · محمود عادل</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6665;--bg:#928a7a">
-<button class="shot-btn" type="button" data-i="13" aria-label="كبّر الصورة: هابينيس حلوان">
+<button class="shot-btn" type="button" data-i="12" aria-label="كبّر الصورة: هابينيس حلوان">
 <img src="/images/shots/happiness-05-960.webp" srcset="/images/shots/happiness-05-480.webp 480w, /images/shots/happiness-05-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1365" height="2048" alt="صورة قريبة للعروسين قدام باب مقوس تركواز وهو بيبوس راسها" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">هابينيس حلوان</span><span class="shot-ph">هابينيس حلوان · محمود عادل</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6675;--bg:#afab99">
-<button class="shot-btn" type="button" data-i="14" aria-label="كبّر الصورة: بورتو سيشن">
+<button class="shot-btn" type="button" data-i="13" aria-label="كبّر الصورة: بورتو سيشن">
 <img src="/images/shots/porto-04-960.webp" srcset="/images/shots/porto-04-480.webp 480w, /images/shots/porto-04-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1367" height="2048" alt="العروسان تحت نفس القوس ماسكين إيد بعض والنيل وراهم" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">بورتو سيشن</span><span class="shot-ph">بورتو سيشن · فريق بورتو سيشن</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6667;--bg:#95a0a8">
-<button class="shot-btn" type="button" data-i="15" aria-label="كبّر الصورة: فلامنجو لوكيشن">
+<button class="shot-btn" type="button" data-i="14" aria-label="كبّر الصورة: فلامنجو لوكيشن">
 <img src="/images/shots/flamingo-adel-08-960.webp" srcset="/images/shots/flamingo-adel-08-480.webp 480w, /images/shots/flamingo-adel-08-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1800" height="2700" alt="العروسان بيرقصوا في الفناء الأزرق والورد الوردي حواليهم من ضهرهم" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">فلامنجو لوكيشن — جلسة زفاف</span><span class="shot-ph">فلامنجو لوكيشن · محمود عادل</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6667;--bg:#a49884">
-<button class="shot-btn" type="button" data-i="16" aria-label="كبّر الصورة: فلامنجو لوكيشن">
+<button class="shot-btn" type="button" data-i="15" aria-label="كبّر الصورة: فلامنجو لوكيشن">
 <img src="/images/shots/flamingo-team-21-960.webp" srcset="/images/shots/flamingo-team-21-480.webp 480w, /images/shots/flamingo-team-21-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1200" height="1800" alt="العروسان ماشيين على البلكونة الخشبية تحت القوس بإيد في إيد" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">فلامنجو لوكيشن</span><span class="shot-ph">فلامنجو لوكيشن · فريق فلامنجو</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6704;--bg:#bdc6cb">
-<button class="shot-btn" type="button" data-i="17" aria-label="كبّر الصورة: فيلا الوزير">
+<button class="shot-btn" type="button" data-i="16" aria-label="كبّر الصورة: فيلا الوزير">
 <img src="/images/shots/villa-wazir-2-18-960.webp" srcset="/images/shots/villa-wazir-2-18-480.webp 480w, /images/shots/villa-wazir-2-18-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1373" height="2048" alt="العروسان على أرضية زجاج عاكسة والسماء وراهم" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">فيلا الوزير — يناير</span><span class="shot-ph">فيلا الوزير · إبراهيم مطر</span></figcaption>
 </figure>
 <figure class="shot" style="--ar:0.6665;--bg:#3f3b34">
-<button class="shot-btn" type="button" data-i="18" aria-label="كبّر الصورة: فلامنجو لوكيشن">
+<button class="shot-btn" type="button" data-i="17" aria-label="كبّر الصورة: فلامنجو لوكيشن">
 <img src="/images/shots/flamingo-team-2-23-960.webp" srcset="/images/shots/flamingo-team-2-23-480.webp 480w, /images/shots/flamingo-team-2-23-960.webp 960w" sizes="(max-width:700px) 100vw, 33vw" width="1365" height="2048" alt="العروسان على درج الفيلا والعريس حاطط رجله على الدرجة" loading="lazy" decoding="async">
 </button>
 <figcaption><span class="shot-place">فلامنجو لوكيشن — الكابينة</span><span class="shot-ph">فلامنجو لوكيشن · فريق فلامنجو</span></figcaption>
@@ -226,8 +229,8 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 </div>
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
-<script>window.__SHOTS=[{"img":"/images/shots/moshir-tantawy-emp-3387-copy","alt":"العروسان جنب بعض تحت نفس الأقواس والفستان مفرود على الأرض","place":"مسجد المشير","photographer":"إبراهيم مطر","session":"mosheer","lang":"ar"},{"img":"/images/shots/moshir-tantawy-2-25","alt":"لقطة ليلية للعروسين في عناق قدام المأذنة المضيئة بالبنفسجي","place":"مسجد المشير","photographer":"إبراهيم مطر","session":"mosheer-2","lang":"ar"},{"img":"/images/shots/moshir-tantawy-3-18","alt":"العروسان في الهوا الطلق والطرحة طايرة مع الريح والمأذنة في الخلفية","place":"مسجد المشير","photographer":"إبراهيم مطر","session":"mosheer-3","lang":"ar"},{"img":"/images/shots/moshir-tantawy-4-10","alt":"لقطة ليلية واسعة والعروسان واقفين تحت الأقواس العالية والطرحة مفرودة","place":"مسجد المشير","photographer":"إبراهيم مطر","session":"mosheer-4","lang":"ar"},{"img":"/images/shots/flamingo-02","alt":"العروسة واقفة في قاعة حيطانها زرقا والنجفة فوقها","place":"فلامنجو لوكيشن","photographer":"إبراهيم مطر","session":"flamingo","lang":"ar"},{"img":"/images/shots/rehana-20","alt":"العروسان واقفين جنب البيانو تحت قوس حجري في القاعة","place":"فيلا ريحانة","photographer":"إبراهيم مطر","session":"rehana","lang":"ar"},{"img":"/images/shots/laura-06","alt":"العروسان ماشيين في الممشى والفندق وراهم","place":"قاعة لورا","photographer":"إبراهيم مطر","session":"laura","lang":"ar"},{"img":"/images/shots/plaza-06","alt":"العروسان على السلم والمدخل الكبير وراهم","place":"بلازا لوكيشن","photographer":"إبراهيم مطر","session":"plaza","lang":"ar"},{"img":"/images/shots/qasr-06","alt":"نفس الشارع والعروسان بيتحركوا والطرحة مفرودة وراهم","place":"لوكيشن القصر","photographer":"إبراهيم مطر","session":"qasr","lang":"ar"},{"img":"/images/shots/villa-01","alt":"العروسان واقفين جوه المدخل الأحمر المقوّس بين الشجر","place":"لوكيشن الفيلا","photographer":"إبراهيم مطر","session":"villa","lang":"ar"},{"img":"/images/shots/madinaty-01","alt":"العروسان قدام المسجد الكبير والفستان مفرود على الأرض","place":"مدينتي","photographer":"إبراهيم مطر","session":"madinaty","lang":"ar"},{"img":"/images/shots/maadi-island-02","alt":"العروسان في حضن بعض جنب السور","place":"جزيرة المعادي","photographer":"إبراهيم مطر","session":"maadi-island","lang":"ar"},{"img":"/images/shots/villa-wazir-43","alt":"العروسة لوحدها قدام القوس والفستان مفرود على السلم","place":"فيلا الوزير","photographer":"إبراهيم مطر","session":"wazir","lang":"ar"},{"img":"/images/shots/loaloa-hotel-img-0295","alt":"لقطة ليلية واسعة للعروسين قدام واجهة الفندق المضيئة والانعكاس على الفسقية","place":"فندق اللؤلؤة","photographer":"محمود عادل","session":"loaloa-hotel","lang":"ar"},{"img":"/images/shots/happiness-05","alt":"صورة قريبة للعروسين قدام باب مقوس تركواز وهو بيبوس راسها","place":"هابينيس حلوان","photographer":"محمود عادل","session":"happiness","lang":"ar"},{"img":"/images/shots/porto-04","alt":"العروسان تحت نفس القوس ماسكين إيد بعض والنيل وراهم","place":"بورتو سيشن","photographer":"فريق بورتو سيشن","session":"porto","lang":"ar"},{"img":"/images/shots/flamingo-adel-08","alt":"العروسان بيرقصوا في الفناء الأزرق والورد الوردي حواليهم من ضهرهم","place":"فلامنجو لوكيشن","photographer":"محمود عادل","session":"flamingo-adel","lang":"ar"},{"img":"/images/shots/flamingo-team-21","alt":"العروسان ماشيين على البلكونة الخشبية تحت القوس بإيد في إيد","place":"فلامنجو لوكيشن","photographer":"فريق فلامنجو","session":"flamingo-team","lang":"ar"},{"img":"/images/shots/villa-wazir-2-18","alt":"العروسان على أرضية زجاج عاكسة والسماء وراهم","place":"فيلا الوزير","photographer":"إبراهيم مطر","session":"villa-wazir-2","lang":"ar"},{"img":"/images/shots/flamingo-team-2-23","alt":"العروسان على درج الفيلا والعريس حاطط رجله على الدرجة","place":"فلامنجو لوكيشن","photographer":"فريق فلامنجو","session":"flamingo-team-2","lang":"ar"},{"img":"/images/shots/desert-rose-pink-dress-03-k","alt":"Pink gown flowing down the pier steps at Desert Rose, sea and sky behind","place":"Pink Dress","photographer":"Karem Ahmed","session":"desert-rose-pink-dress","lang":"en"},{"img":"/images/shots/desert-rose-couples-03-k","alt":"A couple silhouetted against an orange sunset over the lagoon","place":"Couples on the Lagoon","photographer":"Karem Ahmed","session":"desert-rose-couples","lang":"en"},{"img":"/images/shots/desert-rose-mother-and-son-03-k","alt":"Mother and son together in a hammock among pink bougainvillea","place":"Mother and Son","photographer":"Karem Ahmed","session":"desert-rose-mother-and-son","lang":"en"},{"img":"/images/shots/desert-rose-family-sunset-05-k","alt":"Parents and child walking hand in hand into the sunset","place":"Family at Sunset","photographer":"Karem Ahmed","session":"desert-rose-family-sunset","lang":"en"}];window.__KAREM_COUNT=4;</script>
-<script src="/assets/js/shots-page.js?v=site779-20261231" defer></script>
+<script>window.__SHOTS=[{"img":"/images/shots/moshir-tantawy-4-01","alt":"صورة قريبة للعروسين بالليل وإضاءة دافية والباب مشوش وراهم","place":"مسجد المشير","photographer":"إبراهيم مطر","session":"mosheer-4","lang":"ar"},{"img":"/images/shots/moshir-tantawy-2-25","alt":"لقطة ليلية للعروسين في عناق قدام المأذنة المضيئة بالبنفسجي","place":"مسجد المشير","photographer":"إبراهيم مطر","session":"mosheer-2","lang":"ar"},{"img":"/images/shots/moshir-tantawy-3-18","alt":"العروسان في الهوا الطلق والطرحة طايرة مع الريح والمأذنة في الخلفية","place":"مسجد المشير","photographer":"إبراهيم مطر","session":"mosheer-3","lang":"ar"},{"img":"/images/shots/flamingo-02","alt":"العروسة واقفة في قاعة حيطانها زرقا والنجفة فوقها","place":"فلامنجو لوكيشن","photographer":"إبراهيم مطر","session":"flamingo","lang":"ar"},{"img":"/images/shots/rehana-20","alt":"العروسان واقفين جنب البيانو تحت قوس حجري في القاعة","place":"فيلا ريحانة","photographer":"إبراهيم مطر","session":"rehana","lang":"ar"},{"img":"/images/shots/laura-06","alt":"العروسان ماشيين في الممشى والفندق وراهم","place":"قاعة لورا","photographer":"إبراهيم مطر","session":"laura","lang":"ar"},{"img":"/images/shots/plaza-06","alt":"العروسان على السلم والمدخل الكبير وراهم","place":"بلازا لوكيشن","photographer":"إبراهيم مطر","session":"plaza","lang":"ar"},{"img":"/images/shots/qasr-06","alt":"نفس الشارع والعروسان بيتحركوا والطرحة مفرودة وراهم","place":"لوكيشن القصر","photographer":"إبراهيم مطر","session":"qasr","lang":"ar"},{"img":"/images/shots/villa-01","alt":"العروسان واقفين جوه المدخل الأحمر المقوّس بين الشجر","place":"لوكيشن الفيلا","photographer":"إبراهيم مطر","session":"villa","lang":"ar"},{"img":"/images/shots/madinaty-01","alt":"العروسان قدام المسجد الكبير والفستان مفرود على الأرض","place":"مدينتي","photographer":"إبراهيم مطر","session":"madinaty","lang":"ar"},{"img":"/images/shots/maadi-island-02","alt":"العروسان في حضن بعض جنب السور","place":"جزيرة المعادي","photographer":"إبراهيم مطر","session":"maadi-island","lang":"ar"},{"img":"/images/shots/villa-wazir-43","alt":"العروسة لوحدها قدام القوس والفستان مفرود على السلم","place":"فيلا الوزير","photographer":"إبراهيم مطر","session":"wazir","lang":"ar"},{"img":"/images/shots/loaloa-hotel-img-0295","alt":"لقطة ليلية واسعة للعروسين قدام واجهة الفندق المضيئة والانعكاس على الفسقية","place":"فندق اللؤلؤة","photographer":"محمود عادل","session":"loaloa-hotel","lang":"ar"},{"img":"/images/shots/happiness-05","alt":"صورة قريبة للعروسين قدام باب مقوس تركواز وهو بيبوس راسها","place":"هابينيس حلوان","photographer":"محمود عادل","session":"happiness","lang":"ar"},{"img":"/images/shots/porto-04","alt":"العروسان تحت نفس القوس ماسكين إيد بعض والنيل وراهم","place":"بورتو سيشن","photographer":"فريق بورتو سيشن","session":"porto","lang":"ar"},{"img":"/images/shots/flamingo-adel-08","alt":"العروسان بيرقصوا في الفناء الأزرق والورد الوردي حواليهم من ضهرهم","place":"فلامنجو لوكيشن","photographer":"محمود عادل","session":"flamingo-adel","lang":"ar"},{"img":"/images/shots/flamingo-team-21","alt":"العروسان ماشيين على البلكونة الخشبية تحت القوس بإيد في إيد","place":"فلامنجو لوكيشن","photographer":"فريق فلامنجو","session":"flamingo-team","lang":"ar"},{"img":"/images/shots/villa-wazir-2-18","alt":"العروسان على أرضية زجاج عاكسة والسماء وراهم","place":"فيلا الوزير","photographer":"إبراهيم مطر","session":"villa-wazir-2","lang":"ar"},{"img":"/images/shots/flamingo-team-2-23","alt":"العروسان على درج الفيلا والعريس حاطط رجله على الدرجة","place":"فلامنجو لوكيشن","photographer":"فريق فلامنجو","session":"flamingo-team-2","lang":"ar"},{"img":"/images/shots/desert-rose-pink-dress-03-k","alt":"Pink gown flowing down the pier steps at Desert Rose, sea and sky behind","place":"Pink Dress","photographer":"Karem Ahmed","session":"desert-rose-pink-dress","lang":"en"},{"img":"/images/shots/desert-rose-couples-03-k","alt":"A couple silhouetted against an orange sunset over the lagoon","place":"Couples on the Lagoon","photographer":"Karem Ahmed","session":"desert-rose-couples","lang":"en"},{"img":"/images/shots/desert-rose-mother-and-son-03-k","alt":"Mother and son together in a hammock among pink bougainvillea","place":"Mother and Son","photographer":"Karem Ahmed","session":"desert-rose-mother-and-son","lang":"en"},{"img":"/images/shots/desert-rose-family-sunset-05-k","alt":"Parents and child walking hand in hand into the sunset","place":"Family at Sunset","photographer":"Karem Ahmed","session":"desert-rose-family-sunset","lang":"en"}];window.__KAREM_COUNT=4;</script>
+<script src="/assets/js/shots-page.js?v=site782-20261231" defer></script>
 <script>
 /* قايمة الموبايل: الصفحة دي مش بتحمّل app.js، فبنفتح القايمة بسكربت صغير هنا. */
 (function(){

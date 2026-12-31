@@ -104,6 +104,9 @@
     }, 0) || pkgs[0].price) : "";
 
     /* ── الغلاف ───────────────────────────────────────────────────────── */
+    /* «جلسة الشهر»: الشارة بتظهر بس للجلسة المختارة، والقايمة في سطر واحد. */
+    var MONTH_PICK = "mosheer-4";
+    var monthPick = String(s.id) === MONTH_PICK;
     var hero = '<section class="s2-hero">' +
       '<img class="s2-hero-img" src="' + src(heroFile) + '"' + heroPos + '' + lqipBg(src(heroFile)) + h.respAttrs(src(heroFile), 100, 100) + h.fullAttr(src(heroFile)) +
       ' alt="' + esc_(alt(heroFile, 0)) + '" loading="eager" fetchpriority="high" decoding="async">' +
@@ -112,6 +115,7 @@
         '<p class="s2-kicker">أماكن · جلسة تصوير</p>' +
         '<h1 class="s2-title">' + titleHtml(h.publicCopy(s.name)) + '</h1>' +
         '<p class="s2-hero-meta">' +
+          (monthPick ? '<span class="s2-pick">مختارة</span><span class="s2-dot" aria-hidden="true"></span>' : "") +
           '<span class="s2-hero-who">تصوير ' + esc_(who) + '</span>' +
           '<span class="s2-dot" aria-hidden="true"></span>' +
           '<span>' + photoCount + ' صورة</span>' +
@@ -129,7 +133,8 @@
       var shape = (window.IMAGE_SHAPE && window.IMAGE_SHAPE[full]) || "portrait";
       return '<figure class="ph-' + shape + '"><img src="' + full + '"' + lqipBg(full) + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
         ' alt="' + esc_(alt(file, index + 1)) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async"' +
-        (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span></figure>';
+        (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span>' +
+        (who ? '<figcaption class="s2-shot-who">' + esc_(who) + '</figcaption>' : "") + '</figure>';
     };
     /* حكاية الجلسة في سطرين: المناسبة والمكان واللون العام — من بيانات الجلسة
        ومن قياس إضاءة صورها نفسها. مفيش سعر ولا وعد. */
@@ -291,6 +296,7 @@
       '<button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button>' +
       '<img class="lightbox-image" alt="صورة من الجلسة">' +
       '<button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button>' +
+      (photographerPage ? '<a class="lightbox-who" href="' + esc_(photographerPage) + '">تصوير ' + esc_(who) + '</a>' : "") +
       '<p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p>' +
     '</div>';
 

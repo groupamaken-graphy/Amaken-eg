@@ -1,15 +1,15 @@
 // لقطات صفحة /shots/ — التعديل من هنا بس.
 // المكان والمصور بيتقروا وقت البناء من public/assets/js/amaken-data.js (مش مكتوبين هنا).
-// لقطة الأسبوع = featured. عدّل، وبعدها: node scripts/shots.mjs
+// جلسة الشهر = featured (بتظهر في بلوك فوق الشبكة). عدّل، وبعدها: node scripts/shots.mjs
 window.AMAKEN_SHOTS={
  "featured": {
-  "session": "mosheer",
-  "file": "EMP_3387 copy.webp",
-  "alt": "عروسان واقفين تحت أقواس المسجد والطرحة مفرودة على الأرض",
-  "img": "/images/shots/moshir-tantawy-emp-3387-copy",
+  "session": "mosheer-4",
+  "file": "01.webp",
+  "alt": "العروسان قريبين من بعض جوه مسجد المشير بالليل، والعروسة بتبتسم",
+  "img": "/images/shots/moshir-tantawy-4-01",
   "w": 1367,
   "h": 2048,
-  "bg": "#c1a68e"
+  "bg": "#61544b"
  },
  "shots": [
   {
