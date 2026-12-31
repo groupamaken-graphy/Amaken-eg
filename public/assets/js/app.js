@@ -4545,3 +4545,32 @@ if(KAREM_EN_ROUTE.test(location.pathname)){
  }).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 
+
+/* شرط حجز القاعة على صفحة المكان (فيلا الوزير): صفحة المكان مش بتعدّي على ماركب الجلسة،
+   فالملاحظة بتتحقن هنا لوحدها بعد ما الصفحة تترسم. نفس كلام صفحتي الجلسة. */
+(function wazirHallNoticePlace(){
+  const path=location.pathname.replace(/\/+$/,"")+"/";
+  if(!/^\/places\/villa-wazir-place\/$/.test(path))return;
+  const text="التصوير جوّه فيلا الوزير مش متاح إلا لو حجزت القاعة اللي جوّه الفيلا. وحجز القاعة بيتم مع المكان مباشرة، مش من خلال أماكن.";
+  const insert=()=>{
+    const main=document.querySelector("main");
+    if(!main||main.querySelector(".booking-notice"))return false;
+    const notice=document.createElement("p");
+    notice.className="booking-notice";
+    notice.textContent=text;
+    const hero=main.querySelector(".cover-v2,.place-hero,.hero-v2,.s2-hero,.session-hero")||main.querySelector("section");
+    if(hero&&hero.parentElement)hero.parentElement.insertBefore(notice,hero.nextSibling);
+    else main.insertBefore(notice,main.firstChild);
+    return true;
+  };
+  if(insert())return;
+  let tries=0;
+  const tick=()=>{if(insert()||++tries>80)return;setTimeout(tick,120);};
+  tick();
+  const main=document.querySelector("main");
+  if(main&&typeof MutationObserver!=="undefined"){
+    const seen=new MutationObserver(()=>{insert();});
+    seen.observe(main,{childList:true,subtree:false});
+    setTimeout(()=>seen.disconnect(),12000);
+  }
+})();
