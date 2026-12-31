@@ -38,9 +38,14 @@ export async function loadPanelPlaces(env) {
   return cache.list;
 }
 
-/** نسخة اللوحة من الأماكن، قبل app.js عشان الصفحة ترسمها مع الباقي. */
+/** نسخة اللوحة من الأماكن، قبل app.js عشان الصفحة ترسمها مع الباقي.
+ *  المكان المخفي بيتبعت بعلامة الإخفاء بس (من غير اسم ولا وصف ولا إحداثيات):
+ *  عشان يفضل مخفي على الصفحة، ومن غير ما تتسرّب بيانات مكان لسه مش منشور. */
 export function placesScript(list) {
   if (!list || !list.length) return "";
-  const json = JSON.stringify(list).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, "");
+  const payload = list.map(row => row.published === false
+    ? { id: row.id, published: false }
+    : row);
+  const json = JSON.stringify(payload).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, "");
   return "<script>window.AMAKEN_DB_PLACES=" + json + ";</script>";
 }
