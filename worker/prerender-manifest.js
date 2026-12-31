@@ -294,7 +294,7 @@ export const PRERENDER = {
   "file": "/prerender/add-place.html",
   "bytes": 9124,
   "dir": "",
-  "heading": "اضافة مكان"
+  "heading": "إضافة مكان"
  },
  "/share/": {
   "file": "/prerender/share.html",
