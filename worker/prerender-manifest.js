@@ -4,115 +4,115 @@
 export const PRERENDER = {
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 37472,
+  "bytes": 37411,
   "dir": "",
   "heading": "فلامنجو لوكيشن جلسة زفاف"
  },
  "/sessions/flamingo-team-2/": {
   "file": "/prerender/sessions__flamingo-team-2.html",
-  "bytes": 32661,
+  "bytes": 32335,
   "dir": "",
   "heading": "فلامنجو لوكيشن الكابينة"
  },
  "/sessions/flamingo-team/": {
   "file": "/prerender/sessions__flamingo-team.html",
-  "bytes": 50753,
+  "bytes": 50427,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 43118,
+  "bytes": 42794,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 32190,
+  "bytes": 31866,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/sessions/loaloa-hotel/": {
   "file": "/prerender/sessions__loaloa-hotel.html",
-  "bytes": 18308,
+  "bytes": 17987,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/sessions/maadi-island/": {
   "file": "/prerender/sessions__maadi-island.html",
-  "bytes": 25752,
+  "bytes": 25428,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
  "/sessions/madinaty/": {
   "file": "/prerender/sessions__madinaty.html",
-  "bytes": 29347,
+  "bytes": 28716,
   "dir": "",
   "heading": "مدينتي"
  },
  "/sessions/mosheer-2/": {
   "file": "/prerender/sessions__mosheer-2.html",
-  "bytes": 40482,
+  "bytes": 40158,
   "dir": "",
   "heading": "مسجد المشير الغروب"
  },
  "/sessions/mosheer-3/": {
   "file": "/prerender/sessions__mosheer-3.html",
-  "bytes": 38323,
+  "bytes": 37999,
   "dir": "",
   "heading": "مسجد المشير النهار"
  },
  "/sessions/mosheer-4/": {
   "file": "/prerender/sessions__mosheer-4.html",
-  "bytes": 51019,
+  "bytes": 50695,
   "dir": "",
   "heading": "مسجد المشير الليل"
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 34576,
+  "bytes": 34252,
   "dir": "",
   "heading": "مسجد المشير"
  },
  "/sessions/plaza/": {
   "file": "/prerender/sessions__plaza.html",
-  "bytes": 32301,
+  "bytes": 31977,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 25286,
+  "bytes": 24955,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 29675,
+  "bytes": 29044,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
-  "bytes": 38801,
+  "bytes": 38477,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 47147,
+  "bytes": 46823,
   "dir": "",
   "heading": "فيلا الوزير يناير"
  },
  "/sessions/villa/": {
   "file": "/prerender/sessions__villa.html",
-  "bytes": 44792,
+  "bytes": 44775,
   "dir": "",
   "heading": "فيلا لوكيشن"
  },
  "/sessions/wazir/": {
   "file": "/prerender/sessions__wazir.html",
-  "bytes": 47449,
+  "bytes": 47125,
   "dir": "",
   "heading": "فيلا الوزير"
  },
@@ -232,13 +232,13 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-couples/": {
   "file": "/prerender/sessions__desert-rose-couples.html",
-  "bytes": 10535,
+  "bytes": 10221,
   "dir": "",
   "heading": "Couples on the Lagoon at Desert Rose"
  },
  "/sessions/desert-rose-family-sunset/": {
   "file": "/prerender/sessions__desert-rose-family-sunset.html",
-  "bytes": 12821,
+  "bytes": 12507,
   "dir": "",
   "heading": "Family at Sunset, Desert Rose"
  },
@@ -250,13 +250,13 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-mother-and-son/": {
   "file": "/prerender/sessions__desert-rose-mother-and-son.html",
-  "bytes": 11816,
+  "bytes": 11502,
   "dir": "",
   "heading": "Mother and Son at Desert Rose"
  },
  "/sessions/desert-rose-pink-dress/": {
   "file": "/prerender/sessions__desert-rose-pink-dress.html",
-  "bytes": 11819,
+  "bytes": 11505,
   "dir": "",
   "heading": "Pink Dress at Desert Rose"
  },
@@ -280,7 +280,7 @@ export const PRERENDER = {
  },
  "/sessions/happiness/": {
   "file": "/prerender/sessions__happiness.html",
-  "bytes": 16415,
+  "bytes": 16094,
   "dir": "",
   "heading": "هابينيس حلوان"
  },

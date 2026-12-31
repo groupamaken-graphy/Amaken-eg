@@ -273,7 +273,7 @@
         '<p class="s2-eyebrow">المصور</p>' +
         '<h2 class="s2-h2">' + esc_(who) + '</h2>' +
         '<p class="s2-text s2-who-count">' + countLine + '</p>' +
-        (photographerPage ? '<div class="s2-links"><a class="s2-link" href="' + esc_(photographerPage) + '">كل جلسات ' + esc_(who) + ARROW + '</a></div>' : "") +
+        /* لينك صفحة المصور بقى في العارض بس (قرار ٣١ ديسمبر): لينك واحد للصفحة، مش اتنين. */
       '</div>' +
     '</article>';
 
