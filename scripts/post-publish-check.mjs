@@ -39,6 +39,23 @@ for (const path of pages) {
   }
 }
 
+/* حارس الكروت الميتة: أي كارت مكان أو جلسة في صفحة القايمة لازم يكون ليه صفحة بترد 200.
+   ده اللي بيمنع كارت لمكان مخفي أو ملهوش صفحة إنه يفضل معروض. */
+for (const listPath of ['/places/', '/sessions/']) {
+  try {
+    const { status, body } = await get(listPath);
+    if (status !== 200) continue;
+    const prefix = listPath === '/places/' ? '/places/' : '/sessions/';
+    const links = [...new Set([...body.matchAll(new RegExp('href="(' + prefix + '[a-zA-Z0-9_-]+/)"', 'g'))].map(m => m[1]))];
+    for (const link of links) {
+      const target = await get(link);
+      if (target.status !== 200) problems.push({ page: listPath, problem: 'كارت بيوصل لصفحة مش موجودة: ' + link + ' (HTTP ' + target.status + ')' });
+    }
+  } catch (e) {
+    problems.push({ page: listPath, problem: 'تعذر فحص كروت الصفحة: ' + e.message });
+  }
+}
+
 /* حارس نصوص: كلام اتشال بقصد ما يرجعش تاني في الـHTML المسلّم
    (ده اللي حصل مع بلوك «إزاي الحجز بيمشي»: اتصلح في الملفات وفضل في prerender). */
 const MUST_NOT_APPEAR = {
