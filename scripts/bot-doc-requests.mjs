@@ -28,7 +28,7 @@ const lines = content.split('\n');
 const text = lines.join('\n') + '\n';
 const START = from.start;
 
-const SUB = ['الأماكن اللي على الموقع (', 'وصف سطر واحد', 'مواعيد المكان', 'الجلسات اللي على الموقع (', 'الجلسات اللي فيها باقة', 'المصورين اللي على الموقع (', 'حاجات ثابتة'];
+const SUB = ['الأماكن اللي على الموقع (', 'وصف سطر واحد', 'مواعيد المكان', 'قواعد الحجز اللي لازم', 'الجلسات اللي على الموقع (', 'الجلسات اللي فيها باقة', 'المصورين اللي على الموقع (', 'حاجات ثابتة'];
 const styleReqs = [{ updateParagraphStyle: { range: { startIndex: START, endIndex: to.start }, paragraphStyle: { namedStyleType: 'NORMAL_TEXT' }, fields: 'namedStyleType' } }];
 let off = 0;
 for (const ln of lines) {
