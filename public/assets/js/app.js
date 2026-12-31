@@ -2138,9 +2138,6 @@ function bookingCalendarRender(modal,monthKey,state){
    الشريط والتقويم بيعرضوا نفس الاختيار، ومفيش أي تمييز تاني يشبهه. */
 function bookingWeekSync(modal){
   const iso=bookingState.selectedDate||"";
-  modal.querySelectorAll("#bookingWeek .bk-week-day").forEach(node=>{
-    node.classList.toggle("is-on",Boolean(iso)&&node.dataset.weekDate===iso);
-  });
   const cal=modal.querySelector("#bookingCalendar");
   if(cal&&!cal.hidden&&iso){
     cal.querySelectorAll("[data-cal-date]").forEach(node=>{
@@ -2153,48 +2150,6 @@ function bookingWeekSync(modal){
 
 /* شريط أقرب أسبوع: أول ٧ أيام فيها ميعاد فاضي، من نفس واجهة المواعيد.
    الفورم بيفتح على الشريط ده، والشهر كله بيبقى اختياري لو الزائر عايز يوم أبعد. */
-async function bookingWeekLoad(modal){
-  const box=modal.querySelector("#bookingWeek");
-  if(!box||!bookingState.sessionId)return;
-  box.hidden=false;
-  box.innerHTML='<p class="bk-week-hint">بنجيب أقرب المواعيد…</p>';
-  try{
-    const response=await fetch("/api/bookings/calendar?session="+encodeURIComponent(bookingState.sessionId)+"&window=15",{cache:"no-store"});
-    const data=await response.json().catch(()=>null);
-    if(!response.ok||!data||data.blocking===false){box.hidden=true;return;}
-    const days=(Array.isArray(data.days)?data.days:[]).slice(0,7);
-    if(!days.length){box.innerHTML='<p class="bk-week-hint">مفيش مواعيد فاضية في الأسبوعين الجايين. شوف الشهر كله تحت.</p>';return;}
-    /* أول يوم فيه مواعيد هو الاختيار الافتراضي، وبيبان في الشريط والتقويم مع بعض. */
-    if(!bookingState.selectedDate)bookingState.selectedDate=days[0].date;
-    box.innerHTML='<div class="bk-week-row">'+days.map(item=>{
-      const d=new Date(item.date+"T12:00:00");
-      const wd=WEEKDAY_AR[d.getDay()]||"";
-      return '<button type="button" class="bk-week-day" data-week-date="'+escapePlaceHtml(item.date)+'" data-week-time="'+escapePlaceHtml(item.time||"")+'"><b>'+escapePlaceHtml(wd)+'</b><span>'+escapePlaceHtml(String(d.getDate()))+'</span></button>';
-    }).join("")+'</div>';
-    bookingWeekSync(modal);
-    box.querySelectorAll("[data-week-date]").forEach(btn=>{
-      btn.addEventListener("click",()=>{
-        const date=btn.dataset.weekDate,time=btn.dataset.weekTime;
-        bookingState.selectedDate=date;
-        bookingWeekSync(modal);
-        const [y,m,d]=date.split("-");
-        const day=modal.querySelector("#bkDay"),month=modal.querySelector("#bkMonth"),year=modal.querySelector("#bkYear");
-        if(day&&month&&year){
-          day.value=String(Number(d));month.value=String(Number(m));year.value=y;
-          bookingState.suppressSlots=true;
-          [day,month,year].forEach(el=>el.dispatchEvent(new Event("change",{bubbles:true})));
-          bookingState.suppressSlots=false;
-        }
-        bookingLoadSlots(modal).then(()=>{
-          if(!time)return;
-          const pick=modal.querySelector('#bookingSlots .booking-slot[data-slot="'+time+'"]');
-          if(pick)pick.click();
-        });
-      });
-    });
-  }catch{box.hidden=true;}
-}
-
 async function bookingMonthDates(monthKey){
   bookingState.monthCache=bookingState.monthCache||{};
   bookingState.monthInFlight=bookingState.monthInFlight||{};
@@ -2485,10 +2440,7 @@ async function bookingDetectSlots(modal){
     bookingSetSlotsMode(modal,true);
     bookingSyncSubmit(modal);
     bookingCalendarStart(modal);
-    /* التقويم الشهري بقى اختياري: الفورم بيفتح على شريط أقرب أسبوع،
-       والشهر بيتفتح بس لما الزائر يدوس «شوف الشهر كله». */
-    const calBox=modal.querySelector("#bookingCalendar");
-    if(calBox)calBox.hidden=true;
+    bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),bookingState.selectedDate||"");
     const hint=modal.querySelector(".booking-intro");
     if(hint)hint.textContent="اختار اليوم والميعاد، وبعدها اسمك ورقمك.";
     bookingLoadSlots(modal);
@@ -2511,7 +2463,7 @@ function bookingModalEl(){
 <div class="booking-done" id="bookingDone" hidden></div>
 <p class="booking-summary" id="bookingSummary" hidden></p>
 <div class="booking-grid">
-<label class="booking-date-field bk-s1"><span class="bk-lbl">${bx("تاريخ المناسبة","Date")}</span><div class="bk-week" id="bookingWeek" hidden></div><button type="button" class="bk-month-toggle" id="bookingMonthToggle">${bx("شوف الشهر كله","See the whole month")}</button><span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
+<label class="booking-date-field bk-s1"><span class="bk-lbl">${bx("تاريخ المناسبة","Date")}</span><span class="booking-date"><select id="bkDay" name="day" required aria-label="${bx("اليوم","Day")}"></select><select id="bkMonth" name="month" required aria-label="${bx("الشهر","Month")}"></select><select id="bkYear" name="year" required aria-label="${bx("السنة","Year")}"></select></span><div class="booking-calendar" id="bookingCalendar" hidden></div></label>
 <label class="booking-time wide bk-s1"><span class="bk-lbl">${bx("الوقت","Time")}</span><span class="booking-slots" id="bookingSlots" hidden></span><input id="bkTime" name="time" type="time" required></label>
 <div class="booking-packages bk-s2" id="bookingPackages" role="radiogroup" aria-label="${bx("الباقة","Package")}"></div>
 <label class="bk-s2">${bx("الاسم","Name")}<input id="bkName" name="name" required autocomplete="name" placeholder="${bx("اسمك بالكامل","Your full name")}"></label>
@@ -2566,22 +2518,6 @@ function bookingModalEl(){
     back.addEventListener("click",()=>{
       form.classList.remove("step-2");
       form.scrollTop=0;
-    });
-  })();
-  /* «شوف الشهر كله»: التقويم الشهري اختياري، والشريط هو الافتراضي. */
-  (function monthToggle(){
-    const btn=modal.querySelector("#bookingMonthToggle");
-    const cal=modal.querySelector("#bookingCalendar");
-    if(!btn||!cal)return;
-    btn.addEventListener("click",()=>{
-      const open=cal.hidden;
-      cal.hidden=!open;
-      btn.textContent=open?"اخفي الشهر":(BOOKING_EN?"See the whole month":"شوف الشهر كله");
-      if(open){
-        const chosen=bookingChosenIsoDate(modal)||"";
-        const key=chosen?chosen.slice(0,7):(bookingState.calMonth||bookingMonthKey(new Date()));
-        bookingCalendarLoad(modal,key,chosen);
-      }
     });
   })();
   const close=event=>{
@@ -2919,7 +2855,9 @@ function openBooking(config){
   bookingFillDateSelects(modal);
   if(formEl)formEl.classList.remove("step-2");
   renderBookingSunset(modal);
-  bookingWeekLoad(modal);
+  /* التقويم ظاهر من أول لحظة، وبيعرض أول شهر فيه مواعيد فعلية. */
+  bookingCalendarStart(modal);
+  bookingCalendarLoad(modal,bookingState.calMonth||bookingMonthKey(new Date()),bookingState.selectedDate||"");
   const error=modal.querySelector("#bookingError");
   if(error)error.hidden=true;
   const note=modal.querySelector(".booking-note");
