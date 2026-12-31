@@ -2267,5 +2267,8 @@ small{font-size:max(12px,0.85em)}
 img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 
 /* سطر وصف الصورة + اسم المصور جوه العارض (سطر واحد، مش فوق الوشوش) */
-.lightbox-cap{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);width:min(92%,660px);margin:0;text-align:center;color:#efe6d4;font-size:12.5px;line-height:1.7;pointer-events:none}
-@media(max-width:600px){.lightbox-cap{bottom:58px;font-size:12px;width:min(94%,520px)}}
+.lightbox-cap{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:min(92%,660px);margin:0;text-align:center;color:#efe6d4;font-size:12.5px;line-height:1.65;pointer-events:none}
+/* مساحة محجوزة تحت الصورة لسطر الوصف — النص مش بيركب على الصورة */
+.lightbox{padding-bottom:104px}
+.lightbox-image{max-height:calc(100dvh - 180px)}
+@media(max-width:600px){.lightbox{padding:55px 8px 112px}.lightbox-cap{bottom:50px;font-size:12px;width:min(94%,520px)}.lightbox-image{max-height:calc(100dvh - 190px)}}
