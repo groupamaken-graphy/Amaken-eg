@@ -295,7 +295,7 @@
       '<button class="lightbox-nav lightbox-prev" type="button" aria-label="الصورة السابقة">‹</button>' +
       '<img class="lightbox-image" alt="صورة من الجلسة">' +
       '<button class="lightbox-nav lightbox-next" type="button" aria-label="الصورة التالية">›</button>' +
-      '<span class="lightbox-who">تصوير ' + esc_(who) + '</span>' +
+      '<p class="lightbox-cap" aria-live="polite"></p>' +
       '<p class="lightbox-hint">اسحب يمينًا أو يسارًا للتنقل بين الصور</p>' +
     '</div>';
 

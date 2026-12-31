@@ -2265,3 +2265,7 @@ small{font-size:max(12px,0.85em)}
 
 /* حماية الصور: قائمة الضغط المطوّل وتحديد الصورة — على الصور بس */
 img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+
+/* سطر وصف الصورة + اسم المصور جوه العارض (سطر واحد، مش فوق الوشوش) */
+.lightbox-cap{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);width:min(92%,660px);margin:0;text-align:center;color:#efe6d4;font-size:12.5px;line-height:1.7;pointer-events:none}
+@media(max-width:600px){.lightbox-cap{bottom:58px;font-size:12px;width:min(94%,520px)}}
