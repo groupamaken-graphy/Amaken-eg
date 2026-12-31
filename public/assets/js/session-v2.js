@@ -55,6 +55,20 @@
     var galleryFiles = files.filter(function (file) { return file !== heroFile; });
     /* بلاسهولدر الغلاف مكتوب في الـHTML نفسه (data URI) مش مستني أي ملف:
        أول صورة بيشوفها الزائر لازم تبان فورًا حتى على شبكة بطيئة. */
+
+    /* AVIF أول (أخف بـ٣٠–٤٠٪ من WebP) وWebP بديل للمتصفحات القديمة.
+       بنستخدمه بس للصور اللي ليها نسخة AVIF فعلًا في image-avif.js. */
+    var avifSrc = function (u, phoneVw, deskVw) {
+      var map = window.IMAGE_AVIF || {};
+      var hit = map[u];
+      if (!hit) { try { hit = map[decodeURIComponent(u)]; } catch (e) {} }
+      if (!hit) { hit = map[encodeURI(u)]; }
+      if (!hit || !hit.length) return "";
+      var enc = function (x) { var v = x; try { v = decodeURIComponent(x); } catch (e) {} return encodeURI(v).replace(/#/g, "%23"); };
+      var base = enc(u).replace(/\.webp$/i, "");
+      var set = hit.map(function (w) { return base + "." + w + ".avif " + w + "w"; }).join(", ");
+      return '<source type="image/avif" srcset="' + set + '" sizes="(max-width:720px) ' + phoneVw + 'vw, ' + deskVw + 'vw">';
+    };
     var lqipBg = function (u) {
       var map = window.IMAGE_LQIP || {};
       var ph = map[u];
@@ -108,8 +122,8 @@
     var MONTH_PICK = "mosheer-4";
     var monthPick = String(s.id) === MONTH_PICK;
     var hero = '<section class="s2-hero">' +
-      '<img class="s2-hero-img" src="' + src(heroFile) + '"' + heroPos + '' + lqipBg(src(heroFile)) + h.respAttrs(src(heroFile), 100, 100) + h.fullAttr(src(heroFile)) +
-      ' alt="' + esc_(alt(heroFile, 0)) + '" loading="eager" fetchpriority="high" decoding="async">' +
+      '<picture>' + avifSrc(src(heroFile), 100, 100) + '<img class="s2-hero-img" src="' + src(heroFile) + '"' + heroPos + '' + lqipBg(src(heroFile)) + h.respAttrs(src(heroFile), 100, 100) + h.fullAttr(src(heroFile)) +
+      ' alt="' + esc_(alt(heroFile, 0)) + '" loading="eager" fetchpriority="high" decoding="async"></picture>' +
       '<span class="s2-hero-scrim" aria-hidden="true"></span>' +
       '<div class="s2-hero-inner">' +
         '<p class="s2-kicker">أماكن · جلسة تصوير</p>' +
@@ -131,9 +145,9 @@
       /* شكل الصورة الحقيقي من ملفها (window.IMAGE_SHAPE)، مش من اسم الملف:
          العرضية بتاخد الصف كله، والطولية بتقف اتنين في الصف. */
       var shape = (window.IMAGE_SHAPE && window.IMAGE_SHAPE[full]) || "portrait";
-      return '<figure class="ph-' + shape + '"><img src="' + full + '"' + lqipBg(full) + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
+      return '<figure class="ph-' + shape + '"><picture>' + avifSrc(full, 48, 20) + '<img src="' + full + '"' + lqipBg(full) + h.respAttrs(full, 48, 20) + h.fullAttr(full) +
         ' alt="' + esc_(alt(file, index + 1)) + '" loading="' + (index < 4 ? "eager" : "lazy") + '" decoding="async"' +
-        (index < 2 ? ' fetchpriority="low"' : "") + '><span class="photo-placeholder">A</span></figure>';
+        (index < 2 ? ' fetchpriority="low"' : "") + '></picture><span class="photo-placeholder">A</span></figure>';
     };
     /* حكاية الجلسة في سطرين: المناسبة والمكان واللون العام — من بيانات الجلسة
        ومن قياس إضاءة صورها نفسها. مفيش سعر ولا وعد. */
@@ -251,7 +265,7 @@
        عشان مايظهرش شغل حد تحت اسم حد. */
     var placePhoto = files[1] ? src(files[1]) : "";
     var placeBlock = '<article class="s2-endcard s2-endcard-place">' +
-      (placePhoto ? '<a class="s2-endcard-photo" href="/places/' + encodeURIComponent(placeId) + '/" tabindex="-1" aria-hidden="true"><img src="' + esc_(placePhoto) + '"' + h.respAttrs(placePhoto, 22, 18, true) + ' alt="' + esc_(placeName || '') + '" loading="lazy" decoding="async"></a>' : "") +
+      (placePhoto ? '<a class="s2-endcard-photo" href="/places/' + encodeURIComponent(placeId) + '/" tabindex="-1" aria-hidden="true"><picture>' + avifSrc(placePhoto, 22, 18) + '<img src="' + esc_(placePhoto) + '"' + h.respAttrs(placePhoto, 22, 18, true) + ' alt="' + esc_(placeName || '') + '" loading="lazy" decoding="async"></picture></a>' : "") +
       '<div class="s2-endcard-body">' +
         '<p class="s2-eyebrow">المكان</p>' +
         '<h2 class="s2-h2">' + esc_(placeName) + '</h2>' +
