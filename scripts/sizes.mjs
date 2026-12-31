@@ -7,7 +7,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const WIDTHS = [480, 960];
+const WIDTHS = [360, 480, 960];
 const args = process.argv.slice(2);
 const listArg = args.indexOf('--list');
 const limitArg = args.indexOf('--limit');
