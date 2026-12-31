@@ -1535,11 +1535,10 @@ if(placeMatch){
   const placeIntroMarkup=placeIntro?'<section class="section-wrap place-intro" aria-label="عن المكان باختصار"><p class="place-description">'+escapePlaceHtml(placeIntro)+'</p></section>':"";
   const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+placeActionMarkup+mapMarkup+'</section>';
   /* صفحات الديكورات: كارت واحد بصورة قوية واسم وسطر صغير، بيفتح الصفحة. مفيش تواصل ولا سعر ولا حجز. */
-  const DECOR_PAGES={
-    "flamingo-location":{href:"/places/flamingo-location/decor/",img:"/images/decor/flamingo/36-960.webp",title:"ديكورات فلامنجو لوكيشن",line:"٢١ صورة للديكورات: الحوش الحجري، الفناء الفيروزي، الزقاق الأزرق، القصر الأحمر، والقاعات."}
-  };
-  const decorPage=DECOR_PAGES[String(p.id||"")]||null;
-  const decorCardMarkup=decorPage?'<section class="section-wrap place-decor" aria-label="ديكورات المكان"><a class="decor-card" href="'+decorPage.href+'"><img class="decor-card-img" src="'+decorPage.img+'" alt="'+escapePlaceHtml(decorPage.title)+'" loading="lazy" decoding="async"><span class="decor-card-body"><b class="decor-card-title">'+escapePlaceHtml(decorPage.title)+'</b><span class="decor-card-line">'+escapePlaceHtml(decorPage.line)+'</span></span></a></section>':"";
+  /* ألبوم الديكورات: جوه صفحة المكان، بيتفتح على الشاشة الكاملة. مفيش تواصل ولا سعر ولا حجز. */
+  const decorAlbum=(window.AMAKEN_DECOR_ALBUM&&window.AMAKEN_DECOR_ALBUM.place===String(p.id||""))?window.AMAKEN_DECOR_ALBUM:null;
+  const decorCardMarkup=decorAlbum?'<section class="section-wrap place-decor" aria-label="ديكورات المكان"><button class="decor-card" type="button" data-decor-open="1"><img class="decor-card-img" src="'+decorAlbum.cover+'" alt="'+escapePlaceHtml(decorAlbum.title)+'" loading="lazy" decoding="async"><span class="decor-card-body"><b class="decor-card-title">'+escapePlaceHtml(decorAlbum.title)+'</b><span class="decor-card-line">'+escapePlaceHtml(decorAlbum.line)+'</span></span></button></section>':"";
+  const decorAlbumMarkup=decorAlbum?'<div class="dec-lb" id="decLb" role="dialog" aria-modal="true" aria-label="'+escapePlaceHtml(decorAlbum.title)+'" tabindex="-1"><button class="dec-lb-close" type="button" aria-label="إغلاق">×</button><button class="dec-lb-nav dec-lb-prev" type="button" aria-label="الصورة السابقة">‹</button><img alt=""><button class="dec-lb-nav dec-lb-next" type="button" aria-label="الصورة التالية">›</button><span class="dec-lb-count" dir="ltr"></span></div>':"";
   const placeTiles="";
   const placeShareUrl=location.origin+"/places/"+encodeURIComponent(p.id)+"/";
   const placeShareText=(shareMeta("/places/"+p.id+"/")||{}).d||(publicCopy(rawPlaceName)+" | مكان تصوير");
@@ -1601,14 +1600,42 @@ if(placeMatch){
       +'</p></section>';
   })();
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+decorCardMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack;
+  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+decorCardMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack+decorAlbumMarkup;
   initInlineMaps();
+  if(decorAlbum)initDecorAlbum(decorAlbum);
   initPlaceDays(p);
  }else{
   document.title="المكان غير متاح | Amaken";
   document.querySelector("main").innerHTML=`<section class="section-wrap place-about"><h1>هذا المكان غير متاح حاليًا</h1><p class="place-description">هذا المكان غير مدرج ضمن الأماكن المعتمدة حاليًا.</p><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>`;
  }
 }
+}
+
+/* عارض ألبوم الديكورات: شاشة كاملة، أسهم على الكمبيوتر، سحب على الموبايل، والعدّاد «1 / 21». */
+function initDecorAlbum(data){
+  const lb=document.getElementById("decLb");
+  if(!lb)return;
+  const photos=[];
+  data.sections.forEach(sec=>sec.photos.forEach(ph=>photos.push(ph)));
+  const card=document.querySelector("[data-decor-open]");
+  const img=lb.querySelector("img"), cnt=lb.querySelector(".dec-lb-count");
+  let i=0, y0=0, x0=null;
+  const show=n=>{i=(n+photos.length)%photos.length;const ph=photos[i];img.src=ph.src;img.alt=ph.alt;cnt.textContent=(i+1)+" / "+photos.length;};
+  const open=n=>{show(n);y0=window.scrollY;lb.classList.add("open");lb.focus();document.body.style.overflow="hidden";};
+  const close=()=>{lb.classList.remove("open");document.body.style.overflow="";window.scrollTo(0,y0);};
+  if(card)card.addEventListener("click",()=>open(0));
+  lb.querySelector(".dec-lb-close").addEventListener("click",close);
+  lb.querySelector(".dec-lb-prev").addEventListener("click",e=>{e.stopPropagation();show(i-1);});
+  lb.querySelector(".dec-lb-next").addEventListener("click",e=>{e.stopPropagation();show(i+1);});
+  lb.addEventListener("click",e=>{if(e.target===lb)close();});
+  document.addEventListener("keydown",e=>{
+    if(!lb.classList.contains("open"))return;
+    if(e.key==="Escape")close();
+    else if(e.key==="ArrowLeft")show(i+1);
+    else if(e.key==="ArrowRight")show(i-1);
+  });
+  lb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx>0?i-1:i+1);x0=null;},{passive:true});
 }
 
 /* نبذة المصور: من كلامه اللي وافق عليه مسعد (٢٦ ديسمبر)، والأرقام بتتحسب من البيانات

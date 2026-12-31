@@ -18,7 +18,7 @@ const jsonLd = blocks => blocks
 
 
 /* صفحات HTML كاملة موجودة كملفات في public/ ومش محتاجة قشرة. */
-const STATIC_PAGES = new Set(["/places/flamingo-location/decor/"]);
+const REDIRECTS = new Map([["/places/flamingo-location/decor/", "/places/flamingo-location/"]]);
 
 function normalise(pathname) {
   if (pathname === "/index.html") return "/";
@@ -356,8 +356,9 @@ export async function handleSeo(request, env, url, ctx) {
   if (shortLink) return shortLink;
 
 
-  /* صفحات ثابتة كاملة: بتتخدم من ملفها نفسه، مش من قشرة index.html. */
-  if (STATIC_PAGES.has(normalise(url.pathname))) return null;
+  /* مسارات قديمة بتتحوّل بدل ما ترجع ٤٠٤ أو محتوى مكرر. */
+  const redirectTo = REDIRECTS.get(normalise(url.pathname));
+  if (redirectTo) return Response.redirect(new URL(redirectTo, url.origin).toString(), 301);
   const path = normalise(url.pathname);
   let route = SEO.routes[path];
   const dynamic = /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);

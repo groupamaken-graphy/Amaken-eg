@@ -4337,14 +4337,6 @@ export const SEO = {
    "image": "https://ph.groupamaken.workers.dev/images/share/invite-venues.jpg",
    "jsonld": []
   },
-  "/places/flamingo-location/decor/": {
-   "path": "/places/flamingo-location/decor/",
-   "type": "page",
-   "title": "ديكورات فلامنجو لوكيشن | أماكن",
-   "description": "ديكورات فلامنجو لوكيشن في ٢١ صورة: الحوش الحجري والقاعات، الفناء الفيروزي، الزقاق الأزرق، القصر الأحمر، والقاعات والغرف.",
-   "image": "https://ph.groupamaken.workers.dev/images/share/home.jpg",
-   "jsonld": []
-  },
   "/shots/": {
    "path": "/shots/",
    "type": "page",
@@ -4430,7 +4422,6 @@ export const SEO = {
   "/photographers/porto-session/",
   "/add-place/",
   "/guides/wedding-places-cairo/",
-  "/places/flamingo-location/decor/",
   "/share/",
   "/shots/",
   "/suggest/"

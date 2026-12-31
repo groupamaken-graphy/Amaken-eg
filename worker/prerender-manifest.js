@@ -172,7 +172,7 @@ export const PRERENDER = {
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 14819,
+  "bytes": 15325,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
