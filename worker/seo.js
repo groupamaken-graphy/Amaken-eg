@@ -16,6 +16,10 @@ const jsonLd = blocks => blocks
   .map(block => '<script type="application/ld+json">' + JSON.stringify(block).replace(/</g, "\\u003c") + "</script>")
   .join("");
 
+
+/* صفحات HTML كاملة موجودة كملفات في public/ ومش محتاجة قشرة. */
+const STATIC_PAGES = new Set(["/places/flamingo-location/decor/"]);
+
 function normalise(pathname) {
   if (pathname === "/index.html") return "/";
   return pathname.endsWith("/") ? pathname : pathname + "/";
@@ -352,6 +356,8 @@ export async function handleSeo(request, env, url, ctx) {
   if (shortLink) return shortLink;
 
 
+  /* صفحات ثابتة كاملة: بتتخدم من ملفها نفسه، مش من قشرة index.html. */
+  if (STATIC_PAGES.has(normalise(url.pathname))) return null;
   const path = normalise(url.pathname);
   let route = SEO.routes[path];
   const dynamic = /^\/(sessions|places|photographers)\/[^/]+\/$/.test(path);
