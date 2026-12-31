@@ -4,7 +4,7 @@
 export const PRERENDER = {
  "/sessions/flamingo-adel/": {
   "file": "/prerender/sessions__flamingo-adel.html",
-  "bytes": 35484,
+  "bytes": 35303,
   "dir": "",
   "heading": "فلامنجو لوكيشن جلسة زفاف"
  },
@@ -22,13 +22,13 @@ export const PRERENDER = {
  },
  "/sessions/flamingo/": {
   "file": "/prerender/sessions__flamingo.html",
-  "bytes": 40507,
+  "bytes": 40306,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 30088,
+  "bytes": 29781,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -46,7 +46,7 @@ export const PRERENDER = {
  },
  "/sessions/madinaty/": {
   "file": "/prerender/sessions__madinaty.html",
-  "bytes": 27575,
+  "bytes": 27528,
   "dir": "",
   "heading": "مدينتي"
  },
@@ -70,7 +70,7 @@ export const PRERENDER = {
  },
  "/sessions/mosheer/": {
   "file": "/prerender/sessions__mosheer.html",
-  "bytes": 32276,
+  "bytes": 32020,
   "dir": "",
   "heading": "مسجد المشير"
  },
@@ -88,9 +88,9 @@ export const PRERENDER = {
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 27713,
+  "bytes": 27733,
   "dir": "",
-  "heading": "لوكيشن القصر"
+  "heading": "سيشن فيو (القصر)"
  },
  "/sessions/rehana/": {
   "file": "/prerender/sessions__rehana.html",
@@ -100,7 +100,7 @@ export const PRERENDER = {
  },
  "/sessions/villa-wazir-2/": {
   "file": "/prerender/sessions__villa-wazir-2.html",
-  "bytes": 43725,
+  "bytes": 43866,
   "dir": "",
   "heading": "فيلا الوزير يناير"
  },
@@ -118,7 +118,7 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 12951,
+  "bytes": 12961,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -136,55 +136,55 @@ export const PRERENDER = {
  },
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 9523,
+  "bytes": 9773,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  },
  "/photographers/flamingo-team/": {
   "file": "/prerender/photographers__flamingo-team.html",
-  "bytes": 2707,
+  "bytes": 3332,
   "dir": "",
   "heading": "فريق فلامنجو"
  },
  "/photographers/ibrahim-matar/": {
   "file": "/prerender/photographers__ibrahim-matar.html",
-  "bytes": 16727,
+  "bytes": 19368,
   "dir": "",
   "heading": "إبراهيم مطر"
  },
  "/photographers/mahmoud-adel/": {
   "file": "/prerender/photographers__mahmoud-adel.html",
-  "bytes": 3999,
+  "bytes": 6453,
   "dir": "",
   "heading": "محمود عادل"
  },
  "/photographers/porto-session/": {
   "file": "/prerender/photographers__porto-session.html",
-  "bytes": 2657,
+  "bytes": 3246,
   "dir": "",
   "heading": "فريق بورتو سيشن"
  },
  "/places/": {
   "file": "/prerender/places.html",
-  "bytes": 13486,
+  "bytes": 13479,
   "dir": "",
   "heading": "كل الأماكن"
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 14158,
+  "bytes": 14180,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 8991,
+  "bytes": 8990,
   "dir": "",
   "heading": "قاعة لورا"
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 9943,
+  "bytes": 9925,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
@@ -202,37 +202,37 @@ export const PRERENDER = {
  },
  "/places/plaza-place/": {
   "file": "/prerender/places__plaza-place.html",
-  "bytes": 8863,
+  "bytes": 8860,
   "dir": "",
   "heading": "بلازا لوكيشن"
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 9430,
+  "bytes": 9475,
   "dir": "",
-  "heading": "لوكيشن القصر"
+  "heading": "سيشن فيو (القصر)"
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 9635,
+  "bytes": 9645,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 11340,
+  "bytes": 11350,
   "dir": "",
   "heading": "فيلا الوزير"
  },
  "/sessions/": {
   "file": "/prerender/sessions.html",
-  "bytes": 40659,
+  "bytes": 41279,
   "dir": "",
   "heading": "كل الجلسات"
  },
  "/sessions/desert-rose-couples/": {
   "file": "/prerender/sessions__desert-rose-couples.html",
-  "bytes": 10057,
+  "bytes": 10299,
   "dir": "",
   "heading": "Couples on the Lagoon at Desert Rose"
  },

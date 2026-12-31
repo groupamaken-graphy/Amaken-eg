@@ -65,7 +65,7 @@ export const PLACES = [
   },
   {
     "id": "qasr-place",
-    "name": "لوكيشن القصر"
+    "name": "سيشن فيو (القصر)"
   },
   {
     "id": "rehana-place",

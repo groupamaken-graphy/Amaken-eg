@@ -887,8 +887,8 @@ export const SEO = {
   "/sessions/qasr/": {
    "path": "/sessions/qasr/",
    "type": "session",
-   "title": "لوكيشن القصر | جلسة تصوير إبراهيم مطر",
-   "description": "24 صورة داخل لوكيشن القصر. شوف الصور.",
+   "title": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر",
+   "description": "24 صورة داخل سيشن فيو (القصر). شوف الصور.",
    "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
@@ -904,40 +904,40 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "ImageGallery",
-     "name": "لوكيشن القصر | جلسة تصوير إبراهيم مطر",
-     "description": "24 صورة داخل لوكيشن القصر. شوف الصور.",
+     "name": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر",
+     "description": "24 صورة داخل سيشن فيو (القصر). شوف الصور.",
      "url": "https://ph.groupamaken.workers.dev/sessions/qasr/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 1"
+       "caption": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 2"
+       "caption": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 3"
+       "caption": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
-       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 4"
+       "caption": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/04.webp",
-       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 5"
+       "caption": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر | صورة 5"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/05.webp",
-       "caption": "لوكيشن القصر | جلسة تصوير إبراهيم مطر | صورة 6"
+       "caption": "سيشن فيو (القصر) | جلسة تصوير إبراهيم مطر | صورة 6"
       }
      ],
      "author": {
@@ -946,7 +946,7 @@ export const SEO = {
      },
      "about": {
       "@type": "Place",
-      "name": "لوكيشن القصر",
+      "name": "سيشن فيو (القصر)",
       "address": {
        "@type": "PostalAddress",
        "streetAddress": "شبرا، محافظة القاهرة",
@@ -977,7 +977,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 2,
-       "name": "لوكيشن القصر",
+       "name": "سيشن فيو (القصر)",
        "item": "https://ph.groupamaken.workers.dev/places/qasr-place/"
       },
       {
@@ -3360,8 +3360,8 @@ export const SEO = {
   "/places/qasr-place/": {
    "path": "/places/qasr-place/",
    "type": "place",
-   "title": "لوكيشن القصر | مكان تصوير في القاهرة",
-   "description": "جلسة واحدة داخل لوكيشن القصر. شوف المكان.",
+   "title": "سيشن فيو (القصر) | مكان تصوير في القاهرة",
+   "description": "جلسة واحدة داخل سيشن فيو (القصر). شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
     "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
@@ -3373,30 +3373,30 @@ export const SEO = {
     {
      "@context": "https://schema.org",
      "@type": "TouristAttraction",
-     "name": "لوكيشن القصر",
-     "description": "جلسة واحدة داخل لوكيشن القصر. شوف المكان.",
+     "name": "سيشن فيو (القصر)",
+     "description": "جلسة واحدة داخل سيشن فيو (القصر). شوف المكان.",
      "url": "https://ph.groupamaken.workers.dev/places/qasr-place/",
      "inLanguage": "ar",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-       "caption": "لوكيشن القصر، شبرا | صورة 1"
+       "caption": "سيشن فيو (القصر)، شبرا | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-       "caption": "لوكيشن القصر، شبرا | صورة 2"
+       "caption": "سيشن فيو (القصر)، شبرا | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-       "caption": "لوكيشن القصر، شبرا | صورة 3"
+       "caption": "سيشن فيو (القصر)، شبرا | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
-       "caption": "لوكيشن القصر، شبرا | صورة 4"
+       "caption": "سيشن فيو (القصر)، شبرا | صورة 4"
       }
      ],
      "address": {
@@ -3424,7 +3424,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 2,
-       "name": "لوكيشن القصر",
+       "name": "سيشن فيو (القصر)",
        "item": "https://ph.groupamaken.workers.dev/places/qasr-place/"
       }
      ]
@@ -3433,7 +3433,7 @@ export const SEO = {
    "sessions": [
     {
      "path": "/sessions/qasr/",
-     "name": "لوكيشن القصر"
+     "name": "سيشن فيو (القصر)"
     }
    ]
   },
@@ -4040,7 +4040,7 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 9,
-        "name": "لوكيشن القصر",
+        "name": "سيشن فيو (القصر)",
         "url": "https://ph.groupamaken.workers.dev/sessions/qasr/"
        },
        {
@@ -4211,7 +4211,7 @@ export const SEO = {
        {
         "@type": "ListItem",
         "position": 10,
-        "name": "لوكيشن القصر",
+        "name": "سيشن فيو (القصر)",
         "url": "https://ph.groupamaken.workers.dev/places/qasr-place/"
        },
        {
@@ -4494,8 +4494,8 @@ export const SEO = {
    },
    {
     "id": "qasr",
-    "name": "لوكيشن القصر",
-    "place": "لوكيشن القصر",
+    "name": "سيشن فيو (القصر)",
+    "place": "سيشن فيو (القصر)",
     "placeId": "qasr-place",
     "photographer": "إبراهيم مطر",
     "thumb": "/images/sessions/qasr/cover.480.webp"
@@ -4678,7 +4678,7 @@ export const SEO = {
    },
    {
     "id": "qasr-place",
-    "name": "لوكيشن القصر",
+    "name": "سيشن فيو (القصر)",
     "area": "شبرا، محافظة القاهرة",
     "thumb": "/images/sessions/qasr/cover.480.webp"
    },
