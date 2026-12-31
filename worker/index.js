@@ -4,7 +4,6 @@ import { handleWhatsAppWebhook, handleWhatsAppHealth } from "./whatsapp.js";
 import { FACTS_PLACES, FACTS_SESSIONS, HIDDEN_PLACES } from "./facts-data.js";
 import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js";
 import { handleReminderSignup, handleRemindersApi } from "./reminders.js";
-import { handleGuestShotsApi } from "./guest-shots.js";
 import { SEO } from "./seo-data.js";
 import { handleBackupApi, createBackup } from "./backup.js";
 import { handleLiveCheckApi } from "./live-check.js";
@@ -1121,13 +1120,6 @@ async function handleRequest(request, env, ctx) {
     }
     if (url.pathname === "/api/hit" && request.method === "POST") {
       return handleHit(request, env, ctx);
-    }
-    if (url.pathname === "/api/guest-shots" || url.pathname.startsWith("/api/guest-shots/") || url.pathname === "/api/admin/guest-shots" || url.pathname.startsWith("/api/admin/guest-shots/")) {
-      try {
-        return await handleGuestShotsApi(request, env, { sameOrigin, validSession });
-      } catch {
-        return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
-      }
     }
     if (url.pathname === "/api/reminders") {
       try {
