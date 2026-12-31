@@ -263,7 +263,10 @@ for (const p of places) {
   const placeFolders = [...new Set(linked.map(folder))];
   const placePhotos = placeFolders.reduce((sum, f) => sum + (placePhotoCount[f] || 0), 0)
     || placePhotoCount[p.folder || p.id] || photos.length;
-  const description = path === '/places/desert-rose-place/'
+  /* قاعدة الغردقة (٢٩ ديسمبر): صفحة ديزرت روز إنجليزي بالكامل — عنوان ووصف ومخطط وأسماء مناطق. */
+  const enPlace = path === '/places/desert-rose-place/';
+  const EN_PLACE_AREA = 'Village Road, Hurghada, Red Sea';
+  const description = enPlace
     ? clip(`${linked.length ? (linked.length === 1 ? '1 photo session' : linked.length + ' photo sessions') + ' at ' + EN_PLACE_NAME + ', Hurghada' : photoWordEn(placePhotos) + ' at ' + EN_PLACE_NAME}. See the place.`, 165)
     : clip(
       `${linked.length ? sessionWord(linked.length) + ' داخل ' + name : photoWord(placePhotos) + ' داخل ' + name}. ` +
@@ -272,7 +275,7 @@ for (const p of places) {
   addRoute({
     path,
     type: 'place',
-    title: `${name} | مكان تصوير${region ? ' في ' + region : ''}`,
+    title: enPlace ? `${EN_PLACE_NAME} | Photo location in Hurghada` : `${name} | مكان تصوير${region ? ' في ' + region : ''}`,
     description,
     /* صورة المشاركة لازم تكون JPG: واتساب مش بيعرض WebP في المعاينة. */
     image: abs(shareImage(p.id) || (linked[0] && shareImage(linked[0].id)) || photos[0]),
@@ -281,16 +284,16 @@ for (const p of places) {
       {
         '@context': 'https://schema.org',
         '@type': 'TouristAttraction',
-        name,
+        name: enPlace ? EN_PLACE_NAME : name,
         description,
         url: BASE + path,
-        inLanguage: 'ar',
+        inLanguage: enPlace ? 'en' : 'ar',
         image: photos.slice(0, 5).map((photo, index) => ({
           '@type': 'ImageObject',
           contentUrl: abs(photo),
-          caption: `${name}${area ? '، ' + area.split(/[،,]/)[0] : ''} | صورة ${index + 1}`
+          caption: enPlace ? `${EN_PLACE_NAME} | photograph ${index + 1}` : `${name}${area ? '، ' + area.split(/[،,]/)[0] : ''} | صورة ${index + 1}`
         })),
-        ...(area ? { address: { '@type': 'PostalAddress', streetAddress: area, addressCountry: 'EG' } } : {}),
+        ...((enPlace || area) ? { address: { '@type': 'PostalAddress', streetAddress: enPlace ? EN_PLACE_AREA : area, addressCountry: 'EG' } } : {}),
         ...(geo ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {}),
         ...(p.category ? { additionalType: p.category } : {})
       },
@@ -298,8 +301,8 @@ for (const p of places) {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'أماكن', item: BASE + '/' },
-          { '@type': 'ListItem', position: 2, name, item: BASE + path }
+          { '@type': 'ListItem', position: 1, name: enPlace ? 'Places' : 'أماكن', item: BASE + '/' },
+          { '@type': 'ListItem', position: 2, name: enPlace ? EN_PLACE_NAME : name, item: BASE + path }
         ]
       }
     ],

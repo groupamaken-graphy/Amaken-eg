@@ -2653,7 +2653,7 @@ export const SEO = {
   "/places/desert-rose-place/": {
    "path": "/places/desert-rose-place/",
    "type": "place",
-   "title": "Desert Rose Resort | مكان تصوير في البحر الأحمر",
+   "title": "Desert Rose Resort | Photo location in Hurghada",
    "description": "4 photo sessions at Desert Rose Resort, Hurghada. See the place.",
    "image": "https://ph.groupamaken.workers.dev/images/share/desert-rose-place.jpg",
    "images": [
@@ -2671,37 +2671,37 @@ export const SEO = {
      "name": "Desert Rose Resort",
      "description": "4 photo sessions at Desert Rose Resort, Hurghada. See the place.",
      "url": "https://ph.groupamaken.workers.dev/places/desert-rose-place/",
-     "inLanguage": "ar",
+     "inLanguage": "en",
      "image": [
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose/01.webp",
-       "caption": "Desert Rose Resort، طريق القرى (فيلدج رود) | صورة 1"
+       "caption": "Desert Rose Resort | photograph 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/cover.webp",
-       "caption": "Desert Rose Resort، طريق القرى (فيلدج رود) | صورة 2"
+       "caption": "Desert Rose Resort | photograph 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/01.webp",
-       "caption": "Desert Rose Resort، طريق القرى (فيلدج رود) | صورة 3"
+       "caption": "Desert Rose Resort | photograph 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/02.webp",
-       "caption": "Desert Rose Resort، طريق القرى (فيلدج رود) | صورة 4"
+       "caption": "Desert Rose Resort | photograph 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/desert-rose-pink-dress/03.webp",
-       "caption": "Desert Rose Resort، طريق القرى (فيلدج رود) | صورة 5"
+       "caption": "Desert Rose Resort | photograph 5"
       }
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "طريق القرى (فيلدج رود)، الغردقة، محافظة البحر الأحمر",
+      "streetAddress": "Village Road, Hurghada, Red Sea",
       "addressCountry": "EG"
      },
      "geo": {
@@ -2718,7 +2718,7 @@ export const SEO = {
       {
        "@type": "ListItem",
        "position": 1,
-       "name": "أماكن",
+       "name": "Places",
        "item": "https://ph.groupamaken.workers.dev/"
       },
       {

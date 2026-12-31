@@ -332,12 +332,12 @@ const actionStrip=(items,extra,opts)=>items&&items.length?'<section class="actio
  // زرار بصورة صغيرة بدل الأيقونة: نفس المربع، بس الوش صورة من المكان أو الجلسة.
  const below=opts&&opts.labelsBelow;
  const media=it.photo
-  ?'<img src="'+escapePlaceHtml(encodeURI(it.photo))+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
+  ?'<img src="'+escapePlaceHtml(encodeURI(it.photo))+'" alt="'+escapePlaceHtml(it.label||"")+'" loading="lazy" decoding="async" onerror="this.remove()">'
   :(it.icon||"");
  const inner=below
   ?'<span class="tile-ico'+(it.photo?" tile-photo":"")+'">'+media+'</span><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span>'
   :(it.photo
-   ?'<span class="tile-ico tile-photo"><img src="'+escapePlaceHtml(encodeURI(it.photo))+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>'
+   ?'<span class="tile-ico tile-photo"><img src="'+escapePlaceHtml(encodeURI(it.photo))+'" alt="'+escapePlaceHtml(it.label||"")+'" loading="lazy" decoding="async" onerror="this.remove()"><span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>'
    :'<span class="tile-ico">'+it.icon+'<span class="tile-lbl">'+escapePlaceHtml(it.label)+'</span></span>');
  if(it.nativeShare)return '<button type="button" class="tile" data-native-share="'+escapePlaceHtml(it.nativeShare.url)+'" data-share-title="'+escapePlaceHtml(it.nativeShare.title)+'">'+inner+'</button>';
  if(it.tag==="button")return '<button type="button" class="tile'+(it.primary?" tile-primary":"")+'" data-book-session="'+escapePlaceHtml(it.data)+'">'+inner+'</button>';

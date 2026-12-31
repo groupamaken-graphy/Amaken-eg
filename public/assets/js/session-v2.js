@@ -305,7 +305,7 @@
       '</div>' +
       '<form class="s2-remind-form" data-remind-session="' + sessionId + '">' +
         '<label class="s2-remind-field"><span>الإيميل</span><input type="email" name="email" required autocomplete="email" placeholder="name@email.com" dir="ltr"></label>' +
-        '<label class="s2-remind-field"><span>تاريخ المناسبة</span><input type="date" name="date" required dir="ltr" lang="ar-EG" aria-describedby="s2RemindDateHint"><small class="s2-remind-hint" id="s2RemindDateHint">اكتب التاريخ: يوم / شهر / سنة</small></label>' +
+        '<label class="s2-remind-field"><span>' + (document.documentElement.lang === "en" ? "Event date" : "تاريخ المناسبة") + '</span><input type="date" name="date" required dir="ltr" lang="ar-EG" aria-describedby="s2RemindDateHint"><small class="s2-remind-hint" id="s2RemindDateHint">' + (document.documentElement.lang === "en" ? "Date: day / month / year" : "اكتب التاريخ: يوم / شهر / سنة") + '</small></label>' +
         '<button type="submit" class="s2-remind-btn">فكّرني</button>' +
       '</form>' +
       '<p class="s2-remind-note">الإيميل للتذكير بس، ومش بنستخدمه في أي حاجة تانية. ولو غيرت رأيك، رد على الرسالة بكلمة «إلغاء».</p>' +

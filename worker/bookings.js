@@ -1486,8 +1486,11 @@ async function handleBookingApi(request, env, ctx) {
       /* مواعيد المكان نفسه، وكمان مواعيد جلسة جوه المكان (زي مسجد المشير) —
          أي مكان ليه مواعيد فعلية بيتقال عليه إن الحجز متاح. */
       const { results } = await env.DB.prepare(
+        /* أي مكان ليه جلسة منشورة بياخد مواعيد افتراضية من المحرك، فبيتحسب هنا كمان —
+           وإلا صفحته بتخفي شطر «الحجز متاح من الموقع» وهو فعلًا متاح. */
         "SELECT place_id FROM booking_place_hours WHERE enabled = 1 " +
-        "UNION SELECT s.place_id FROM booking_session_hours h JOIN site_sessions s ON s.id = h.session_id WHERE h.enabled = 1"
+        "UNION SELECT s.place_id FROM booking_session_hours h JOIN site_sessions s ON s.id = h.session_id WHERE h.enabled = 1 " +
+        "UNION SELECT place_id FROM site_sessions WHERE place_id IS NOT NULL AND place_id <> ''"
       ).all();
       /* المواعيد الافتراضية (البذرة) بتتحسب كمان، لأنها اللي بتشتغل لما مفيش صفوف في الجدول. */
       const ids = new Set((results || []).map(row => String(row.place_id)).filter(Boolean));
