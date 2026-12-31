@@ -57,7 +57,26 @@ const env = {
   }
 };
 const ctx = { waitUntil() {}, passThroughOnException() {} };
-const PLACES = fs.readFileSync('/tmp/preview/api-places.json');
+/* /api/places المحلي بيقرا من لقطة محفوظة؛ لو اللقطة قديمة الصفحة بتترسم بأماكن ناقصة
+   (ده اللي خلّى /places/ تسلّم ١٣ كارت بدل ١٤). بنحدّث اللقطة من الموقع الحي قبل كل توليد،
+   ولو النت قطع بنكمّل باللقطة القديمة زي الأول. */
+const PLACES_SNAPSHOT = '/tmp/preview/api-places.json';
+const PLACES_SOURCE = process.env.PLACES_API || 'https://ph.groupamaken.workers.dev/api/places';
+try {
+  const res = await fetch(PLACES_SOURCE, { headers: { 'User-Agent': 'amaken-prerender' } });
+  if (res.ok) {
+    const body = await res.text();
+    const parsed = JSON.parse(body);
+    if (Array.isArray(parsed.places) && parsed.places.length) {
+      fs.mkdirSync('/tmp/preview', { recursive: true });
+      fs.writeFileSync(PLACES_SNAPSHOT, body);
+      console.error('places snapshot refreshed: ' + parsed.places.length + ' places');
+    }
+  }
+} catch (e) {
+  console.error('places snapshot not refreshed: ' + e.message);
+}
+const PLACES = fs.readFileSync(PLACES_SNAPSHOT);
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost:' + PORT);
   if (url.pathname === '/api/places') { res.writeHead(200, { 'content-type': 'application/json' }); res.end(PLACES); return; }

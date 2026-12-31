@@ -118,19 +118,19 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 12866,
+  "bytes": 12915,
   "dir": "",
   "heading": "بورتو سيشن"
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 9882,
+  "bytes": 9902,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 9474,
+  "bytes": 6574,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -166,7 +166,7 @@ export const PRERENDER = {
  },
  "/places/": {
   "file": "/prerender/places.html",
-  "bytes": 12543,
+  "bytes": 13440,
   "dir": "",
   "heading": "كل الأماكن"
  },
@@ -184,7 +184,7 @@ export const PRERENDER = {
  },
  "/places/maadi-island-place/": {
   "file": "/prerender/places__maadi-island-place.html",
-  "bytes": 9858,
+  "bytes": 9878,
   "dir": "",
   "heading": "جزيرة المعادي"
  },
@@ -208,19 +208,19 @@ export const PRERENDER = {
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 9698,
+  "bytes": 9742,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 9674,
+  "bytes": 9718,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
  "/places/villa-wazir-place/": {
   "file": "/prerender/places__villa-wazir-place.html",
-  "bytes": 11282,
+  "bytes": 11326,
   "dir": "",
   "heading": "فيلا الوزير"
  },
@@ -268,7 +268,7 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 11623,
+  "bytes": 11602,
   "dir": "",
   "heading": "Desert Rose Resort"
  },
@@ -281,6 +281,12 @@ export const PRERENDER = {
  "/sessions/happiness/": {
   "file": "/prerender/sessions__happiness.html",
   "bytes": 15743,
+  "dir": "",
+  "heading": "هابينيس حلوان"
+ },
+ "/places/happiness-place/": {
+  "file": "/prerender/places__happiness-place.html",
+  "bytes": 8964,
   "dir": "",
   "heading": "هابينيس حلوان"
  }
