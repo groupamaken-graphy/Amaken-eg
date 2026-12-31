@@ -281,6 +281,13 @@ function karemEnglishShell(html, path) {
   let out = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
   for (const [ar, en] of KAREM_EN_SHELL) out = out.split(">" + ar + "<").join(">" + en + "<");
   for (const [ar, en] of KAREM_EN_AREAS) out = out.split(">" + ar + "<").join(">" + en + "<");
+  /* الخصائص اللي مش نص ظاهر (aria-label وalt وtitle) بتتنقل بنفس القاموس،
+     عشان قارئ الشاشة والمعاينة على صفحة إنجليزية يفضلوا إنجليزي. */
+  for (const [ar, en] of KAREM_EN_SHELL) {
+    for (const attr of ["aria-label", "aria-description", "alt", "title", "placeholder"]) {
+      out = out.split(attr + '="' + ar + '"').join(attr + '="' + en + '"');
+    }
+  }
   /* نصوص الواجهة اللي جوه الخصائص (قارئ الشاشة) — إنجليزي برضه على الصفحات الإنجليزية. */
   const KAREM_EN_ATTRS = [
     ['aria-label="افتح صور الجلسة"', 'aria-label="Open the session photos"'],
