@@ -8,7 +8,7 @@
     var s = list[i]; if (!s) return;
     img.src = s.img + '-960.webp';
     img.alt = s.alt;
-    cap.textContent = s.place + ' · ' + s.photographer;
+    cap.textContent = (s.sessionName ? s.sessionName + ' · ' : '') + s.place + ' · ' + s.photographer;
     go.href = '/sessions/' + s.session + '/';
     var en = s.lang === 'en';
     go.textContent = en ? 'View session' : 'شوف الجلسة';

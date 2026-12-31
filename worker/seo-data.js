@@ -3937,7 +3937,7 @@ export const SEO = {
   "/photographers/karem-ahmed/": {
    "path": "/photographers/karem-ahmed/",
    "type": "photographer",
-   "title": "Karem Ahmed | جلسات التصوير",
+   "title": "Karem Ahmed | Photographer | Amaken",
    "description": "4 sessions in one place: Desert Rose Resort. 13 photographs to see.",
    "image": "https://ph.groupamaken.workers.dev/images/share/karem-ahmed.jpg",
    "jsonld": [
@@ -3945,11 +3945,11 @@ export const SEO = {
      "@context": "https://schema.org",
      "@type": "ProfilePage",
      "url": "https://ph.groupamaken.workers.dev/photographers/karem-ahmed/",
-     "inLanguage": "ar",
+     "inLanguage": "en",
      "mainEntity": {
       "@type": "Person",
       "name": "Karem Ahmed",
-      "jobTitle": "مصور فوتوغرافي",
+      "jobTitle": "Photographer",
       "image": "https://ph.groupamaken.workers.dev/images/showcase/karem-ahmed/01.webp"
      }
     },

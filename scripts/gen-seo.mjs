@@ -322,10 +322,12 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
       : `${sessionWord(mine.length)} في ${placeWord(minePlaces.length)}${minePlaces.length ? ': ' + minePlaces.slice(0, 3).join('، ') + (minePlaces.length > 3 ? ' وغيره' : '') : ''}. ` +
         `${minePhotos ? photoWord(minePhotos) + ' تشوفها.' : 'شوف الأعمال.'}`)
     : `صفحة المصور ${pg.name} على أماكن: جلسات تصوير وأماكن تصوير في مصر.`, 165);
+  /* صفحات كريم إنجليزي بالكامل (قاعدة الغردقة): العنوان والمخطط كمان إنجليزي. */
+  const enPg = slug === 'karem-ahmed';
   addRoute({
     path,
     type: 'photographer',
-    title: `${pg.name} | جلسات التصوير`,
+    title: enPg ? `${pg.name} | Photographer | Amaken` : `${pg.name} | جلسات التصوير`,
     description,
     image: abs(shareImage(slug) || mine.map(x => shareImage(x.id)).find(Boolean) || cover),
     jsonld: [
@@ -333,11 +335,11 @@ for (const [slug, pg] of Object.entries(PHOTOGRAPHER_PAGES)) {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
         url: BASE + path,
-        inLanguage: 'ar',
+        inLanguage: enPg ? 'en' : 'ar',
         mainEntity: {
           '@type': 'Person',
           name: pg.name,
-          jobTitle: 'مصور فوتوغرافي',
+          jobTitle: enPg ? 'Photographer' : 'مصور فوتوغرافي',
           ...(pg.bio ? { description: pg.bio } : {}),
           ...(mine.length ? { image: abs(cover) } : {})
         }

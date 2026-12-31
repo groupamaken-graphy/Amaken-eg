@@ -18,7 +18,9 @@ function resolve(s) {
   const photographer = sess.photographer || '';
   const alt = (sess.photoAlts && sess.photoAlts[s.file]) || s.alt;
   if (!place || !photographer) throw new Error('اسم المكان أو المصور ناقص للجلسة: ' + s.session);
-  return Object.assign({}, s, { place, photographer, alt });
+  /* اسم الجلسة نفسه: بيفرّق اللقطات اللي في نفس المكان (٤ جلسات المشير كلها كانت «مسجد المشير»). */
+  const sessionName = sess.name && sess.name !== place ? sess.name : '';
+  return Object.assign({}, s, { place, photographer, alt, sessionName });
 }
 
 /* ── حماية: الجلسة اللي مش ظاهرة على الموقع متدخلش الصفحة ──
@@ -71,7 +73,7 @@ function figure(s, i) {
 <button class="shot-btn" type="button" data-i="${i}" aria-label="كبّر الصورة: ${esc(s.place)}">
 <img src="${s.img}-960.webp" srcset="${sizes(s)}" sizes="(max-width:700px) 100vw, 33vw" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
 </button>
-<figcaption><span class="shot-place">${esc(s.place)}</span><span class="shot-ph">${esc(s.photographer)}</span></figcaption>
+<figcaption><span class="shot-place">${esc(s.sessionName || s.place)}</span><span class="shot-ph">${esc(s.place)} · ${esc(s.photographer)}</span></figcaption>
 </figure>`;
 }
 
@@ -80,7 +82,7 @@ const hero = `<figure class="week" style="--ar:${(f.w / f.h).toFixed(4)};--bg:${
 <button class="shot-btn" type="button" data-i="week" aria-label="كبّر لقطة الأسبوع: ${esc(f.place)}">
 <img src="${f.img}-960.webp" srcset="${sizes(f)}" sizes="(max-width:1180px) 100vw, 1180px" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="eager" fetchpriority="high">
 </button>
-<figcaption><span class="shot-place">${esc(f.place)}</span><span class="shot-ph">${esc(f.photographer)}</span></figcaption>
+<figcaption><span class="shot-place">${esc(f.sessionName || f.place)}</span><span class="shot-ph">${esc(f.place)} · ${esc(f.photographer)}</span></figcaption>
 </figure>`;
 
 function karemFigure(s, i) {
@@ -116,7 +118,7 @@ const html = `<!doctype html>
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site735-20261226">
+<link rel="stylesheet" href="/assets/css/style.css?v=site736-20261226">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -171,7 +173,6 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 </header>
 <main class="shots-wrap">
 <div class="shots-head"><p class="eyebrow">لقطات</p><h1>لقطة واحدة من كل جلسة، مختارة بالعين</h1><p>من كل جلسة على أماكن بنختار صورة واحدة تستاهل تتشاف لوحدها. دوس على أي صورة تكبّرها، ومن هناك تفتح الجلسة كاملة.</p></div>
-<p class="week-label">لقطة الأسبوع</p>
 ${hero}
 <div class="grid">
 ${data.shots.map(figure).join('\n')}
@@ -192,7 +193,7 @@ ${karemBlock}
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
 <script>window.__SHOTS=${lb};window.__KAREM_COUNT=${karem.shots.length};</script>
-<script src="/assets/js/shots-page.js?v=site735-20261226" defer></script>
+<script src="/assets/js/shots-page.js?v=site736-20261226" defer></script>
 </body>
 </html>`;
 fs.writeFileSync('public/shots/index.html', html);

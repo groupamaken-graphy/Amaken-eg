@@ -34,7 +34,7 @@ function headTags(route, canonical, noindex, ogUrl) {
       : '<meta name="robots" content="index,follow,max-image-preview:large">',
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Amaken">',
-    '<meta property="og:locale" content="ar_EG">',
+    `<meta property="og:locale" content="${/^\/(photographers\/karem-ahmed|sessions\/desert-rose-|places\/desert-rose-place)/.test(new URL(canonical).pathname) ? 'en_US' : 'ar_EG'}">`,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${esc(ogUrl || canonical)}">`
