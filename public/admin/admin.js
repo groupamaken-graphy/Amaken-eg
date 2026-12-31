@@ -439,26 +439,8 @@ function renderRequests() {
 
     const actions = document.createElement("div");
     actions.className = "request-actions";
-    /* «حطّه في القايمة»: بيضيف الطلب في خطة النشر كبند في «منشورات الموقع»،
-       والترتيب بيفضل ترتيب الوصول. البند بيتضاف مرة واحدة بس. */
-    const queueButton = document.createElement("button");
-    queueButton.type = "button";
-    queueButton.className = "small-button secondary";
-    queueButton.textContent = "حطّه في القايمة";
-    queueButton.addEventListener("click", async () => {
-      queueButton.disabled = true;
-      try {
-        const title = (item.placeName || item.personName || "طلب مشاركة").slice(0, 60);
-        const note = (item.personName || "").slice(0, 40);
-        const data = await api("/api/admin/publish-queue", { method: "POST", body: JSON.stringify({ title, note, groupKey: "site", thisWeek: false }) });
-        if (data && data.error) { queueButton.textContent = data.error; queueButton.disabled = false; return; }
-        queueButton.textContent = "اتحط في القايمة";
-        queueButton.classList.add("is-done");
-      } catch {
-        queueButton.textContent = "مقدرناش نضيفه — جرّب تاني";
-        queueButton.disabled = false;
-      }
-    });
+    /* الطلبات بقت بتظهر لوحدها في «خطة النشر» تحت «مستني صور»، فمفيش زرار
+       بتحطها في القايمة بالإيد. */
     if (item.status === "pending") {
       const approve = document.createElement("button");
       approve.type = "button";
@@ -470,14 +452,14 @@ function renderRequests() {
       reject.className = "small-button secondary";
       reject.textContent = "رفض";
       reject.addEventListener("click", () => setRequestStatus(item, "rejected", reject));
-      actions.append(approve, reject, queueButton);
+      actions.append(approve, reject);
     } else {
       const reset = document.createElement("button");
       reset.type = "button";
       reset.className = "small-button secondary";
       reset.textContent = "إرجاع لقيد المراجعة";
       reset.addEventListener("click", () => setRequestStatus(item, "pending", reset));
-      actions.append(reset, queueButton);
+      actions.append(reset);
       if (item.status === "rejected") {
         const del = document.createElement("button");
         del.type = "button";
@@ -644,281 +626,135 @@ async function setContributionStatus(item, status, button) {
 /* ─────────── خطة النشر ─────────── */
 const planList = document.querySelector("#planList");
 const planMessage = document.querySelector("#planMessage");
-const addPlanForm = document.querySelector("#addPlanForm");
-let planItems = [];
-let planGroups = [];
-let planRhythmData = null;
+let planSchedule = null;
 let planBusy = false;
+
+const planAr = value => String(value).replace(/[0-9]/g, digit => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
+const PLAN_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const PLAN_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+function planDayLabel(value) {
+  const bits = String(value || "").split("-").map(Number);
+  if (bits.length < 3 || !bits[0]) return "";
+  const date = new Date(Date.UTC(bits[0], (bits[1] || 1) - 1, bits[2] || 1));
+  return PLAN_DAYS[date.getUTCDay()] + " " + planAr(bits[2]) + " " + PLAN_MONTHS[(bits[1] || 1) - 1];
+}
+function planTimeLabel(value) {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(String(value || ""));
+  if (!match) return "";
+  const hour = Number(match[1]);
+  return planAr(hour % 12 || 12) + ":" + planAr(match[2]) + (hour < 12 ? " ص" : " م");
+}
+
+function planPostRow(post, done) {
+  const row = document.createElement("div");
+  row.className = "section-row";
+  const main = document.createElement("div");
+  main.className = "section-row-main";
+  addText(main, "strong", "", post.name || "بند");
+  const where = post.channel === "site" ? "الموقع" : (Array.isArray(post.channels) ? post.channels.join(" · ") : "الميديا");
+  const sub = [
+    post.kind === "session" ? post.photographer : "",
+    post.place || "",
+    post.date ? planDayLabel(post.date) : "",
+    post.channel === "media" ? planTimeLabel(post.time) : "",
+    where
+  ].filter(Boolean).join(" · ");
+  addText(main, "small", "row-count", sub);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "small-button" + (done ? " secondary" : "");
+  button.textContent = done ? "رجّعه للجدول" : "اتنشر";
+  button.addEventListener("click", () => markPlan(post, !done, button));
+  row.append(main, button);
+  return row;
+}
 
 function renderPlan() {
   if (!planList) return;
   planList.replaceChildren();
-  if (!planGroups.length) {
-    addText(planList, "p", "muted", "مفيش مجموعات. ضيف مجموعة من تحت.");
+  if (!planSchedule) {
+    addText(planList, "p", "muted", "جارٍ تحميل الجدول…");
     return;
   }
-  if (planRhythmData) {
-    const box = document.createElement("section");
-    box.className = "plan-group";
-    addText(box, "h3", "", "إيقاع النشر");
-    const site = planRhythmData.site || {};
-    const media = planRhythmData.media || {};
-    addText(box, "p", "row-count", "منشورات الموقع: " + (site.perWeek || 0) + " في الأسبوع — " + ((site.days || []).join(" و")) + "، بداية من " + (site.startLabel || "") + ".");
-    if (Array.isArray(media.channels) && media.channels.length) {
-      addText(box, "p", "row-count", media.channels.join(" · ") + ": منشور كل " + (media.day || "") + "، بداية من " + (media.startLabel || "") + ".");
-    }
-    planList.append(box);
-  }
-  planGroups.forEach(group => {
-    const items = planItems.filter(item => (item.groupKey || "site") === group.key);
+  const counts = planSchedule.counts || {};
+  const places = (planSchedule.plans && planSchedule.plans.places) || { posts: [], done: [] };
+  const sessions = (planSchedule.plans && planSchedule.plans.sessions) || { posts: [], done: [] };
+  addText(planList, "p", "row-count", "الجدول فيه " + planAr(counts.posts || 0) + " بوست على " + planAr(counts.weeks || 0) + " أسابيع، من " + planDayLabel(planSchedule.start) + " لـ" + planDayLabel(counts.last || planSchedule.start) + ".");
+
+  const block = (title, group) => {
     const box = document.createElement("section");
     box.className = "plan-group";
     const head = document.createElement("div");
     head.className = "plan-group-head";
-    addText(head, "h3", "", group.label);
-    addText(head, "small", "row-count", items.length + " بند · " + items.filter(i => i.published).length + " اتنشر");
-    if (planGroups.length > 1) {
-      const drop = document.createElement("button");
-      drop.type = "button";
-      drop.className = "small-button secondary";
-      drop.textContent = "مسح المجموعة";
-      drop.addEventListener("click", () => deleteGroup(group));
-      head.append(drop);
-    }
+    addText(head, "h3", "", title);
+    addText(head, "small", "row-count", (group.posts || []).length + " جاي · " + (group.done || []).length + " اتنشر");
     box.append(head);
-
-    if (!items.length) addText(box, "p", "muted", "المجموعة فاضية. ضيف أول بند من تحت.");
-
-    items.forEach((item, index) => {
-      const row = document.createElement("div");
-      row.className = "section-row";
-      const main = document.createElement("div");
-      main.className = "section-row-main";
-      main.append(nameInput(item.title, "نص البند", input => savePlan(item, input)));
-      if (item.note) addText(main, "small", "row-count", item.note);
-      /* اليوم التقديري والقنوات: عشان الخطة تتنفذ من غير ما ترجع للصفحة العامة. */
-      const stateLine = item.published ? "اتنشر" : (item.thisWeek ? "الأسبوع ده" : "بعد كده");
-      const extra = [item.day ? "بينزل " + item.day : "", Array.isArray(item.channels) && item.channels.length ? "على: " + item.channels.join(" · ") : ""].filter(Boolean).join(" · ");
-      addText(main, "small", "row-count", extra ? stateLine + " · " + extra : stateLine);
-
-      const done = document.createElement("button");
-      done.type = "button";
-      done.className = "small-button" + (item.published ? "" : " secondary");
-      done.textContent = item.published ? "رجّعه للطابور" : "اتنشر";
-      done.addEventListener("click", () => savePlan(item, null, { published: !item.published }));
-
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "small-button danger";
-      remove.textContent = "حذف";
-      remove.addEventListener("click", () => deletePlan(item));
-
-      row.append(orderButtons(index, items.length, delta => movePlan(item, delta, group.key)), main, done, remove);
-      box.append(row);
-    });
-
-    const addRow = document.createElement("form");
-    addRow.className = "plan-add";
-    const input = document.createElement("input");
-    input.placeholder = "بند جديد في «" + group.label + "»";
-    input.maxLength = 60;
-    const submit = document.createElement("button");
-    submit.type = "submit";
-    submit.className = "small-button";
-    submit.textContent = "إضافة";
-    addRow.append(input, submit);
-    addRow.addEventListener("submit", event => {
-      event.preventDefault();
-      addPlanItem(group.key, input.value.trim(), input);
-    });
-    box.append(addRow);
+    if (!(group.posts || []).length) addText(box, "p", "muted", "مفيش بوستات جاية في الجدول.");
+    (group.posts || []).forEach(post => box.append(planPostRow(post, false)));
+    (group.done || []).forEach(post => box.append(planPostRow(post, true)));
     planList.append(box);
-  });
+  };
+  block("منشورات الأماكن", places);
+  block("منشورات الجلسات", sessions);
 
-  /* إضافة مجموعة جديدة من غير كود */
-  const groupForm = document.createElement("form");
-  groupForm.className = "plan-add plan-add-group";
-  const groupInput = document.createElement("input");
-  groupInput.placeholder = "مجموعة جديدة (مثال: منشورات إنستجرام)";
-  groupInput.maxLength = 40;
-  const groupSubmit = document.createElement("button");
-  groupSubmit.type = "submit";
-  groupSubmit.className = "small-button secondary";
-  groupSubmit.textContent = "ضيف مجموعة";
-  groupForm.append(groupInput, groupSubmit);
-  groupForm.addEventListener("submit", event => {
-    event.preventDefault();
-    addPlanGroup(groupInput.value.trim(), groupInput);
-  });
-  planList.append(groupForm);
-}
-
-async function addPlanItem(groupKey, title, input) {
-  if (planBusy) return;
-  if (title.length < 2) {
-    setMessage(planMessage, "نص البند لازم يكون حرفين على الأقل.");
-    return;
-  }
-  planBusy = true;
-  setMessage(planMessage, "جارٍ الإضافة…");
-  try {
-    const data = await api("/api/admin/publish-queue", { method: "POST", body: JSON.stringify({ title, groupKey }) });
-    planItems = Array.isArray(data.items) ? data.items : planItems;
-    if (Array.isArray(data.groups)) planGroups = data.groups;
-    if (input) input.value = "";
-    renderPlan();
-    setMessage(planMessage, "اتضاف.", true);
-  } catch (error) {
-    setMessage(planMessage, error.message);
-  } finally {
-    planBusy = false;
+  const waiting = planSchedule.waiting || {};
+  const waitingCount = (waiting.sessions || []).length + (waiting.places || []).length + (waiting.requests || []).length;
+  if (waitingCount) {
+    const box = document.createElement("section");
+    box.className = "plan-group";
+    addText(box, "h3", "", "مستني صور — مش في الجدول");
+    (waiting.sessions || []).forEach(item => addText(box, "p", "row-count", "جلسة: " + item.name + (item.photographer ? " · " + item.photographer : "")));
+    (waiting.places || []).forEach(item => addText(box, "p", "row-count", "مكان: " + item.name + (item.area ? " · " + item.area : "")));
+    (waiting.requests || []).forEach(item => addText(box, "p", "row-count", "طلب: " + (item.place || item.person || "مشاركة") + (item.person && item.place ? " · " + item.person : "")));
+    planList.append(box);
   }
 }
 
-async function addPlanGroup(label, input) {
+async function markPlan(post, done, button) {
   if (planBusy) return;
-  if (label.length < 2) {
-    setMessage(planMessage, "اسم المجموعة لازم يكون حرفين على الأقل.");
-    return;
-  }
   planBusy = true;
-  setMessage(planMessage, "جارٍ إضافة المجموعة…");
-  try {
-    const data = await api("/api/admin/publish-groups", { method: "POST", body: JSON.stringify({ label }) });
-    if (Array.isArray(data.groups)) planGroups = data.groups;
-    if (Array.isArray(data.items)) planItems = data.items;
-    if (input) input.value = "";
-    renderPlan();
-    setMessage(planMessage, "اتضافت المجموعة.", true);
-  } catch (error) {
-    setMessage(planMessage, error.message);
-  } finally {
-    planBusy = false;
-  }
-}
-
-async function deleteGroup(group) {
-  if (planBusy) return;
-  if (!window.confirm("تمسح مجموعة «" + group.label + "»؟")) return;
-  planBusy = true;
-  try {
-    const data = await api("/api/admin/publish-groups/" + encodeURIComponent(group.key), { method: "DELETE" });
-    if (Array.isArray(data.groups)) planGroups = data.groups;
-    if (Array.isArray(data.items)) planItems = data.items;
-    renderPlan();
-    setMessage(planMessage, "اتمسحت المجموعة.", true);
-  } catch (error) {
-    setMessage(planMessage, error.message);
-  } finally {
-    planBusy = false;
-  }
-}
-
-async function savePlan(item, input, patch) {
-  if (planBusy) return;
-  const body = patch ? { ...patch } : {};
-  if (input) {
-    const title = input.value.trim();
-    if (title.length < 2) {
-      setMessage(planMessage, "اسم البند لازم يكون حرفين على الأقل.");
-      input.value = item.title;
-      return;
-    }
-    body.title = title;
-  }
-  planBusy = true;
+  if (button) button.disabled = true;
   setMessage(planMessage, "جارٍ الحفظ…");
   try {
-    const data = await api("/api/admin/publish-queue/" + encodeURIComponent(item.id), {
-      method: "PUT",
-      body: JSON.stringify(body)
-    });
-    planItems = Array.isArray(data.items) ? data.items : planItems;
+    const body = post.channel === "site" ? { key: post.item, site: done } : { key: post.item, media: done };
+    const data = await api("/api/admin/plan-marks", { method: "PUT", body: JSON.stringify(body) });
+    if (data && data.schedule) planSchedule = data.schedule;
     renderPlan();
-    setMessage(planMessage, "تم الحفظ.", true);
+    setMessage(planMessage, done ? "اتعلّم إنه نزل، واللي بعده اتقدّم." : "رجع للجدول.", true);
   } catch (error) {
     setMessage(planMessage, error.message);
   } finally {
     planBusy = false;
-  }
-}
-
-async function movePlan(item, delta, groupKey) {
-  if (planBusy) return;
-  const inGroup = planItems.filter(entry => (entry.groupKey || "site") === (groupKey || item.groupKey || "site"));
-  const index = inGroup.findIndex(entry => entry.id === item.id);
-  const target = index + delta;
-  if (index < 0 || target < 0 || target >= inGroup.length) return;
-  planBusy = true;
-  const ids = inGroup.map(entry => entry.id);
-  [ids[index], ids[target]] = [ids[target], ids[index]];
-  setMessage(planMessage, "جارٍ حفظ الترتيب…");
-  try {
-    const data = await api("/api/admin/publish-queue/order", { method: "PUT", body: JSON.stringify({ ids, groupKey: groupKey || item.groupKey || "site" }) });
-    planItems = Array.isArray(data.items) ? data.items : planItems;
-    renderPlan();
-    setMessage(planMessage, "تم حفظ ترتيب الخطة.", true);
-  } catch (error) {
-    setMessage(planMessage, error.message);
-  } finally {
-    planBusy = false;
-  }
-}
-
-async function deletePlan(item) {
-  if (planBusy) return;
-  const ok = window.confirm("حذف «" + item.title + "» من خطة النشر؟");
-  if (!ok) return;
-  planBusy = true;
-  setMessage(planMessage, "جارٍ الحذف…");
-  try {
-    const data = await api("/api/admin/publish-queue/" + encodeURIComponent(item.id), { method: "DELETE" });
-    planItems = Array.isArray(data.items) ? data.items : [];
-    renderPlan();
-    setMessage(planMessage, "تم حذف البند.", true);
-  } catch (error) {
-    setMessage(planMessage, error.message);
-  } finally {
-    planBusy = false;
+    if (button) button.disabled = false;
   }
 }
 
 async function loadPlan() {
   try {
-    const [queue, settings] = await Promise.all([
-      api("/api/admin/publish-queue"),
-      api("/api/admin/plan-settings")
-    ]);
-    planItems = Array.isArray(queue.items) ? queue.items : [];
-    planGroups = Array.isArray(queue.groups) && queue.groups.length ? queue.groups : [{ key: "site", label: "منشورات الموقع" }];
+    const data = await api("/api/admin/plan");
+    planSchedule = data;
     renderPlan();
-    const s = settings.settings || {};
-    planRhythmData = settings.rhythm || null;
-    renderPlan();
-    const siteInput = document.querySelector("#planSitePerWeek");
-    const mediaInput = document.querySelector("#planMediaPerWeek");
-    const startInput = document.querySelector("#planMediaStart");
-    if (siteInput && s.sitePerWeek) siteInput.value = s.sitePerWeek;
-    if (mediaInput && s.mediaPerWeek) mediaInput.value = s.mediaPerWeek;
-    if (startInput && s.mediaStart) startInput.value = s.mediaStart;
-    const siteStartInput = document.querySelector("#planSiteStart");
-    if (siteStartInput) siteStartInput.value = s.siteStart || "";
-    const chPage = document.querySelector("#planMediaPage");
-    const chGroup = document.querySelector("#planMediaGroup");
-    const chInsta = document.querySelector("#planMediaInstagram");
-    if (chPage) chPage.checked = s.mediaPage !== false;
-    if (chGroup) chGroup.checked = s.mediaGroup !== false;
-    if (chInsta) chInsta.checked = s.mediaInstagram !== false;
+    const settings = data.settings || {};
+    const put = (selector, value) => {
+      const input = document.querySelector(selector);
+      if (input) input.value = value;
+    };
+    put("#planSessionSite", settings.sessionSitePerWeek || 3);
+    put("#planSessionMedia", settings.sessionMediaPerWeek || 3);
+    put("#planPlaceSite", settings.placeSitePerDay || 1);
+    put("#planPlaceMedia", settings.placeMediaPerDay || 1);
+    put("#planStart", settings.planStart || "");
+    put("#planMediaTime", settings.mediaTime || "21:00");
+    const check = (selector, value) => {
+      const input = document.querySelector(selector);
+      if (input) input.checked = value !== false;
+    };
+    check("#planMediaPage", settings.mediaPage);
+    check("#planMediaGroup", settings.mediaGroup);
+    check("#planMediaInstagram", settings.mediaInstagram);
     const line = document.querySelector("#planQueueLine");
-    const count = Array.isArray(settings.queue) ? settings.queue.length : 0;
-    if (line) {
-      /* السطر ده عن قايمة الموقع بس. لو فيه بنود في أي مجموعة مينفعش يقول «فاضية». */
-      const groups = Array.isArray(planGroups) ? planGroups : [];
-      const items = (Array.isArray(planItems) ? planItems.length : 0) || groups.reduce((sum, group) => sum + ((group.items || []).length), 0);
-      if (count) line.textContent = "في قايمة الموقع دلوقتي " + count + " مشاركة، أولها: " + settings.queue[0].place + ".";
-      else if (items) line.textContent = "قايمة الموقع فاضية، وفيه " + items + " بند في المجموعات تحت.";
-      else line.textContent = "القايمة فاضية دلوقتي.";
-    }
+    const counts = data.counts || {};
+    if (line) line.textContent = "على الموقع: " + planAr(counts.places || 0) + " بوست أماكن و" + planAr(counts.sessions || 0) + " بوست جلسات في الجدول الحالي.";
     setMessage(planMessage, "");
   } catch (error) {
     noteLoadFailure("خطة النشر", error);
@@ -928,54 +764,28 @@ async function loadPlan() {
 
 document.querySelector("#planSettingsForm")?.addEventListener("submit", async event => {
   event.preventDefault();
-  const site = Number(document.querySelector("#planSitePerWeek").value);
-  const media = Number(document.querySelector("#planMediaPerWeek").value);
-  const start = document.querySelector("#planMediaStart").value;
-  const siteStart = document.querySelector("#planSiteStart")?.value || "";
-  const mediaPage = document.querySelector("#planMediaPage")?.checked !== false;
-  const mediaGroup = document.querySelector("#planMediaGroup")?.checked !== false;
-  const mediaInstagram = document.querySelector("#planMediaInstagram")?.checked !== false;
-  setMessage(planMessage, "جارٍ حفظ الإعدادات…");
+  const value = selector => document.querySelector(selector)?.value || "";
+  const checked = selector => document.querySelector(selector)?.checked !== false;
+  setMessage(planMessage, "جارٍ حفظ القواعد…");
   try {
-    const data = await api("/api/admin/plan-settings", {
+    await api("/api/admin/plan-settings", {
       method: "PUT",
-      body: JSON.stringify({ sitePerWeek: site, mediaPerWeek: media, mediaStart: start, siteStart, mediaPage, mediaGroup, mediaInstagram })
+      body: JSON.stringify({
+        sessionSitePerWeek: Number(value("#planSessionSite")),
+        sessionMediaPerWeek: Number(value("#planSessionMedia")),
+        placeSitePerDay: Number(value("#planPlaceSite")),
+        placeMediaPerDay: Number(value("#planPlaceMedia")),
+        planStart: value("#planStart"),
+        mediaTime: value("#planMediaTime"),
+        mediaPage: checked("#planMediaPage"),
+        mediaGroup: checked("#planMediaGroup"),
+        mediaInstagram: checked("#planMediaInstagram")
+      })
     });
-    setMessage(planMessage, "تم حفظ إعدادات النشر.", true);
+    setMessage(planMessage, "اتحفظت القواعد، والجدول اتحسب من جديد.", true);
     await loadPlan();
   } catch (error) {
     setMessage(planMessage, error.message);
-  }
-});
-
-addPlanForm?.addEventListener("submit", async event => {
-  event.preventDefault();
-  const titleInput = document.querySelector("#newPlanTitle");
-  const noteInput = document.querySelector("#newPlanNote");
-  const weekInput = document.querySelector("#newPlanWeek");
-  const button = addPlanForm.querySelector("button[type=submit]");
-  const title = titleInput.value.trim();
-  if (title.length < 2) {
-    setMessage(planMessage, "اكتب اسم البند (حرفين على الأقل).");
-    return;
-  }
-  if (button) button.disabled = true;
-  setMessage(planMessage, "جارٍ إضافة البند…");
-  try {
-    const data = await api("/api/admin/publish-queue", {
-      method: "POST",
-      body: JSON.stringify({ title, note: noteInput.value.trim(), thisWeek: Boolean(weekInput.checked) })
-    });
-    planItems = Array.isArray(data.items) ? data.items : planItems;
-    titleInput.value = "";
-    noteInput.value = "";
-    weekInput.checked = false;
-    renderPlan();
-    setMessage(planMessage, "تمت إضافة البند: " + title, true);
-  } catch (error) {
-    setMessage(planMessage, error.message);
-  } finally {
-    if (button) button.disabled = false;
   }
 });
 

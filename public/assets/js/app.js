@@ -3113,64 +3113,93 @@ if(suggestRoute==="/suggest"){
   mountContribution(document.querySelector("#suggestMount"),{path:"/suggest/",title:"عندك معلومة عن المكان؟",askPlace:true,noHeading:true,owner:false,lead:"اكتب اسم المكان وتفاصيل المعلومة أو التصحيح. لو المكان لسه مش على أماكن، بنراجعه ونضيفه لو مناسب."});
 }
 
-/* ─────────── «خطة النشر»: ترتيب اللي جاي، من غير تواريخ ─────────── */
+/* ─────────── «خطة النشر»: جدول حقيقي بالتواريخ والساعات ─────────── */
 const planRoute=path.replace(/\/+$/,"");
 if(planRoute==="/publish-plan"){
   setPageTitle("/publish-plan/","خطة النشر | Amaken");
-  document.querySelector("main").innerHTML=`<section class="share-hero"><h1>خطة <em>النشر</em></h1><p>ده ترتيب اللي جاي على أماكن: اللي فوق بينزل الأول، واللي بعده بيمشي وراه.</p><p class="plan-promise">مفيش تواريخ متعهد بها — الترتيب هو الوعد.</p></section>
-<section class="section-wrap plan-section" id="planSection"><p class="plan-loading">جارٍ تحميل الخطة…</p></section>`;
-  (async()=>{
-    let data=null;
-    try{
-      const response=await fetch("/api/plan",{credentials:"same-origin",cache:"no-store"});
-      if(response.ok)data=await response.json();
-    }catch{}
+  document.querySelector("main").innerHTML='<section class="share-hero"><h1>خطة <em>النشر</em></h1><p>ده الجدول اللي بنمشي عليه: كل مكان وكل جلسة، بتاريخ نزوله على الموقع ويوم نزوله على الجروب والصفحة والإنستجرام. الجدول بيتحسب لوحده من اللي على الموقع فعلًا — مش ترتيب مكتوب بالإيد.</p></section><section class="section-wrap plan-page" id="planSection"><p class="plan-loading">جارٍ تحميل الجدول…</p></section>';
+  (function planPage(){
     const section=document.querySelector("#planSection");
     if(!section)return;
-    const week=(data&&Array.isArray(data.week))?data.week:[];
-    const next=(data&&Array.isArray(data.next))?data.next:[];
-    const queue=(data&&Array.isArray(data.queue))?data.queue:[];
-    const settings=(data&&data.settings)||{sitePerWeek:3,mediaPerWeek:1};
-    /* القايمة الحقيقية: كل مشاركة واصلة بالترتيب. الرقم تقديري وبيمشي لو دخل حد قبل الدور. */
-    const queueHtml=queue.length
-      ? '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><ol class="plan-list">'+queue.map(item=>{
-          const ahead=Number(item.siteAfter)||0;
-          const ch=item.channels||{};
-          const chLine=item.mediaChannelsLabel||[ch.page?'الصفحة':'',ch.group?'الجروب':'',ch.instagram?'إنستجرام':''].filter(Boolean).join(' و');
-          const site=item.siteLabel?('الموقع حوالي '+item.siteLabel):'';
-          const media=(chLine&&item.mediaLabel)?(chLine+' حوالي '+item.mediaLabel):'';
-          const aheadLine=ahead<=0?'دورها دلوقتي':'قبلها '+ahead+' مشاركة';
-          const parts=[escapePlaceHtml(item.person||''),aheadLine,site,media].filter(Boolean);
-          return '<li class="plan-item"><span class="plan-num">'+item.position+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.place||'طلب مشاركة')+'</p><p class="plan-note">'+parts.join(' · ')+'</p></div></li>';
-        }).join('')+'</ol><p class="plan-foot">الترتيب بالأسبقية: اللي بيبعت الأول بياخد الدور الأول، وكل طلب جديد بيتحط في آخر القايمة لوحده. المواعيد تقديرية ومحسوبة من سرعة النشر الحالية، وبتتغير لو دخل حد قبل دورك. الموقع بينشر أسرع من الميديا.</p></section>'
-      : '<section class="plan-group plan-queue"><h2>قايمة المشاركات — بالأسبقية في الإرسال</h2><p class="plan-empty">مفيش مشاركات في القايمة دلوقتي — القايمة بتبدأ بأول طلب حقيقي، مش بترتيب متخيّل.</p><p class="plan-foot">لو بعت شغلك أو ضيفت مكان: طلبك بيدخل آخر القايمة بنفس يوم وصوله، وبيظهر هنا برقمه وكام واحد قبله وموعده التقديري على الموقع وعلى الميديا.</p></section>';
-    if(!week.length&&!next.length&&!queue.length){
-      section.innerHTML='<p class="plan-empty">مفيش حاجة متجدولة دلوقتي. أول مكان أو جلسة جديدة هتتعلن هنا، وترتيبها هيبان في الصفحة دي.</p>';
-      return;
-    }
-    const done=(data&&Array.isArray(data.done))?data.done:[];
-    let n=0;
-    const itemHtml=item=>{
-      n+=1;
-      const chip=item.groupLabel?('<span class="plan-chip plan-chip-'+(item.group==="media"?"media":"site")+'">'+escapePlaceHtml(item.groupLabel)+'</span>'):"";
-      const when=item.estimate?('<span class="plan-when">'+escapePlaceHtml(item.estimate)+'</span>'):"";
-      const chans=(Array.isArray(item.channels)&&item.channels.length)?('<span class="plan-when">بينزل على: '+escapePlaceHtml(item.channels.join(' · '))+'</span>'):"";
-      return '<li class="plan-item"><span class="plan-num">'+n+'</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p>'
-        +'<p class="plan-meta">'+chip+when+(item.note?'<span class="plan-note">'+escapePlaceHtml(item.note)+'</span>':'')+chans+'</p></div></li>';
+    const AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    const AR_DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+    const arNum=v=>String(v).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+    const partsOf=iso=>{const bits=String(iso||"").split("-").map(Number);const dt=new Date(Date.UTC(bits[0],(bits[1]||1)-1,bits[2]||1));return{y:bits[0],m:bits[1],d:bits[2],weekday:AR_DAYS[dt.getUTCDay()]||"",month:AR_MONTHS[(bits[1]||1)-1]||""};};
+    const thisYear=new Date().getUTCFullYear();
+    const dayLabel=iso=>{const p=partsOf(iso);return p.weekday+" "+arNum(p.d)+" "+p.month+(p.y!==thisYear?" "+arNum(p.y):"");};
+    const timeLabel=value=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(value||""));if(!m)return "";const h=Number(m[1]);const suffix=h<12?"صباحًا":h<17?"بعد الظهر":"مساءً";return arNum(h%12||12)+":"+arNum(m[2])+" "+suffix;};
+    const esc=escapePlaceHtml;
+    const rowsHtml=(posts)=>{
+      let html="",monthKey="";
+      posts.forEach(post=>{
+        const p=partsOf(post.date);
+        const key=p.y+"-"+p.m;
+        if(key!==monthKey){
+          monthKey=key;
+          html+='<li class="pp-month"><span>'+esc(p.month+" "+arNum(p.y))+'</span></li>';
+        }
+        const thumb=post.thumb
+          ? '<img class="pp-thumb" src="'+esc(encodeURI(post.thumb))+'" alt="" width="72" height="72" loading="lazy" decoding="async">'
+          : '<span class="pp-thumb pp-thumb-empty" aria-hidden="true"></span>';
+        const sub=post.kind==="session"?[post.photographer,post.place].filter(Boolean).join(" · "):(post.place||"");
+        const when=post.channel==="site"?"بينزل على الموقع":timeLabel(post.time);
+        const chips=post.channel==="site"
+          ? '<span class="pp-chip pp-chip-site">الموقع</span>'
+          : (post.channels||[]).map(c=>'<span class="pp-chip">'+esc(c)+'</span>').join("");
+        html+='<li class="pp-row">'+thumb
+          +'<div class="pp-body"><p class="pp-name">'+esc(post.name)+'</p>'
+          +(sub?'<p class="pp-sub">'+esc(sub)+'</p>':'')
+          +'<p class="pp-when">'+esc(dayLabel(post.date))+(when?' · '+esc(when):'')+'</p>'
+          +'<p class="pp-chips">'+chips+'</p></div></li>';
+      });
+      return html;
     };
-    const group=(title,items)=>items.length?('<section class="plan-group"><h2>'+title+'</h2><ol class="plan-list">'+items.map(itemHtml).join("")+'</ol></section>'):"";
-    const doneHtml=done.length
-      ? '<section class="plan-group plan-done"><h2>اتنشر</h2><ul class="plan-list">'+done.map(item=>'<li class="plan-item"><span class="plan-num">✓</span><div class="plan-body"><p class="plan-title">'+escapePlaceHtml(item.title)+'</p><p class="plan-meta"><span class="plan-chip plan-chip-done">اتنشر</span>'+(item.groupLabel?'<span class="plan-when">'+escapePlaceHtml(item.groupLabel)+'</span>':'')+'</p></div></li>').join("")+'</ul></section>'
-      : "";
-    /* إيقاع النشر: أيام كل قناة، عشان اللي بيبعت يعرف صوره هتنزل فين وامتى. */
-    const ar=v=>String(v).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);
-    const rhythm=(data&&data.rhythm)||null;
-    const rhythmHtml=rhythm?('<section class="plan-group plan-rhythm"><h2>إيقاع النشر</h2><ul class="plan-rhythm-list">'
-      +'<li><span class="plan-chip">منشورات الموقع</span><span>'+ar(rhythm.site.perWeek)+' جلسات كل أسبوع — '+(rhythm.site.days||[]).join(" و")+'. البداية من '+escapePlaceHtml(rhythm.site.startLabel)+'.</span></li>'
-      +((rhythm.media&&rhythm.media.channels.length)?('<li><span class="plan-chip plan-chip-media">'+escapePlaceHtml(rhythm.media.channels.join(' · '))+'</span><span>منشور واحد كل '+escapePlaceHtml(rhythm.media.day)+'. البداية من '+escapePlaceHtml(rhythm.media.startLabel)+'.</span></li>'):'')
-      +'</ul><p class="plan-foot">الترتيب بالأسبقية، واليوم اللي جنب كل بند تقديري بيتحسب من الإيقاع ده — بيتقدّم أو يتأخر لو دخل حد قبلك.</p></section>'):"";
-    /* الإيقاع الأول، وبعده الترتيب اللي جاي، وبعده قايمة المشاركات. */
-    section.innerHTML=rhythmHtml+group("بينزل الأسبوع ده",week)+group("وبعدها",next)+doneHtml+queueHtml+'<p class="plan-foot">عايز تدخل القايمة؟ <a href="/share/?join=1">ابعت شغلك وانضم للفريق</a>، أو <a href="/add-place/">ضيف مكانك</a>.</p>';
+    const sectionHtml=(title,note,posts)=>{
+      if(!posts.length)return "";
+      return '<section class="pp-block"><div class="pp-head"><h2>'+title+'</h2><span class="pp-count">'+arNum(posts.length)+' بوست</span></div>'
+        +(note?'<p class="pp-note">'+note+'</p>':'')
+        +'<ol class="pp-list">'+rowsHtml(posts)+'</ol></section>';
+    };
+    const waitingHtml=(waiting,requests)=>{
+      const sessions=Array.isArray(waiting&&waiting.sessions)?waiting.sessions:[];
+      const places=Array.isArray(waiting&&waiting.places)?waiting.places:[];
+      const reqs=Array.isArray(requests)?requests:[];
+      if(!sessions.length&&!places.length&&!reqs.length)return "";
+      const item=(name,sub)=>'<li class="pp-wait-item"><span class="pp-wait-dot" aria-hidden="true"></span><div><p class="pp-name">'+esc(name)+'</p>'+(sub?'<p class="pp-sub">'+esc(sub)+'</p>':'')+'</div></li>';
+      let html='<section class="pp-block pp-waiting"><div class="pp-head"><h2>مستني صور</h2><span class="pp-count">'+arNum(sessions.length+places.length+reqs.length)+'</span></div>'
+        +'<p class="pp-note">دي أماكن وجلسات معانا بياناتها، بس الصور لسه ماوصلتش أو مش كفاية. مش بتدخل الجدول غير لما الصور تنزل على الموقع — عشان مفيش بوست من غير صور حقيقية.</p>';
+      if(sessions.length)html+='<h3 class="pp-sub-head">جلسات</h3><ul class="pp-wait-list">'+sessions.map(s=>item(s.name,[s.photographer,s.place].filter(Boolean).join(" · "))).join("")+'</ul>';
+      if(places.length)html+='<h3 class="pp-sub-head">أماكن</h3><ul class="pp-wait-list">'+places.map(p=>item(p.name,p.area||"")).join("")+'</ul>';
+      if(reqs.length)html+='<h3 class="pp-sub-head">طلبات واصلة</h3><ul class="pp-wait-list">'+reqs.map(r=>item(r.place||r.person||"طلب مشاركة",r.person&&r.place?r.person:"")).join("")+'</ul>';
+      return html+'</section>';
+    };
+    const howHtml='<section class="pp-block pp-how"><h2>بيوصل للجدول إزاي</h2><div class="pp-how-grid">'
+      +'<div class="pp-how-col"><h3>الجلسة</h3><ol><li>المصور يبعت الجلسة من <a href="/share/?join=1">شارك بجلساتك</a> بصور أصلية من درايف.</li><li>بنراجع الصور وننزّل الجلسة على الموقع — ٣ جلسات في الأسبوع بالكتير.</li><li>بعدها بتاخد دورها على الجروب والصفحة والإنستجرام — ٣ في الأسبوع، في نفس ترتيب الوصول.</li></ol></div>'
+      +'<div class="pp-how-col"><h3>المكان</h3><ol><li>صاحب المكان يبعت المكان من <a href="/add-place/">إضافة مكان</a> بالعنوان واللوكيشن والصور.</li><li>المكان بينزل على الموقع في نفس اليوم — مكان واحد في اليوم بالكتير، واللي يوصل الأول بياخد اليوم.</li><li>تاني يوم بياخد دوره على الجروب والصفحة والإنستجرام، في خط لوحده منفصل عن الجلسات.</li></ol></div>'
+      +'</div></section>';
+    fetch("/api/plan",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{
+      if(!data||!data.plans){section.innerHTML='<p class="plan-empty">الجدول مش متاح دلوقتي. جرّب تحديث الصفحة.</p>';return;}
+      const rules=data.rules||{};
+      const places=data.plans.places||{posts:[]};
+      const sessions=data.plans.sessions||{posts:[]};
+      const rulesHtml='<section class="pp-rules" aria-label="قواعد النشر">'
+        +'<div class="pp-rule"><span class="pp-rule-num">'+arNum(rules.sessionSitePerWeek||3)+'</span><span class="pp-rule-txt">جلسات في الأسبوع على الموقع</span></div>'
+        +'<div class="pp-rule"><span class="pp-rule-num">'+arNum(rules.sessionMediaPerWeek||3)+'</span><span class="pp-rule-txt">جلسات في الأسبوع على الميديا</span></div>'
+        +'<div class="pp-rule"><span class="pp-rule-num">'+arNum(rules.placeSitePerDay||1)+'</span><span class="pp-rule-txt">مكان في اليوم على الموقع، وبعدها بيوم على الميديا</span></div>'
+        +'<div class="pp-rule"><span class="pp-rule-num">١</span><span class="pp-rule-txt">اللي يوصل الأول بياخد الدور الأول — والصور الحقيقية شرط</span></div>'
+        +'</section>';
+      const intro='<p class="pp-intro">الأماكن والجلسات اللي على الموقع دلوقتي بقت في الجدول بدورها. وأي مكان أو جلسة جديدة بتدخل آخر الطابور، وبتاخد موعدها على الموقع الأول وبعدها على الميديا.</p>';
+      const counts=data.counts||{};
+      const summary=counts.posts?('<p class="pp-summary">'+arNum(counts.posts)+' بوست على '+arNum(counts.weeks)+' أسابيع، من '+esc(dayLabel(counts.first))+' لحد '+esc(dayLabel(counts.last))+'.</p>'):"";
+      section.innerHTML=rulesHtml+intro+summary
+        +sectionHtml("جدول منشورات الأماكن","مكان واحد في اليوم على الموقع، وتاني يوم على الجروب والصفحة والإنستجرام.",places.posts||[])
+        +sectionHtml("جدول منشورات الجلسات","٣ جلسات في الأسبوع على الموقع، و٣ على الجروب والصفحة والإنستجرام.",sessions.posts||[])
+        +waitingHtml(data.waiting,data.waiting&&data.waiting.requests)
+        +howHtml
+        +'<p class="plan-foot">الجدول بيتحدّث لوحده كل مرة ينزل مكان أو جلسة جديدة. عايز تدخل؟ <a href="/share/?join=1">ابعت شغلك وانضم للفريق</a>، أو <a href="/add-place/">ضيف مكانك</a>.</p>';
+    }).catch(()=>{
+      section.innerHTML='<p class="plan-empty">مقدرناش نحمّل الجدول. جرّب تحديث الصفحة.</p>';
+    });
   })();
 }
 
@@ -3180,11 +3209,12 @@ const fillRhythm=el=>{
   fetch("/api/plan",{cache:"no-store"}).then(r=>r.json()).then(d=>{
     const rh=d&&d.rhythm; if(!rh)return;
     const site=rh.site||{}, media=rh.media||{};
-    if(!site.perWeek||!media.day)return;
+    if(!site.perWeek||!media.perWeek)return;
     const ar=v=>String(v).replace(/[0-9]/g,ch=>"٠١٢٣٤٥٦٧٨٩"[Number(ch)]);
     const days=(site.days||[]).join(" و");
+    const mediaDays=(media.days||[]).join(" و");
     const chans=(media.channels||[]).join(" · ");
-    el.textContent="بعد الموافقة: "+(el.dataset.subject||"صفحتك")+" بتنزل على الموقع في أول موعد فاضي — الموقع بينشر "+ar(site.perWeek)+" جلسات كل أسبوع"+(days?" ("+days+")":"")+"، بداية من "+site.startLabel+"."+(chans?" وعلى "+chans+": منشور واحد كل "+media.day+"، بداية من "+media.startLabel+".":"")+" الترتيب بالأسبقية في الإرسال.";
+    el.textContent="بعد الموافقة: "+(el.dataset.subject||"صفحتك")+" بتنزل على الموقع في أول موعد فاضي — الموقع بينشر "+ar(site.perWeek)+" جلسات كل أسبوع"+(days?" ("+days+")":"")+"."+(chans?" وعلى "+chans+": "+ar(media.perWeek)+" جلسات في الأسبوع"+(mediaDays?" ("+mediaDays+")":"")+(media.time?"، الساعة "+media.time:"")+".":"")+" الترتيب بالأسبقية في الإرسال.";
   }).catch(()=>{});
 };
 
@@ -3197,7 +3227,7 @@ if(shareRoute==="/share"){
   const shareJoin=/[?&]join=1/.test(location.search)||location.hash==="#join";
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
   /* سطر الإيقاع بيتعبّى من /api/plan عشان الأرقام والأيام تفضل مطابقة لإعدادات الخطة. */
-  const shareRhythm='<p class="share-terms" id="shareRhythm" data-subject="صفحتك">بعد الموافقة: صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p>';
+  const shareRhythm='<p class="share-terms" id="shareRhythm" data-subject="صفحتك">بعد الموافقة: صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام ٣ جلسات في الأسبوع (الأحد والثلاثاء والخميس)، الساعة ٢١:٠٠. الترتيب بالأسبقية في الإرسال.</p>';
   /* «بنختار على إيه»: المعايير معلنة قبل ما أي حد يبعت، بنفس اللينك على صفحة «إضافة مكان». */
   const pickCriteria='<section class="section-wrap pick-criteria" aria-label="بنختار على إيه"><h2>بنختار على إيه</h2><ul class="pick-list"><li>صور حقيقية بجودة كاملة، من المكان نفسه — مش صور مبعوتة أو مضغوطة.</li><li>المكان متاح للتصوير فعلًا، ومواعيده معروفة.</li><li>بيانات صحيحة ومؤكدة: العنوان والسعة والتفاصيل.</li><li>قواعد المكان واضحة: مسموح إيه، وممنوع إيه، وشروط التصوير.</li></ul><p class="pick-note">اللي مش واضح بنسأل عليه، ومفيش حاجة بتتنشر قبل ما نتأكد منها.</p></section>';
   const shareHead=shareJoin

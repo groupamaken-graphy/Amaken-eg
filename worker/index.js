@@ -1271,7 +1271,7 @@ async function handleRequest(request, env, ctx) {
         return json({ error: "تعذر تنفيذ الطلب. حاول لاحقًا." }, 500);
       }
     }
-    if (url.pathname === "/api/plan" || url.pathname === "/api/admin/publish-queue" || url.pathname.startsWith("/api/admin/publish-queue/") || url.pathname === "/api/admin/plan-settings") {
+    if (url.pathname === "/api/plan" || url.pathname === "/api/admin/plan" || url.pathname === "/api/admin/plan-settings" || url.pathname === "/api/admin/plan-marks") {
       try {
         return await handlePublishPlanApi(request, env, { validSession, sameOrigin });
       } catch {

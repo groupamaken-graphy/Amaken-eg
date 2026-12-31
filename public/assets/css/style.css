@@ -2130,3 +2130,45 @@ footer .footer-guide{font-size:11px;color:#8a6a3c;text-decoration:underline;text
 img.lqip{opacity:0;transition:opacity .45s ease}
 img.lqip.is-loaded{opacity:1}
 @media (prefers-reduced-motion: reduce){img.lqip{transition:none}}
+
+/* ── خطة النشر: جدول حقيقي بالتواريخ والساعات ── */
+.section-wrap.plan-page{max-width:860px;margin-inline:auto;padding-top:26px;padding-bottom:56px}
+.pp-rules{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 22px}
+.pp-rule{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e7e1d6;border-radius:14px;background:#fff}
+.pp-rule-num{flex:0 0 34px;height:34px;border-radius:50%;background:#f6efe1;color:#8a6a2f;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pp-rule-txt{font-size:13px;line-height:1.55;color:#4a443b}
+.pp-intro{margin:0 0 10px;font-size:15px;line-height:1.8;color:#3c3730}
+.pp-summary{margin:0 0 26px;font-size:13px;color:#6b6459}
+.pp-block{margin:0 0 30px}
+.pp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 6px}
+.pp-head h2{font-size:18px;font-weight:700;margin:0;color:#2b2620}
+.pp-count{font-size:12px;color:#8a6a2f;background:#f6efe1;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pp-note{margin:0 0 14px;font-size:13px;line-height:1.7;color:#6b6459}
+.pp-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pp-month{list-style:none;margin:10px 0 2px;padding:0}
+.pp-month span{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:#8a6a2f;background:#f6efe1;border-radius:999px;padding:4px 12px}
+.pp-row{display:flex;align-items:flex-start;gap:12px;padding:10px;border:1px solid #ece6da;border-radius:14px;background:#fff}
+.pp-thumb{flex:0 0 56px;width:56px;height:56px;border-radius:10px;object-fit:cover;background:#f1ece1;display:block}
+.pp-thumb-empty{flex:0 0 56px;width:56px;height:56px;border-radius:10px;background:#f1ece1;display:block}
+.pp-body{flex:1;min-width:0}
+.pp-name{margin:0;font-size:15px;font-weight:600;color:#2b2620;line-height:1.5}
+.pp-sub{margin:2px 0 0;font-size:12.5px;color:#6b6459;line-height:1.6}
+.pp-when{margin:5px 0 0;font-size:13px;color:#3c3730}
+.pp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0}
+.pp-chip{display:inline-flex;align-items:center;font-size:11.5px;line-height:1.6;padding:2px 8px;border-radius:999px;border:1px solid #e2d9c8;background:#faf7f0;color:#6a5a3a}
+.pp-chip-site{background:#eef4ec;border-color:#cfe0c9;color:#3f6a35}
+.pp-waiting .pp-wait-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.pp-wait-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px dashed #e0d8c8;border-radius:12px;background:#fcfaf5}
+.pp-wait-dot{flex:0 0 8px;width:8px;height:8px;margin-top:7px;border-radius:50%;background:#cbb98f}
+.pp-sub-head{margin:6px 0 8px;font-size:13px;font-weight:700;color:#6b6459}
+.pp-how-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp-how-col{border:1px solid #e7e1d6;border-radius:14px;background:#fff;padding:14px 16px}
+.pp-how-col h3{margin:0 0 8px;font-size:15px;color:#2b2620}
+.pp-how-col ol{margin:0;padding-inline-start:18px;display:grid;gap:7px}
+.pp-how-col li{font-size:13px;line-height:1.7;color:#4a443b}
+.pp-how-col a{color:#8a6a2f;text-decoration:underline}
+@media (max-width:560px){
+  .pp-rules{grid-template-columns:1fr}
+  .pp-how-grid{grid-template-columns:1fr}
+  .pp-thumb,.pp-thumb-empty{flex-basis:52px;width:52px;height:52px}
+}

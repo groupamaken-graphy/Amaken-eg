@@ -307,5 +307,11 @@ export const PRERENDER = {
   "bytes": 3433,
   "dir": "",
   "heading": "عندك معلومة عن المكان؟"
+ },
+ "/publish-plan/": {
+  "file": "/prerender/publish-plan.html",
+  "bytes": 29245,
+  "dir": "",
+  "heading": "خطة النشر"
  }
 };

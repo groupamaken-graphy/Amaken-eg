@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=73">
-<script defer src="/assets/js/amaken-data.js?v=site753-20261231"></script><script defer src="/admin/admin.js?v=76"></script>
+<script defer src="/assets/js/amaken-data.js?v=site753-20261231"></script><script defer src="/admin/admin.js?v=77"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -87,39 +87,32 @@
         <div><p class="eyebrow">PUBLISHING</p><h2 id="planTitle">خطة النشر</h2></div>
         <a class="small-button" href="/publish-plan/" target="_blank" rel="noopener">شوف الصفحة</a>
       </div>
-      <p class="muted">اللي بيظهر على صفحة «خطة النشر» للناس، بالترتيب ده بالظبط. علّم «الأسبوع ده» على اللي بينزل دلوقتي، والباقي بيظهر تحت «وبعدها». قايمة المشاركات بتطلع للناس برقم كل مشاركة، وكام واحد قبلها، وموعد تقديري على الموقع وآخر على الميديا — والمواعيد دي بتتحسب من إعدادات النشر اللي تحت.</p>
+      <p class="muted">الجدول ده هو اللي بيظهر للناس في صفحة «خطة النشر». مش مكتوب بالإيد: بيتحسب من الأماكن والجلسات اللي على الموقع بصورها، بالأرقام اللي تحت. علّم «اتنشر» على أي بوست نزل فعلًا، والباقي بيتقدّم لوحده.</p>
       <p class="message" id="planMessage" role="status" aria-live="polite"></p>
       <form class="inline-add" id="planSettingsForm">
-        <label>إعدادات النشر</label>
+        <label>قواعد النشر</label>
         <div class="inline-add-row">
-          <label>جلسات الموقع في الأسبوع<input id="planSitePerWeek" type="number" min="1" max="20" step="1" value="3"></label>
-          <label>جلسات الميديا في الأسبوع<input id="planMediaPerWeek" type="number" min="1" max="20" step="1" value="1"></label>
+          <label>جلسات الموقع في الأسبوع<input id="planSessionSite" type="number" min="1" max="7" step="1" value="3"></label>
+          <label>جلسات الميديا في الأسبوع<input id="planSessionMedia" type="number" min="1" max="7" step="1" value="3"></label>
         </div>
         <div class="inline-add-row">
-          <label>بداية النشر على الميديا<input id="planMediaStart" type="date" value="2027-01-09"></label>
-          <label>بداية تقدير النشر على الموقع<input id="planSiteStart" type="date" value=""></label>
-          <button type="submit">حفظ الإعدادات</button>
+          <label>أماكن في اليوم على الموقع<input id="planPlaceSite" type="number" min="1" max="5" step="1" value="1"></label>
+          <label>أماكن في اليوم على الميديا<input id="planPlaceMedia" type="number" min="1" max="5" step="1" value="1"></label>
+        </div>
+        <div class="inline-add-row">
+          <label>بداية الجدول<input id="planStart" type="date" value=""></label>
+          <label>ساعة النشر على الميديا<input id="planMediaTime" type="time" value="21:00"></label>
+          <button type="submit">حفظ القواعد</button>
         </div>
         <div class="inline-add-row">
           <label><input id="planMediaPage" type="checkbox" checked> صفحة فيسبوك</label>
           <label><input id="planMediaGroup" type="checkbox" checked> جروب فيسبوك</label>
           <label><input id="planMediaInstagram" type="checkbox" checked> إنستجرام</label>
         </div>
-        <p class="muted">التواريخ اللي بتظهر للناس في «خطة النشر» بتتحسب من الأرقام دي. سيب «بداية تقدير النشر على الموقع» فاضي، والتقدير يبدأ من الأحد الجاي.</p>
+        <p class="muted">التواريخ بتتحسب من الأرقام دي: الجلسات بتتوزّع على أيام الأسبوع، والأماكن يوم ورا يوم. سيب «بداية الجدول» فاضي والخطة تبدأ من الأحد الجاي.</p>
         <p class="muted" id="planQueueLine"></p>
       </form>
-      <div class="section-list" id="planList"><p class="muted">جارٍ تحميل الخطة…</p></div>
-      <form class="inline-add" id="addPlanForm">
-        <label for="newPlanTitle">بند جديد في الخطة</label>
-        <div class="inline-add-row">
-          <input id="newPlanTitle" maxlength="60" placeholder="مثال: فيلا ريحانة — جلسة إبراهيم مطر" required>
-          <input id="newPlanNote" maxlength="40" placeholder="ملاحظة قصيرة (اختياري)">
-        </div>
-        <div class="inline-add-row">
-          <label class="hours-enabled"><input type="checkbox" id="newPlanWeek"> بينزل الأسبوع ده</label>
-          <button type="submit">إضافة بند +</button>
-        </div>
-      </form>
+      <div class="section-list" id="planList"><p class="muted">جارٍ تحميل الجدول…</p></div>
     </section>
 
     <section class="panel requests-panel" aria-labelledby="requestsTitle">

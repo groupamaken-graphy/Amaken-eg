@@ -4434,5 +4434,341 @@ export const SEO = {
   "/share/",
   "/shots/",
   "/suggest/"
- ]
+ ],
+ "plan": {
+  "sessions": [
+   {
+    "id": "mosheer",
+    "name": "مسجد المشير",
+    "place": "مسجد المشير",
+    "placeId": "mosheer-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/moshir-tantawy/EMP_3383 copy.480.webp"
+   },
+   {
+    "id": "mosheer-2",
+    "name": "مسجد المشير — الغروب",
+    "place": "مسجد المشير",
+    "placeId": "mosheer-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/moshir-tantawy-2/01.480.webp"
+   },
+   {
+    "id": "mosheer-3",
+    "name": "مسجد المشير — النهار",
+    "place": "مسجد المشير",
+    "placeId": "mosheer-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/moshir-tantawy-3/01.480.webp"
+   },
+   {
+    "id": "mosheer-4",
+    "name": "مسجد المشير — الليل",
+    "place": "مسجد المشير",
+    "placeId": "mosheer-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/moshir-tantawy-4/01.480.webp"
+   },
+   {
+    "id": "flamingo",
+    "name": "فلامنجو لوكيشن",
+    "place": "فلامنجو لوكيشن",
+    "placeId": "flamingo-location",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/flamingo/34.480.webp"
+   },
+   {
+    "id": "rehana",
+    "name": "فيلا ريحانة",
+    "place": "فيلا ريحانة",
+    "placeId": "rehana-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/rehana/03.480.webp"
+   },
+   {
+    "id": "laura",
+    "name": "قاعة لورا",
+    "place": "قاعة لورا",
+    "placeId": "laura-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/laura/cover.480.webp"
+   },
+   {
+    "id": "plaza",
+    "name": "بلازا لوكيشن",
+    "place": "بلازا لوكيشن",
+    "placeId": "plaza-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/plaza/cover.480.webp"
+   },
+   {
+    "id": "qasr",
+    "name": "لوكيشن القصر",
+    "place": "لوكيشن القصر",
+    "placeId": "qasr-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/qasr/cover.480.webp"
+   },
+   {
+    "id": "villa",
+    "name": "فيلا لوكيشن",
+    "place": "لوكيشن الفيلا",
+    "placeId": "villa-location",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/villa/cover.480.webp"
+   },
+   {
+    "id": "madinaty",
+    "name": "مدينتي",
+    "place": "مدينتي",
+    "placeId": "madinaty-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/madinaty/cover.480.webp"
+   },
+   {
+    "id": "maadi-island",
+    "name": "جزيرة المعادي",
+    "place": "جزيرة المعادي",
+    "placeId": "maadi-island-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/maadi-island/cover.480.webp"
+   },
+   {
+    "id": "wazir",
+    "name": "فيلا الوزير",
+    "place": "فيلا الوزير",
+    "placeId": "villa-wazir-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/villa-wazir/01.480.webp"
+   },
+   {
+    "id": "loaloa-hotel",
+    "name": "فندق اللؤلؤة",
+    "place": "فندق اللؤلؤة",
+    "placeId": "loaloa-hotel-place",
+    "photographer": "محمود عادل",
+    "thumb": "/images/sessions/loaloa-hotel/IMG_0298.480.webp"
+   },
+   {
+    "id": "happiness",
+    "name": "هابينيس حلوان",
+    "place": "هابينيس حلوان",
+    "placeId": "happiness-place",
+    "photographer": "محمود عادل",
+    "thumb": "/images/sessions/happiness/01.480.webp"
+   },
+   {
+    "id": "porto",
+    "name": "بورتو سيشن",
+    "place": "بورتو سيشن",
+    "placeId": "porto-session",
+    "photographer": "فريق بورتو سيشن",
+    "thumb": "/images/sessions/porto/09.480.webp"
+   },
+   {
+    "id": "flamingo-adel",
+    "name": "فلامنجو لوكيشن — جلسة زفاف",
+    "place": "فلامنجو لوكيشن",
+    "placeId": "flamingo-location",
+    "photographer": "محمود عادل",
+    "thumb": "/images/sessions/flamingo-adel/20.480.webp"
+   },
+   {
+    "id": "flamingo-team",
+    "name": "فلامنجو لوكيشن",
+    "place": "فلامنجو لوكيشن",
+    "placeId": "flamingo-location",
+    "photographer": "فريق فلامنجو",
+    "thumb": "/images/sessions/flamingo-team/36.480.webp"
+   },
+   {
+    "id": "villa-wazir-2",
+    "name": "فيلا الوزير — يناير",
+    "place": "فيلا الوزير",
+    "placeId": "villa-wazir-place",
+    "photographer": "إبراهيم مطر",
+    "thumb": "/images/sessions/villa-wazir-2/05.480.webp"
+   },
+   {
+    "id": "flamingo-team-2",
+    "name": "فلامنجو لوكيشن — الكابينة",
+    "place": "فلامنجو لوكيشن",
+    "placeId": "flamingo-location",
+    "photographer": "فريق فلامنجو",
+    "thumb": "/images/sessions/flamingo-team-2/01.480.webp"
+   },
+   {
+    "id": "desert-rose-pink-dress",
+    "name": "Pink Dress at Desert Rose",
+    "place": "Desert Rose Resort",
+    "placeId": "desert-rose-place",
+    "photographer": "Karem Ahmed",
+    "thumb": "/images/sessions/desert-rose-pink-dress/cover.480.webp"
+   },
+   {
+    "id": "desert-rose-couples",
+    "name": "Couples on the Lagoon at Desert Rose",
+    "place": "Desert Rose Resort",
+    "placeId": "desert-rose-place",
+    "photographer": "Karem Ahmed",
+    "thumb": "/images/sessions/desert-rose-couples/cover.480.webp"
+   },
+   {
+    "id": "desert-rose-mother-and-son",
+    "name": "Mother and Son at Desert Rose",
+    "place": "Desert Rose Resort",
+    "placeId": "desert-rose-place",
+    "photographer": "Karem Ahmed",
+    "thumb": "/images/sessions/desert-rose-mother-and-son/cover.480.webp"
+   },
+   {
+    "id": "desert-rose-family-sunset",
+    "name": "Family at Sunset, Desert Rose",
+    "place": "Desert Rose Resort",
+    "placeId": "desert-rose-place",
+    "photographer": "Karem Ahmed",
+    "thumb": "/images/sessions/desert-rose-family-sunset/cover.480.webp"
+   }
+  ],
+  "places": [
+   {
+    "id": "loaloa-hotel-place",
+    "name": "فندق اللؤلؤة",
+    "area": "كورنيش النيل، معادي الخبيري الشرقية، قسم المعادي، محافظة القاهرة",
+    "thumb": "/images/sessions/loaloa-hotel/cover.480.webp"
+   },
+   {
+    "id": "desert-rose-place",
+    "name": "Desert Rose Resort",
+    "area": "طريق القرى (فيلدج رود)، الغردقة، محافظة البحر الأحمر",
+    "thumb": "/images/sessions/desert-rose/01.480.webp"
+   },
+   {
+    "id": "happiness-place",
+    "name": "هابينيس حلوان",
+    "area": "داخل نادي الإنتاج الحربي، الشرقية، قسم حلوان، محافظة القاهرة",
+    "thumb": "/images/sessions/happiness/cover.480.webp"
+   },
+   {
+    "id": "porto-session",
+    "name": "بورتو سيشن",
+    "area": "كورنيش النيل المعادي، أمام أكاديمية طيبة، أسفل كوبرى السلام، بجوار مسجد الحق، المعادي، القاهرة",
+    "thumb": "/images/sessions/porto/cover.480.webp"
+   },
+   {
+    "id": "flamingo-location",
+    "name": "فلامنجو لوكيشن",
+    "area": "شارع سعد سليم أمام نادي اسكو – المظلات، شبرا، الساحل، سعد سليم، شبرا، محافظة القاهرة",
+    "thumb": "/images/sessions/flamingo/45.480.webp"
+   },
+   {
+    "id": "villa-wazir-place",
+    "name": "فيلا الوزير",
+    "area": "كورنيش النيل، سقيل، مركز أوسيم، محافظة الجيزة",
+    "thumb": "/images/sessions/villa-wazir/07.480.webp"
+   },
+   {
+    "id": "rehana-place",
+    "name": "فيلا ريحانة",
+    "area": "Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",
+    "thumb": "/images/sessions/rehana/cover.webp"
+   },
+   {
+    "id": "madinaty-place",
+    "name": "مدينتي",
+    "area": "مدخل ، ثان القاهرة الجديدة، محافظة القاهرة",
+    "thumb": "/images/sessions/madinaty/cover.480.webp"
+   },
+   {
+    "id": "maadi-island-place",
+    "name": "جزيرة المعادي",
+    "area": "كورنيش المعادي أمام مستشفى المعادي للقوات المسلحة، قسم المعادي",
+    "thumb": "/images/sessions/maadi-island/cover.480.webp"
+   },
+   {
+    "id": "qasr-place",
+    "name": "لوكيشن القصر",
+    "area": "محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة",
+    "thumb": "/images/sessions/qasr/cover.480.webp"
+   },
+   {
+    "id": "mosheer-place",
+    "name": "مسجد المشير",
+    "area": "محور المشير طنطاوي، الحي العاشر، مدينة نصر، محافظة القاهرة",
+    "thumb": "/images/sessions/moshir-tantawy/EMP_3383 copy.480.webp"
+   },
+   {
+    "id": "laura-place",
+    "name": "قاعة لورا",
+    "area": "ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",
+    "thumb": "/images/sessions/laura/cover.480.webp"
+   },
+   {
+    "id": "plaza-place",
+    "name": "بلازا لوكيشن",
+    "area": "داخل حديقة، الحي السابع، ثان مدينة نصر، محافظة القاهرة",
+    "thumb": "/images/sessions/plaza/cover.480.webp"
+   },
+   {
+    "id": "villa-location",
+    "name": "لوكيشن الفيلا",
+    "area": "أبو رواش، كرداسة، محافظة الجيزة",
+    "thumb": "/images/sessions/villa/cover.480.webp"
+   }
+  ],
+  "waiting": {
+   "sessions": [
+    {
+     "id": "panorama",
+     "name": "قاعة بانوراما نادي السكة الحديد",
+     "place": "قاعة بانوراما",
+     "photographer": "إبراهيم مطر"
+    },
+    {
+     "id": "al-azhar-park",
+     "name": "حديقة الأزهر",
+     "place": "حديقة الأزهر",
+     "photographer": "محمود عادل"
+    },
+    {
+     "id": "desert-rose-family",
+     "name": "The Family at Desert Rose",
+     "place": "Desert Rose Resort",
+     "photographer": "Karem Ahmed"
+    }
+   ],
+   "places": [
+    {
+     "id": "al-azhar-park-place",
+     "name": "حديقة الأزهر",
+     "area": "صلاح سالم، الدرب الأحمر، محافظة القاهرة"
+    },
+    {
+     "id": "el-makan",
+     "name": "فلامنجو المكان",
+     "area": "الحرانية، أبو النمرس، محافظة الجيزة"
+    },
+    {
+     "id": "golf-session",
+     "name": "Golf Session – جولف سيشن",
+     "area": "حديقة الجولف، بجوار كلية البنات، مدينة نصر، القاهرة"
+    },
+    {
+     "id": "panorama-place",
+     "name": "قاعة بانوراما",
+     "area": "داخل نادي السكة الحديد، ثان مدينة نصر، محافظة القاهرة"
+    },
+    {
+     "id": "hawa-palace",
+     "name": "قصر حوا",
+     "area": "قصر حوا، صيدة، مركز أوسيم، محافظة الجيزة"
+    },
+    {
+     "id": "salahdin-citadel",
+     "name": "قلعة صلاح الدين",
+     "area": "قلعة صلاح الدين، الأباجية، الخليفة، محافظة القاهرة"
+    }
+   ]
+  }
+ }
 };
