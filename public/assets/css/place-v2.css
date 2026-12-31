@@ -46,7 +46,7 @@ body.place-page .cover-v2 .cv-copy {
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 var(--s2-pad) calc(78px + env(safe-area-inset-bottom, 12px));
+  padding: 0 var(--s2-pad) calc(78px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -54,8 +54,8 @@ body.place-page .cover-v2 .cv-copy {
 }
 body.place-page .cover-v2 .cv-text { width: 100%; }
 body.place-page .cover-v2 .eyebrow {
-  margin: 0 0 12px;
-  font-size: 12px;
+  margin: 0 0 10px;
+  font-size:12px;
   font-weight: 600;
   letter-spacing: .04em;
   color: #e8d8b8;
@@ -70,13 +70,13 @@ body.place-page .cover-v2 .cv-place h1 {
   line-height: 1.08;
   letter-spacing: -.02em;
   color: #fff;
-  text-shadow: 0 12px 24px rgba(0, 0, 0, .28);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .28);
   text-wrap: balance;
 }
 body.place-page .cover-v2 .cv-area,
 body.place-page .cover-v2 .cv-area-s,
 body.place-page .cover-v2 .cv-by {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   max-width: 62ch;
   font-size: clamp(13px, 3.2vw, 15px);
   line-height: 1.7;
@@ -90,13 +90,13 @@ body.place-page .cover-v2 .cv-area-s { display: none; }
 body.place-page .cover-v2 .cv-cta {
   min-height: 48px;
   padding: 0 22px;
-  border: 12px solid rgba(255, 255, 255, .5);
+  border: 1px solid rgba(255, 255, 255, .5);
   border-radius: 999px;
   background: rgba(255, 255, 255, .12);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #fff;
-  font-size: 14.5px;
+  font-size:14.5px;
   font-weight: 700;
 }
 body.place-page .cover-v2 .cv-cta:hover { background: #fff; color: var(--s2-ink); }
@@ -116,13 +116,13 @@ body.place-page .nearby-places h2 {
   font-weight: 700;
   letter-spacing: -.01em;
   line-height: 1.25;
-  margin: 0 0 12px;
+  margin: 0 0 4px;
 }
 body.place-page .section-heading h2 em { font-style: normal; color: var(--s2-gold); }
 
 body.place-page .place-linked-session {
   padding-top: clamp(24px, 4vw, 40px);
-  padding-bottom: clamp(12px, 2vw, 18px);
+  padding-bottom: clamp(10px, 2vw, 18px);
 }
 
 /* كارت الجلسة: صورة كبيرة بحواف ١٢px زي شبكة صور صفحة الجلسة */
@@ -135,33 +135,33 @@ body.place-page .place-session-grid .card-v2 {
 }
 body.place-page .place-session-grid .card-v2 .c2-photo { aspect-ratio: 4 / 5; border-radius: 14px; }
 body.place-page .place-session-grid .card-v2 .c2-photo img { width: 100%; height: 100%; object-fit: cover; }
-body.place-page .place-session-grid .card-v2 .c2-place h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
-body.place-page .place-session-grid .card-v2 .c2-by { font-size: 13px; color: rgba(255, 255, 255, .88); }
+body.place-page .place-session-grid .card-v2 .c2-place h3 { font-size:17px; font-weight: 700; letter-spacing: -.01em; }
+body.place-page .place-session-grid .card-v2 .c2-by { font-size:13px; color: rgba(255, 255, 255, .88); }
 
 /* أيام فيها مواعيد: نفس شكل شرائح المواعيد في كارت الحجز */
-body.place-page .place-days { padding-top: clamp(12px, 2vw, 14px); padding-bottom: clamp(20px, 3vw, 32px); }
-body.place-page .day-strip { display: flex; gap: 12px; overflow-x: auto; padding: 12px 0 12px; }
+body.place-page .place-days { padding-top: clamp(8px, 2vw, 14px); padding-bottom: clamp(20px, 3vw, 32px); }
+body.place-page .day-strip { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; }
 body.place-page .day-chip {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 7px;
   min-height: 44px;
-  padding: 12px 14px;
-  border: 12px solid var(--s2-line);
-  border-radius: 12px;
+  padding: 9px 14px;
+  border: 1px solid var(--s2-line);
+  border-radius: 10px;
   background: var(--s2-card);
   color: var(--s2-ink);
-  font-size: 13px;
+  font-size:13px;
 }
 body.place-page .day-chip .day-name { font-weight: 600; }
-body.place-page .day-chip .day-num { color: var(--s2-muted); font-size: 12px; }
+body.place-page .day-chip .day-num { color: var(--s2-muted); font-size:12px; }
 
-body.place-page .place-intro { padding-top: clamp(12px, 2vw, 12px); padding-bottom: clamp(18px, 3vw, 26px); }
+body.place-page .place-intro { padding-top: clamp(6px, 2vw, 12px); padding-bottom: clamp(18px, 3vw, 26px); }
 body.place-page .place-description {
   margin: 0;
   max-width: 62ch;
-  font-size: 15px;
+  font-size:15px;
   line-height: 1.95;
   color: var(--s2-text);
 }
@@ -169,7 +169,7 @@ body.place-page .place-description {
 body.place-page .place-about {
   padding-top: clamp(22px, 3vw, 32px);
   padding-bottom: clamp(28px, 4vw, 44px);
-  border-top: 12px solid var(--s2-line);
+  border-top: 1px solid var(--s2-line);
 }
 body.place-page .place-facts { display: grid; gap: 0; margin: 14px 0 18px; }
 body.place-page .place-fact {
@@ -177,21 +177,21 @@ body.place-page .place-fact {
   align-items: baseline;
   justify-content: space-between;
   gap: 14px;
-  padding: 12px 0;
-  border-bottom: 12px solid #efe9dc;
-  font-size: 13.5px;
+  padding: 11px 0;
+  border-bottom: 1px solid #efe9dc;
+  font-size:13.5px;
 }
 body.place-page .place-fact-k { color: var(--s2-muted); }
 body.place-page .place-fact-v { color: var(--s2-ink); font-weight: 600; text-align: left; }
 body.place-page .place-near-btn {
   min-height: 44px;
   padding: 0 18px;
-  border: 12px solid var(--s2-line);
+  border: 1px solid var(--s2-line);
   border-radius: 999px;
   background: var(--s2-card);
   color: var(--s2-ink);
   font: inherit;
-  font-size: 13.5px;
+  font-size:13.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -199,7 +199,7 @@ body.place-page .place-near-btn:hover { border-color: var(--s2-gold); color: var
 body.place-page .place-map-figure { margin: 18px 0 0; }
 body.place-page .place-map,
 body.place-page .venue-map {
-  border: 12px solid var(--s2-line);
+  border: 1px solid var(--s2-line);
   border-radius: 20px;
   overflow: hidden;
   height: clamp(260px, 42vw, 420px);
@@ -208,9 +208,9 @@ body.place-page .venue-map {
 body.place-page .nearby-places {
   padding-top: clamp(26px, 4vw, 40px);
   padding-bottom: clamp(34px, 5vw, 56px);
-  border-top: 12px solid var(--s2-line);
+  border-top: 1px solid var(--s2-line);
 }
-body.place-page .nearby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+body.place-page .nearby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 body.place-page .nearby-card { text-decoration: none; color: var(--s2-ink); }
 body.place-page .nearby-card .nc-shot {
   display: block;
@@ -220,8 +220,8 @@ body.place-page .nearby-card .nc-shot {
   background: #e8e2d6;
 }
 body.place-page .nearby-card .nc-shot img { width: 100%; height: 100%; object-fit: cover; }
-body.place-page .nearby-card .nc-name { display: block; margin-top: 12px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
-body.place-page .nearby-card .nc-km { display: block; font-size: 12.5px; color: var(--s2-muted); }
+body.place-page .nearby-card .nc-name { display: block; margin-top: 9px; font-size:15px; font-weight: 700; letter-spacing: -.01em; }
+body.place-page .nearby-card .nc-km { display: block; font-size:12.5px; color: var(--s2-muted); }
 
 @media (min-width: 760px) {
   body.place-page .nearby-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -245,7 +245,7 @@ body.place-page .place-fact[hidden] { display: none; }
 /* الخريطة: الصندوق هو اللي بيتقوّس، والكانفس بتاع Leaflet بيملا الصندوق */
 body.place-page .place-map-wrap {
   height: clamp(260px, 42vw, 420px);
-  border: 12px solid var(--s2-line);
+  border: 1px solid var(--s2-line);
   border-radius: 20px;
   overflow: hidden;
   background: #e9e5dc;
@@ -269,10 +269,10 @@ body.place-page .nearby-card {
 /* ── أحسن وقت للتصوير (مرحلة ٢) ────────────────────────────────────────
    الكارت ده بيظهر في صفحة المكان وصفحة الجلسة، فالشغل كله متحوّط في .place-light
    عشان ما يلمسش أي حاجة تانية. */
-.place-light { padding-top: clamp(12px, 2vw, 14px); padding-bottom: clamp(12px, 2vw, 14px); }
+.place-light { padding-top: clamp(6px, 2vw, 14px); padding-bottom: clamp(6px, 2vw, 14px); }
 .place-light .light-card {
   background: var(--s2-card, #fffdf9);
-  border: 12px solid var(--s2-line, #e6e0d3);
+  border: 1px solid var(--s2-line, #e6e0d3);
   border-radius: 18px;
   padding: 18px clamp(14px, 3.6vw, 22px) 16px;
 }
@@ -280,11 +280,11 @@ body.place-page .nearby-card {
   margin: 0 0 12px;
   color: var(--s2-gold, #a7834d);
   letter-spacing: .16em;
-  font-size: 12px;
+  font-size:12px;
 }
 .place-light .light-bar {
   position: relative;
-  height: 12px;
+  height: 10px;
   border-radius: 999px;
   background: #efe8da;
   overflow: hidden;
@@ -300,40 +300,40 @@ body.place-page .nearby-card {
   position: absolute;
   top: -2px;
   bottom: -2px;
-  width: 12px;
+  width: 2px;
   background: #23211c;
-  border-radius: 12px;
+  border-radius: 2px;
 }
 .place-light .light-axis {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 12px;
-  font-size: 12px;
+  margin-top: 9px;
+  font-size:12px;
   color: var(--s2-muted, #6b6250);
 }
-.place-light .light-axis b { color: var(--s2-ink, #23211c); font-weight: 600; margin-inline-start: 12px; }
+.place-light .light-axis b { color: var(--s2-ink, #23211c); font-weight: 600; margin-inline-start: 5px; }
 .place-light .light-list { list-style: none; margin: 14px 0 0; padding: 0; }
 .place-light .light-list li {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 14px;
-  padding: 12px 0;
-  border-bottom: 12px solid #efe9dc;
-  font-size: 13.5px;
+  padding: 10px 0;
+  border-bottom: 1px solid #efe9dc;
+  font-size:13.5px;
 }
-.place-light .light-list li:last-child { border-bottom: 0; padding-bottom: 12px; }
+.place-light .light-list li:last-child { border-bottom: 0; padding-bottom: 2px; }
 .place-light .ll-k { color: var(--s2-muted, #6b6250); }
 .place-light .ll-v { color: var(--s2-ink, #23211c); font-weight: 600; }
 .place-light .ll-last .ll-v { color: var(--s2-gold, #a7834d); }
 .place-light .light-note {
-  margin: 12px 0 0;
-  font-size: 12.5px;
+  margin: 8px 0 0;
+  font-size:12.5px;
   line-height: 1.85;
   color: var(--s2-muted, #6b6250);
 }
 @media (min-width: 900px) {
   .place-light .light-card { padding: 22px 26px 20px; }
-  .place-light .light-list li { font-size: 14px; }
+  .place-light .light-list li { font-size:14px; }
 }
