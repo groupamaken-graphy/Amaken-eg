@@ -3067,6 +3067,20 @@ if(planRoute==="/publish-plan"){
   })();
 }
 
+/* تعبئة سطر الإيقاع من إعدادات الخطة نفسها — مفيش رقم مكتوب مرتين. */
+const fillRhythm=el=>{
+  if(!el)return;
+  fetch("/api/plan",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+    const rh=d&&d.rhythm; if(!rh)return;
+    const site=rh.site||{}, media=rh.media||{};
+    if(!site.perWeek||!media.day)return;
+    const ar=v=>String(v).replace(/[0-9]/g,ch=>"٠١٢٣٤٥٦٧٨٩"[Number(ch)]);
+    const days=(site.days||[]).join(" و");
+    const chans=(media.channels||[]).join(" · ");
+    el.textContent="بعد الموافقة: "+(el.dataset.subject||"صفحتك")+" بتنزل على الموقع في أول موعد فاضي — الموقع بينشر "+ar(site.perWeek)+" جلسات كل أسبوع"+(days?" ("+days+")":"")+"، بداية من "+site.startLabel+"."+(chans?" وعلى "+chans+": منشور واحد كل "+media.day+"، بداية من "+media.startLabel+".":"")+" الترتيب بالأسبقية في الإرسال.";
+  }).catch(()=>{});
+};
+
 /* ─────────── «شارك بجلساتك»: submission form ─────────── */
 const shareRoute=path.replace(/\/+$/,"");
 if(shareRoute==="/share"){
@@ -3074,19 +3088,6 @@ if(shareRoute==="/share"){
   /* الصفحة دي بتخدم حالتين: مشاركة جلسة، والانضمام لفريق أماكن (?join=1).
      نفس الصفحة ونفس الفورم — الحقول بتتغيّر بس. */
   const shareJoin=/[?&]join=1/.test(location.search)||location.hash==="#join";
-  /* تعبئة سطر الإيقاع من إعدادات الخطة نفسها — مفيش رقم مكتوب مرتين. */
-  const fillRhythm=el=>{
-    if(!el)return;
-    fetch("/api/plan",{cache:"no-store"}).then(r=>r.json()).then(d=>{
-      const rh=d&&d.rhythm; if(!rh)return;
-      const site=rh.site||{}, media=rh.media||{};
-      if(!site.perWeek||!media.day)return;
-      const ar=v=>String(v).replace(/[0-9]/g,ch=>"٠١٢٣٤٥٦٧٨٩"[Number(ch)]);
-      const days=(site.days||[]).join(" و");
-      const chans=(media.channels||[]).join(" · ");
-      el.textContent="بعد الموافقة: "+(el.dataset.subject||"صفحتك")+" بتنزل على الموقع في أول موعد فاضي — الموقع بينشر "+ar(site.perWeek)+" جلسات كل أسبوع"+(days?" ("+days+")":"")+"، بداية من "+site.startLabel+"."+(chans?" وعلى "+chans+": منشور واحد كل "+media.day+"، بداية من "+media.startLabel+".":"")+" الترتيب بالأسبقية في الإرسال.";
-    }).catch(()=>{});
-  };
   setPageTitle("/share/",(shareJoin?"انضم لفريق أماكن":"شارك بجلساتك")+" | Amaken");
   /* سطر الإيقاع بيتعبّى من /api/plan عشان الأرقام والأيام تفضل مطابقة لإعدادات الخطة. */
   const shareRhythm='<p class="share-terms" id="shareRhythm" data-subject="صفحتك">بعد الموافقة: صفحتك بتنزل على الموقع في أول موعد فاضي — الموقع بينشر ٣ جلسات كل أسبوع (الأحد والثلاثاء والخميس). وعلى صفحة فيسبوك وجروب فيسبوك وإنستجرام منشور واحد كل سبت. الترتيب بالأسبقية في الإرسال.</p>';
