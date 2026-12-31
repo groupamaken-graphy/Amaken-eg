@@ -2241,3 +2241,13 @@ small{font-size:max(12px,0.85em)}
 /* سؤال واحد: سطر، مش بلوك */
 .place-faq-line{margin:16px 0 0;font-size:13.5px;line-height:1.85;color:#3f372c}
 .place-faq-line b{color:#141210}
+
+/* كارت صفحة الديكورات في صفحة المكان: صورة قوية + اسم + سطر صغير */
+.place-decor{padding-top:6px}
+.decor-card{display:grid;grid-template-columns:1fr;gap:0;text-decoration:none;color:inherit;border:1px solid #e6dfd0;border-radius:16px;overflow:hidden;background:#fffdf9}
+.decor-card-img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.decor-card-body{display:grid;gap:4px;padding:14px 16px 16px}
+.decor-card-title{font-size:16px;line-height:1.5;color:#141210}
+.decor-card-line{font-size:12.5px;line-height:1.8;color:#6d6659}
+.decor-card:hover{border-color:#c8b48a}
+@media(min-width:760px){.decor-card{grid-template-columns:320px 1fr;align-items:center}.decor-card-img{aspect-ratio:4/3;height:100%}}

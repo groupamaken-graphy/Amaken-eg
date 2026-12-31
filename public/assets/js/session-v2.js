@@ -329,9 +329,13 @@
             '<span class="s2-count">' + galleryFiles.length + ' صورة</span>' +
             /* سطر واحد بس لاسم المصور فوق الجاليري — الاسم مكتوب على كل صورة في التوقيع نفسه. */
             '<p class="s2-credit">' +
-              (photographerPage
-                ? 'تصوير <a href="' + esc_(photographerPage) + '">' + esc_(who) + '</a>'
-                : 'تصوير ' + esc_(who)) +
+              (document.documentElement.lang === "en"
+                ? (photographerPage
+                    ? 'Photography by <a href="' + esc_(photographerPage) + '">' + esc_(who) + '</a>'
+                    : 'Photography by ' + esc_(who))
+                : (photographerPage
+                    ? 'تصوير <a href="' + esc_(photographerPage) + '">' + esc_(who) + '</a>'
+                    : 'تصوير ' + esc_(who))) +
             '</p>' +
           '</div>' +
           gallery +

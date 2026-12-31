@@ -264,6 +264,7 @@ const KAREM_EN_SHELL = [
   ["خطة النشر", "Publishing plan"],
   ["اقتراح تعديل", "Suggest an edit"],
   ["أماكن تستحق أن تُحكى.", "Places worth telling."],
+  ["© أماكن", "© Amaken"],
   ["التنقل الرئيسي", "Main navigation"],
   ["قائمة التنقل", "Menu"],
   ["روابط الموقع", "Site links"],

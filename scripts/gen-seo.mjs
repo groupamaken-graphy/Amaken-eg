@@ -491,6 +491,16 @@ addRoute({
   jsonld: []
 });
 
+/* ── صفحة ديكورات فلامنجو لوكيشن (صفحة ثابتة بتتولد بـ scripts/flamingo-decor.mjs) ── */
+addRoute({
+  path: '/places/flamingo-location/decor/',
+  type: 'page',
+  title: 'ديكورات فلامنجو لوكيشن | أماكن',
+  description: clip('ديكورات فلامنجو لوكيشن في ٢١ صورة: الحوش الحجري والقاعات، الفناء الفيروزي، الزقاق الأزرق، القصر الأحمر، والقاعات والغرف.', 160),
+  image: abs('/images/decor/flamingo/36-960.webp'),
+  jsonld: []
+});
+
 /* ── صفحة «لقطات» ── */
 addRoute({
   path: '/shots/',

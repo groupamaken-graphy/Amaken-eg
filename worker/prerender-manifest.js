@@ -172,7 +172,7 @@ export const PRERENDER = {
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 14180,
+  "bytes": 14819,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -232,13 +232,13 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-couples/": {
   "file": "/prerender/sessions__desert-rose-couples.html",
-  "bytes": 10299,
+  "bytes": 10061,
   "dir": "",
   "heading": "Couples on the Lagoon at Desert Rose"
  },
  "/sessions/desert-rose-family-sunset/": {
   "file": "/prerender/sessions__desert-rose-family-sunset.html",
-  "bytes": 12231,
+  "bytes": 12235,
   "dir": "",
   "heading": "Family at Sunset, Desert Rose"
  },
@@ -250,19 +250,19 @@ export const PRERENDER = {
  },
  "/sessions/desert-rose-mother-and-son/": {
   "file": "/prerender/sessions__desert-rose-mother-and-son.html",
-  "bytes": 11282,
+  "bytes": 11286,
   "dir": "",
   "heading": "Mother and Son at Desert Rose"
  },
  "/sessions/desert-rose-pink-dress/": {
   "file": "/prerender/sessions__desert-rose-pink-dress.html",
-  "bytes": 11285,
+  "bytes": 11289,
   "dir": "",
   "heading": "Pink Dress at Desert Rose"
  },
  "/photographers/karem-ahmed/": {
   "file": "/prerender/photographers__karem-ahmed.html",
-  "bytes": 7092,
+  "bytes": 8629,
   "dir": "ltr",
   "heading": "Karem Ahmed"
  },
@@ -274,7 +274,7 @@ export const PRERENDER = {
  },
  "/photographers/karem-ahmed/showcase/": {
   "file": "/prerender/photographers__karem-ahmed__showcase.html",
-  "bytes": 5124,
+  "bytes": 6930,
   "dir": "ltr",
   "heading": "The Desert Rose Portfolio"
  },

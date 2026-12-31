@@ -1534,6 +1534,12 @@ if(placeMatch){
   const placeIntro=placeIntroFor(p.id);
   const placeIntroMarkup=placeIntro?'<section class="section-wrap place-intro" aria-label="عن المكان باختصار"><p class="place-description">'+escapePlaceHtml(placeIntro)+'</p></section>':"";
   const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+placeActionMarkup+mapMarkup+'</section>';
+  /* صفحات الديكورات: كارت واحد بصورة قوية واسم وسطر صغير، بيفتح الصفحة. مفيش تواصل ولا سعر ولا حجز. */
+  const DECOR_PAGES={
+    "flamingo-location":{href:"/places/flamingo-location/decor/",img:"/images/decor/flamingo/36-960.webp",title:"ديكورات فلامنجو لوكيشن",line:"٢١ صورة للديكورات: الحوش الحجري، الفناء الفيروزي، الزقاق الأزرق، القصر الأحمر، والقاعات."}
+  };
+  const decorPage=DECOR_PAGES[String(p.id||"")]||null;
+  const decorCardMarkup=decorPage?'<section class="section-wrap place-decor" aria-label="ديكورات المكان"><a class="decor-card" href="'+decorPage.href+'"><img class="decor-card-img" src="'+decorPage.img+'" alt="'+escapePlaceHtml(decorPage.title)+'" loading="lazy" decoding="async"><span class="decor-card-body"><b class="decor-card-title">'+escapePlaceHtml(decorPage.title)+'</b><span class="decor-card-line">'+escapePlaceHtml(decorPage.line)+'</span></span></a></section>':"";
   const placeTiles="";
   const placeShareUrl=location.origin+"/places/"+encodeURIComponent(p.id)+"/";
   const placeShareText=(shareMeta("/places/"+p.id+"/")||{}).d||(publicCopy(rawPlaceName)+" | مكان تصوير");
@@ -1595,7 +1601,7 @@ if(placeMatch){
       +'</p></section>';
   })();
   const placeBack=v2Cover?'':'<section class="section-wrap place-back"><div class="tile-row">${actionTile({icon:TILE.back,label:"كل الأماكن",href:"/#places"})}</div></section>';
-  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack;
+  document.querySelector("main").innerHTML=heroBlock+placeLightMarkup(p)+placeTiles+sessionMarkupV2+placeDaysMarkup+packagesMarkup+placeAgreeMarkup(p)+karemPlaceShowcase+((v2Cover||p.fees)?'':bookMarkup)+placeIntroMarkup+aboutMarkup+decorCardMarkup+nearbyMarkup+sameAreaMarkup+(v2Cover?'':stripMarkup)+placeBack;
   initInlineMaps();
   initPlaceDays(p);
  }else{
