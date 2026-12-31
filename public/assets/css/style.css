@@ -1668,8 +1668,9 @@ body.booking-open .mobile-book-bar{transform:translateY(120%)}
 /* ── أماكن قريبة في آخر صفحة المكان ─────────────────────────────────────── */
 .nearby-places h2{font-size:clamp(18px,2.2vw,24px);margin:0 0 12px}
 /* «أماكن تانية في نفس المنطقة»: سطر واحد بلينكات، تحت «أماكن قريبة» في آخر صفحة المكان. */
+.same-area{padding-top:4px;padding-bottom:28px}
 .same-area h2{font-size:clamp(16px,1.9vw,20px);margin:0 0 8px}
-.same-area-line{margin:0;font-size:15px;line-height:2;color:#4a4438}
+.same-area-line{margin:0 0 2px;font-size:15px;line-height:2;color:#4a4438}
 .same-area-line a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.25);padding-bottom:1px}
 .same-area-line a:hover,.same-area-line a:focus-visible{border-bottom-color:#000;color:#000}
 .same-area-line .sa-dot{margin:0 8px;opacity:.45}
