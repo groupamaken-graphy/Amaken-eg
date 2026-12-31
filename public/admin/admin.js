@@ -142,7 +142,8 @@ function renderPlaces() {
     addText(main, "small", "place-meta", place.category + " · " + place.kind);
     const status = addText(main, "span", place.published ? "place-state published" : "place-state draft",
       place.published ? "منشور على الموقع" : "مسودة / غير منشور");
-    if (place.verified) addText(main, "span", "place-state verified", "مكان متأكد");
+    if (place.confirmed) addText(main, "span", "place-state verified", "مكان متأكد");
+    if (place.verified) addText(main, "span", "place-state", "الدبوس متأكد");
     const actions = document.createElement("div");
     actions.className = "place-row-actions";
     const edit = document.createElement("button");
@@ -194,6 +195,7 @@ function openEditor(place = null) {
   document.querySelector("#placeRuleAllowed").value = rules.allowed || "";
   document.querySelector("#placeRuleBanned").value = rules.banned || "";
   document.querySelector("#placeRuleConditions").value = rules.conditions || "";
+  document.querySelector("#placeConfirmed").checked = place ? place.confirmed === true : false;
   document.querySelector("#placeVerified").checked = place ? place.verified === true : false;
   document.querySelector("#placeLatitude").value = place?.coordinates?.[0] ?? "";
   document.querySelector("#placeLongitude").value = place?.coordinates?.[1] ?? "";
@@ -224,6 +226,7 @@ function formPayload() {
       banned: value("placeRuleBanned"),
       conditions: value("placeRuleConditions")
     },
+    confirmed: document.querySelector("#placeConfirmed").checked,
     verified: document.querySelector("#placeVerified").checked,
     latitude: value("placeLatitude"),
     longitude: value("placeLongitude"),
@@ -243,6 +246,7 @@ async function togglePublished(place) {
     features: place.features && typeof place.features === "object" ? place.features : {},
     rules: place.rules && typeof place.rules === "object" ? place.rules : {},
     verified: place.verified === true,
+    confirmed: place.confirmed === true,
     latitude: place.coordinates?.[0] ?? null,
     longitude: place.coordinates?.[1] ?? null,
     published: !place.published

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=73">
-<script defer src="/assets/js/amaken-data.js?v=site789-20261231"></script><script defer src="/admin/admin.js?v=78"></script>
+<script defer src="/assets/js/amaken-data.js?v=site790-20261231"></script><script defer src="/admin/admin.js?v=78"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -310,8 +310,10 @@
           <div class="field"><label for="placeLongitude">خط الطول (اختياري)</label><input id="placeLongitude" type="number" step="any" min="-180" max="180" inputmode="decimal"></div>
         </div>
         <label class="publish-toggle"><input id="placePublished" type="checkbox"> نشر هذا المكان على الموقع</label>
-        <label class="publish-toggle"><input id="placeVerified" type="checkbox"> مكان متأكد — بيانات المكان (العنوان والسعة والقواعد) اتأكدت مع صاحبه</label>
-        <p class="form-note">الشارة دي مابتظهرش على الموقع غير لما المفتاح ده يتفتح. متفتحهاش لمكان لسه ما اتأكدش.</p>
+        <label class="publish-toggle"><input id="placeConfirmed" type="checkbox"> مكان متأكد — الشارة اللي الزائر بيشوفها</label>
+        <p class="form-note">معناها: بيانات المكان (العنوان والسعة والقواعد) اتأكدت مع صاحبه. مابتظهرش على الموقع غير لما المفتاح ده يتفتح — متفتحهاش لمكان لسه ما اتأكدش.</p>
+        <label class="publish-toggle"><input id="placeVerified" type="checkbox"> الدبوس متأكد (داخلي — مش بيظهر للزائر)</label>
+        <p class="form-note">ده للإحداثيات بس: بيتحط لما نتأكد إن الدبوس على الخريطة في مكانه الصح. مالوش علاقة بشارة «مكان متأكد».</p>
         <p class="form-note">لا تضف إحداثيات إلا إذا كانت مؤكدة. يجب إدخال خط العرض والطول معًا أو تركهما فارغين.</p>
         <div class="editor-actions"><button id="savePlaceButton" type="submit">حفظ التغييرات</button><button class="secondary" id="cancelEditButton" type="button">إلغاء</button></div>
         <p class="message" id="editorMessage" role="alert" aria-live="polite"></p>

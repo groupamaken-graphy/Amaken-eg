@@ -866,7 +866,8 @@ function placeCard(p){
  const photoStatus=photoCount?'<small class="place-photo-count">صور متاحة</small>':'<small class="place-photo-count pending">صور المكان قيد التجهيز</small>';
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
  const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name))),kind=escapePlaceHtml(kindAr(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
- return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+'</h3>'+(area&&name.indexOf(String(area).split('،')[0].trim())>=0?'':'<p>'+area+'</p>')+distanceChip(p)+'<div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ const cardConfirmed=p.confirmed===true?'<span class="place-verified place-verified-card" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+cardConfirmed+'</h3>'+(area&&name.indexOf(String(area).split('،')[0].trim())>=0?'':'<p>'+area+'</p>')+distanceChip(p)+'<div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 // Home rails: one swipeable rail per category, only places that have a cover photo.
 function railPlaceCard(p){
@@ -1444,9 +1445,10 @@ if(placeMatch){
       ruleLines.map(rule=>'<div class="place-rule"><dt>'+escapePlaceHtml(rule[0])+'</dt><dd>'+escapePlaceHtml(rule[1])+'</dd></div>').join("")+
       '</dl></div>':"")+
     '</div>':"";
-  /* شارة «مكان متأكد»: مفتاح في اللوحة، مقفول افتراضيًا. مبتظهرش غير لما يتفتح. */
-  const verifiedBadge=p.verified===true?'<span class="place-verified" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
-  const verifiedNote=p.verified===true?'<p class="place-verified-note">'+eb("Verified place: the address, capacity and rules were confirmed with the owner.","مكان متأكد: العنوان والسعة والقواعد اتأكدوا مع صاحب المكان.")+'</p>':"";
+  /* شارة «مكان متأكد»: مفتاح في اللوحة (confirmed)، مقفول افتراضيًا لكل مكان.
+     حقل verified بقى للدبوس بس ومش بيظهر للزائر. */
+  const verifiedBadge=p.confirmed===true?'<span class="place-verified" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
+  const verifiedNote=p.confirmed===true?'<p class="place-verified-note">'+eb("Verified place: the address, capacity and rules were confirmed with the owner.","مكان متأكد: العنوان والسعة والقواعد اتأكدوا مع صاحب المكان.")+'</p>':"";
   const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:placeTypeTag(p),area:placeShortArea(p),cta:heroCta,status:verifiedBadge}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+verifiedBadge+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+verifiedBadge+addressBadge+'<p>'+safePlaceArea+'</p></section>');
   /* حقائق المكان: حاجات من بياناتنا نفسها، مش كلام تسويقي. */
   const placeFactsMarkup=(()=>{

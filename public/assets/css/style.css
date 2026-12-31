@@ -1266,6 +1266,8 @@ footer{min-height:92px;padding-top:24px;padding-bottom:24px}
 .place-verified::before{content:"";width:6px;height:6px;border-radius:50%;background:#A7834D;flex:none}
 .cover-v2 .place-verified{margin:8px 0 0;background:#ffffffeb;border-color:#ffffffa8;color:#3b3222;backdrop-filter:blur(2px)}
 .place-plain-head .place-verified,.place-detail-copy .place-verified{margin:0 0 8px}
+.place-verified-card{margin-inline-start:7px;padding:2px 8px;font-size:12px;vertical-align:middle}
+.place-verified-card::before{width:5px;height:5px}
 .place-verified-note{margin:0 0 12px;font-size:12.5px;line-height:1.75;color:#6d6659;text-align:start}
 
 /* «بنختار على إيه»: معايير معلنة على صفحات الانضمام */
