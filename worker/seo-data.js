@@ -949,13 +949,13 @@ export const SEO = {
       "name": "لوكيشن القصر",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة",
+       "streetAddress": "شبرا، محافظة القاهرة",
        "addressCountry": "EG"
       },
       "geo": {
        "@type": "GeoCoordinates",
-       "latitude": 30.0583698,
-       "longitude": 31.1656417
+       "latitude": 30.1011705,
+       "longitude": 31.2472198
       }
      },
      "isPartOf": {
@@ -3360,7 +3360,7 @@ export const SEO = {
   "/places/qasr-place/": {
    "path": "/places/qasr-place/",
    "type": "place",
-   "title": "لوكيشن القصر | مكان تصوير في الجيزة",
+   "title": "لوكيشن القصر | مكان تصوير في القاهرة",
    "description": "جلسة واحدة داخل لوكيشن القصر. شوف المكان.",
    "image": "https://ph.groupamaken.workers.dev/images/share/qasr.jpg",
    "images": [
@@ -3381,33 +3381,33 @@ export const SEO = {
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 1"
+       "caption": "لوكيشن القصر، شبرا | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 2"
+       "caption": "لوكيشن القصر، شبرا | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 3"
+       "caption": "لوكيشن القصر، شبرا | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
-       "caption": "لوكيشن القصر، محور المهندس شريف إسماعيل | صورة 4"
+       "caption": "لوكيشن القصر، شبرا | صورة 4"
       }
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة",
+      "streetAddress": "شبرا، محافظة القاهرة",
       "addressCountry": "EG"
      },
      "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 30.0583698,
-      "longitude": 31.1656417
+      "latitude": 30.1011705,
+      "longitude": 31.2472198
      },
      "additionalType": "قاعات ومعمار"
     },
@@ -4679,7 +4679,7 @@ export const SEO = {
    {
     "id": "qasr-place",
     "name": "لوكيشن القصر",
-    "area": "محور المهندس شريف إسماعيل، نزلة الطريق الأبيض، برك الخيام، بولاق الدكرور، محافظة الجيزة",
+    "area": "شبرا، محافظة القاهرة",
     "thumb": "/images/sessions/qasr/cover.480.webp"
    },
    {

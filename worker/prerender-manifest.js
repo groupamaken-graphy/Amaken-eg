@@ -88,7 +88,7 @@ export const PRERENDER = {
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 27837,
+  "bytes": 27713,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
@@ -208,7 +208,7 @@ export const PRERENDER = {
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 9417,
+  "bytes": 9430,
   "dir": "",
   "heading": "لوكيشن القصر"
  },
