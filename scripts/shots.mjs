@@ -116,7 +116,7 @@ const html = `<!doctype html>
 <meta name="google-site-verification" content="my5CPFa1SNoXQKQ1reWh46X53AlidgaqvrpeLDj0aes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=site732-20261226">
+<link rel="stylesheet" href="/assets/css/style.css?v=site733-20261226">
 <link rel="canonical" href="https://ph.groupamaken.workers.dev/shots/">
 <style>
 *{box-sizing:border-box}
@@ -138,6 +138,12 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 .grid{column-count:3;column-gap:0;margin:0}
 .grid .shot{break-inside:avoid;page-break-inside:avoid}
 @media(max-width:900px){.grid{column-count:2}}
+.shots-cta{max-width:640px;margin:44px auto 0;padding:26px 20px;text-align:center;background:#fffdf9;border:1px solid #e6e0d3;border-radius:18px}
+.shots-cta h2{margin:0 0 10px;font-size:20px;line-height:1.4}
+.shots-cta p{margin:0 0 18px;font-size:13.5px;line-height:1.9;color:#4a453c}
+.shots-cta-btn{display:inline-block;background:#141210;color:#f7f3ea;text-decoration:none;font-weight:600;font-size:14px;padding:12px 26px;border-radius:999px}
+.shots-cta-btn:hover{background:#2c2822}
+@media(min-width:900px){.shots-cta{margin-top:56px;padding:32px 28px}.shots-cta h2{font-size:23px}}
 @media(max-width:560px){.grid{column-count:1}.shots-wrap{padding:24px 14px 48px}}
 .karem{margin-top:56px;padding-top:34px;border-top:1px solid #e2dbcc;text-align:left}
 .karem h2{font-family:'DM Sans',Cairo,system-ui,sans-serif;font-size:clamp(20px,3.4vw,28px);margin:0 0 6px;color:#141210;letter-spacing:-.01em}
@@ -171,6 +177,11 @@ ${hero}
 ${data.shots.map(figure).join('\n')}
 </div>
 ${karemBlock}
+<section class="shots-cta">
+<h2>صورتك على أماكن؟</h2>
+<p>لو انت مصور وعندك لقطة شايف إنها تستحق تتحكي، ابعتلنا فولدر شغلك ونبص عليه. إحنا بنختار وننشر — واسمك بيظهر مع اللقطة.</p>
+<a class="shots-cta-btn" href="/share/">ابعت أحسن لقطاتك</a>
+</section>
 </main>
 <div class="lightbox" id="shotsLightbox" role="dialog" aria-modal="true" aria-label="عارض اللقطات">
 <div class="lb-inner">
@@ -181,7 +192,7 @@ ${karemBlock}
 </div>
 <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>AMAKEN<small>أماكن وحكايات</small></span></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© AMAKEN</span></footer>
 <script>window.__SHOTS=${lb};window.__KAREM_COUNT=${karem.shots.length};</script>
-<script src="/assets/js/shots-page.js?v=site732-20261226" defer></script>
+<script src="/assets/js/shots-page.js?v=site733-20261226" defer></script>
 </body>
 </html>`;
 fs.writeFileSync('public/shots/index.html', html);
