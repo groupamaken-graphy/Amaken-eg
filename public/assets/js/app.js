@@ -3129,28 +3129,50 @@ if(planRoute==="/publish-plan"){
     const dayLabel=iso=>{const p=partsOf(iso);return p.weekday+" "+arNum(p.d)+" "+p.month+(p.y!==thisYear?" "+arNum(p.y):"");};
     const timeLabel=value=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(value||""));if(!m)return "";const h=Number(m[1]);const suffix=h<12?"صباحًا":h<17?"بعد الظهر":"مساءً";return arNum(h%12||12)+":"+arNum(m[2])+" "+suffix;};
     const esc=escapePlaceHtml;
+    /* كل بند (جلسة أو مكان) بيتعرض بسطر واحد فيه تاريخين واضحين:
+       «على الموقع» و«على الميديا» — عشان المصور ومسؤول المكان يعرفوا بوستهم هينزل امتى فين. */
     const rowsHtml=(posts)=>{
-      let html="",monthKey="";
+      const order=[],byItem=new Map();
       posts.forEach(post=>{
-        const p=partsOf(post.date);
+        if(!byItem.has(post.item)){
+          byItem.set(post.item,{key:post.item,kind:post.kind,name:post.name,place:post.place,photographer:post.photographer,thumb:post.thumb,site:null,media:null});
+          order.push(post.item);
+        }
+        const entry=byItem.get(post.item);
+        if(post.channel==="site")entry.site=post; else entry.media=post;
+      });
+      const rows=order.map(key=>byItem.get(key)).sort((a,b)=>{
+        const da=(a.site&&a.site.date)||(a.media&&a.media.date)||"";
+        const db=(b.site&&b.site.date)||(b.media&&b.media.date)||"";
+        return da<db?-1:da>db?1:0;
+      });
+      let html="",monthKey="";
+      rows.forEach(row=>{
+        const anchor=(row.media&&row.media.date)||(row.site&&row.site.date)||"";
+        const p=partsOf(anchor);
         const key=p.y+"-"+p.m;
         if(key!==monthKey){
           monthKey=key;
           html+='<li class="pp-month"><span>'+esc(p.month+" "+arNum(p.y))+'</span></li>';
         }
-        const thumb=post.thumb
-          ? '<img class="pp-thumb" src="'+esc(encodeURI(post.thumb))+'" alt="" width="72" height="72" loading="lazy" decoding="async">'
+        const thumb=row.thumb
+          ? '<img class="pp-thumb" src="'+esc(encodeURI(row.thumb))+'" alt="" width="72" height="72" loading="lazy" decoding="async">'
           : '<span class="pp-thumb pp-thumb-empty" aria-hidden="true"></span>';
-        const sub=post.kind==="session"?[post.photographer,post.place].filter(Boolean).join(" · "):(post.place||"");
-        const when=post.channel==="site"?"بينزل على الموقع":timeLabel(post.time);
-        const chips=post.channel==="site"
-          ? '<span class="pp-chip pp-chip-site">الموقع</span>'
-          : (post.channels||[]).map(c=>'<span class="pp-chip">'+esc(c)+'</span>').join("");
+        const sub=row.kind==="session"?[row.photographer,row.place].filter(Boolean).join(" · "):(row.place||"");
+        const siteLine=row.site
+          ? esc(dayLabel(row.site.date))
+          : "اتنشر";
+        const mediaLine=row.media
+          ? esc(dayLabel(row.media.date))+(row.media.time?' · '+esc(timeLabel(row.media.time)):'')
+          : "قريب";
+        const chips=(row.media&&row.media.channels||[]).map(c=>'<span class="pp-chip">'+esc(c)+'</span>').join("");
         html+='<li class="pp-row">'+thumb
-          +'<div class="pp-body"><p class="pp-name">'+esc(post.name)+'</p>'
+          +'<div class="pp-body"><p class="pp-name">'+esc(row.name)+'</p>'
           +(sub?'<p class="pp-sub">'+esc(sub)+'</p>':'')
-          +'<p class="pp-when">'+esc(dayLabel(post.date))+(when?' · '+esc(when):'')+'</p>'
-          +'<p class="pp-chips">'+chips+'</p></div></li>';
+          +'<p class="pp-when"><span class="pp-when-label">على الموقع</span><span class="pp-when-val">'+siteLine+'</span></p>'
+          +'<p class="pp-when"><span class="pp-when-label pp-when-label-media">على الميديا</span><span class="pp-when-val">'+mediaLine+'</span></p>'
+          +(chips?'<p class="pp-chips">'+chips+'</p>':'')
+          +'</div></li>';
       });
       return html;
     };
@@ -3158,6 +3180,7 @@ if(planRoute==="/publish-plan"){
       if(!posts.length)return "";
       return '<section class="pp-block"><div class="pp-head"><h2>'+title+'</h2><span class="pp-count">'+arNum(posts.length)+' بوست</span></div>'
         +(note?'<p class="pp-note">'+note+'</p>':'')
+        +'<p class="pp-legend"><span class="pp-legend-col">على الموقع</span><span class="pp-legend-col">على الميديا</span></p>'
         +'<ol class="pp-list">'+rowsHtml(posts)+'</ol></section>';
     };
     const waitingHtml=(waiting,requests)=>{
