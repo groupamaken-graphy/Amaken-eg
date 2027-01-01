@@ -893,7 +893,6 @@ const PLACE_INTROS={
  "plaza-place":"مكان داخل حديقة في الحي السابع بمدينة نصر. مدخل القاعة بأعمدة كلاسيكية وإضاءة دافئة.",
  "porto-session":"مكان على كورنيش النيل في المعادي. فيه قوس ورد مدهب، وعريشة خشبية زرقا، وسور أبيض، وبرج ساعة بينوّر بالليل، والنيل ورا كل ده.",
  "qasr-place":"مكان تصوير في شارع سعد سليم في المظلات بشبرا، جوه نادي اسكو. جواه ديكورات بطابع ملكي وكلاسيكي: شارع بطابع أوروبي قديم فيه لافتات ومحلات، وعرش ورد أصفر، وستارة حمرا، وسلم فيلا بيضاء.",
- "rehana-place":"فيلا في الحرانية على طريق سقارة في الجيزة. جواها قاعة بجدران حمرا، وبيانو، وأقواس حجرية، وشبابيك ملونة، وصور معلقة على الحيطة.",
  "villa-location":"فيلا في أبو رواش في كرداسة. فيها مدخل أحمر مقوس، وجدار بالقرميد ونباتات متدلية، وحديقة بشجر وكرسي أبيض.",
  "villa-wazir-place":"فيلا على كورنيش النيل في سقيل. مدخلها أبيض، وجواها سلم رخام، والفيلا بتبان كاملة في لقطة واسعة في النهار.",
 };
@@ -2452,7 +2451,7 @@ function bookingTimeLabel(value){
   const hours=Number(parts[0]),minutes=Number(parts[1]);
   // ١٢ و١ ظهرًا، ٢ ل٤ العصر، من ٥ مساءً. «٣:٣٠ ظهرًا» غلط في الكلام العادي.
   const suffix=hours<12?"صباحًا":(hours<14?"ظهرًا":(hours<17?"عصرًا":"مساءً"));
-  return (hours%12||12)+":"+String(minutes).padStart(2,"0")+" "+suffix;
+  return arDigits(hours%12||12)+":"+arDigits(String(minutes).padStart(2,"0"))+" "+suffix;
 }
 /* وقت الغروب: بيتحسب من إحداثيات المكان محليًا (معادلة NOAA)، مفيش خدمة مدفوعة ولا طلب سيرفر.
    بيقول للزائر آخر ضوء طبيعي في اليوم اللي اختاره، لأن التصوير بعد الغروب بيحتاج إضاءة. */
@@ -3817,7 +3816,7 @@ function initPlaceDays(p){
   const strip=box.querySelector("#placeDayStrip");
   if(strip)strip.innerHTML=free.map(d=>{
    const dt=new Date(d+"T12:00:00");
-   return '<span class="day-chip is-free"><span class="day-name">'+dayLabelAr(d,days[0],days[1])+'</span><span class="day-num">'+dt.getDate()+'</span></span>';
+   return '<span class="day-chip is-free"><span class="day-name">'+dayLabelAr(d,days[0],days[1])+'</span><span class="day-num">'+arDigits(dt.getDate())+'</span></span>';
   }).join("");
   const first=free[0], chosen=map.get(first);
   let time="";

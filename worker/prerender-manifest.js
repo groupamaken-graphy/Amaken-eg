@@ -7,5 +7,11 @@ export const PRERENDER = {
   "bytes": 13333,
   "dir": "",
   "heading": "كل الأماكن"
+ },
+ "/places/rehana-place/": {
+  "file": "/prerender/places__rehana-place.html",
+  "bytes": 21400,
+  "dir": "",
+  "heading": "فيلا ريحانة"
  }
 };
