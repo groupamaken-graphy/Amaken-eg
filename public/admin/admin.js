@@ -71,12 +71,22 @@ function noteLoadFailure(name, error) {
 function showDashboard() {
   loginPanel.classList.add("hidden");
   dashboardPanel.classList.remove("hidden");
+  showAdminNav(true);
   loadOverview();
 }
 
 function showLogin() {
   dashboardPanel.classList.add("hidden");
   loginPanel.classList.remove("hidden");
+  showAdminNav(false);
+}
+
+/* قايمة الأقسام تخص اللوحة بس، فمش تظهر على شاشة الدخول. */
+function showAdminNav(on) {
+  const nav = document.getElementById("adminNav");
+  if (!nav) return;
+  nav.hidden = !on;
+  document.body.classList.toggle("admin-on", !!on);
 }
 
 async function api(path, options = {}) {
@@ -3129,6 +3139,7 @@ function applyAdminSection(id) {
 function buildAdminNav() {
   const nav = document.getElementById("adminNav");
   if (!nav) return;
+  nav.hidden = true;
   nav.innerHTML = ADMIN_SECTIONS.map(section =>
     '<button type="button" class="admin-nav-link" data-sec-link="' + section.id + '">' + section.label + "</button>"
   ).join("");
