@@ -14,5 +14,6 @@ export const PLACE_BOOKING_CONTACTS = {
   "plaza-place": { phone: "201027134549", source: "بحث" },
   "villa-location": { phone: "201068964141", source: "بحث" },
   "madinaty-place": { phone: "201101134518", source: "بحث" },
-  "qasr-place": { phone: "201029112998", source: "بيانات فريق أماكن" }
+  "qasr-place": { phone: "201029112998", source: "بيانات فريق أماكن" },
+  "laura-place": { phone: "201095803694", source: "بيانات فريق أماكن" }
 };
