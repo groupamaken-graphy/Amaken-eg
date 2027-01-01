@@ -3132,6 +3132,12 @@ function applyAdminSection(id) {
     if (on) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
+  /* على الموبايل الشريط بيتزحلق، فالقسم المفتوح لازم يبان في الشريط. */
+  const nav = document.getElementById("adminNav");
+  const active = nav ? nav.querySelector("[data-sec-link].is-on") : null;
+  if (nav && active) {
+    try { active.scrollIntoView({ block: "nearest", inline: "center" }); } catch {}
+  }
   try { localStorage.setItem(ADMIN_SECTION_KEY, known); } catch {}
   /* الرجوع لأول القسم بعد التبديل، عشان الزائر ما يلاقيش نفسه في نص صفحة مخفية. */
   try { window.scrollTo({ top: 0, behavior: "auto" }); } catch {}
