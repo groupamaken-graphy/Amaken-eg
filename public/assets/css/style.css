@@ -2286,3 +2286,5 @@ html[lang="en"] .footer-guide{display:none}
 /* الزرار الثابت في فورم الحجز ما يغطيش آخر حقل: مساحة قبله قد ارتفاعه */
 .booking-box{scroll-padding-bottom:74px}
 .booking-box .booking-submit-row{margin-top:64px}
+/* علم أوكرانيا اللي ليفليت بيحطه جوه سطر النسبة: بيتشال، والنص بيفضل «Leaflet | © OpenStreetMap» */
+.leaflet-attribution-flag{display:none!important}
