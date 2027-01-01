@@ -528,7 +528,7 @@ const css = `<style>
 .nw-card{display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e7e1d5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;height:100%}
 .nw-card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .nw-body{padding:9px 11px 11px;display:flex;flex-direction:column;flex:1}
-.nw-card h3{margin:6px 0 4px;font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw-card h3{margin:6px 0 4px;font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;word-break:normal}
 .nw-card p{margin:0;font-size:12px;line-height:1.6;color:#6b6459;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw-meta{display:flex;gap:8px;align-items:center;margin:7px 0 0;font-size:11.5px;color:#8a8275}
 .nw-empty{padding:24px;text-align:center;color:#6b6459;font-size:14px}
@@ -673,7 +673,7 @@ const cardOf = it => {
   return '<a class="nw-card" href="/news/' + encodeURIComponent(it.slug) + '/" data-type="' + esc(it.type) + '">'
     + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' : '')
     + '<div class="nw-body"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '>'
-    + '<h3>' + esc(it.title) + '</h3>' + (excerptOf(it) ? '<p>' + esc(excerptOf(it)) + '</p>' : '')
+    + '<h3>' + esc(clipTitle(it.title)) + '</h3>' + (excerptOf(it) ? '<p>' + esc(excerptOf(it)) + '</p>' : '')
     + (placeMetaOf(it, p) ? '<div class="nw-meta"><span>' + esc(placeMetaOf(it, p)) + '</span></div>' : '')
     + '</div></a>';
 };
@@ -687,6 +687,20 @@ const titleNamesPlace = (it, p) => {
   return t.includes(n) || t.toLowerCase().includes(n.toLowerCase());
 };
 const placeMetaOf = (it, p) => (p && !titleNamesPlace(it, p)) ? p.name : '';
+/* عنوان الكارت بيتقص عند آخر كلمة كاملة، مش في نص كلمة، وماينتهيش بحرف ربط. */
+const TITLE_MAX = 58;
+const TITLE_STOP = new Set(['و', '—', '-', 'في', 'من', 'على', 'مع', 'عن', 'إلى', 'او', 'أو']);
+const clipTitle = (t) => {
+  const full = String(t || '').trim();
+  if (full.length <= TITLE_MAX) return full;
+  let cut = full.slice(0, TITLE_MAX);
+  const sp = cut.lastIndexOf(' ');
+  if (sp > 18) cut = cut.slice(0, sp);
+  cut = cut.replace(/[\s—\-،,:]+$/, '');
+  const words = cut.split(/\s+/);
+  while (words.length > 1 && TITLE_STOP.has(words[words.length - 1])) words.pop();
+  return words.join(' ') + '…';
+};
 /* جملة الوصف اللي بتتكرر حرفيًا في أكتر من كارت بتظهر في أول كارت بس. */
 const excerptSeen = new Set();
 const excerptOf = (it) => {
@@ -698,7 +712,8 @@ const excerptOf = (it) => {
   return e;
 };
 /* تجميع تحت فاصل تاريخ صغير: التاريخ يبان مرة واحدة لكل يوم بدل مرة في كل كارت. */
-const dayLabelOf = it => (it.lang === 'en' ? (it.date ? enDate(it.date) : '') : (it.dateLabel || ''));
+/* الفاصل دايمًا عربي بأرقام عربية، حتى للأخبار الإنجليزية، لأن الصفحة عربية. */
+const dayLabelOf = it => it.dateLabel || (it.date ? arDate(it.date) : '');
 const dayGroups = (() => {
   const out = [];
   for (const it of rest) {
