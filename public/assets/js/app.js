@@ -879,23 +879,41 @@ const PLACE_FACTS={
  /* مواعيد المكان لكل الأماكن اللي مسعد أكّدها ٢٩ ديسمبر: ١٢ الضهر لـ ١٠ بالليل،
     ما عدا اللي عنده مواعيد خاصة (فلامنجو، ريحانة، المشير). ده للعرض بس ومش
     بيفتح حجز: الحجز لسه بس للأماكن اللي ليها مواعيد فعلية في booking_place_hours. */
- "loaloa-hotel-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "porto-session":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "maadi-island-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "villa-wazir-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "villa-location":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "qasr-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "plaza-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "laura-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "madinaty-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل"},
- "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل"},
- "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر"},
+ "loaloa-hotel-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "porto-session":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "maadi-island-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "villa-wazir-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "villa-location":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "qasr-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "plaza-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "laura-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "madinaty-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200},
+ "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020},
  /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس، والمواعيد ١٢ لـ ٥ في الشتا
    (كلام مسعد، ٢٤ و٢٧ ديسمبر). */
- "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",days:"الخميس والجمعة"}
+ "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,days:"الخميس والجمعة"}
 };
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
+/* «أفضل وقت للتصوير»: قاعدة مسعد (١ يناير) — ساعتين قبل المغرب لكل الأماكن.
+   المكان اللي بيقفل قبل الوقت ده (نحسبها على أطول يوم في السنة، يونيو) بنكتب له
+   آخر ساعة قبل القفل بدل قاعدة مش منطقية مع مواعيده. المكان اللي مواعيده مش
+   معروفة بياخد القاعدة العامة بس. المغرب بيتحسب من إحداثيات المكان، مش رقم ثابت. */
+const PLACE_BEST_TIME_GENERAL={ar:"ساعتين قبل المغرب",en:"Two hours before sunset"};
+const PLACE_BEST_TIME_LATE={ar:"آخر ساعة قبل القفل",en:"The last hour before closing"};
+function placeBestTime(p){
+ const close=Number((PLACE_FACTS[String(p&&p.id||"")]||{}).closeMin)||0;
+ const coords=p&&p.coordinates;
+ if(!close||!Array.isArray(coords)||coords.length!==2||!coords.every(Number.isFinite))return PLACE_BEST_TIME_GENERAL;
+ try{
+  const sun=sunsetUtc(new Date(new Date().getFullYear(),5,21),Number(coords[0]),Number(coords[1]));
+  if(!sun)return PLACE_BEST_TIME_GENERAL;
+  const setMin=lightCairoMinutes(sun);
+  if(!Number.isFinite(setMin))return PLACE_BEST_TIME_GENERAL;
+  return close<=setMin-120?PLACE_BEST_TIME_LATE:PLACE_BEST_TIME_GENERAL;
+ }catch(e){return PLACE_BEST_TIME_GENERAL;}
+}
 const isPublishedPlace=p=>p?.published===true;
 const placeHeroFiles={"porto-session":"09.webp","rehana-place":"03.webp"};const placeCardFiles={"porto-session":"cover.webp"};placeHeroFiles["desert-rose-place"]="02.webp";const placeMapStills={"porto-session":"/images/places/porto-session/map.jpg"};function placeCover(p){if(p.id==="mosheer-place")return "/images/sessions/moshir-tantawy/EMP_3383%20copy.webp";if(p.id==="loaloa-hotel-place")return "/images/sessions/loaloa-hotel/IMG_0295.webp";if(p.id==="al-azhar-park-place")return "/images/sessions/al-azhar-park/IMG-20220511-WA0027.webp";if(!p.folder)return "";const linked=sessions.find(s=>s.placeId===p.id);const firstFile=placeHeroFiles[p.id]||(linked&&linked.photoFiles&&linked.photoFiles.length?linked.photoFiles[0]:"01.webp");return "/images/sessions/"+p.folder+"/"+firstFile;}function placeCardCover(p){if(p.folder&&placeCardFiles[p.id])return "/images/sessions/"+p.folder+"/"+placeCardFiles[p.id];return placeCover(p);}
 /* Rollout (owner said "عممه", 21 Dec 2026): every place and every session with photos gets the v2 cover + card.
@@ -1555,6 +1573,9 @@ if(placeMatch){
     if(kindLabel)facts.push(["نوع المكان",kindLabel]);
     const extra=placeFactsFor(p.id);
     if(extra.hours)facts.push(["مواعيد المكان",extra.hours]);
+    /* أفضل وقت للتصوير: قاعدة عامة، والاستثناء للأماكن اللي بتقفل قبل الوقت ده. */
+    const bestTime=placeBestTime(p);
+    facts.push([eb("Best time to shoot","أفضل وقت للتصوير"),eb(bestTime.en,bestTime.ar)]);
     if(extra.days)facts.push(["أيام التصوير",extra.days]);
     if(extra.capacity)facts.push(["السعة",extra.capacity]);
     if(extra.bathroom)facts.push(["حمام وغرفة تجهيز",extra.bathroom]);
@@ -1575,8 +1596,10 @@ if(placeMatch){
     if(linked.length)facts.push(["جلسات مصورة هنا",arCount(linked.length,"جلسة واحدة","جلستين","جلسات","جلسة")]);
     const who=[...new Set(linked.map(x=>sessionPhotographer(x)).filter(Boolean))];
     if(who.length)facts.push(["مصورون صوروا هنا",who.slice(0,2).join(" و")+(who.length>2?" وغيرهم":"")]);
-    const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">اقتراح تعديل عن المكان</button></p>';
-    if(!facts.length)return '<div class="place-facts-col">'+verifiedNote+placeMoreMarkup+'</div>'+faqMarkup+suggestRow;
+    /* «فيه حاجة غلط؟» جنب بيانات المكان نفسها، مش في الفوتر — عشان اللي بيقرا
+       المواعيد أو أفضل وقت يلاقي التصحيح في مكانه. */
+    const suggestRow='<p class="place-suggest"><button type="button" class="place-suggest-link" data-contrib-open="visitor">فيه حاجة غلط؟ اقترح تعديل</button></p>';
+    if(!facts.length)return '<div class="place-facts-col">'+verifiedNote+suggestRow+placeMoreMarkup+'</div>'+faqMarkup;
     /* المسافة منك: سطر بيظهر بس بعد ما الزاير يدوس «قريب مني». لو رفض الإذن
        مفيش أي سطر ومفيش أي بديل فاضي. */
     const km=placeDistance(p);
@@ -1584,7 +1607,7 @@ if(placeMatch){
     const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
     /* كل حاجة عن المكان في عمود واحد (حقائق + مميزات وقواعد + سطر الشارة) عشان
        شبكة الصفحة على الديسكتوب تفضل زي ما هي: العمود ده يمين، والخريطة شمال. */
-    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+faqMarkup+suggestRow+nearBtn;
+    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+suggestRow+placeMoreMarkup+'</div>'+faqMarkup+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{

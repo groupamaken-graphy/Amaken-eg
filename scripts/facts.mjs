@@ -25,13 +25,68 @@ const bookingSessions = listLiteral(appSrc, 'BOOKING_SESSIONS');
 /* طابع المكان: نفس القايمة الثابتة اللي الموقع بيرسم بيها الشيبس، والخريطة
    الاحتياطية اللي بيستخدمها لو المكان في اللوحة من غير طابع. */
 const literalJS = (src, name) => {
-  /* القوايم دي مكتوبة بمفاتيح من غير علامات تنصيص، فبنتقيّمها كود مش JSON. */
-  const m = src.match(new RegExp(name + '\\s*=\\s*(\\[[\\s\\S]*?\\]|\\{[\\s\\S]*?\\})'));
-  if (!m) throw new Error('مش لاقي ' + name + ' في app.js');
-  return new Function('return ' + m[1])();
+  /* القوايم دي مكتوبة بمفاتيح من غير علامات تنصيص، فبنتقيّمها كود مش JSON.
+     وبنقفل الأقواس بالتوازن (مش regex) عشان الكائنات اللي جوه كائنات. */
+  const at = src.search(new RegExp('(?:const|let|var)\\s+' + name + '\\s*='));
+  if (at < 0) throw new Error('مش لاقي ' + name + ' في app.js');
+  const from = src.indexOf(src.slice(at).match(/[\[{]/)[0], at);
+  let depth = 0, quote = null, esc = false;
+  for (let i = from; i < src.length; i += 1) {
+    const c = src[i];
+    if (quote) {
+      if (esc) { esc = false; continue; }
+      if (c === '\\') { esc = true; continue; }
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
+    if (c === '{' || c === '[') depth += 1;
+    else if (c === '}' || c === ']') {
+      depth -= 1;
+      if (depth === 0) return new Function('return ' + src.slice(from, i + 1))();
+    }
+  }
+  throw new Error('قوس مفتوح: ' + name);
 };
 const placeStyles = literalJS(appSrc, 'PLACE_STYLES');
 const placeStyleMap = literalJS(appSrc, 'PLACE_STYLE');
+/* مواعيد القفل لكل مكان + قاعدة «أفضل وقت للتصوير» (قرار مسعد ١ يناير ٢٠٢٧):
+   ساعتين قبل المغرب، والأماكن اللي بتقفل قبل الوقت ده ليها آخر ساعة قبل القفل.
+   نفس معادلة الغروب اللي في app.js (NOAA) — النسختين لازم يفضلوا زي بعض. */
+const placeFacts = literalJS(appSrc, 'PLACE_FACTS');
+function sunsetUtc(date, lat, lon) {
+  const rad = Math.PI / 180;
+  const startOfYear = Date.UTC(date.getFullYear(), 0, 1);
+  const doy = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - startOfYear) / 86400000) + 1;
+  const g = 2 * Math.PI / 365 * (doy - 1 + 0.5);
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const cosHa = Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) - Math.tan(lat * rad) * Math.tan(decl);
+  if (!(cosHa >= -1 && cosHa <= 1)) return null;
+  const ha = Math.acos(cosHa) / rad;
+  const minutes = 720 - 4 * (lon - ha) - eq;
+  const t = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) + minutes * 60000);
+  return isNaN(t.getTime()) ? null : t;
+}
+function cairoMinutes(value) {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(value);
+  const hour = Number((parts.find(p => p.type === 'hour') || {}).value) % 24;
+  const minute = Number((parts.find(p => p.type === 'minute') || {}).value);
+  return hour * 60 + minute;
+}
+function bestTimeFor(place) {
+  const general = 'ساعتين قبل المغرب';
+  const late = 'آخر ساعة قبل القفل';
+  const close = Number((placeFacts[String(place.id)] || {}).closeMin) || 0;
+  const coords = place.coordinates;
+  if (!close || !Array.isArray(coords) || coords.length !== 2) return general;
+  try {
+    const sun = sunsetUtc(new Date(new Date().getFullYear(), 5, 21), Number(coords[0]), Number(coords[1]));
+    if (!sun) return general;
+    const setMin = cairoMinutes(sun);
+    return close <= setMin - 120 ? late : general;
+  } catch { return general; }
+}
 
 const placeById = new Map((DATA.placeDirectory || []).map(p => [p.id, p]));
 
@@ -60,6 +115,7 @@ const places = (DATA.placeDirectory || []).map(p => ({
   name: p.name || '',
   area: p.area || '',
   description: String(p.description || ''),
+  coordinates: Array.isArray(p.coordinates) ? p.coordinates : null,
   url: '/places/' + p.id + '/',
   published: p.published !== false && !hiddenPlaces.includes(String(p.id))
 }));
@@ -73,7 +129,15 @@ try {
 } catch {}
 const hasRoute = p => Object.prototype.hasOwnProperty.call(routes, p);
 const liveSessions = sessions.filter(s => hasRoute(s.url));
-const livePlaces = places.filter(p => hasRoute(p.url));
+const livePlaces = places.filter(p => hasRoute(p.url)).map(p => ({
+  id: p.id,
+  name: p.name,
+  area: p.area,
+  description: p.description,
+  url: p.url,
+  published: p.published,
+  bestTime: bestTimeFor(p)
+}));
 const droppedSessions = sessions.filter(s => !hasRoute(s.url)).map(s => s.id);
 const droppedPlaces = places.filter(p => !hasRoute(p.url)).map(p => p.id);
 if (droppedSessions.length) console.warn('جلسات اتشالت (مالهاش صفحة): ' + droppedSessions.join(', '));

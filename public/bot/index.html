@@ -44,6 +44,7 @@ a{color:#8a6a2f}
       lines.push("• " + p.name + " — " + p.area + " — " + d.site + p.url);
       if (p.line) lines.push("   " + p.line);
       if (p.styleLabel) lines.push("   الطابع: " + p.styleLabel);
+      if (p.bestTime) lines.push("   أفضل وقت للتصوير: " + p.bestTime);
     }
     if (d.styles && d.styles.length) {
       lines.push("");

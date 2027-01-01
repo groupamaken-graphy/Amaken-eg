@@ -1437,6 +1437,9 @@ async function botFacts(request, env, ctx) {
       }
       const line = cardLine(copy.description || p.description || "");
       if (line) entry.line = line;
+      /* «أفضل وقت للتصوير»: ساعتين قبل المغرب، أو آخر ساعة قبل القفل للمكان اللي
+         بيقفل قبل كده (بيتحسب في scripts/facts.mjs من مواعيد المكان والغروب). */
+      if (p.bestTime) entry.bestTime = p.bestTime;
       return entry;
     });
 
