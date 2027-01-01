@@ -879,21 +879,21 @@ const PLACE_FACTS={
  /* مواعيد المكان لكل الأماكن اللي مسعد أكّدها ٢٩ ديسمبر: ١٢ الضهر لـ ١٠ بالليل،
     ما عدا اللي عنده مواعيد خاصة (فلامنجو، ريحانة، المشير). ده للعرض بس ومش
     بيفتح حجز: الحجز لسه بس للأماكن اللي ليها مواعيد فعلية في booking_place_hours. */
- "loaloa-hotel-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "loaloa-hotel-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"فندق على كورنيش النيل، وجواه قاعة أفراح ولوكيشن تصوير",capacity:"قاعة اللؤلؤة: ٢٥٠ ضيف"},
  "porto-session":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
  "maadi-island-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
  "villa-wazir-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "villa-location":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
+ "villa-location":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"لوكيشن تصوير: فيلا بحدائق"},
  "qasr-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
  "plaza-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
  "laura-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
  "madinaty-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200},
- "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020},
+ "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"منتجع فندقي على ساحل البحر الأحمر",capacity:"٨٧٠ غرفة + ٣٩ سويت"},
+ "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200,type:"مجمع لوكيشنات تصوير: قاعات وقباب وأروقة"},
+ "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,type:"فيلا أفراح ومناسبات: مكان داخلي وجاردن",capacity:"٣٥٠ ضيف"},
  /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس، والمواعيد ١٢ لـ ٥ في الشتا
    (كلام مسعد، ٢٤ و٢٧ ديسمبر). */
- "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,days:"الخميس والجمعة"}
+ "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,days:"الخميس والجمعة",type:"مسجد ومعلم معماري",capacity:"٣٠٠٠ مصلي، على مساحة ٨٠٠٠ م²"}
 };
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 /* «أفضل وقت للتصوير»: قاعدة مسعد (١ يناير) — ساعتين قبل المغرب لكل الأماكن.
@@ -1570,8 +1570,10 @@ if(placeMatch){
     /* قيمة اللوحة بتغلب المكتوبة في الكود؛ فاضي = مفيش سطر خالص. */
     const landmark=(p.landmark||PLACE_LANDMARK[p.id]||"").trim();
     if(landmark)facts.push(["أقرب علامة",landmark]);
-    if(kindLabel)facts.push(["نوع المكان",kindLabel]);
     const extra=placeFactsFor(p.id);
+    /* النوع: الوصف المؤكد من جدول بيانات الأماكن بيغلب التصنيف القصير. */
+    const typeText=String(extra.type||"").trim()||kindLabel;
+    if(typeText)facts.push([eb("Place type","نوع المكان"),typeText]);
     if(extra.hours)facts.push(["مواعيد المكان",extra.hours]);
     /* أفضل وقت للتصوير: قاعدة عامة، والاستثناء للأماكن اللي بتقفل قبل الوقت ده. */
     const bestTime=placeBestTime(p);

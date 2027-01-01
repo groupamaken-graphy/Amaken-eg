@@ -129,15 +129,23 @@ try {
 } catch {}
 const hasRoute = p => Object.prototype.hasOwnProperty.call(routes, p);
 const liveSessions = sessions.filter(s => hasRoute(s.url));
-const livePlaces = places.filter(p => hasRoute(p.url)).map(p => ({
-  id: p.id,
-  name: p.name,
-  area: p.area,
-  description: p.description,
-  url: p.url,
-  published: p.published,
-  bestTime: bestTimeFor(p)
-}));
+const livePlaces = places.filter(p => hasRoute(p.url)).map(p => {
+  const extra = placeFacts[String(p.id)] || {};
+  const entry = {
+    id: p.id,
+    name: p.name,
+    area: p.area,
+    description: p.description,
+    url: p.url,
+    published: p.published,
+    bestTime: bestTimeFor(p)
+  };
+  /* النوع والسعة المؤكدين من جدول بيانات الأماكن (مش تصنيف قصير ولا تخمين). */
+  if (extra.type) entry.type = extra.type;
+  if (extra.capacity) entry.capacity = extra.capacity;
+  if (extra.hours) entry.hours = extra.hours;
+  return entry;
+});
 const droppedSessions = sessions.filter(s => !hasRoute(s.url)).map(s => s.id);
 const droppedPlaces = places.filter(p => !hasRoute(p.url)).map(p => p.id);
 if (droppedSessions.length) console.warn('جلسات اتشالت (مالهاش صفحة): ' + droppedSessions.join(', '));
