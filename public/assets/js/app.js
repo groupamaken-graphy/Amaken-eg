@@ -157,7 +157,8 @@ const priceFromLabel=n=>"من "+String(n)+" جنيه";
    مفيش رقم بيتألف: الترتيب محسوب من عدد الجلسات المنشورة فعلًا. */
 let placeShotRankMap=null;
 const placeShotRank=id=>{
-  if(!placeShotRankMap){
+  /* لو الخريطة اتبنت قبل ما بيانات الأماكن توصل بتبقى فاضية — بنعيد بناءها. */
+  if(!placeShotRankMap||!Object.keys(placeShotRankMap).length){
     const all=(typeof placeDirectory!=="undefined"&&placeDirectory)||[];
     const liveSessions=(typeof sessions!=="undefined"&&sessions)||[];
     const list=all.filter(x=>isPublishedPlace(x)).map(x=>({id:x.id,n:liveSessions.filter(s=>s.placeId===x.id&&isLiveSession(s)&&!s.hidden).length}))
