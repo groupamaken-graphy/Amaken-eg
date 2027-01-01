@@ -489,10 +489,10 @@ const css = `<style>
 .nw-chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid #ddd2bd;background:#fffdf8;color:#6b6459;font:600 13px/1 "Cairo",sans-serif;cursor:pointer}
 .nw-chip.is-on{background:#8a6a2f;border-color:#8a6a2f;color:#fff}
 .nw-hero{display:block;border-radius:16px;overflow:hidden;margin:6px 0 18px;text-decoration:none;color:inherit;background:#fffdf8;border:1px solid #e7e1d5}
-.nw-hero-media{position:relative;aspect-ratio:2/1;background:#eee8dc}
+.nw-hero-media{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;background:#eee8dc}
 .nw-hero img{width:100%;height:100%;object-fit:cover;display:block}
 .nw-hero .nw-hero-chip{position:absolute;top:10px;inset-inline-start:10px;white-space:nowrap}
-.nw-hero-body{padding:12px 16px 16px}
+.nw-hero-body{display:block;padding:12px 16px 16px}
 .nw-hero h2{margin:2px 0 6px;font-size:clamp(17px,2.2vw,24px);line-height:1.35;color:#1d1a15;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 .nw-hero p{margin:0;font-size:13.5px;line-height:1.75;color:#6b6459;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 .nw-type{display:inline-block;padding:3px 10px;border-radius:999px;font:700 11.5px/1.6 "Cairo",sans-serif;background:#8a6a2f;color:#fff}
