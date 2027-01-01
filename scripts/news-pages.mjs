@@ -485,9 +485,14 @@ const style = (shell.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
 
 const css = `<style>
 .nw-wrap{max-width:1080px;margin:0 auto;padding:26px 16px 50px}
-.nw-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.nw-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 14px}
+@media(min-width:721px){.nw-head{flex-direction:row;align-items:baseline;justify-content:space-between}}
 .nw-head h1{margin:0;font-size:clamp(22px,3vw,32px)}
-.nw-note{margin:0;font-size:12.5px;color:#6b6459}
+.nw-stats{display:flex;gap:8px;flex-wrap:wrap}
+.nw-stats span{padding:5px 11px;border:1px solid #e7e1d5;border-radius:999px;background:#fffdf8;font-size:11.5px;color:#6b6459;white-space:nowrap}
+.nw-day{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:12px 0 2px;font:700 12px/1 "Cairo",sans-serif;color:#8a8275}
+.nw-day:before,.nw-day:after{content:"";height:1px;background:#e7e1d5;flex:1}
+.nw-day[hidden]{display:none}
 .nw-hero[hidden],.nw-chips[hidden],.nw-grid[hidden],.nw-morebtn[hidden],.nw-results[hidden]{display:none !important}
 .nw-search{position:relative;margin:0 0 12px}
 .nw-search input{width:100%;padding:12px 40px 12px 14px;border:1px solid #ddd2bd;border-radius:12px;background:#fffdf8;font:600 14px/1.4 "Cairo",sans-serif;color:#241f17}
@@ -529,11 +534,13 @@ const css = `<style>
 .nw-empty{padding:24px;text-align:center;color:#6b6459;font-size:14px}
 .nw-morebtn{display:block;width:100%;margin:16px 0 0;padding:13px;border:1px solid #ddd2bd;border-radius:12px;background:#fffdf8;color:#8a6a2f;font:700 14px/1 "Cairo",sans-serif;cursor:pointer}
 /* صفحة الخبر */
-.nw-art{max-width:760px;margin:0 auto;padding:22px 16px 50px}
+.nw-art{max-width:720px;margin:0 auto;padding:26px 16px 56px}
+.nw-eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:#8a8275}
 .nw-cover{border-radius:16px;overflow:hidden;margin:12px 0 16px}
 .nw-cover img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
 .nw-art h1{font-size:clamp(22px,3vw,30px);margin:8px 0 10px;line-height:1.35}
-.nw-art .nw-bodytext p{font-size:15px;line-height:2;margin:0 0 12px;color:#3f3a33}
+.nw-art .nw-bodytext{max-width:640px}
+.nw-art .nw-bodytext p{font-size:15px;line-height:2;margin:0 0 14px;color:#3f3a33}
 .nw-art .nw-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .nw-art .nw-shots img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
 .nw-facts{margin:14px 0 16px;border:1px solid #e7e1d5;border-radius:14px;background:#fffdf8;overflow:hidden}
@@ -665,14 +672,51 @@ const cardOf = it => {
   const p = places.find(x => x.id === it.place);
   return '<a class="nw-card" href="/news/' + encodeURIComponent(it.slug) + '/" data-type="' + esc(it.type) + '">'
     + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' : '')
-    + '<div class="nw-body"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '><span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
-    + '<h3>' + esc(it.title) + '</h3><p>' + esc(it.excerpt) + '</p>'
-    + (it.lang === 'en'
-      ? '<div class="nw-meta">' + esc([it.date ? enDate(it.date) : '', p ? p.name : ''].filter(Boolean).join(' · ')) + '</div>'
-      : '<div class="nw-meta">' + (it.dateLabel ? '<span>' + esc(it.dateLabel) + '</span>' : '') + (it.dateLabel && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</div>')
+    + '<div class="nw-body"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '>'
+    + '<h3>' + esc(it.title) + '</h3>' + (excerptOf(it) ? '<p>' + esc(excerptOf(it)) + '</p>' : '')
+    + (placeMetaOf(it, p) ? '<div class="nw-meta"><span>' + esc(placeMetaOf(it, p)) + '</span></div>' : '')
     + '</div></a>';
 };
 const rest = items.filter((_, i) => i !== heroIndex);
+/* اسم المكان بيتشال من سطر الميتا لو العنوان ذكره أصلًا، عشان ما يتكررش في نفس الكارت. */
+const titleNamesPlace = (it, p) => {
+  if (!p) return false;
+  const n = String(p.name || '').replace(/\s+/g, ' ').trim();
+  if (!n) return false;
+  const t = String(it.title || '').replace(/\s+/g, ' ');
+  return t.includes(n) || t.toLowerCase().includes(n.toLowerCase());
+};
+const placeMetaOf = (it, p) => (p && !titleNamesPlace(it, p)) ? p.name : '';
+/* جملة الوصف اللي بتتكرر حرفيًا في أكتر من كارت بتظهر في أول كارت بس. */
+const excerptSeen = new Set();
+const excerptOf = (it) => {
+  const e = String(it.excerpt || '').trim();
+  if (!e) return '';
+  const key = e.replace(/\s+/g, ' ');
+  if (excerptSeen.has(key)) return '';
+  excerptSeen.add(key);
+  return e;
+};
+/* تجميع تحت فاصل تاريخ صغير: التاريخ يبان مرة واحدة لكل يوم بدل مرة في كل كارت. */
+const dayLabelOf = it => (it.lang === 'en' ? (it.date ? enDate(it.date) : '') : (it.dateLabel || ''));
+const dayGroups = (() => {
+  const out = [];
+  for (const it of rest) {
+    const key = it.date || 'undated';
+    const last = out[out.length - 1];
+    if (last && last.key === key) last.items.push(it);
+    else out.push({ key, label: dayLabelOf(it), items: [it] });
+  }
+  return out;
+})();
+let cardSeen = 0;
+const dayGroupsHtml = dayGroups.map(g => (g.label ? '<div class="nw-day">' + esc(g.label) + '</div>' : '')
+  + g.items.map(it => {
+    const html = cardOf(it);
+    const out = cardSeen >= VISIBLE ? html.replace('<a class="nw-card"', '<a class="nw-card is-extra" hidden') : html;
+    cardSeen++;
+    return out;
+  }).join('')).join('');
 const types = ['الكل', ...TYPE_ORDER.filter(t => items.some(i => i.type === t))];
 const counts = Object.fromEntries(types.map(t => [t, t === 'الكل' ? items.length : items.filter(i => i.type === t).length]));
 /* فهرس البحث: كل مكان عندنا — اللي في /places/ واللي له خبر/بيانات — باسمه ومنطقته. */
@@ -689,18 +733,24 @@ const searchIndex = (() => {
   return [...byId.values()].sort((x, y) => String(x.n).localeCompare(String(y.n), 'ar'));
 })();
 const indexBody = '<main class="nw-wrap">'
-  + '<div class="nw-head"><h1>أخبار أماكن التصوير</h1><p class="nw-note">كل جديد على أماكن: أماكن وجلسات ومصورين وبيانات الأماكن، بتاريخ كل خبر.</p></div>'
+  + '<div class="nw-head"><h1>أخبار أماكن التصوير</h1><div class="nw-stats">'
+  + '<span>' + arNum(items.length) + ' خبر</span>'
+  + '<span>' + arNum(places.length) + ' مكان</span>'
+  + '<span>' + arNum(new Set(sessions.map(s => s.photographer || 'إبراهيم مطر')).size) + ' مصورين</span>'
+  + '</div></div>'
   + '<div class="nw-search"><input id="nwSearch" type="search" placeholder="ابحث باسم المكان أو عنوانه أو المنطقة أو المدينة أو المحافظة…" aria-label="ابحث باسم المكان أو عنوانه أو المنطقة أو المدينة أو المحافظة" autocomplete="off"><div class="nw-results" id="nwResults" hidden></div></div>'
   + '<div class="nw-chips" role="group" aria-label="فلترة الأخبار">' + types.map((t, i) => '<button type="button" class="nw-chip' + (i === 0 ? ' is-on' : '') + '" data-nw="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + ' (' + arNum(counts[t]) + ')</button>').join('') + '</div>'
   + '<a class="nw-hero" href="/news/' + encodeURIComponent(hero.slug) + '/">'
   + (heroImg ? '<span class="nw-hero-media"><img src="' + esc(heroImg) + '" alt="' + esc(hero.title) + '" loading="eager" fetchpriority="high"><span class="nw-type nw-hero-chip ' + typeClass(hero.type) + '">' + esc(hero.type) + '</span></span>' : '')
   + '<span class="nw-hero-body"><h2>' + esc(hero.title) + '</h2><p>' + esc(hero.excerpt) + '</p></span></a>'
-  + '<div class="nw-grid" id="nwGrid">' + rest.map((it, i) => cardOf(it).replace('<a class="nw-card"', i < VISIBLE ? '<a class="nw-card"' : '<a class="nw-card is-extra" hidden')).join('') + '</div>'
+  + '<div class="nw-grid" id="nwGrid">' + dayGroupsHtml + '</div>'
   + '<p class="nw-empty" id="nwEmpty" hidden>مفيش أخبار في الفلتر ده لسه.</p>'
   + (rest.length > VISIBLE ? '<button type="button" class="nw-morebtn" id="nwMore">شوف كل الأخبار (' + arNum(rest.length) + ')</button>' : '')
   + '</main>'
   + `<script>(function(){var chips=[].slice.call(document.querySelectorAll('.nw-chip'));var cards=[].slice.call(document.querySelectorAll('#nwGrid .nw-card'));var empty=document.getElementById('nwEmpty');var more=document.getElementById('nwMore');var open=false;
-function apply(){var t=(document.querySelector('.nw-chip.is-on')||{}).getAttribute?document.querySelector('.nw-chip.is-on').getAttribute('data-nw'):'الكل';var shown=0;cards.forEach(function(k){var ok=(t==='الكل'||k.getAttribute('data-type')===t);var capped=k.classList.contains('is-extra')&&!open&&t==='الكل';k.hidden=!ok||capped;if(ok)shown++;});empty.hidden=shown>0;if(more)more.hidden=open||t!=='الكل';}
+function apply(){var t=(document.querySelector('.nw-chip.is-on')||{}).getAttribute?document.querySelector('.nw-chip.is-on').getAttribute('data-nw'):'الكل';var shown=0;cards.forEach(function(k){var ok=(t==='الكل'||k.getAttribute('data-type')===t);var capped=k.classList.contains('is-extra')&&!open&&t==='الكل';k.hidden=!ok||capped;if(ok)shown++;});
+ var days=[].slice.call(document.querySelectorAll('#nwGrid .nw-day'));days.forEach(function(d){var n=d.nextElementSibling,any=false;while(n&&!n.classList.contains('nw-day')){if(!n.hidden)any=true;n=n.nextElementSibling;}d.hidden=!any;});
+ empty.hidden=shown>0;if(more)more.hidden=open||t!=='الكل';}
 chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false');});c.classList.add('is-on');c.setAttribute('aria-pressed','true');apply();});});
 if(more)more.addEventListener('click',function(){open=true;apply();});})();</script>`
   + `<script>(function(){var IDX=${JSON.stringify(searchIndex)};
@@ -734,20 +784,22 @@ for (const it of items) {
   const p = places.find(x => x.id === it.place);
   const shots = p ? galleryOf(p) : [];
   const others = items.filter(x => x.slug !== it.slug).slice(0, 3);
-  const ctaHref = it.session ? '/sessions/' + it.session + '/' : (it.place ? '/places/' + it.place + '/' : '/places/');
-  const ctaLabel = it.session ? 'افتح الجلسة كاملة' : (it.place ? 'افتح صفحة المكان' : 'كل الأماكن');
+  /* زرار واحد بس: يفتح الجلسة لو الخبر عن جلسة، أو صفحة المكان لو المكان عندنا.
+     مكان مش عندنا أو مش منشور = مفيش زرار خالص. */
+  const ctaHref = it.session ? '/sessions/' + it.session + '/' : (p ? '/places/' + p.id + '/' : '');
+  const ctaLabel = it.session ? 'افتح الجلسة كاملة' : 'افتح صفحة المكان';
   const body = searchBand(it.lang) + '<main class="nw-art"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '>'
-    + '<span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
+    + '<div class="nw-eyebrow"><span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
+    + (it.date || it.dateLabel ? '<span>' + esc(it.lang === 'en' ? enDate(it.date) : it.dateLabel) + '</span>' : '')
+    + (placeMetaOf(it, p) ? '<span>' + esc(placeMetaOf(it, p)) + '</span>' : '')
+    + '</div>'
     + '<h1>' + esc(it.title) + '</h1>'
-    + (it.lang === 'en'
-      ? '<p class="nw-meta">' + esc([it.date ? enDate(it.date) : '', p ? p.name : ''].filter(Boolean).join(' · ')) + '</p>'
-      : '<p class="nw-meta">' + (it.dateLabel ? '<span>' + esc(it.dateLabel) + '</span>' : '') + (it.dateLabel && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</p>')
     + (img ? '<div class="nw-cover"><img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="eager" fetchpriority="high"></div>' : '')
     + (it.facts && it.facts.length ? '<div class="nw-facts">' + it.facts.map(f => '<div class="nw-fact"><span class="nw-fact-l">' + esc(f.label) + '</span>' + (f.tels ? '<span class="nw-fact-v">' + f.tels.map(t => '<a href="tel:+2' + esc(t) + '" dir="ltr">' + esc(t) + '</a>').join('<span class="nw-sep"> — </span>') + '</span>' : '<span class="nw-fact-v">' + esc(f.value) + '</span>') + '</div>').join('') + '</div>' : '')
     + '<div class="nw-bodytext">' + it.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'
     + (it.source ? '<p class="nw-src">آخر تحديث للبيانات: ' + esc(arDate(it.date)) + ' · المصدر: ' + esc(it.source) + '</p>' : '')
     + (shots.length ? '<div class="nw-shots">' + shots.map(s => '<img src="' + esc(s) + '" alt="' + esc((p && p.name) || '') + '" loading="lazy" decoding="async">').join('') + '</div>' : '')
-    + '<a class="nw-cta" href="' + ctaHref + '"><b>' + ctaLabel + '</b><span>' + esc((p && p.name) || 'أماكن') + ' ←</span></a>'
+    + (ctaHref ? '<a class="nw-cta" href="' + ctaHref + '"><b>' + ctaLabel + '</b><span>' + esc(it.session ? (p && p.name) || 'أماكن' : 'المكان') + ' ←</span></a>' : '')
     + sessionsSection(p, it.session, it.lang)
     + '<section class="nw-more"><h2>أخبار تانية</h2><div class="nw-grid">' + others.map(cardOf).join('') + '</div></section>'
     + '</main>';
