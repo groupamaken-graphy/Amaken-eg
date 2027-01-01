@@ -487,11 +487,13 @@ const css = `<style>
 .nw-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
 .nw-chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid #ddd2bd;background:#fffdf8;color:#6b6459;font:600 13px/1 "Cairo",sans-serif;cursor:pointer}
 .nw-chip.is-on{background:#8a6a2f;border-color:#8a6a2f;color:#fff}
-.nw-hero{display:block;position:relative;border-radius:16px;overflow:hidden;margin:6px 0 18px;text-decoration:none;color:#fff;aspect-ratio:16/9;min-height:300px}
-.nw-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.nw-hero .nw-hero-copy{position:absolute;inset:auto 0 0 0;padding:14px 18px 20px;background:linear-gradient(0deg,rgba(12,10,7,.95),rgba(12,10,7,.72) 55%,rgba(12,10,7,.18) 85%,transparent)}
-.nw-hero h2{margin:6px 0 6px;font-size:clamp(18px,2.4vw,26px);line-height:1.3;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;max-height:calc(2.6em)}
-.nw-hero p{margin:0;font-size:13px;line-height:1.7;color:#f6efe1;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;max-height:calc(3.4em)}
+.nw-hero{display:block;border-radius:16px;overflow:hidden;margin:6px 0 18px;text-decoration:none;color:inherit;background:#fffdf8;border:1px solid #e7e1d5}
+.nw-hero-media{position:relative;aspect-ratio:16/9;background:#eee8dc}
+.nw-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.nw-hero .nw-hero-chip{position:absolute;top:10px;inset-inline-start:10px}
+.nw-hero-body{padding:12px 16px 16px}
+.nw-hero h2{margin:2px 0 6px;font-size:clamp(17px,2.2vw,24px);line-height:1.35;color:#1d1a15;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.nw-hero p{margin:0;font-size:13.5px;line-height:1.75;color:#6b6459;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 .nw-type{display:inline-block;padding:3px 10px;border-radius:999px;font:700 11.5px/1.6 "Cairo",sans-serif;background:#8a6a2f;color:#fff}
 .nw-type.t-sessions{background:#3f6b3c}
 .nw-type.t-photographers{background:#2f5a74}
@@ -579,8 +581,8 @@ const indexBody = '<main class="nw-wrap">'
   + '<div class="nw-search"><input id="nwSearch" type="search" placeholder="ابحث باسم المكان أو المنطقة…" aria-label="ابحث عن مكان" autocomplete="off"><span class="nw-sicon" aria-hidden="true">⌕</span><div class="nw-results" id="nwResults" hidden></div></div>'
   + '<div class="nw-chips" role="group" aria-label="فلترة الأخبار">' + types.map((t, i) => '<button type="button" class="nw-chip' + (i === 0 ? ' is-on' : '') + '" data-nw="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + ' (' + arNum(counts[t]) + ')</button>').join('') + '</div>'
   + '<a class="nw-hero" href="/news/' + encodeURIComponent(hero.slug) + '/">'
-  + (heroImg ? '<img src="' + esc(heroImg) + '" alt="' + esc(hero.title) + '" loading="eager" fetchpriority="high">' : '')
-  + '<span class="nw-hero-copy"><span class="nw-type ' + typeClass(hero.type) + '">' + esc(hero.type) + '</span><h2>' + esc(hero.title) + '</h2><p>' + esc(hero.excerpt) + '</p></span></a>'
+  + (heroImg ? '<span class="nw-hero-media"><img src="' + esc(heroImg) + '" alt="' + esc(hero.title) + '" loading="eager" fetchpriority="high"><span class="nw-type nw-hero-chip ' + typeClass(hero.type) + '">' + esc(hero.type) + '</span></span>' : '')
+  + '<span class="nw-hero-body"><h2>' + esc(hero.title) + '</h2><p>' + esc(hero.excerpt) + '</p></span></a>'
   + '<div class="nw-grid" id="nwGrid">' + rest.map((it, i) => cardOf(it).replace('<a class="nw-card"', i < VISIBLE ? '<a class="nw-card"' : '<a class="nw-card is-extra" hidden')).join('') + '</div>'
   + '<p class="nw-empty" id="nwEmpty" hidden>مفيش أخبار في الفلتر ده لسه.</p>'
   + (rest.length > VISIBLE ? '<button type="button" class="nw-morebtn" id="nwMore">شوف كل الأخبار (' + arNum(rest.length) + ')</button>' : '')
