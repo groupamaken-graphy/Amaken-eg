@@ -4436,11 +4436,19 @@ export const SEO = {
    "pr": "0.5"
   },
   {
+   "path": "/news/place-data-villa-wazir-place/",
+   "pr": "0.5"
+  },
+  {
    "path": "/news/place-data-rehana-place/",
    "pr": "0.5"
   },
   {
    "path": "/news/place-data-qasr-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-data-mosheer-place/",
    "pr": "0.5"
   },
   {
