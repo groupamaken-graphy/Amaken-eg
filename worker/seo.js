@@ -215,7 +215,11 @@ async function withPrerendered(html, path, env, url) {
     if (!response.ok) return html;
     const origin = SEO.base || url.origin;
     const fragment = (await response.text()).split("{{origin}}").join(origin);
-    return html.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, (_match, open, close) => open + fragment + close);
+    let out = html.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, (_match, open, close) => open + fragment + close);
+    /* صفحة كل الأماكن: فلتر المنطقة شغال جوه الصفحة، فبلوك «أماكن حسب المنطقة»
+       في آخر الشل بيتشال من الـHTML نفسه — مش مخفي بـCSS. */
+    if (path === '/places/') out = out.replace(/<div class="ab-areas">[\s\S]*?<\/div>/, '');
+    return out;
   } catch {
     return html;
   }
