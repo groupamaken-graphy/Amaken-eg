@@ -269,9 +269,8 @@ body.home .hero.hero-slider .hs-btn-ghost:hover { background: rgba(20, 18, 16, .
   body.home .hero.hero-slider .hs-btn-ghost { display: none; }
 }
 
-/* كارتين للاكتشاف تحت أول قسم أماكن، وكل كارت لينك واحد. */
 .home-discovery{width:min(1120px,90%);margin:18px auto 30px}
-.home-discovery__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.home-discovery__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .home-discovery__card{direction:rtl;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:232px;overflow:hidden;border:1px solid #e6e0d3;border-radius:20px;background:#fffdf9;color:#292820;text-decoration:none;box-shadow:0 1px 2px rgba(41,40,32,.05),0 10px 30px rgba(41,40,32,.07);transition:transform .18s ease,box-shadow .18s ease}
 .home-discovery__card:hover,.home-discovery__card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(41,40,32,.12);outline:none}
 .home-discovery__media{grid-column:1;grid-row:1;min-width:0;min-height:100%;overflow:hidden;background:#e8dfce}
