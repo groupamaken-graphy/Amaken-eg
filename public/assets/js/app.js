@@ -456,7 +456,7 @@ const PLACE_STYLE={
  "plaza-place":"green","qasr-place":"classic","laura-place":"indoor","mosheer-place":"indoor"
 };
 const placeStyleOf=place=>{const v=String((place&&place.style)||"").trim();return PLACE_STYLES.some(x=>x.id===v)?v:(PLACE_STYLE[place&&place.id]||"");};
-let activeStyle="";
+let activeStyle=(()=>{try{return new URLSearchParams(location.search).get("style")||"";}catch(e){return "";}})();
 const placeInFilter=(place,filter)=>(filter==="all"||sectionNameFor(place)===sectionNameById(filter))&&(!activeOccasion||occasionsOf(place).includes(activeOccasion))&&(!activeStyle||placeStyleOf(place)===activeStyle);
 const sessionInFilter=(session,filter)=>(filter==="all"||sectionNameFor(getSessionPlace(session)||{category:session?.category})===sectionNameById(filter))&&(!activeOccasion||occasionsOf(getSessionPlace(session)||{}).includes(activeOccasion));
 let activePlaceFilter="all";
@@ -3821,13 +3821,29 @@ function placeRegionOf(place){
 }
 /* صفحة كل الأماكن: عرض بصري لكل الأماكن المنشورة، من غير فلاتر ولا أقسام.
    حيطة صور: شبكة ١٢ عمود، كل صف ليه إيقاعه (عريض / مربع / طويل)، والاسم والمنطقة على الصورة. */
+document.addEventListener("click",event=>{
+ const link=event.target.closest&&event.target.closest(".pg-styles [data-style]");
+ if(!link)return;
+ event.preventDefault();
+ activeStyle=link.dataset.style||"";
+ try{const url=new URL(location.href);if(activeStyle)url.searchParams.set("style",activeStyle);else url.searchParams.delete("style");history.replaceState(null,"",url.toString());}catch(e){}
+ renderAllPlacesPage();
+});
 function renderAllPlacesPage(){
  const main=document.querySelector("main");
  if(!main)return;
  /* ترتيب «كل الأماكن» بالأكثر تفاعل الأول، زي كروت الجلسات: بنرتّب قبل ما الخطة
     تتوزّع على الشبكة، لأن مواضع الكروت مثبتة بـ grid-column، فالترتيب بعد الرسم مابيبانش. */
  const heartCount=id=>{const api=window.amakenHearts;return api&&api.count?api.count("p:"+id):0;};
- const items=placeDirectory.filter(p=>isPublishedPlace(p)).slice().sort((a,b)=>heartCount(b.id)-heartCount(a.id));
+ const allPlaces=placeDirectory.filter(p=>isPublishedPlace(p));
+ /* فلتر طابع المكان: القيمة بتتحفظ في العنوان (?style=river) عشان اللينك يفضل شغال. */
+ const items=allPlaces.filter(p=>!activeStyle||placeStyleOf(p)===activeStyle).slice().sort((a,b)=>heartCount(b.id)-heartCount(a.id));
+ const styleChips=(()=>{
+  const live=PLACE_STYLES.filter(st=>allPlaces.some(p=>placeStyleOf(p)===st.id));
+  if(!live.length)return "";
+  const chip=(id,label)=>'<a class="pg-style'+(activeStyle===id?" is-on":"")+'" href="?style='+encodeURIComponent(id)+'" data-style="'+escapePlaceHtml(id)+'" aria-pressed="'+(activeStyle===id)+'">'+escapePlaceHtml(label)+'</a>';
+  return '<div class="pg-styles" role="group" aria-label="طابع المكان">'+chip("","كل الأطوار")+live.map(st=>chip(st.id,st.label)).join("")+'</div>';
+ })();
  if(!items.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
  const regionCount={};
  items.forEach(p=>{const r=placeRegionOf(p);regionCount[r]=(regionCount[r]||0)+1;});
@@ -3857,16 +3873,20 @@ function renderAllPlacesPage(){
   const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
   const region=escapePlaceHtml([placeTypeTag(p),placeShortArea(p)].filter(Boolean).join(" · "));
   const pos=cols<=3?"center 36%":"center 42%";
+  /* سطر وصف واحد من «عن المكان»، عشان مكانين في نفس المنطقة ميبانوش زي بعض. */
+  const descRaw=String(publicCopy(p.description||"")).trim();
+  const descFirst=descRaw?descRaw.split(/[.!؟\n]/)[0].trim():"";
+  const descLine=descFirst?'<span class="pg-line">'+escapePlaceHtml(descFirst.length<=96?descFirst:(descFirst.slice(0,96).replace(/\s+\S*$/,"")+"…"))+'</span>':"";
   /* الصور الصغيرة والمتوسطة بتاخد النسخة المصغّرة، والكارت الافتتاحي بس بياخد الأصل */
   const src=index===0?(image||thumb):(thumb||image);
   const cls="pg-card"+(cols>=6?" pg-wide":"")+(cols<=3?" pg-tall":"")+(index===0?" pg-hero":"");
   return '<a class="'+cls+'" href="/places/'+encodeURIComponent(p.id)+'/" style="grid-column:'+(entry.col?entry.col+' / span '+cols:'span '+cols)+';grid-row:'+(entry.row?entry.row+' / span '+entry.rows:'span '+entry.rows)+'">'
    +'<img src="'+escapePlaceHtml(String(src).replace(/ /g,"%20"))+'" alt="'+name+'" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="object-position:'+pos+'" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')||this.src" data-fallback="'+escapePlaceHtml(String(image||"").replace(/ /g,"%20"))+'">'
    +'<span class="pg-shade"></span>'
-   +'<span class="pg-meta"><span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+'</span></a>';
+   +'<span class="pg-meta"><span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+descLine+'</span></a>';
  };
  main.innerHTML='<section class="pg-wrap"><div class="pg-grid">'
-  +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.</p></div>'
+  +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.</p>'+styleChips+'</div>'
   +plan.map(card).join("")
   +'</div></section>'
   +'<section class="section-wrap area-links"><h2 class="filter-heading">أماكن التصوير حسب المنطقة</h2><div class="area-list">'

@@ -2293,3 +2293,8 @@ html[lang="en"] .footer-guide{display:none}
 @media(max-width:560px){.share-rules{grid-template-columns:1fr}}
 /* سطر وصف المكان على الكارت: سطرين بحد أقصى، عشان الكروت تفضل متساوية */
 .place-card-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0;font-size:12.5px;line-height:1.7;color:#5a5347}
+/* فلتر طابع المكان في صفحة كل الأماكن */
+.pg-styles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pg-style{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border:1px solid #ded6c6;border-radius:999px;background:#fffdf9;color:#3b3931;font-size:13px;font-weight:600;text-decoration:none}
+.pg-style.is-on{background:#141210;border-color:#141210;color:#f7f5f0}
+.pg-line{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:#e8e0cf;opacity:.9;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
