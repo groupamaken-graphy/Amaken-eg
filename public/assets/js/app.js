@@ -4397,6 +4397,8 @@ async function applyWeekFilter(root){
   });
   groups.forEach((cards,parent)=>{
    if(cards.length<2)return;
+   /* «كل الأماكن» بترتيبها الخاص (الأكتر تصويرًا الأول) — القلوب مش بترتبها. */
+   if(parent.closest&&parent.closest('.pg-grid'))return;
    const kids=Array.prototype.slice.call(parent.children);
    const slots=[];
    kids.forEach((el,i)=>{if(cards.indexOf(el)>=0)slots.push(i);});
