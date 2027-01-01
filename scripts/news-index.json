@@ -1,0 +1,317 @@
+{
+ "updated": "2027-01-01",
+ "items": [
+  {
+   "slug": "place-data-rehana-place",
+   "type": "بيانات المكان",
+   "date": "2027-01-01",
+   "title": "ڤيلا ريحانة: جاردن بلازا وجاردن رويال وقاعة ڤينا — خلفيات تصوير متنوعة"
+  },
+  {
+   "slug": "place-data-qasr-place",
+   "type": "بيانات المكان",
+   "date": "2027-01-01",
+   "title": "رسوم دخول سيشن فيو (القصر) وتليفون الحجز"
+  },
+  {
+   "slug": "place-data-laura-place",
+   "type": "بيانات المكان",
+   "date": "2027-01-01",
+   "title": "تليفون حجز قاعة لورا"
+  },
+  {
+   "slug": "numbers",
+   "type": "أرقام الشهر",
+   "date": "2027-01-01",
+   "title": "أرقام أماكن النهاردة: ١٤ مكان و٢٧ جلسة"
+  },
+  {
+   "slug": "session-desert-rose-family-sunset",
+   "type": "جلسات جديدة",
+   "date": "2026-12-29",
+   "title": "Family at Sunset, Desert Rose"
+  },
+  {
+   "slug": "session-desert-rose-pink-dress",
+   "type": "جلسات جديدة",
+   "date": "2026-12-29",
+   "title": "Pink Dress at Desert Rose"
+  },
+  {
+   "slug": "session-desert-rose-mother-and-son",
+   "type": "جلسات جديدة",
+   "date": "2026-12-29",
+   "title": "Mother and Son at Desert Rose"
+  },
+  {
+   "slug": "session-desert-rose-couples",
+   "type": "جلسات جديدة",
+   "date": "2026-12-29",
+   "title": "Couples on the Lagoon at Desert Rose"
+  },
+  {
+   "slug": "session-desert-rose-family",
+   "type": "جلسات جديدة",
+   "date": "2026-12-29",
+   "title": "The Family at Desert Rose"
+  },
+  {
+   "slug": "session-villa-wazir-2",
+   "type": "جلسات جديدة",
+   "date": "2026-12-26",
+   "title": "فيلا الوزير — يناير"
+  },
+  {
+   "slug": "session-flamingo-team-2",
+   "type": "جلسات جديدة",
+   "date": "2026-12-26",
+   "title": "فلامنجو لوكيشن — الكابينة"
+  },
+  {
+   "slug": "booking-loaloa-hotel-place",
+   "type": "متاح للحجز",
+   "date": "2026-12-24",
+   "title": "فندق اللؤلؤة بقى متاح للحجز على أماكن"
+  },
+  {
+   "slug": "booking-happiness-place",
+   "type": "متاح للحجز",
+   "date": "2026-12-24",
+   "title": "هابينيس حلوان بقى متاح للحجز على أماكن"
+  },
+  {
+   "slug": "booking-flamingo-location",
+   "type": "متاح للحجز",
+   "date": "2026-12-24",
+   "title": "فلامنجو لوكيشن بقى متاح للحجز على أماكن"
+  },
+  {
+   "slug": "place-loaloa-hotel-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "فندق اللؤلؤة على أماكن"
+  },
+  {
+   "slug": "place-desert-rose-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "Desert Rose Resort on Amaken"
+  },
+  {
+   "slug": "place-happiness-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "هابينيس حلوان على أماكن"
+  },
+  {
+   "slug": "place-porto-session",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "بورتو سيشن على أماكن"
+  },
+  {
+   "slug": "place-flamingo-location",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "فلامنجو لوكيشن على أماكن"
+  },
+  {
+   "slug": "place-villa-wazir-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "فيلا الوزير على أماكن"
+  },
+  {
+   "slug": "place-rehana-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "فيلا ريحانة على أماكن"
+  },
+  {
+   "slug": "place-madinaty-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "مدينتي على أماكن"
+  },
+  {
+   "slug": "place-maadi-island-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "جزيرة المعادي على أماكن"
+  },
+  {
+   "slug": "place-qasr-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "سيشن فيو (القصر) على أماكن"
+  },
+  {
+   "slug": "place-mosheer-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "مسجد المشير على أماكن"
+  },
+  {
+   "slug": "place-laura-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "قاعة لورا على أماكن"
+  },
+  {
+   "slug": "place-plaza-place",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "بلازا لوكيشن على أماكن"
+  },
+  {
+   "slug": "place-villa-location",
+   "type": "أماكن جديدة",
+   "date": "2026-12-24",
+   "title": "لوكيشن الفيلا على أماكن"
+  },
+  {
+   "slug": "session-flamingo-team",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "فلامنجو لوكيشن"
+  },
+  {
+   "slug": "session-mosheer-4",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "مسجد المشير — الليل"
+  },
+  {
+   "slug": "session-wazir",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "فيلا الوزير"
+  },
+  {
+   "slug": "session-villa",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "فيلا لوكيشن"
+  },
+  {
+   "slug": "session-flamingo",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "فلامنجو لوكيشن"
+  },
+  {
+   "slug": "session-mosheer-2",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "مسجد المشير — الغروب"
+  },
+  {
+   "slug": "session-rehana",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "فيلا ريحانة"
+  },
+  {
+   "slug": "session-flamingo-adel",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "فلامنجو لوكيشن — جلسة زفاف"
+  },
+  {
+   "slug": "session-mosheer-3",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "مسجد المشير — النهار"
+  },
+  {
+   "slug": "session-mosheer",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "مسجد المشير"
+  },
+  {
+   "slug": "session-laura",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "قاعة لورا"
+  },
+  {
+   "slug": "session-panorama",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "قاعة بانوراما نادي السكة الحديد"
+  },
+  {
+   "slug": "session-plaza",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "بلازا لوكيشن"
+  },
+  {
+   "slug": "session-qasr",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "سيشن فيو (القصر)"
+  },
+  {
+   "slug": "session-madinaty",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "مدينتي"
+  },
+  {
+   "slug": "session-maadi-island",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "جزيرة المعادي"
+  },
+  {
+   "slug": "session-porto",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "بورتو سيشن"
+  },
+  {
+   "slug": "session-al-azhar-park",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "حديقة الأزهر"
+  },
+  {
+   "slug": "session-loaloa-hotel",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "فندق اللؤلؤة"
+  },
+  {
+   "slug": "session-happiness",
+   "type": "جلسات جديدة",
+   "date": "2026-12-24",
+   "title": "هابينيس حلوان"
+  },
+  {
+   "slug": "photographer-1",
+   "type": "مصورين",
+   "date": "2026-12-24",
+   "title": "المصور إبراهيم مطر على أماكن"
+  },
+  {
+   "slug": "photographer-2",
+   "type": "مصورين",
+   "date": "2026-12-24",
+   "title": "المصور محمود عادل على أماكن"
+  },
+  {
+   "slug": "photographer-karem",
+   "type": "مصورين",
+   "date": "2026-12-24",
+   "title": "Karem Ahmed on Amaken"
+  },
+  {
+   "slug": "photographer-teams",
+   "type": "مصورين",
+   "date": "2026-12-24",
+   "title": "فرق الأماكن على أماكن"
+  }
+ ]
+}

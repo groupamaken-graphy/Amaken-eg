@@ -177,7 +177,7 @@ async function sitemapResponse(origin, env) {
     { path: "/guides/wedding-places-cairo/", pr: "0.5" },
     { path: "/about/", pr: "0.4" },
     { path: "/faq/", pr: "0.4" }
-  ];
+  ].concat(Array.isArray(SEO.news) ? SEO.news : []);
   const areaRoutes = staticPages
     .filter(page => !SEO.sitemap.includes(page.path))
     .map(page => "  <url><loc>" + esc(base + page.path) + "</loc><lastmod>" + lastmod + "</lastmod><changefreq>weekly</changefreq><priority>" + page.pr + "</priority></url>");

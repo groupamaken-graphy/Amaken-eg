@@ -646,6 +646,15 @@ fs.writeFileSync(path.join(root, 'worker/seo-data.js'),
     },
     routes,
     sitemap,
+    /* صفحات الأخبار ملفات جاهزة مش في جدول routes، فبتتضاف لخريطة الموقع من هنا. */
+    news: (() => {
+      const manifest = path.join(root, 'scripts', 'news-index.json');
+      if (!fs.existsSync(manifest)) return [];
+      try {
+        const data = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+        return [{ path: '/news/', pr: '0.6' }].concat((data.items || []).map(it => ({ path: '/news/' + it.slug + '/', pr: '0.5' })));
+      } catch { return []; }
+    })(),
     plan: planData
   }, null, 1)};\n`);
 

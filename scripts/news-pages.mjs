@@ -539,6 +539,10 @@ for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   if (!keep.has(entry.name)) fs.rmSync(path.join(dir, entry.name), { recursive: true, force: true });
 }
+fs.writeFileSync(path.join(here, 'news-index.json'), JSON.stringify({
+  updated: TODAY,
+  items: items.map(it => ({ slug: it.slug, type: it.type, date: it.date, title: it.title }))
+}, null, 1) + '\n');
 console.log(JSON.stringify({
   items: items.length,
   types,

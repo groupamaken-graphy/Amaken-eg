@@ -4426,6 +4426,220 @@ export const SEO = {
   "/shots/",
   "/suggest/"
  ],
+ "news": [
+  {
+   "path": "/news/",
+   "pr": "0.6"
+  },
+  {
+   "path": "/news/place-data-rehana-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-data-qasr-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-data-laura-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/numbers/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-desert-rose-family-sunset/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-desert-rose-pink-dress/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-desert-rose-mother-and-son/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-desert-rose-couples/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-desert-rose-family/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-villa-wazir-2/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-flamingo-team-2/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/booking-loaloa-hotel-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/booking-happiness-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/booking-flamingo-location/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-loaloa-hotel-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-desert-rose-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-happiness-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-porto-session/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-flamingo-location/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-villa-wazir-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-rehana-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-madinaty-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-maadi-island-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-qasr-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-mosheer-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-laura-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-plaza-place/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/place-villa-location/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-flamingo-team/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-mosheer-4/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-wazir/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-villa/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-flamingo/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-mosheer-2/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-rehana/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-flamingo-adel/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-mosheer-3/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-mosheer/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-laura/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-panorama/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-plaza/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-qasr/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-madinaty/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-maadi-island/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-porto/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-al-azhar-park/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-loaloa-hotel/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/session-happiness/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/photographer-1/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/photographer-2/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/photographer-karem/",
+   "pr": "0.5"
+  },
+  {
+   "path": "/news/photographer-teams/",
+   "pr": "0.5"
+  }
+ ],
  "plan": {
   "sessions": [
    {
