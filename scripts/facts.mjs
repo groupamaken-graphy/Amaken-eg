@@ -144,6 +144,12 @@ const livePlaces = places.filter(p => hasRoute(p.url)).map(p => {
   if (extra.type) entry.type = extra.type;
   if (extra.capacity) entry.capacity = extra.capacity;
   if (extra.hours) entry.hours = extra.hours;
+  /* مكان فيه جزء داخلي وجزء خارجي: سطرين بدل سطر واحد. */
+  if (extra.parts === 'both') {
+    entry.bestTimeIndoor = 'أي وقت';
+    entry.bestTimeOutdoor = bestTimeFor(p);
+    delete entry.bestTime;
+  }
   return entry;
 });
 const droppedSessions = sessions.filter(s => !hasRoute(s.url)).map(s => s.id);

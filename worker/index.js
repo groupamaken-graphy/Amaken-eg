@@ -1440,6 +1440,8 @@ async function botFacts(request, env, ctx) {
       /* «أفضل وقت للتصوير»: ساعتين قبل المغرب، أو آخر ساعة قبل القفل للمكان اللي
          بيقفل قبل كده (بيتحسب في scripts/facts.mjs من مواعيد المكان والغروب). */
       if (p.bestTime) entry.bestTime = p.bestTime;
+      if (p.bestTimeIndoor) entry.bestTimeIndoor = p.bestTimeIndoor;
+      if (p.bestTimeOutdoor) entry.bestTimeOutdoor = p.bestTimeOutdoor;
       /* نوع المكان والسعة والمواعيد المؤكدة من جدول بيانات الأماكن. */
       if (p.type) entry.type = p.type;
       if (p.capacity) entry.capacity = p.capacity;

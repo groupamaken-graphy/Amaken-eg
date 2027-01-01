@@ -48,6 +48,8 @@ a{color:#8a6a2f}
       if (p.capacity) lines.push("   السعة: " + p.capacity);
       if (p.hours) lines.push("   مواعيد المكان: " + p.hours);
       if (p.bestTime) lines.push("   أفضل وقت للتصوير: " + p.bestTime);
+      if (p.bestTimeIndoor) lines.push("   أفضل وقت للتصوير (داخلي): " + p.bestTimeIndoor);
+      if (p.bestTimeOutdoor) lines.push("   أفضل وقت للتصوير (خارجي): " + p.bestTimeOutdoor);
     }
     if (d.styles && d.styles.length) {
       lines.push("");

@@ -890,10 +890,10 @@ const PLACE_FACTS={
  "madinaty-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
  "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"منتجع فندقي على ساحل البحر الأحمر",capacity:"٨٧٠ غرفة + ٣٩ سويت"},
  "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200,type:"مجمع لوكيشنات تصوير: قاعات وقباب وأروقة"},
- "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,type:"فيلا أفراح ومناسبات: مكان داخلي وجاردن",capacity:"٣٥٠ ضيف"},
+ "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,type:"فيلا أفراح ومناسبات: مكان داخلي وجاردن",capacity:"٣٥٠ ضيف",parts:"both"},
  /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس، والمواعيد ١٢ لـ ٥ في الشتا
    (كلام مسعد، ٢٤ و٢٧ ديسمبر). */
- "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,days:"الخميس والجمعة",type:"مسجد ومعلم معماري",capacity:"٣٠٠٠ مصلي، على مساحة ٨٠٠٠ م²"}
+ "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,days:"الخميس والجمعة",type:"مسجد ومعلم معماري",capacity:"٣٠٠٠ مصلي، على مساحة ٨٠٠٠ م²",parts:"both"}
 };
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 /* «أفضل وقت للتصوير»: قاعدة مسعد (١ يناير) — ساعتين قبل المغرب لكل الأماكن.
@@ -1575,9 +1575,16 @@ if(placeMatch){
     const typeText=String(extra.type||"").trim()||kindLabel;
     if(typeText)facts.push([eb("Place type","نوع المكان"),typeText]);
     if(extra.hours)facts.push(["مواعيد المكان",extra.hours]);
-    /* أفضل وقت للتصوير: قاعدة عامة، والاستثناء للأماكن اللي بتقفل قبل الوقت ده. */
-    const bestTime=placeBestTime(p);
-    facts.push([eb("Best time to shoot","أفضل وقت للتصوير"),eb(bestTime.en,bestTime.ar)]);
+    /* أفضل وقت للتصوير: قاعدة عامة، والاستثناء للأماكن اللي بتقفل قبل الوقت ده.
+       المكان اللي فيه جزء داخلي وجزء خارجي بياخد سطرين: الداخلي أي وقت، والخارجي القاعدة. */
+    if(extra.parts==="both"){
+      const outdoor=placeBestTime(p);
+      facts.push([eb("Best time indoors","أفضل وقت للتصوير (داخلي)"),eb("Any time","أي وقت")]);
+      facts.push([eb("Best time outdoors","أفضل وقت للتصوير (خارجي)"),eb(outdoor.en,outdoor.ar)]);
+    }else{
+      const bestTime=placeBestTime(p);
+      facts.push([eb("Best time to shoot","أفضل وقت للتصوير"),eb(bestTime.en,bestTime.ar)]);
+    }
     if(extra.days)facts.push(["أيام التصوير",extra.days]);
     if(extra.capacity)facts.push(["السعة",extra.capacity]);
     if(extra.bathroom)facts.push(["حمام وغرفة تجهيز",extra.bathroom]);
