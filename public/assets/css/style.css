@@ -2336,3 +2336,9 @@ body.booking-page .lede,
 body.booking-page .foot{color:#6b6459}
 body.booking-page button[type="submit"]{background:#8a6a2f;border-color:#8a6a2f}
 body.booking-page button[type="submit"]:hover{background:#7a5c2b;border-color:#7a5c2b}
+
+/* «من كذا جنيه» على كروت الأماكن والجلسات + شارة ترتيب المكان (١ يناير ٢٠٢٧). */
+.card-from{display:inline-block;margin:6px 0 0;font:600 12.5px/1.6 "Cairo",sans-serif;color:#8a6a2f}
+.pg-from{display:inline-block;margin:6px 0 0;font:600 12.5px/1.6 "Cairo",sans-serif;color:#f0d7ae}
+.place-rank{display:inline-block;margin:0 0 6px;padding:3px 9px;border-radius:999px;background:rgba(20,18,16,.55);color:#f4ead8;font:600 11.5px/1.5 "Cairo",sans-serif;letter-spacing:.2px}
+.place-rank-top{background:#8a6a2f;color:#fffdf8}

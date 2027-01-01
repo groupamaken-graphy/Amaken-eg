@@ -134,7 +134,48 @@ const fullAttr=src=>imgSize(src)?' data-full="'+src+'"':"";
 const encPath=u=>{let v=String(u||"");try{v=decodeURIComponent(v);}catch{}return encodeURI(v).replace(/#/g,"%23");};
 /* جمع عربي صح: ١، ٢، ٣–١٠، ١١+. */
 const arCount=(n,one,two,many,single)=>n===1?one:n===2?two:(n>=3&&n<=10?n+" "+many:n+" "+single);
-const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${encPath(cardImg(s))}"${respAttrs(cardImg(s),42,20)}${fullAttr(cardImg(s))} alt="${s.name} | جلسة تصوير ${s.photographer||"إبراهيم مطر"}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p><div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
+/* «من كذا جنيه»: أقل سعر باقة للجلسة أو للمكان (أقل سعر بين باقاته وباقات جلساته).
+   مفيش باقات = مفيش سطر خالص. الأرقام نفسها ما بتتغيرش، بنعرض أقل واحد بس. */
+const packagePrices=entity=>{
+  const own=(entity&&entity.packages)||[];
+  return own.map(pk=>Number(String((pk&&pk.price)||"").replace(/[^\d.]/g,""))).filter(n=>n>0);
+};
+const minPackagePrice=entity=>{
+  const prices=packagePrices(entity);
+  if(!prices.length)return 0;
+  return Math.min.apply(null,prices);
+};
+const minPriceOfPlace=place=>{
+  const own=packagePrices(place);
+  const fromSessions=((typeof sessions!=="undefined"&&sessions)||[]).filter(x=>x.placeId===(place&&place.id)&&!x.hidden).flatMap(x=>packagePrices(x));
+  const all=own.concat(fromSessions);
+  return all.length?Math.min.apply(null,all):0;
+};
+/* «من ٨٠٠ جنيه» — الأرقام بفواصل زي باقي الموقع. */
+const priceFromLabel=n=>"من "+String(n)+" جنيه";
+/* ترتيب المكان بعدد الجلسات المصورة فيه: الأول «الأكتر تصويرًا»، والتاني والتالت رقم.
+   مفيش رقم بيتألف: الترتيب محسوب من عدد الجلسات المنشورة فعلًا. */
+let placeShotRankMap=null;
+const placeShotRank=id=>{
+  if(!placeShotRankMap){
+    const all=(typeof placeDirectory!=="undefined"&&placeDirectory)||[];
+    const liveSessions=(typeof sessions!=="undefined"&&sessions)||[];
+    const list=all.filter(x=>isPublishedPlace(x)).map(x=>({id:x.id,n:liveSessions.filter(s=>s.placeId===x.id&&isLiveSession(s)&&!s.hidden).length}))
+      .filter(x=>x.n>0).sort((a,b)=>b.n-a.n||String(a.id).localeCompare(String(b.id)));
+    const map={};
+    list.forEach((x,i)=>{map[x.id]={pos:i+1,total:list.length,n:x.n};});
+    placeShotRankMap=map;
+  }
+  return placeShotRankMap[id]||null;
+};
+const placeRankBadge=id=>{
+  const r=placeShotRank(id);
+  if(!r||r.total<3)return "";
+  if(r.pos===1)return '<span class="place-rank place-rank-top">الأكتر تصويرًا</span>';
+  if(r.pos<=3)return '<span class="place-rank">#'+arDigits(r.pos)+' من '+arDigits(r.total)+'</span>';
+  return "";
+};
+const card=(s,vertical=false)=>`<a id="session-card-${s.id}${vertical?"-profile":""}" class="${vertical?"vertical-card":"session-card"}" href="/sessions/${s.id}/"><div class="card-photo"><img src="${encPath(cardImg(s))}"${respAttrs(cardImg(s),42,20)}${fullAttr(cardImg(s))} alt="${s.name} | جلسة تصوير ${s.photographer||"إبراهيم مطر"}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">جلسة تصوير</span>${newSessionIds.includes(s.id)?'<span class="new-badge">جديد</span>':''}</div><div class="card-meta"><small>${kindAr(s.kind)}</small><h3>${publicCopy(s.name)}</h3><p>${publicAddress(s.area)}</p>${minPackagePrice(s)?'<span class="card-from">'+priceFromLabel(minPackagePrice(s))+'</span>':""}<div class="card-open"><span>شاهد تفاصيل الجلسة</span><span>←</span></div></div></a>`;
 const enCard=s=>`<a class="vertical-card" href="/sessions/${s.id}/"><div class="card-photo"><img src="${cardImg(s)}" alt="${escapePlaceHtml(s.name)}" loading="lazy" decoding="async" onerror="this.remove()"><span class="photo-placeholder">A</span><span class="card-photo-tag">AMAKEN · SESSION</span></div><div class="card-meta"><small>${escapePlaceHtml(s.kind)}</small><h3>${escapePlaceHtml(s.name)}</h3><p>${escapePlaceHtml(s.area)}</p><div class="card-open"><span>View session</span><span>→</span></div></div></a>`;
 /* ===== v2 design (approved 21 Dec 2026): photo-first card + full-width cover ===== */
 ;
@@ -4011,7 +4052,7 @@ function renderAllPlacesPage(){
   return '<a class="'+cls+'" href="/places/'+encodeURIComponent(p.id)+'/" style="grid-column:'+(entry.col?entry.col+' / span '+cols:'span '+cols)+';grid-row:'+(entry.row?entry.row+' / span '+entry.rows:'span '+entry.rows)+'">'
    +'<img src="'+escapePlaceHtml(String(src).replace(/ /g,"%20"))+'" alt="'+name+'" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="object-position:'+pos+'" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')||this.src" data-fallback="'+escapePlaceHtml(String(image||"").replace(/ /g,"%20"))+'">'
    +'<span class="pg-shade"></span>'
-   +'<span class="pg-meta"><span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+descLine+'</span></a>';
+   +'<span class="pg-meta">'+(placeRankBadge(p.id)?placeRankBadge(p.id):"")+'<span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+descLine+(minPriceOfPlace(p)?'<span class="pg-from">'+priceFromLabel(minPriceOfPlace(p))+'</span>':"")+'</span></a>';
  };
  const countLine=matchArea===null
   ? items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.'
