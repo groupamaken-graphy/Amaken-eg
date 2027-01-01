@@ -490,7 +490,7 @@ const css = `<style>
 .nw-chip.is-on{background:#8a6a2f;border-color:#8a6a2f;color:#fff}
 .nw-hero{display:block;border-radius:16px;overflow:hidden;margin:6px 0 18px;text-decoration:none;color:inherit;background:#fffdf8;border:1px solid #e7e1d5}
 .nw-hero-media{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;background:#eee8dc}
-.nw-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.nw-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .nw-hero .nw-hero-chip{position:absolute;top:10px;inset-inline-start:10px;white-space:nowrap}
 .nw-hero-body{display:block;padding:12px 16px 16px}
 .nw-hero h2{margin:2px 0 6px;font-size:clamp(17px,2.2vw,24px);line-height:1.35;color:#1d1a15;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
