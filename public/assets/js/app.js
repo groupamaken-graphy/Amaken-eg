@@ -1293,7 +1293,8 @@ function initInlineMaps(){
   if(!isFinite(lat)||!isFinite(lng))return;
   const map=L.map(el,{scrollWheelZoom:false}).setView([lat,lng],15);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-  const marker=L.marker([lat,lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]})}).addTo(map);
+  const pinLabel=((document.querySelector("h1")||{}).textContent||"").trim()||"مكان التصوير";
+  const marker=L.marker([lat,lng],{title:pinLabel,alt:pinLabel,icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]})}).addTo(map);
   const pid=el.dataset.placeId;
   const dir=el.dataset.dir;
   if(dir){

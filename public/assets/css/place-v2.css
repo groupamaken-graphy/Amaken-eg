@@ -329,7 +329,7 @@ body.place-page .nearby-card {
 .place-light .light-list li:last-child { border-bottom: 0; padding-bottom: 2px; }
 .place-light .ll-k { color: var(--s2-muted, #6b6250); }
 .place-light .ll-v { color: var(--s2-ink, #23211c); font-weight: 600; }
-.place-light .ll-last .ll-v { color: var(--s2-gold, #a7834d); }
+.place-light .ll-last .ll-v { color: #8a6a2f; } /* تباين ٤٫٦:١ بدل ٣٫٤ */
 .place-light .light-note {
   margin: 8px 0 0;
   font-size:12.5px;

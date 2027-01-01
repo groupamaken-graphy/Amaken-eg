@@ -2326,3 +2326,13 @@ html[lang="en"] .footer-guide{display:none}
 
 /* سطر توضيح الحجز: الحجز جلسة تصوير كاملة (مصور + مكان) بسعر واحد. */
 .site-note{margin:0;font-size:13.5px;line-height:1.85;color:#6b6459;text-align:center}
+
+/* وصول (قياس axe على اللايف، ١ يناير ٢٠٢٧): تباين النصوص والزراير — نفس ألوان الموقع، أغمق درجة. */
+.audience-band .ab-cols .ab-head{color:#6b6459}
+body.booking-page .brand small,
+body.booking-page .eyebrow,
+body.booking-page .home{color:#8a6a2f}
+body.booking-page .lede,
+body.booking-page .foot{color:#6b6459}
+body.booking-page button[type="submit"]{background:#8a6a2f;border-color:#8a6a2f}
+body.booking-page button[type="submit"]:hover{background:#7a5c2b;border-color:#7a5c2b}
