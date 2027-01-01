@@ -453,7 +453,7 @@ const sectionNameFor=place=>{
 const PLACE_STYLES=[{id:"green",label:"خضرة"},{id:"heritage",label:"أثري"},{id:"river",label:"نهري"},{id:"indoor",label:"داخلي"},{id:"classic",label:"كلاسيكي"}];
 const PLACE_STYLE={
  "porto-session":"river","maadi-island-place":"river","loaloa-hotel-place":"river","villa-wazir-place":"river","happiness-place":"river",
- "plaza-place":"green","qasr-place":"classic","laura-place":"indoor","mosheer-place":"indoor"
+ "plaza-place":"green","qasr-place":"classic","laura-place":"green","mosheer-place":"indoor"
 };
 const placeStyleOf=place=>{const v=String((place&&place.style)||"").trim();return PLACE_STYLES.some(x=>x.id===v)?v:(PLACE_STYLE[place&&place.id]||"");};
 /* الطوابع والمناسبات اتشالوا من الفلاتر، فمفيش قيمة بتتقري من اللينك ليهم. */
@@ -662,7 +662,7 @@ const placeDistance=place=>{
  return nearMe&&c?kmBetween(nearMe,c):null;
 };
 // المناسبات اللي لها أماكن فعلية، بترتيب ثابت: فرح، خطوبة، عائلي، بورتريه، مواليد.
-const OCCASION_ORDER=["فرح","خطوبة","عقد قران","عائلي","بورتريه","مواليد"];
+const OCCASION_ORDER=["فرح","خطوبة","عقد قران","تخرج","عائلي","بورتريه","مواليد"];
 const occasionList=()=>{
  const live=placeDirectory.filter(p=>isPublishedPlace(p)&&occasionsOf(p).length);
  const present=new Set(live.flatMap(p=>occasionsOf(p)));
@@ -841,14 +841,14 @@ const escapePlaceHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&
 const PLACE_INTROS={
  "al-azhar-park-place":"حديقة فيها نجيلة وشجر ونخل، ومبنى حجري أحمر بأقواس، وبحيرة. الجلسات بتتصور على النجيلة قدام المبنى، أو على سلم خشب بين الشجر، وفيه صور وقت المغرب.",
  "flamingo-location":"مكان تصوير في شبرا. جواه كابينة خشبية بسلم وباب وشبابيك خشب، وقوس أبيض بنجفة معلقة.",
- "laura-place":"قاعة في شيراتون المطار. قدامها حديقة بممشى ونخيل وأزهار، وعريشة متزينة بالورد، وخلفية ورد بتتصور عليها الجلسات.",
+ "laura-place":"لوكيشن أوبن إير جوه حديقة روكيت في ألماظة. مساحة خارجية بإضاءة وديكورات طبيعية، فيها ممشى ونخيل وأزهار، وعريشة متزينة بالورد، وخلفية ورد بتتصور عليها الجلسات.",
  "loaloa-hotel-place":"فندق على كورنيش النيل في المعادي. صوره كلها بالليل: واجهة الفندق المضيئة، والفسقية بانعكاس النور، وفناء فيه نخيل ونور معلق، وقوس ورد مضيء.",
  "maadi-island-place":"مكان على كورنيش المعادي. الجلسة بتتصور على الحشيش والنيل وأبراج المدينة في الخلفية.",
  "madinaty-place":"مكان مفتوح في مدينتي عند المدخل الأول. فيه ممشى بحدائق ونخيل، والسماء بتطلع صافية في الصور.",
  "mosheer-place":"المسجد على محور المشير طنطاوي في مدينة نصر، والجلسات جوه القاعة. القاعة فيها باب خشبي عالي منقوش، وباب مقوس، وقاعدة زرقا.",
  "plaza-place":"مكان داخل حديقة في الحي السابع بمدينة نصر. مدخل القاعة بأعمدة كلاسيكية وإضاءة دافئة.",
  "porto-session":"مكان على كورنيش النيل في المعادي. فيه قوس ورد مدهب، وعريشة خشبية زرقا، وسور أبيض، وبرج ساعة بينوّر بالليل، والنيل ورا كل ده.",
- "qasr-place":"مكان في برك الخيام في بولاق الدكرور. جواه شارع بطابع أوروبي قديم فيه لافتات ومحلات.",
+ "qasr-place":"مكان تصوير في شبرا (المظلات) جواه ديكورات بطابع ملكي وكلاسيكي: شارع بطابع أوروبي قديم فيه لافتات ومحلات، وعرش ورد أصفر، وستارة حمرا، وسلم فيلا بيضاء.",
  "rehana-place":"فيلا في الحرانية على طريق سقارة في الجيزة. جواها قاعة بجدران حمرا، وبيانو، وأقواس حجرية، وشبابيك ملونة، وصور معلقة على الحيطة.",
  "villa-location":"فيلا في أبو رواش في كرداسة. فيها مدخل أحمر مقوس، وجدار بالقرميد ونباتات متدلية، وحديقة بشجر وكرسي أبيض.",
  "villa-wazir-place":"فيلا على كورنيش النيل في سقيل. مدخلها أبيض، وجواها سلم رخام، والفيلا بتبان كاملة في لقطة واسعة في النهار.",
@@ -873,7 +873,9 @@ const PLACE_LANDMARK={
  /* «محور المشير طنطاوي، الحي العاشر، مدينة نصر» */
  "mosheer-place":"محور المشير طنطاوي",
  /* «ممرات داخل الهيئة العربية، شيراتون المطار» */
- "laura-place":"شيراتون المطار"
+ "laura-place":"فندق حرس الحدود",
+ /* «شارع سعد سليم المظلات شبرا داخل نادي اسكو» (أكده مسعد، ١ يناير) */
+ "qasr-place":"نادي اسكو"
 };
 const PLACE_FACTS={
  /* مواعيد المكان لكل الأماكن اللي مسعد أكّدها ٢٩ ديسمبر: ١٢ الضهر لـ ١٠ بالليل،
@@ -884,9 +886,9 @@ const PLACE_FACTS={
  "maadi-island-place":{},
  "villa-wazir-place":{},
  "villa-location":{hours:"من ١١ الصبح لـ ٧:٣٠ بالليل",closeMin:1170,type:"لوكيشن تصوير: فيلا بحدائق"},
- "qasr-place":{},
+ "qasr-place":{type:"لوكيشن تصوير بطابع ملكي وكلاسيكي",duration:"ساعة ونصف – ساعتين (حسب الاتفاق)"},
  "plaza-place":{},
- "laura-place":{},
+ "laura-place":{type:"لوكيشن تصوير أوبن إير جوه حديقة روكيت"},
  "madinaty-place":{},
  "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"منتجع فندقي على ساحل البحر الأحمر"},
  "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200,type:"مجمع لوكيشنات تصوير: قباب وأروقة وخلفيات"},
@@ -1590,6 +1592,8 @@ if(placeMatch){
       const bestTime=placeBestTime(p);
       facts.push([eb("Best time to shoot","أفضل وقت للتصوير"),eb(bestTime.en,bestTime.ar)]);
     }
+    /* مدة الجلسة في المكان: من كلام مسعد عن المكان نفسه (١ يناير)، مش من الباقة. */
+    if(extra.duration)facts.push(["مدة الجلسة",extra.duration]);
     if(extra.days)facts.push(["أيام التصوير",extra.days]);
     if(extra.bathroom)facts.push(["حمام وغرفة تجهيز",extra.bathroom]);
     if(extra.ac)facts.push(["تكييف",extra.ac]);

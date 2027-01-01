@@ -2,44 +2,49 @@
 // Source of truth: PLACE_FACTS in public/assets/js/app.js (what visitors see).
 export const PLACE_FACTS = {
  "loaloa-hotel-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
+  "hours": "من ١٢ الضهر لـ ١٠ بالليل",
+  "closeMin": 1320,
+  "type": "فندق على كورنيش النيل، وجواه لوكيشن تصوير"
  },
- "porto-session": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
- },
- "maadi-island-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
- },
- "villa-wazir-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
- },
+ "porto-session": {},
+ "maadi-island-place": {},
+ "villa-wazir-place": {},
  "villa-location": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
+  "hours": "من ١١ الصبح لـ ٧:٣٠ بالليل",
+  "closeMin": 1170,
+  "type": "لوكيشن تصوير: فيلا بحدائق"
  },
  "qasr-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
+  "type": "لوكيشن تصوير بطابع ملكي وكلاسيكي",
+  "duration": "ساعة ونصف – ساعتين (حسب الاتفاق)"
  },
- "plaza-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
- },
+ "plaza-place": {},
  "laura-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
+  "type": "لوكيشن تصوير أوبن إير جوه حديقة روكيت"
  },
- "madinaty-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
- },
+ "madinaty-place": {},
  "desert-rose-place": {
-  "hours": "من ١٢ الضهر لـ ١٠ بالليل"
+  "hours": "من ١٢ الضهر لـ ١٠ بالليل",
+  "closeMin": 1320,
+  "type": "منتجع فندقي على ساحل البحر الأحمر"
  },
  "flamingo-location": {
-  "hours": "من ١٢ الضهر لـ ٨ بالليل"
+  "hours": "من ١٢ الضهر لـ ٨ بالليل",
+  "closeMin": 1200,
+  "type": "مجمع لوكيشنات تصوير: قباب وأروقة وخلفيات"
  },
  "rehana-place": {
-  "hours": "من ١٢ الضهر لـ ٥ العصر"
+  "hours": "من ١٢ الضهر لـ ٥ العصر",
+  "closeMin": 1020,
+  "type": "فيلا فيها مكان داخلي وجاردن",
+  "parts": "both"
  },
  "mosheer-place": {
   "hours": "من ١٢ الضهر لـ ٥ العصر",
-  "days": "الخميس والجمعة"
+  "closeMin": 1020,
+  "days": "الخميس والجمعة",
+  "type": "مسجد ومعلم معماري",
+  "parts": "both"
  }
 };
 
@@ -64,20 +69,35 @@ export const SESSION_PACKAGES = {
   "باقة الساعة",
   "باقة الساعتين"
  ],
+ "laura": [
+  "باقة الساعة"
+ ],
  "plaza": [
   "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "qasr": [
+  "باقة الساعة"
  ],
  "villa": [
   "جلسة تصوير مع إبراهيم مطر"
  ],
+ "madinaty": [
+  "باقة الساعة"
+ ],
  "maadi-island": [
   "جلسة تصوير مع إبراهيم مطر"
+ ],
+ "wazir": [
+  "باقة الساعة"
  ],
  "loaloa-hotel": [
   "جلسة تصوير مع محمود عادل"
  ],
  "al-azhar-park": [
   "جلسة تصوير مع محمود عادل"
+ ],
+ "happiness": [
+  "باقة الساعة"
  ],
  "porto": [
   "حجز المكان فقط",
@@ -86,5 +106,8 @@ export const SESSION_PACKAGES = {
  ],
  "flamingo-adel": [
   "جلسة تصوير مع محمود عادل"
+ ],
+ "villa-wazir-2": [
+  "باقة الساعة"
  ]
 };
