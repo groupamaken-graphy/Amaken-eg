@@ -267,8 +267,11 @@ a.small-button:hover{background:#96713e}
 .admin-nav-link.is-on{background:#141210;border-color:#141210;color:#f7f5f0}
 .panel[hidden]{display:none!important}
 .admin-nav[hidden]{display:none!important}
+/* شريط الأقسام بيلزق فوق، فلما ننط لقسم أو للمحرر ما يتخبّاش تحته */
+.panel{scroll-margin-top:68px}
 @media (min-width:900px){
   body.admin-on{padding-inline-start:210px}
+  .panel{scroll-margin-top:14px}
   .admin-nav{position:fixed;inset-block:0;inset-inline-start:0;width:210px;flex-direction:column;gap:4px;padding:18px 12px;overflow-y:auto;border-inline-end:1px solid #e3dccd;background:#fffdf9}
   .admin-nav-link{width:100%;text-align:start;border:0;border-radius:10px;padding:11px 14px;background:transparent}
   .admin-nav-link.is-on{background:#141210;color:#f7f5f0}
