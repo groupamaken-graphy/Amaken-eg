@@ -170,6 +170,10 @@ async function sitemapResponse(origin, env) {
     { path: "/areas/helwan/", pr: "0.7" },
     { path: "/areas/hurghada/", pr: "0.7" },
     { path: "/areas/cairo/", pr: "0.7" },
+    { path: "/styles/river/", pr: "0.6" },
+    { path: "/styles/green/", pr: "0.6" },
+    { path: "/styles/indoor/", pr: "0.6" },
+    { path: "/styles/classic/", pr: "0.6" },
     { path: "/guides/wedding-places-cairo/", pr: "0.5" },
     { path: "/about/", pr: "0.4" },
     { path: "/faq/", pr: "0.4" }

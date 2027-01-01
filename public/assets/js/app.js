@@ -3841,7 +3841,8 @@ function renderAllPlacesPage(){
  const styleChips=(()=>{
   const live=PLACE_STYLES.filter(st=>allPlaces.some(p=>placeStyleOf(p)===st.id));
   if(!live.length)return "";
-  const chip=(id,label)=>'<a class="pg-style'+(activeStyle===id?" is-on":"")+'" href="?style='+encodeURIComponent(id)+'" data-style="'+escapePlaceHtml(id)+'" aria-pressed="'+(activeStyle===id)+'">'+escapePlaceHtml(label)+'</a>';
+  /* الشيبس بيفلتر في الصفحة نفسها، ولينكها صفحة الطابع الحقيقية (تتشارك وتتزحف). */
+  const chip=(id,label)=>'<a class="pg-style'+(activeStyle===id?" is-on":"")+'" href="'+(id?"/styles/"+encodeURIComponent(id)+"/":"/places/")+'" data-style="'+escapePlaceHtml(id)+'" aria-pressed="'+(activeStyle===id)+'">'+escapePlaceHtml(label)+'</a>';
   return '<div class="pg-styles" role="group" aria-label="طابع المكان">'+chip("","كل الأطوار")+live.map(st=>chip(st.id,st.label)).join("")+'</div>';
  })();
  if(!items.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
