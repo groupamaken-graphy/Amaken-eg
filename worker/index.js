@@ -203,7 +203,12 @@ async function ensureContentSchema(env) {
     await env.DB.prepare("SELECT faq FROM admin_places LIMIT 1").first();
   } catch {
     try { await env.DB.prepare("ALTER TABLE admin_places ADD COLUMN faq TEXT NOT NULL DEFAULT ''").run(); } catch {}
-    /* طابع المكان: قيمة واحدة من قايمة ثابتة، وفاضية يعني المكان من غير طابع. */
+  }
+  /* طابع المكان: قيمة واحدة من قايمة ثابتة، وفاضية يعني المكان من غير طابع.
+     فحص لوحده، مش جوه فحص faq — العمود ده بيتضاف حتى لو faq موجود. */
+  try {
+    await env.DB.prepare("SELECT style FROM admin_places LIMIT 1").first();
+  } catch {
     try { await env.DB.prepare("ALTER TABLE admin_places ADD COLUMN style TEXT NOT NULL DEFAULT ''").run(); } catch {}
   }
   /* «مكان متأكد»: عمود مستقل عن verified. verified بقى للدبوس بس (داخلي)،
