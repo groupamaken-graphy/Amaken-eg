@@ -120,21 +120,47 @@ Object.entries(photographers).filter(([name]) => !/فريق/.test(name)).slice(0
     ]
   });
 });
-/* ٤) بيانات المكان: رسوم الدخول والتليفون والمعلومات العملية — النوع ده لسه محتاج تأكيد مسعد،
-   فمفيش أي رقم ولا تليفون في الموك أب: مكانهم نص واضح إن البيانات جاية من المصدر وبتتأكد قبل النشر. */
-places.filter(p => sessionsOf(p.id).length).slice(0, 2).forEach(p => {
+/* ٤) بيانات المكان: رسوم الدخول وتليفون الحجز — بس للأماكن اللي بياناتها مكتوبة عندنا.
+   المصدر المكتوب: مستند «تفاصيل الأماكن من مسعد» — رسالة مسعد في الشات، ١ يناير ٢٠٢٧.
+   أي مكان مش في القايمة دي: مفيش خبر بيانات مكان، ومفيش سطر فاضي. */
+const PLACE_DATA = {
+  'qasr-place': {
+    fees: '٨٠٠ جنيه طول أيام الأسبوع، و١٠٠٠ جنيه الخميس والجمعة',
+    feesLine: 'الدخول ٨٠٠ جنيه طول أيام الأسبوع، و١٠٠٠ جنيه يوم الخميس والجمعة.',
+    includes: 'الرسوم شاملة العروسين والمصور والمساعد وفردين فري.',
+    phones: ['01029112998', '01127909700'],
+    source: 'بيانات فريق أماكن',
+    date: '١ يناير ٢٠٢٧'
+  },
+  'laura-place': {
+    fees: '',
+    feesLine: '',
+    includes: 'رسوم دخول القاعة لسه مش معلنة، ولما توصل هتتنشر بتاريخها.',
+    phones: ['01095803694'],
+    source: 'بيانات فريق أماكن',
+    date: '١ يناير ٢٠٢٧'
+  }
+};
+places.filter(p => PLACE_DATA[p.id]).forEach(p => {
+  const d = PLACE_DATA[p.id];
+  const facts = [];
+  if (d.fees) facts.push({ label: 'رسوم الدخول', value: d.fees });
+  if (d.phones.length) facts.push({ label: d.phones.length > 1 ? 'تليفونات الحجز' : 'تليفون الحجز', value: d.phones.join(' — '), tels: d.phones });
   items.push({
     type: 'بيانات المكان',
     slug: 'place-data-' + p.id,
-    title: 'بيانات ' + p.name + ': اللي بنتأكد منه قبل النشر',
-    excerpt: 'رسوم الدخول والتليفون والمعلومات العملية للمكان — بناخدها من المصدر وبنأكدها قبل ما تنشر.',
+    title: d.fees ? 'رسوم دخول ' + p.name + ' وتليفون الحجز' : 'تليفون حجز ' + p.name,
+    excerpt: d.fees
+      ? 'الدخول ' + d.fees + ' — شاملة العروسين والمصور والمساعد، ومعاها تليفونات الحجز.'
+      : 'تليفون الحجز المباشر لـ' + p.name + ' — والرسوم لسه مش معلنة.',
     place: p.id, session: '',
+    facts,
     body: [
-      'في مكان زي ' + p.name + ' فيه معلومات عملية بتفرق مع اللي بيحجز: رسوم الدخول، ورقم التواصل، وقواعد المكان.',
-      'المعلومات دي بتتجاب من المصدر الرسمي للمكان أو من صاحبه، وبتتأكد قبل ما تنشر على أماكن — مش بنكتب رقم ولا رسم من غير تأكيد.',
-      'لحد ما التأكيد يتم، الخبر بيقول إن البيانات تحت المراجعة، وبعدها بيتنشر بتاريخه.',
-      'القاعدة الحالية: مفيش أرقام تليفونات على الموقع، ومفيش رسوم على صفحات الأماكن — الخبر بتاريخه هو اللي بيوضّح المعلومة دي.'
-    ]
+      d.feesLine || (p.name + ' في ' + String(p.area || '').split('،').slice(0, 2).join('،') + '.'),
+      d.includes,
+      'المعلومات دي بتنزل بتاريخها، ولو الرسوم اتغيرت الخبر الجديد بيكمّل والقديم بيفضل بتاريخه.'
+    ].filter(Boolean),
+    source: d.source, sourceDate: d.date
   });
 });
 /* ٤) أرقام الشهر: أعداد حقيقية من الموقع. */
@@ -201,6 +227,13 @@ const css = `<style>
 .nw-art .nw-bodytext p{font-size:15px;line-height:2;margin:0 0 12px;color:#3f3a33}
 .nw-art .nw-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .nw-art .nw-shots img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+.nw-facts{margin:14px 0 16px;border:1px solid #e7e1d5;border-radius:14px;background:#fffdf8;overflow:hidden}
+.nw-fact{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #efe9dc;font-size:14px}
+.nw-fact:last-child{border-bottom:0}
+.nw-fact-l{color:#6b6459;font-weight:700;flex:none}
+.nw-fact-v{color:#2f2a23;text-align:left}
+.nw-fact-v a{color:#8a6a2f;font-weight:700;text-decoration:none}
+.nw-src{margin:14px 0 0;font-size:12px;color:#8a8275;line-height:1.8}
 .nw-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;padding:14px 16px;border:1px solid #e7e1d5;border-radius:14px;background:#fffdf8;text-decoration:none;color:inherit}
 .nw-cta b{font-size:15px}
 .nw-cta span{font-size:12.5px;color:#6b6459}
@@ -264,7 +297,9 @@ for (const it of items) {
     + '<h1>' + esc(it.title) + '</h1>'
     + '<p class="nw-meta"><span>' + esc(it.date) + '</span>' + (p ? '<span>·</span><span>' + esc(p.name) + '</span>' : '') + '</p>'
     + (img ? '<div class="nw-cover"><img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="eager" fetchpriority="high"></div>' : '')
+    + (it.facts && it.facts.length ? '<div class="nw-facts">' + it.facts.map(f => '<div class="nw-fact"><span class="nw-fact-l">' + esc(f.label) + '</span>' + (f.tels ? '<span class="nw-fact-v">' + f.tels.map(t => '<a href="tel:+2' + esc(t) + '" dir="ltr">' + esc(t) + '</a>').join('<span class="nw-sep"> — </span>') + '</span>' : '<span class="nw-fact-v">' + esc(f.value) + '</span>') + '</div>').join('') + '</div>' : '')
     + '<div class="nw-bodytext">' + it.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'
+    + (it.source ? '<p class="nw-src">آخر تحديث للبيانات: ' + esc(it.sourceDate) + ' · المصدر: ' + esc(it.source) + '</p>' : '')
     + (shots.length ? '<div class="nw-shots">' + shots.map(s => '<img src="' + esc(s) + '" alt="' + esc((p && p.name) || '') + '" loading="lazy" decoding="async">').join('') + '</div>' : '')
     + '<a class="nw-cta" href="' + ctaHref + '"><b>' + ctaLabel + '</b><span>' + esc((p && p.name) || 'أماكن') + ' ←</span></a>'
     + '<section class="nw-more"><h2>أخبار تانية</h2><div class="nw-grid">' + others.map(cardOf).join('') + '</div></section>'
