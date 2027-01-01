@@ -161,7 +161,7 @@ const PLACE_DATA = {
     date: '2027-01-01'
   },
   'rehana-place': {
-    title: 'ڤيلا ريحانة: جاردن بلازا وجاردن رويال وقاعة ڤينا — خلفيات تصوير متنوعة',
+    title: 'ڤيلا ريحانة: حدائق وقاعات وخلفيات تصوير متنوعة',
     excerpt: 'ڤيلا على طريق سقارة بالحرانية: حدائق مفتوحة وبوابات حجرية وسلم حجري وقاعة كلاسيكية ببيانو خشبي، لجلسات الزفاف والخطوبة وكتب الكتاب.',
     fees: '',
     phones: ['01127611812', '01208000199'],
@@ -180,7 +180,7 @@ const PLACE_DATA = {
     date: '2027-01-01'
   },
   'flamingo-location': {
-    title: 'فلامنجو لوكيشن: عرض الدخول ١٠٠٠ جنيه — وديكورات أوروبي وإسلامي وكلاسيكي',
+    title: 'فلامنجو لوكيشن: ديكورات أوروبي وإسلامي في مكان واحد',
     excerpt: 'مجمع لوكيشنات تصوير في المظلات بشبرا: مساحات أوبن إير وقاعات داخلية وخلفيات بتحاكي معالم شهيرة، مع عرض على دخول المكان.',
     fees: '',
     phones: ['01158000952'],
@@ -198,7 +198,7 @@ const PLACE_DATA = {
     date: '2027-01-01'
   },
   'mosheer-place': {
-    title: 'مسجد المشير طنطاوي: واجهة إسلامية وحدائق وقاعات كتب كتاب',
+    title: 'مسجد المشير طنطاوي: واجهة إسلامية وقاعات كتب كتاب',
     excerpt: 'من أشهر مواقع تصوير الزفاف والخطوبة وكتب الكتاب في القاهرة: واجهة إسلامية وسلالم وحدائق وساحات مكشوفة، وسبع قاعات لعقد القران.',
     fees: '',
     phones: ['0223890552', '0223891371', '0222626624', '01157155865'],
@@ -218,7 +218,7 @@ const PLACE_DATA = {
     date: '2027-01-01'
   },
   'villa-wazir-place': {
-    title: 'فيلا الوزير: قاعات جاردن فيروز وتيوليب وهايسندا ولوكيشن تصوير على النيل',
+    title: 'فيلا الوزير: قاعات ولوكيشن تصوير على النيل',
     excerpt: 'فيلا على كورنيش النيل في سقيل: مساحات خضراء وحمام سباحة ولوكيشن تصوير مخصص، وقاعات لكتب الكتاب والميني ويدنج.',
     fees: '',
     phones: ['01285400193', '01281819090', '01123351208'],
@@ -469,8 +469,8 @@ const css = `<style>
 .nw-hero{display:block;position:relative;border-radius:16px;overflow:hidden;margin:6px 0 18px;text-decoration:none;color:#fff;aspect-ratio:16/9}
 .nw-hero img{width:100%;height:100%;object-fit:cover;display:block}
 .nw-hero .nw-hero-copy{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(0deg,rgba(12,10,7,.9),rgba(12,10,7,.25) 70%,transparent)}
-.nw-hero h2{margin:6px 0 6px;font-size:clamp(18px,2.4vw,26px);line-height:1.3}
-.nw-hero p{margin:0;font-size:13px;line-height:1.7;color:#f2ead9}
+.nw-hero h2{margin:6px 0 6px;font-size:clamp(18px,2.4vw,26px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw-hero p{margin:0;font-size:13px;line-height:1.7;color:#f2ead9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw-type{display:inline-block;padding:3px 10px;border-radius:999px;font:700 11.5px/1.6 "Cairo",sans-serif;background:#8a6a2f;color:#fff}
 .nw-type.t-sessions{background:#3f6b3c}
 .nw-type.t-photographers{background:#2f5a74}
@@ -478,13 +478,13 @@ const css = `<style>
 .nw-type.t-booking{background:#8a6a2f}
 .nw-type.t-placedata{background:#5a5445}
 .nw-type.t-places{background:#7a4a2f}
-.nw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.nw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 @media(min-width:721px){.nw-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
-.nw-card{display:block;background:#fffdf8;border:1px solid #e7e1d5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.nw-card{display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e7e1d5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;height:100%}
 .nw-card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
-.nw-body{padding:9px 11px 11px}
-.nw-card h3{margin:6px 0 4px;font-size:13.5px;line-height:1.35}
-.nw-card p{margin:0;font-size:12px;line-height:1.6;color:#6b6459}
+.nw-body{padding:9px 11px 11px;display:flex;flex-direction:column;flex:1}
+.nw-card h3{margin:6px 0 4px;font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw-card p{margin:0;font-size:12px;line-height:1.6;color:#6b6459;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw-meta{display:flex;gap:8px;align-items:center;margin:7px 0 0;font-size:11.5px;color:#8a8275}
 .nw-empty{padding:24px;text-align:center;color:#6b6459;font-size:14px}
 .nw-morebtn{display:block;width:100%;margin:16px 0 0;padding:13px;border:1px solid #ddd2bd;border-radius:12px;background:#fffdf8;color:#8a6a2f;font:700 14px/1 "Cairo",sans-serif;cursor:pointer}
