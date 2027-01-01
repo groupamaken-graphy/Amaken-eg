@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=76">
-<script defer src="/assets/js/amaken-data.js?v=site891-20270101"></script><script defer src="/admin/admin.js?v=81"></script>
+<script defer src="/assets/js/amaken-data.js?v=site891-20270101"></script><script defer src="/admin/admin.js?v=82"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -159,6 +159,16 @@
       <div class="requests-list" id="bookingsList"><p class="muted">جارٍ تحميل الحجوزات…</p></div>
     </section>
 
+    </section>
+
+    <section class="panel requests-panel" aria-labelledby="todayTitle" data-sec="bookings">
+      <div class="section-head">
+        <div><p class="eyebrow">TODAY</p><h2 id="todayTitle">حجوزات اليوم</h2></div>
+        <span class="pending-badge" id="todayBadge" hidden></span>
+      </div>
+      <p class="muted">حجوزات النهاردة بالمكان والميعاد والعميل. «بلّغ المكان» بيفتح واتساب على رقم حجز المكان برسالة جاهزة فيها تفاصيل الحجز — المكان لازم يسجل الميعاد عنده، مش المصور بس. الرسالة مش بتتبعت لوحدها.</p>
+      <p class="message" id="todayMessage" role="status" aria-live="polite"></p>
+      <div class="requests-list" id="todayList"><p class="muted">جارٍ تحميل حجوزات اليوم…</p></div>
     </section>
 
     <section class="panel requests-panel" aria-labelledby="tomorrowTitle" data-sec="bookings">

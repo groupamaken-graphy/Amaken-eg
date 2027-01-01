@@ -3,6 +3,7 @@ import { recordAndSendRequest } from "./requests.js";
 import { json, sameOrigin, hashIp, validSession } from "./http.js";
 import { PLACES, SESSION_BOOKING, PHOTOGRAPHER_KEYS } from "./booking-map.js";
 import { PLACE_FACTS, SESSION_PACKAGES } from "./place-facts.js";
+import { PLACE_BOOKING_CONTACTS } from "./place-contacts.js";
 import { SEO } from "./seo-data.js";
 import {
   calendarSettings,
@@ -114,6 +115,16 @@ const HOURS_COLUMNS =
   "place_id, place, days, open_min, close_min, duration_min, gap_min, step_min, enabled, note, updated_at";
 
 let schemaReady = false;
+
+/* خريطة أرقام الحجز: place id + session id → { phone, source }. */
+function adminPlaceContacts() {
+  const map = { ...PLACE_BOOKING_CONTACTS };
+  for (const [sessionId, info] of Object.entries(SESSION_BOOKING || {})) {
+    const contact = info && PLACE_BOOKING_CONTACTS[info.place];
+    if (contact && !map[sessionId]) map[sessionId] = { ...contact, place: info.place };
+  }
+  return map;
+}
 
 const placeName = placeId => (PLACES.find(place => place.id === placeId) || {}).name || placeId;
 
@@ -1645,6 +1656,9 @@ async function handleBookingApi(request, env, ctx) {
     ).all();
     return json({
       bookings: results || [],
+      /* أرقام حجز الأماكن لزرار «بلّغ المكان» في اللوحة — مسار أدمن بس، مش للزائر.
+         المفاتيح بالـplace id وبالـsession id، لأن الحجز محفوظ بالاتنين. */
+      contacts: adminPlaceContacts(),
       config: BOOKING_CONFIG,
       calendar: calendarSummary(await calendarSettings(env), await calendarCheck(env), await busyCheck(env))
     });

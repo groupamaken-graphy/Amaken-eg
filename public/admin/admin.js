@@ -40,6 +40,7 @@ async function loadOverview() {
 const liveCheckNowButton = document.querySelector("#liveCheckNowButton");
 const bookingsBadge = document.querySelector("#bookingsBadge");
 let bookings = [];
+let placeContacts = {};
 const hoursList = document.querySelector("#hoursList");
 const calendarBusy = document.querySelector("#calendarBusy");
 const calendarSync = document.querySelector("#calendarSync");
@@ -1481,6 +1482,8 @@ function renderBookings() {
 
     const actions = document.createElement("div");
     actions.className = "place-row-actions";
+    const notifyVenue = venueNotifyButton(item);
+    if (notifyVenue) actions.append(notifyVenue);
     if (item.status === "pending") {
       const confirmButton = document.createElement("button");
       confirmButton.type = "button";
@@ -1934,12 +1937,107 @@ function renderTomorrow() {
   }
 }
 
+function cairoTodayIso() {
+  const now = new Date();
+  const cairo = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
+  return cairo.getFullYear() + "-" + String(cairo.getMonth() + 1).padStart(2, "0") + "-" + String(cairo.getDate()).padStart(2, "0");
+}
+
+/* رقم حجز المكان: بنجيب الحجز بالـsession id الأول، وبعدين بالـplace id. */
+function venueContact(item) {
+  if (!item) return null;
+  return placeContacts[item.session_id] || placeContacts[item.place] || null;
+}
+
+/* رسالة تبليغ المكان: المكان نفسه لازم يعرف الميعاد ويسجله عنده، مش المصور بس. */
+function venueNotifyText(item) {
+  const lines = [];
+  lines.push("حجز جديد على أماكن");
+  if (item.place) lines.push("المكان: " + item.place);
+  lines.push("التاريخ: " + bookingDay(item.date));
+  lines.push("الميعاد: " + bookingClock(item.start_min) + "–" + bookingClock(item.end_min));
+  if (item.client_name) lines.push("العميل: " + item.client_name);
+  if (item.client_phone) lines.push("الموبايل: " + item.client_phone);
+  if (item.package) lines.push("الباقة: " + item.package);
+  if (item.notes) lines.push("ملاحظات: " + item.notes);
+  lines.push("رقم الحجز: " + item.id);
+  lines.push("محتاجين تسجيل الميعاد عندكم وتأكيده.");
+  return lines.join("\n");
+}
+
+function venueNotifyLink(item) {
+  const contact = venueContact(item);
+  if (!contact || !contact.phone) return "";
+  return "https://wa.me/" + String(contact.phone).replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(venueNotifyText(item));
+}
+
+function venueNotifyButton(item) {
+  const href = venueNotifyLink(item);
+  if (!href) return null;
+  const link = document.createElement("a");
+  link.className = "small-button";
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "بلّغ المكان";
+  link.style.display = "inline-flex";
+  link.style.alignItems = "center";
+  link.style.justifyContent = "center";
+  link.style.textDecoration = "none";
+  return link;
+}
+
+/* حجوزات اليوم: مكان/ميعاد/عميل، وجنب كل واحد زرار بلّغ المكان. */
+function renderToday() {
+  const list = document.querySelector("#todayList");
+  const badge = document.querySelector("#todayBadge");
+  const message = document.querySelector("#todayMessage");
+  if (!list) return;
+  const day = cairoTodayIso();
+  const rows = bookings
+    .filter(item => String(item.date || "") === day && item.status !== "cancelled" && item.status !== "expired")
+    .sort((a, b) => Number(a.start_min) - Number(b.start_min));
+  if (badge) { badge.hidden = rows.length === 0; badge.textContent = rows.length ? arDigits(rows.length) + " النهاردة" : ""; }
+  if (message) { message.className = "message"; message.textContent = ""; }
+  list.replaceChildren();
+  if (!rows.length) { addText(list, "p", "muted", "مفيش حجوزات النهاردة."); return; }
+  for (const item of rows) {
+    const card = document.createElement("article");
+    card.className = "request-row request-pending";
+    const main = document.createElement("div");
+    main.className = "request-main";
+    const top = document.createElement("div");
+    top.className = "request-top";
+    addText(top, "h3", "", bookingClock(item.start_min) + "–" + bookingClock(item.end_min));
+    addText(top, "span", "request-kind", item.place || "");
+    addText(top, "span", "request-state " + (item.status === "confirmed" ? "approved" : "pending"), BOOKING_STATUS_LABELS[item.status] || item.status);
+    main.append(top);
+    const facts = document.createElement("dl");
+    facts.className = "request-facts";
+    factRow(facts, "العميل", item.client_name);
+    factRow(facts, "الموبايل", item.client_phone, "tel:" + item.client_phone, item.client_phone);
+    if (item.package) factRow(facts, "الباقة", item.package);
+    const contact = venueContact(item);
+    factRow(facts, "رقم حجز المكان", contact && contact.phone ? "+" + contact.phone : "مش مسجل في البيانات");
+    main.append(facts);
+    card.append(main);
+    const actions = document.createElement("div");
+    actions.className = "place-row-actions";
+    const notify = venueNotifyButton(item);
+    if (notify) actions.append(notify);
+    card.append(actions);
+    list.append(card);
+  }
+}
+
 async function loadBookings() {
   bookingsMessage.textContent = "جارٍ تحميل الحجوزات…";
   try {
     const data = await api("/api/admin/bookings");
     bookings = Array.isArray(data.bookings) ? data.bookings : [];
+    placeContacts = (data && data.contacts) || {};
     renderBookings();
+    renderToday();
     renderTomorrow();
     const live = bookings.filter(item => item.status === "pending").length;
     bookingsMessage.className = "message ok";
