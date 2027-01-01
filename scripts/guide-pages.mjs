@@ -92,9 +92,19 @@ const coverOf = place => {
   return '';
 };
 
+/* اسم الجلسة من غير اسم المكان: «مسجد المشير — الغروب» → «الغروب» */
+const shortSession = (name, placeName) => {
+  let out = String(name || '').trim();
+  const pn = String(placeName || '').trim();
+  if (pn && out.indexOf(pn) === 0) out = out.slice(pn.length).replace(/^[\s—–\-·:،]+/, '').trim();
+  if (/\sat\s/i.test(out)) out = out.split(/\sat\s/i)[0].trim();
+  if (out === pn) out = '';
+  return out;
+};
+
 const shortArea = value => {
-  const first = String(value || '').split('،')[0].replace(/\s*\d{5,7}\s*$/, '').trim();
-  return first.length > 34 ? first.slice(0, 33).trim() + '…' : first;
+  const first = String(value || '').split(/[،–—\-·]/)[0].replace(/\s*\d{5,7}\s*$/, '').trim();
+  return first.length > 30 ? first.slice(0, 29).trim() + '…' : first;
 };
 
 const arabicList = list => {
@@ -110,21 +120,32 @@ const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') 
 const style = (shell.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
 
 const extraStyle = `<style>
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:22px 0 0}
-@media (max-width:560px){.guide-grid{grid-template-columns:repeat(2,1fr);gap:12px}.guide-card img{aspect-ratio:1/1}.guide-card h3{font-size:14px}.guide-card p{font-size:12px}.guide-card .guide-body{padding:9px 10px}}
-.guide-card{display:block;border-radius:14px;overflow:hidden;background:#fffdf8;border:1px solid #e7e1d5;text-decoration:none;color:inherit}
-.guide-card img,.guide-card .guide-noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.guide-card .guide-noimg{display:flex;align-items:center;justify-content:center;background:#efe9dc;color:#b9ad93;font-size:34px;font-weight:700}
-.guide-card .guide-body{padding:12px 14px}
-.guide-card h3{margin:0 0 4px;font-size:16px}
-.guide-card p{margin:0;font-size:13px;color:#6b6459}
+.gp-intro{margin:20px 0 0;display:grid;gap:12px}
+.about-page .gp-lead{margin:0;font-size:15px;line-height:1.95;color:#3f3a33}
+.gp-note{display:flex;gap:10px;align-items:flex-start;background:#f8f2e4;border:1px solid #e6d9bd;border-radius:14px;padding:12px 14px}
+.gp-note svg{flex:none;margin-top:2px;color:#8a6a2f}
+.gp-note strong{display:block;font-size:14px;color:#6d5220;margin:0 0 3px;font-weight:700}
+.gp-note span{display:block;font-size:13px;line-height:1.85;color:#5a5347}
+.gp-h2{display:flex;align-items:center;gap:8px}
+.gp-count{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 8px;border-radius:999px;background:#f0e7d4;color:#8a6a2f;font-size:13px;font-weight:700}
+.gp-list{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 0}
+@media (min-width:720px){.gp-list{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}}
+.gp-card{display:flex;align-items:stretch;background:#fffdf8;border:1px solid #e7e1d5;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(58,48,30,.04)}
+.gp-card img,.gp-card .gp-noimg{width:112px;flex:none;object-fit:cover;display:block}
+@media (min-width:720px){.gp-card{flex-direction:column}.gp-card img,.gp-card .gp-noimg{width:100%;aspect-ratio:4/3}}
+.gp-card .gp-noimg{display:flex;align-items:center;justify-content:center;background:#efe9dc;color:#b9ad93;font-size:32px;font-weight:700}
+.gp-body{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 14px;min-width:0}
+.gp-name{font-size:16px;font-weight:700;line-height:1.35}
+.gp-area{font-size:13px;color:#6b6459;line-height:1.5}
+.gp-sessions{font-size:13px;color:#8a6a2f;line-height:1.6}
+.gp-cta{margin-top:4px;align-self:flex-start;padding:6px 12px;border:1px solid #d9cfb8;border-radius:999px;font-size:13px;font-weight:700;color:#8a6a2f;display:inline-flex;align-items:center;gap:6px;background:#fff}
+.guide-hero .cv-copy{padding-bottom:24px}
+@media (max-width:720px){.about-page .gp-lead{font-size:14.5px}}
 .guide-hero{min-height:340px;margin-bottom:4px}
 .guide-hero .cv-place h1{font-size:clamp(23px,3.4vw,42px)}
 .guide-text{margin:22px 0 0}
 .guide-text p{margin:0 0 10px;font-size:15px;line-height:1.95;color:#3f3a33}
 @media (max-width:720px){.guide-text{margin-top:16px}.guide-text p{font-size:14px}}
-.guide-book{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
-.guide-book a{padding:10px 16px;border-radius:999px;border:1px solid #d9cfb8;color:#8a6a2f;text-decoration:none;font-size:14px}
 @media (max-width:720px){.guide-hero{min-height:270px}}
 </style>`;
 
@@ -134,7 +155,8 @@ const GUIDES = [
     slug: 'wedding-places-cairo',
     occasion: 'فرح',
     h1: 'أحسن أماكن تصوير الفرح في القاهرة',
-    lead: 'أماكن منشورة على أماكن بتستقبل جلسات الفرح، وفيها جلسات مصورة فعلًا. الترتيب بعدد الجلسات المصورة في كل مكان.',
+    lead: 'أماكن بتستقبل جلسات فرح، وفيها جلسات مصورة فعلًا على أماكن. الترتيب بعدد الجلسات المصورة في كل مكان.',
+    note: 'لما تحجز من أماكن بتحجز جلسة تصوير كاملة بسعر واحد: المصور والمكان مع بعض. مش حجز مكان لوحده، والسعر اللي في الجلسة هو سعر الجلسة كلها.',
     description: 'أماكن تصوير الفرح في القاهرة: فيلات وقاعات وحدائق فيها جلسات مصورة على أماكن، وكل مكان بيفتح صفحته وجلساته وحجزه.',
     cover: { src: '/images/sessions/moshir-tantawy/EMP_3388 copy.webp', pos: 'center 0%', alt: 'مدخل مسجد المشير طنطاوي بأقواسه الحجرية' }
   }
@@ -152,10 +174,6 @@ for (const guide of GUIDES) {
   const bookable = guideSessions.filter(s => Array.isArray(s.packages) && s.packages.length);
   const photographers = [...new Set(guideSessions.map(s => s.photographer).filter(Boolean))];
 
-  const lines = [];
-  lines.push(inGuide.length + ' أماكن و' + guideSessions.length + ' جلسة مصورة، و' + bookable.length + ' جلسة فيها حجز على الموقع.');
-  lines.push('الأماكن: ' + arabicList(inGuide.map(item => item.place.name)) + '.');
-  if (photographers.length) lines.push('مصورون: ' + arabicList(photographers) + '.');
 
   const heroImg = guide.cover && exists(decodeURIComponent(guide.cover.src)) ? guide.cover : null;
   const hero = heroImg
@@ -167,15 +185,30 @@ for (const guide of GUIDES) {
       + '</div></div></section>'
     : '';
 
+  /* زرار واحد لكل مكان: الكارت نفسه لينك واحد لصفحة المكان، والجلسات سطر واحد جواه.
+     مفيش زرار لكل جلسة — الجلسة بتتختار جوه صفحة المكان. */
+  const arrow = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const cards = inGuide.map(({ place, count }) => {
     const cover = coverOf(place);
-    return '<a class="guide-card" href="/places/' + encodeURIComponent(place.id) + '/">'
-      + (cover ? '<img src="' + esc(cover) + '"' + respAttrs(cover, 46, 22) + ' alt="' + esc(place.name) + '" loading="lazy" decoding="async">' : '<span class="guide-noimg" aria-hidden="true">A</span>')
-      + '<div class="guide-body"><h3>' + esc(place.name) + '</h3><p>' + esc(shortArea(place.area)) + (count ? ' · ' + count + (count === 1 ? ' جلسة' : ' جلسات') : '') + '</p></div></a>';
+    const own = sessionsOfPlace(place.id);
+    const bookableHere = own.filter(x => Array.isArray(x.packages) && x.packages.length);
+    const variants = [...new Set(own.map(x => shortSession(x.name, place.name)).filter(Boolean))];
+    /* سطر واحد بس، وبس لما المكان فيه أكتر من جلسة: أسماء الجلسات لو كلها ليها اسم مختلف،
+       وإلا العدد لوحده. الأماكن اللي فيها جلسة واحدة مش بتاخد سطر — الاسم فوق كفاية. */
+    const sessionLine = count > 1
+      ? (variants.length >= 2 && variants.length >= count - 1
+        ? count + ' جلسات: ' + variants.slice(0, 3).join(' · ')
+        : count + ' جلسات مصورة')
+      : '';
+    const href = '/places/' + encodeURIComponent(place.id) + '/' + (bookableHere.length ? '#sessions' : '');
+    return '<a class="gp-card" href="' + href + '">'
+      + (cover ? '<img src="' + esc(cover) + '"' + respAttrs(cover, 27, 22) + ' alt="' + esc(place.name) + '" loading="lazy" decoding="async">' : '<span class="gp-noimg" aria-hidden="true">A</span>')
+      + '<span class="gp-body"><span class="gp-name">' + esc(place.name) + '</span>'
+      + '<span class="gp-area">' + esc(shortArea(place.area)) + '</span>'
+      + (sessionLine ? '<span class="gp-sessions">' + esc(sessionLine) + '</span>' : '')
+      + '<span class="gp-cta">' + (bookableHere.length ? 'احجز جلسة' : 'شوف الجلسات') + arrow + '</span>'
+      + '</span></a>';
   }).join('');
-
-  /* نفس مسار الحجز: اللينكات بتفتح صفحات المكان والجلسة اللي فيها زرار الحجز نفسه. */
-  const bookLinks = bookable.slice(0, 6).map(s => '<a href="/sessions/' + encodeURIComponent(s.id) + '/">احجز ' + esc(s.name) + '</a>').join('');
 
   const page = head
     .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(guide.h1) + ' | Amaken</title>')
@@ -185,10 +218,13 @@ for (const guide of GUIDES) {
     + '\n' + header
     + '\n' + hero + '\n'
     + '<main class="about-page">\n'
-    + '<div class="guide-text">' + [guide.lead].concat(lines).map(line => '<p>' + esc(line) + '</p>').join('') + '</div>\n'
-    + (bookLinks ? '<div class="guide-book">' + bookLinks + '</div>\n' : '')
-    + '<h2>الأماكن</h2>\n'
-    + '<div class="guide-grid">' + cards + '</div>\n'
+    + '<div class="gp-intro">'
+    + '<p class="gp-lead">' + esc(guide.lead) + '</p>'
+    + '<div class="gp-note"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l2.6 2.6L16 9.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    + '<div><strong>الحجز جلسة تصوير كاملة</strong><span>' + esc(guide.note) + '</span></div></div>'
+    + '</div>\n'
+    + '<h2 class="gp-h2">الأماكن <span class="gp-count">' + inGuide.length + '</span></h2>\n'
+    + '<div class="gp-list">' + cards + '</div>\n'
     + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/areas/">كل المناطق</a><a class="ghost" href="/about/">عن المشروع</a></div>\n'
     + '</main>\n'
     + footer + '\n</body>\n</html>\n';
