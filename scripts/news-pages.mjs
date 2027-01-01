@@ -463,6 +463,18 @@ const css = `<style>
 .nw-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
 .nw-head h1{margin:0;font-size:clamp(22px,3vw,32px)}
 .nw-note{margin:0;font-size:12.5px;color:#6b6459}
+.nw-search{position:relative;margin:0 0 12px}
+.nw-search input{width:100%;padding:12px 40px 12px 14px;border:1px solid #ddd2bd;border-radius:12px;background:#fffdf8;font:600 14px/1.4 "Cairo",sans-serif;color:#241f17}
+.nw-search input:focus{outline:none;border-color:#8a6a2f;box-shadow:0 0 0 3px rgba(138,106,47,.12)}
+.nw-search .nw-sicon{position:absolute;top:50%;left:12px;transform:translateY(-50%);color:#8a8275;font-size:15px;pointer-events:none}
+.nw-results{margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.nw-hit{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #e7e1d5;border-radius:12px;background:#fffdf8;text-decoration:none;color:inherit}
+.nw-hit b{font-size:14px;font-weight:700}
+.nw-hit span{font-size:12px;color:#6b6459}
+.nw-nohit{padding:14px 16px;border:1px solid #e7e1d5;border-radius:12px;background:#fffdf8}
+.nw-nohit p{margin:0 0 4px;font-size:14px;color:#3f3a33}
+.nw-nohit b{font-size:15px;color:#2f2a23}
+.nw-nohit a{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:10px 18px;border-radius:999px;background:#8a6a2f;color:#fffdf8;font:700 14px/1 "Cairo",sans-serif;text-decoration:none}
 .nw-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
 .nw-chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid #ddd2bd;background:#fffdf8;color:#6b6459;font:600 13px/1 "Cairo",sans-serif;cursor:pointer}
 .nw-chip.is-on{background:#8a6a2f;border-color:#8a6a2f;color:#fff}
@@ -540,8 +552,22 @@ const cardOf = it => {
 const rest = items.filter((_, i) => i !== heroIndex);
 const types = ['الكل', ...TYPE_ORDER.filter(t => items.some(i => i.type === t))];
 const counts = Object.fromEntries(types.map(t => [t, t === 'الكل' ? items.length : items.filter(i => i.type === t).length]));
+/* فهرس البحث: كل مكان عندنا — اللي في /places/ واللي له خبر/بيانات — باسمه ومنطقته. */
+const searchIndex = (() => {
+  const byId = new Map();
+  places.forEach(p => byId.set(p.id, { id: p.id, n: p.name, a: shortArea(p), u: '/places/' + p.id + '/' }));
+  items.forEach(it => {
+    if (!it.place) return;
+    if (!byId.has(it.place)) {
+      const p = places.find(x => x.id === it.place);
+      byId.set(it.place, { id: it.place, n: p ? p.name : it.place, a: p ? shortArea(p) : '', u: '/news/' + it.slug + '/' });
+    }
+  });
+  return [...byId.values()].sort((x, y) => String(x.n).localeCompare(String(y.n), 'ar'));
+})();
 const indexBody = '<main class="nw-wrap">'
   + '<div class="nw-head"><h1>أخبار أماكن التصوير</h1><p class="nw-note">كل جديد على أماكن: أماكن وجلسات ومصورين وبيانات الأماكن، بتاريخ كل خبر.</p></div>'
+  + '<div class="nw-search"><input id="nwSearch" type="search" placeholder="ابحث باسم المكان أو المنطقة…" aria-label="ابحث عن مكان" autocomplete="off"><span class="nw-sicon" aria-hidden="true">⌕</span><div class="nw-results" id="nwResults" hidden></div></div>'
   + '<div class="nw-chips" role="group" aria-label="فلترة الأخبار">' + types.map((t, i) => '<button type="button" class="nw-chip' + (i === 0 ? ' is-on' : '') + '" data-nw="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + ' (' + arNum(counts[t]) + ')</button>').join('') + '</div>'
   + '<a class="nw-hero" href="/news/' + encodeURIComponent(hero.slug) + '/">'
   + (heroImg ? '<img src="' + esc(heroImg) + '" alt="' + esc(hero.title) + '" loading="eager" fetchpriority="high">' : '')
@@ -553,7 +579,17 @@ const indexBody = '<main class="nw-wrap">'
   + `<script>(function(){var chips=[].slice.call(document.querySelectorAll('.nw-chip'));var cards=[].slice.call(document.querySelectorAll('#nwGrid .nw-card'));var empty=document.getElementById('nwEmpty');var more=document.getElementById('nwMore');var open=false;
 function apply(){var t=(document.querySelector('.nw-chip.is-on')||{}).getAttribute?document.querySelector('.nw-chip.is-on').getAttribute('data-nw'):'الكل';var shown=0;cards.forEach(function(k){var ok=(t==='الكل'||k.getAttribute('data-type')===t);var capped=k.classList.contains('is-extra')&&!open&&t==='الكل';k.hidden=!ok||capped;if(ok)shown++;});empty.hidden=shown>0;if(more)more.hidden=open||t!=='الكل';}
 chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false');});c.classList.add('is-on');c.setAttribute('aria-pressed','true');apply();});});
-if(more)more.addEventListener('click',function(){open=true;apply();});})();</script>`;
+if(more)more.addEventListener('click',function(){open=true;apply();});})();</script>`
+  + `<script>(function(){var IDX=${JSON.stringify(searchIndex)};
+var box=document.getElementById('nwSearch'),out=document.getElementById('nwResults'),hero=document.querySelector('.nw-hero'),grid=document.getElementById('nwGrid'),chips=document.querySelector('.nw-chips'),moreBtn=document.getElementById('nwMore');
+function norm(t){return String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
+function show(on){if(hero)hero.hidden=on;if(grid)grid.hidden=on;if(chips)chips.hidden=on;if(on&&moreBtn)moreBtn.hidden=true;out.hidden=!on;}
+function run(){var q=norm(box.value);if(!q){show(false);out.innerHTML='';return;}
+ var hits=IDX.filter(function(p){return norm(p.n).indexOf(q)>=0||norm(p.a).indexOf(q)>=0;}).slice(0,6);
+ if(!hits.length){out.innerHTML='<div class="nw-nohit"><p><b>المكان ده مش عندنا لسه.</b></p><p>لو المكان موجود وعايزه يظهر على أماكن، ابعتلنا بياناته ونراجعها قبل النشر.</p><a href="/add-place/">أضف مكان</a></div>';}
+ else{out.innerHTML=hits.map(function(p){return '<a class="nw-hit" href="'+p.u+'"><b>'+String(p.n).replace(/[<>&]/g,'')+'</b><span>'+String(p.a||'').replace(/[<>&]/g,'')+'</span></a>';}).join('');}
+ show(true);}
+box.addEventListener('input',run);box.addEventListener('search',run);})();</script>`;
 
 const indexJsonLd = {
   '@context': 'https://schema.org', '@type': 'CollectionPage',
@@ -607,6 +643,17 @@ for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   if (!keep.has(entry.name)) fs.rmSync(path.join(dir, entry.name), { recursive: true, force: true });
 }
+/* بيانات الأماكن (رسوم/مواعيد/قاعات) بتتصدّر لمستند البوت كمان — مصدر واحد. */
+fs.writeFileSync(path.join(here, 'place-data.json'), JSON.stringify(
+  Object.fromEntries(places.filter(p => PLACE_DATA[p.id]).map(p => [p.id, {
+    name: p.name,
+    area: shortArea(p),
+    facts: (PLACE_DATA[p.id].extraFacts || []),
+    fees: PLACE_DATA[p.id].fees || '',
+    body: PLACE_DATA[p.id].body || [],
+    source: PLACE_DATA[p.id].source || '',
+    date: PLACE_DATA[p.id].date || ''
+  }])), null, 1) + '\n');
 fs.writeFileSync(path.join(here, 'news-index.json'), JSON.stringify({
   updated: TODAY,
   items: items.map(it => ({ slug: it.slug, type: it.type, date: it.date, title: it.title }))

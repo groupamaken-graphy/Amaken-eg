@@ -81,6 +81,10 @@ const hasPhotos = p => !!p && ((photos[p.folder] || 0) > 0 || sessions.some(s =>
 const livePlace = p => p && p.published === true && hasPhotos(p);
 const liveSession = s => s && s.published !== false && livePlace(places.find(p => p.id === s.placeId)) && (photos[folderOf(s)] || 0) > 0;
 const live = places.filter(livePlace);
+/* بيانات الأماكن من البحث (رسوم/مواعيد/قاعات/خلفيات) — بتتولد من مولّد الأخبار. */
+const PLACE_DATA = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'place-data.json'), 'utf8')); } catch { return {}; }
+})();
 const liveSessions = sessions.filter(liveSession);
 
 const clock = m => {
@@ -107,7 +111,8 @@ const fingerprint = crypto.createHash('sha1').update(JSON.stringify({
   p: live.map(p => [p.id, p.name, p.area]),
   s: liveSessions.map(s => [s.id, s.name, s.placeId, s.photographer, priceOf(s)]),
   f: FACTS,
-  a: live.map(p => [p.id, (aliases[p.id] || []).join('|')])
+  a: live.map(p => [p.id, (aliases[p.id] || []).join('|')]),
+  d: PLACE_DATA
 })).digest('hex').slice(0, 10);
 
 push('١. جدول الحقائق — المصدر هو الموقع');
@@ -141,6 +146,20 @@ for (const p of live) {
   if (f.capacity) bits.push('السعة: ' + f.capacity);
   if (f.parking) bits.push('موقف: ' + f.parking);
   if (bits.length) push('• ' + p.name + ': ' + bits.join(' — '));
+}
+
+H('بيانات الأماكن من البحث — رسوم ومواعيد وقاعات وخلفيات');
+push('المعلومات دي متجمّعة من البحث ومصدرها مكتوب جنبها. قواعد الرد عليها:');
+push('• الرسوم تتقال دايمًا معاها «بتتغير — أكد وقت الحجز». ممنوع تقولها كسعر نهائي أو تعمل بيها وعد.');
+push('• أي رقم تليفون ما يتقالش من المستند ده خالص — الأرقام بتيجي من صفحة المكان أو من مسعد.');
+push('• ممنوع توعد بحاجة مش على الموقع (حجز ميعاد معين، خصم، توفير قاعة).');
+for (const [id, d] of Object.entries(PLACE_DATA)) {
+  push('');
+  push('• ' + d.name + (d.area ? ' — ' + d.area : '') + ' — ' + SITE + '/places/' + id + '/');
+  if (d.fees) push('  رسوم الدخول: ' + d.fees + ' (بتتغير — أكد وقت الحجز).');
+  for (const f of (d.facts || [])) push('  ' + f.label + ': ' + f.value);
+  for (const line of (d.body || [])) push('  ' + line);
+  if (d.source) push('  المصدر: ' + d.source + (d.date ? ' — ' + d.date : ''));
 }
 
 H('قواعد الحجز اللي لازم تتقال للعميل');
