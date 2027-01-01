@@ -33,6 +33,21 @@ async function publishedIds() {
 }
 const published = await publishedIds();
 const places = literal('window.AMAKEN_DATA.placeDirectory=[').filter(p => p.published && published.has(p.id));
+/* المدينة والمحافظة لكل مكان: نفس اللي في amaken-data.js، بتدخل في فهرس البحث
+   عشان البحث بالمحافظة أو المدينة يلاقي المكان. */
+const placeGeo = (() => {
+  const i = src.indexOf('window.AMAKEN_DATA.placeGeo=');
+  if (i < 0) return {};
+  const open = src.indexOf('{', i);
+  let depth = 0, quote = null, esc = false, end = -1;
+  for (let k = open; k < src.length; k++) {
+    const c = src[k];
+    if (quote) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
+    if (c === '{') depth++; else if (c === '}') { depth--; if (!depth) { end = k; break; } }
+  }
+  return new Function('return ' + src.slice(open, end + 1))();
+})();
 const allSessions = literal('window.AMAKEN_DATA.sessions=[').filter(s => !s.hidden);
 /* الجلسات المنشورة بس — نفس قاعدة /sessions/ وخريطة الموقع (D1: status=published).
    مصدرها خريطة الموقع نفسها؛ لو الخريطة رجعت فاضية بنوقف بدل ما نولّد أخبار لصفحات ٤٠٤. */
@@ -533,6 +548,25 @@ const css = `<style>
 .nw-cta span{font-size:12.5px;color:#6b6459}
 .nw-more{margin:26px 0 0}
 .nw-more h2{font-size:18px;margin:0 0 10px}
+/* شريط بحث الرئيسية نفسه على صفحات الأخبار */
+.nw-searchband{background:#f7f5f0;padding:14px 0 2px}
+.nw-searchwrap{max-width:760px;margin:0 auto;padding:0 16px}
+.nw-searchband .place-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e7dfd2;border-radius:999px;padding:13px 18px;box-shadow:0 14px 34px rgba(36,31,25,.12);margin:0 auto;max-width:720px}
+.nw-searchband .place-search input{border:0;outline:0;background:transparent;font:inherit;font-size:15.5px;width:100%;color:#292820}
+.nw-searchband .place-search span{color:#A7834D;font-size:17px}
+/* نفس شبكة نتايج البحث اللي على الرئيسية: كارتين على الموبايل وأربعة على الديسكتوب */
+.nw-searchband .place-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 0 4px}
+@media(min-width:721px){.nw-searchband .place-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.nw-searchband .place-cards:empty{display:none}
+/* اسم النتيجة: سطرين بالكتير بدل ما يتقطع في نص الكلمة */
+.nw-searchband .search-card-live .sc-line{width:100%}
+.nw-searchband .search-card-live .sc-name{font-size:12.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.nw-searchband .search-card-live .sc-by{font-size:10px}
+/* كروت جلساتنا في المكان ده: نفس كارت الجلسة اللي في الموقع */
+.nw-sessions{margin:24px 0 0}
+.nw-sessions h2{font-size:18px;margin:0 0 10px}
+.nw-sessions .session-rail{gap:16px;padding:4px 2px 12px;align-items:flex-start}
+@media(min-width:721px){.nw-sessions .session-rail{overflow:visible;flex-wrap:wrap}.nw-sessions .session-card{flex:0 0 calc((100% - 32px)/3)}}
 </style>`;
 
 const base = 'https://ph.groupamaken.workers.dev';
@@ -552,6 +586,72 @@ const page = (title, description, canonical, bodyHtml, jsonld, lang) => {
   .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + canonical + '">')
   .replace('</head>', style + css + (jsonld ? '<script type="application/ld+json">' + JSON.stringify(jsonld) + '</script>' : '') + '\n</head>')
   + '\n' + pageHeader + '\n' + bodyHtml + '\n' + pageBand + '\n' + pageFooter + '\n</body>\n</html>\n';
+};
+
+/* ---------- شريط بحث الرئيسية على صفحات الأخبار ---------- */
+const searchBand = lang => {
+  const en = lang === 'en';
+  const ph = en ? 'Search by place, address or area…' : 'ابحث باسم المكان أو عنوانه أو المنطقة…';
+  const label = en ? 'Search for a photography place' : 'ابحث عن مكان تصوير';
+  return '<div class="nw-searchband"><div class="nw-searchwrap">'
+    + '<label class="place-search"><span aria-hidden="true">⌕</span><input id="placeSearch" type="search" placeholder="' + esc(ph) + '" aria-label="' + esc(label) + '" autocomplete="off"></label>'
+    + '<div class="search-status" id="searchStatus" hidden aria-live="polite"></div>'
+    + '<div class="place-cards" id="placePills"></div>'
+    + '</div></div>';
+};
+
+/* ---------- كروت جلساتنا في المكان ---------- */
+const KIND_AR_MAP = { 'ARCHITECTURE & ELEGANCE': 'عمارة وأناقة', 'ARCHITECTURE': 'عمارة', 'CLASSIC LOCATION': 'مكان كلاسيكي', 'EVENT VENUE': 'مكان مناسبات', 'HISTORIC LANDMARK': 'معلم تاريخي', 'HOTEL LOCATION': 'فندق', 'LUXURY VILLA': 'فيلا فاخرة', 'OPEN AIR LOCATION': 'مكان مفتوح', 'OPEN AIR': 'مكان مفتوح', 'PALACE LOCATION': 'قصر', 'PANORAMIC VENUE': 'مكان بانورامي', 'PARK LOCATION': 'حديقة', 'PHOTOGRAPHY LOCATION': 'مكان تصوير', 'PHOTOGRAPHY SESSION': 'جلسة تصوير', 'PRIVATE VILLA': 'فيلا خاصة', 'RESORT LOCATION': 'منتجع', 'RIVERSIDE LOCATION': 'على النيل', 'URBAN LOCATION': 'مكان حضري', 'VILLA LOCATION': 'فيلا', 'VILLA SESSION': 'جلسة فيلا' };
+const kindLabelOf = v => KIND_AR_MAP[String(v || '').trim().toUpperCase()] || '';
+/* صورة الجلسة نفسها من غير أي كتابة عليها: قاعدة مسعد إن الصورة لوحدها والنص تحتها.
+   صور الكروت الجاهزة (/images/cards) فيها اسم المكان والمصور مطبوعين جوه الصورة،
+   فبنستخدمها بس لو مفيش صورة جلسة. */
+const sessionCardImage = s => {
+  const folder = s.imageFolder || s.id;
+  const files = Array.isArray(s.photoFiles) ? s.photoFiles : [];
+  for (const f of [files[0], 'cover.webp', '01.webp']) {
+    if (!f) continue;
+    const rel = '/images/sessions/' + folder + '/' + f;
+    if (!exists(rel)) continue;
+    const base = rel.replace(/\.(webp|jpe?g)$/i, '');
+    const parts = [[base + '.480.webp', 480], [base + '.960.webp', 960], [rel, 1600]].filter(x => exists(x[0]));
+    return { src: parts.length > 1 ? parts[1][0] : rel, set: parts.map(x => x[0] + ' ' + x[1] + 'w').join(', ') };
+  }
+  const curated = '/images/cards/' + s.id + '.270.jpg';
+  if (exists(curated)) return { src: curated, set: curated + ' 270w, /images/cards/' + s.id + '.jpg 540w' };
+  return { src: '', set: '' };
+};
+const sessionCardOf = (s, en) => {
+  const shot = sessionCardImage(s);
+  const who = s.photographer || 'إبراهيم مطر';
+  const alt = en ? s.name : s.name + ' | جلسة تصوير ' + who;
+  /* السطر الصغير تحت الصورة: اسم المصور. هو اللي بيفرّق بين جلستين
+     نفس المكان بنفس الاسم، وهو اللي المستخدم بيدوّر عليه. */
+  const kind = en ? 'Photography by ' + who : 'تصوير ' + who;
+  return '<a class="session-card" href="/sessions/' + encodeURIComponent(s.id) + '/">'
+    + '<div class="card-photo">'
+    + (shot.src ? '<img src="' + esc(encodeURI(shot.src)) + '"' + (shot.set ? ' srcset="' + esc(shot.set) + '" sizes="(max-width:720px) 250px, 240px"' : '') + ' alt="' + esc(alt) + '" loading="lazy" decoding="async" onerror="this.remove()">' : '')
+    + '<span class="photo-placeholder">A</span><span class="card-photo-tag">' + (en ? 'AMAKEN · SESSION' : 'جلسة تصوير') + '</span></div>'
+    + '<div class="card-meta"><small>' + esc(kind) + '</small><h3>' + esc(s.name) + '</h3><p>' + esc(shortArea(s)) + '</p>'
+    + '<div class="card-open"><span>' + (en ? 'View session' : 'شاهد تفاصيل الجلسة') + '</span><span>' + (en ? '→' : '←') + '</span></div></div></a>';
+};
+/* جلسات المكان المنشورة بس. جلسة الخبر نفسه مش بتتحط عشان زرار «افتح الجلسة» تحت
+   بيعمل نفس الشغل. مكان مخفي أو مش عندنا = مفيش كروت. */
+const sessionsOfPlace = (p, skipId) => {
+  if (!p) return [];
+  return sessions
+    .filter(s => s.placeId === p.id && s.id !== skipId)
+    .map(s => ({ s, photos: photoCount(s) }))
+    .sort((a, b) => b.photos - a.photos || String(a.s.id).localeCompare(String(b.s.id)))
+    .slice(0, 3)
+    .map(x => x.s);
+};
+const sessionsSection = (p, skipId, lang) => {
+  const list = sessionsOfPlace(p, skipId);
+  if (!list.length) return '';
+  const en = lang === 'en';
+  return '<section class="nw-sessions"><h2>' + (en ? 'Our sessions at this place' : 'جلساتنا في المكان ده') + '</h2>'
+    + '<div class="session-rail">' + list.map(s => sessionCardOf(s, en)).join('') + '</div></section>';
 };
 
 /* ---------- صفحة الأخبار ---------- */
@@ -578,19 +678,19 @@ const counts = Object.fromEntries(types.map(t => [t, t === 'الكل' ? items.le
 /* فهرس البحث: كل مكان عندنا — اللي في /places/ واللي له خبر/بيانات — باسمه ومنطقته. */
 const searchIndex = (() => {
   const byId = new Map();
-  places.forEach(p => byId.set(p.id, { id: p.id, n: p.name, a: shortArea(p), u: '/places/' + p.id + '/' }));
+  places.forEach(p => byId.set(p.id, { id: p.id, n: p.name, a: shortArea(p), f: String(p.area || ''), c: (placeGeo[p.id] || {}).city || '', g: (placeGeo[p.id] || {}).gov || '', u: '/places/' + p.id + '/' }));
   items.forEach(it => {
     if (!it.place) return;
     if (!byId.has(it.place)) {
       const p = places.find(x => x.id === it.place);
-      byId.set(it.place, { id: it.place, n: p ? p.name : it.place, a: p ? shortArea(p) : '', u: '/news/' + it.slug + '/' });
+      byId.set(it.place, { id: it.place, n: p ? p.name : it.place, a: p ? shortArea(p) : '', f: p ? String(p.area || '') : '', c: p ? ((placeGeo[p.id] || {}).city || '') : '', g: p ? ((placeGeo[p.id] || {}).gov || '') : '', u: '/news/' + it.slug + '/' });
     }
   });
   return [...byId.values()].sort((x, y) => String(x.n).localeCompare(String(y.n), 'ar'));
 })();
 const indexBody = '<main class="nw-wrap">'
   + '<div class="nw-head"><h1>أخبار أماكن التصوير</h1><p class="nw-note">كل جديد على أماكن: أماكن وجلسات ومصورين وبيانات الأماكن، بتاريخ كل خبر.</p></div>'
-  + '<div class="nw-search"><input id="nwSearch" type="search" placeholder="ابحث باسم المكان أو المنطقة…" aria-label="ابحث عن مكان" autocomplete="off"><div class="nw-results" id="nwResults" hidden></div></div>'
+  + '<div class="nw-search"><input id="nwSearch" type="search" placeholder="ابحث باسم المكان أو عنوانه أو المنطقة أو المدينة أو المحافظة…" aria-label="ابحث باسم المكان أو عنوانه أو المنطقة أو المدينة أو المحافظة" autocomplete="off"><div class="nw-results" id="nwResults" hidden></div></div>'
   + '<div class="nw-chips" role="group" aria-label="فلترة الأخبار">' + types.map((t, i) => '<button type="button" class="nw-chip' + (i === 0 ? ' is-on' : '') + '" data-nw="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + ' (' + arNum(counts[t]) + ')</button>').join('') + '</div>'
   + '<a class="nw-hero" href="/news/' + encodeURIComponent(hero.slug) + '/">'
   + (heroImg ? '<span class="nw-hero-media"><img src="' + esc(heroImg) + '" alt="' + esc(hero.title) + '" loading="eager" fetchpriority="high"><span class="nw-type nw-hero-chip ' + typeClass(hero.type) + '">' + esc(hero.type) + '</span></span>' : '')
@@ -607,8 +707,12 @@ if(more)more.addEventListener('click',function(){open=true;apply();});})();</scr
 var box=document.getElementById('nwSearch'),out=document.getElementById('nwResults'),hero=document.querySelector('.nw-hero'),grid=document.getElementById('nwGrid'),chips=document.querySelector('.nw-chips'),moreBtn=document.getElementById('nwMore');
 function norm(t){return String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
 function show(on){if(hero)hero.hidden=on;if(grid)grid.hidden=on;if(chips)chips.hidden=on;if(on&&moreBtn)moreBtn.hidden=true;out.hidden=!on;}
-function run(){var q=norm(box.value);if(!q){show(false);out.innerHTML='';return;}
- var hits=IDX.filter(function(p){return norm(p.n).indexOf(q)>=0||norm(p.a).indexOf(q)>=0;}).slice(0,6);
+/* البحث بالمكان أو عنوانه أو المنطقة أو المدينة أو المحافظة: بنستخدم بحث الموقع
+   نفسه (amaken-search.js) عشان الحروف والمرادفات تبقى زي شريط بحث الرئيسية. */
+function match(q){var S=window.AMAKEN_SEARCH;return IDX.filter(function(p){
+ return S?S.matchesSearch(q,[p.n,p.f,p.c,p.g]):(norm(p.n+p.f).indexOf(norm(q))>=0);});}
+function run(){var q=String(box.value||'').trim();if(!q){show(false);out.innerHTML='';return;}
+ var hits=match(q).slice(0,6);
  if(!hits.length){out.innerHTML='<div class="nw-nohit"><p><b>المكان ده مش عندنا لسه.</b></p><p>لو المكان موجود وعايزه يظهر على أماكن، ابعتلنا بياناته ونراجعها قبل النشر.</p><a href="/add-place/">أضف مكان</a></div>';}
  else{out.innerHTML=hits.map(function(p){return '<a class="nw-hit" href="'+p.u+'"><b>'+String(p.n).replace(/[<>&]/g,'')+'</b><span>'+String(p.a||'').replace(/[<>&]/g,'')+'</span></a>';}).join('');}
  show(true);}
@@ -632,7 +736,7 @@ for (const it of items) {
   const others = items.filter(x => x.slug !== it.slug).slice(0, 3);
   const ctaHref = it.session ? '/sessions/' + it.session + '/' : (it.place ? '/places/' + it.place + '/' : '/places/');
   const ctaLabel = it.session ? 'افتح الجلسة كاملة' : (it.place ? 'افتح صفحة المكان' : 'كل الأماكن');
-  const body = '<main class="nw-art"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '>'
+  const body = searchBand(it.lang) + '<main class="nw-art"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '>'
     + '<span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
     + '<h1>' + esc(it.title) + '</h1>'
     + (it.lang === 'en'
@@ -644,6 +748,7 @@ for (const it of items) {
     + (it.source ? '<p class="nw-src">آخر تحديث للبيانات: ' + esc(arDate(it.date)) + ' · المصدر: ' + esc(it.source) + '</p>' : '')
     + (shots.length ? '<div class="nw-shots">' + shots.map(s => '<img src="' + esc(s) + '" alt="' + esc((p && p.name) || '') + '" loading="lazy" decoding="async">').join('') + '</div>' : '')
     + '<a class="nw-cta" href="' + ctaHref + '"><b>' + ctaLabel + '</b><span>' + esc((p && p.name) || 'أماكن') + ' ←</span></a>'
+    + sessionsSection(p, it.session, it.lang)
     + '<section class="nw-more"><h2>أخبار تانية</h2><div class="nw-grid">' + others.map(cardOf).join('') + '</div></section>'
     + '</main>';
   const jsonld = {

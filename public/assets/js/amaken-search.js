@@ -104,5 +104,13 @@
    });
  };
 
- window.AMAKEN_SEARCH={normalize,matchesSearch,variants,stripAl,SYNONYM_ROWS};
+ /* المدينة والمحافظة لكل مكان (من amaken-data.js) بيدخلوا في البحث
+   مع الاسم والعنوان والمنطقة، عشان البحث بـ«الجيزة» يلاقي مكان عنوانه مش مكتوب فيه المحافظة. */
+ const geoValues=id=>{
+   const geo=(window.AMAKEN_DATA&&window.AMAKEN_DATA.placeGeo)||{};
+   const g=geo[id]||{};
+   return [g.city,g.gov].filter(Boolean);
+ };
+
+ window.AMAKEN_SEARCH={normalize,matchesSearch,variants,stripAl,SYNONYM_ROWS,geoValues};
 })();

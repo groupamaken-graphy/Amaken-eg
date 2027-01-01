@@ -66,6 +66,31 @@ window.AMAKEN_DATA.placeDirectory=[
 {id:"salahdin-citadel",published:true,coordinates:[30.0287457,31.2597144],name:"قلعة صلاح الدين",kind:"HISTORIC LANDMARK",category:"قاعات ومعمار",area:"قلعة صلاح الدين، الأباجية، الخليفة، محافظة القاهرة 4252360",folder:null,session:null,description:"معلم تاريخي بمنطقة الأباجية في حي الخليفة بالقاهرة."},
 {id:"villa-location",closeMin:1080,published:true,coordinates:[30.0599977,31.0947482],name:"لوكيشن الفيلا",kind:"VILLA LOCATION",category:"فيلات وحدائق",area:"أبو رواش، كرداسة، الجيزة",folder:"villa",session:"villa",description:"فيلا تقع بمنطقة أبو رواش في كرداسة بمحافظة الجيزة."}
 ];
+/* المدينة والمحافظة لكل مكان: للبحث بس، مش بتتعرض في الصفحة.
+   العنوان الكامل جوه area، والسطر ده بيضيف المدينة والمحافظة عشان البحث
+   بـ«القاهرة» أو «الجيزة» أو «الغردقة» يلاقي المكان. */
+window.AMAKEN_DATA.placeGeo={
+ "loaloa-hotel-place":{city:"القاهرة",gov:"القاهرة"},
+ "al-azhar-park-place":{city:"القاهرة",gov:"القاهرة"},
+ "desert-rose-place":{city:"الغردقة",gov:"البحر الأحمر"},
+ "happiness-place":{city:"حلوان",gov:"القاهرة"},
+ "el-makan":{city:"الجيزة",gov:"الجيزة"},
+ "porto-session":{city:"القاهرة",gov:"القاهرة"},
+ "golf-session":{city:"القاهرة",gov:"القاهرة"},
+ "flamingo-location":{city:"القاهرة",gov:"القاهرة"},
+ "villa-wazir-place":{city:"أوسيم",gov:"الجيزة"},
+ "panorama-place":{city:"القاهرة",gov:"القاهرة"},
+ "rehana-place":{city:"الجيزة",gov:"الجيزة"},
+ "madinaty-place":{city:"القاهرة الجديدة",gov:"القاهرة"},
+ "maadi-island-place":{city:"القاهرة",gov:"القاهرة"},
+ "qasr-place":{city:"القاهرة",gov:"القاهرة"},
+ "mosheer-place":{city:"القاهرة",gov:"القاهرة"},
+ "laura-place":{city:"القاهرة",gov:"القاهرة"},
+ "plaza-place":{city:"القاهرة",gov:"القاهرة"},
+ "hawa-palace":{city:"أوسيم",gov:"الجيزة"},
+ "salahdin-citadel":{city:"القاهرة",gov:"القاهرة"},
+ "villa-location":{city:"كرداسة",gov:"الجيزة"}
+};
 window.AMAKEN_DATA.placePhotoCount={"moshir-tantawy":32,"moshir-tantawy-2":37,"moshir-tantawy-3":34,"moshir-tantawy-4":52,flamingo:45,laura:28,"maadi-island":17,madinaty:23,panorama:28,plaza:28,qasr:24,rehana:36,villa:48,"villa-wazir":51,"loaloa-hotel":7,"al-azhar-park":11,happiness:6,porto:13,"flamingo-adel":35,"flamingo-team":58,"villa-wazir-2":49,"flamingo-team-2":33,"desert-rose-pink-dress":6,"desert-rose-couples":5,"desert-rose-mother-and-son":6,"desert-rose-family-sunset":4,"desert-rose-family":3};
 window.AMAKEN_DATA.placeSearchAliases={
  "loaloa-hotel-place":["فندق اللؤلؤة","فندق اللولؤه","اللؤلؤة","لؤلؤة","فندق","loaloa","loaloa hotel","lualua","معادي الخبيري","الخبيري","كورنيش النيل","المعادي"],
