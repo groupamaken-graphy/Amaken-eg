@@ -355,7 +355,7 @@ const css = `<style>
 .nw-type.t-booking{background:#8a6a2f}
 .nw-type.t-placedata{background:#5a5445}
 .nw-type.t-places{background:#7a4a2f}
-.nw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 @media(min-width:721px){.nw-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 .nw-card{display:block;background:#fffdf8;border:1px solid #e7e1d5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
 .nw-card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
