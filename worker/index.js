@@ -1407,7 +1407,6 @@ async function botFacts(request, env, ctx) {
   };
 
   const styleLabel = new Map(FACTS_PLACE_STYLES.map(s => [String(s.id), String(s.label)]));
-  const stylePage = new Map(STYLE_PAGES.map(s => [String(s.id), String(s.url)]));
   /* نفس تنضيف الكلام اللي الموقع بيعمله قبل ما يعرض جملة الوصف على الكارت
      (app.js: publicCopy) — أرقام وعناوين مفصّلة ما تظهرش في نص عام. */
   const publicCopy = value => String(value ?? "")
@@ -1430,10 +1429,11 @@ async function botFacts(request, env, ctx) {
       const style = copy.style || String(FACTS_PLACE_STYLE[p.id] || "");
       const label = style ? styleLabel.get(style) || "" : "";
       const entry = { id: p.id, name: p.name, area: p.area, url: p.url };
+      /* الطابع كنص بس من غير لينك: صفحات الأطوار منشورة لكن مش متشيرة من الموقع
+         (قرار مسعد ١ يناير)، فالبوت ما يبعتش لينك ليها. */
       if (label) {
         entry.style = style;
         entry.styleLabel = label;
-        if (stylePage.has(style)) entry.styleUrl = stylePage.get(style);
       }
       const line = cardLine(copy.description || p.description || "");
       if (line) entry.line = line;
@@ -1444,7 +1444,7 @@ async function botFacts(request, env, ctx) {
      وأماكن كل طابع من الأماكن الحيّة فوق. */
   const styles = STYLE_PAGES.map(page => {
     const ids = places.filter(p => p.style === page.id).map(p => p.id);
-    return { id: page.id, label: page.name, line: page.line, url: page.url, count: ids.length, places: ids };
+    return { id: page.id, label: page.name, line: page.line, count: ids.length, places: ids };
   }).filter(item => item.count > 0);
 
   const sessions = FACTS_SESSIONS.filter(s => placeLive(s.placeId)).map(s => {
