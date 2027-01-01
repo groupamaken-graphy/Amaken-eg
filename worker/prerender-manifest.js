@@ -226,7 +226,7 @@ export const PRERENDER = {
  },
  "/sessions/": {
   "file": "/prerender/sessions.html",
-  "bytes": 43181,
+  "bytes": 41855,
   "dir": "",
   "heading": "كل الجلسات"
  },

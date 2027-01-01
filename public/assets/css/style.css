@@ -2346,3 +2346,14 @@ body.booking-page button[type="submit"]:hover{background:#7a5c2b;border-color:#7
 /* شبكة الأماكن: ٢ في الصف على الموبايل، ٣ على التابلت، ٤ على الديسكتوب (١ يناير ٢٠٢٧). */
 @media(min-width:721px){.pg-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1080px){.pg-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* «كل الجلسات» بنفس روح «كل الأماكن»: كروت موحّدة ٢ موبايل / ٣ تابلت / ٤ ديسكتوب، والصورة ٣:٢. */
+.sessions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sessions-grid .card-v2,.sessions-grid .card-v2 .c2-photo{aspect-ratio:auto}
+.sessions-grid .card-v2 .c2-photo{aspect-ratio:3/2;border-radius:12px}
+.sessions-grid .card-v2{border-radius:12px}
+.sessions-grid .card-v2 .c2-copy{padding:8px 10px 9px}
+.sessions-grid .card-v2 h3{font-size:13.5px;line-height:1.3}
+.sessions-grid .card-v2 .c2-by{font-size:12px}
+@media(min-width:721px){.sessions-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.sessions-grid .card-v2 h3{font-size:15px}}
+@media(min-width:1080px){.sessions-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
