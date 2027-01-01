@@ -2323,3 +2323,6 @@ html[lang="en"] .footer-guide{display:none}
 
 /* سطر توضيح الحجز في صفحة كل الأماكن: الحجز جلسة تصوير كاملة (مصور + مكان). */
 .pm-book-note{margin:10px 2px 0;font-size:13px;line-height:1.8;color:#6b6459}
+
+/* سطر توضيح الحجز: الحجز جلسة تصوير كاملة (مصور + مكان) بسعر واحد. */
+.site-note{margin:0;font-size:13.5px;line-height:1.85;color:#6b6459;text-align:center}

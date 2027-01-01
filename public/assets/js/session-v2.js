@@ -162,7 +162,7 @@
     /* سطر واحد جنب الباقة (طلب مسعد ٣١ ديسمبر): الباقة شاملة حجز مكان التصوير مع المصور.
        بيتساب لو الباقة نفسها بتقول إنها شاملة حجز المكان/الدخول، عشان مايتكررش. */
     var pkgMentionsPlace = /يشمل حجز|حجز (دخول )?(المكان|مكان|لوكيشن)|دخول (العروسين|المكان)|لوكيشن الفيلا/.test(pkgPersonText);
-    var pkgPlaceLine = pkgMentionsPlace ? "" : '<p class="s2-pkg-place">الباقة شاملة حجز مكان التصوير مع المصور.</p>';
+    var pkgPlaceLine = pkgMentionsPlace ? "" : '<p class="s2-pkg-place">الحجز جلسة تصوير كاملة بسعر واحد: المصور والمكان مع بعض.</p>';
     var pkgFacts = function () {
       /* جلسات اتفق عليها من غير سطر الرسوم: packagesHidePersonNote في بيانات الجلسة. */
       if (s.packagesHidePersonNote) return "";
@@ -174,6 +174,7 @@
         '<p class="s2-eyebrow">الحجز</p>' +
         '<p class="s2-pack-name s2-agree-line">السعر بالاتفاق مع المصور</p>' +
         '<p class="s2-pack-note">اختار اليوم والميعاد وابعت بياناتك، والطلب بيوصل للمصور نفسه.</p>' +
+        '<p class="s2-pkg-place">الحجز جلسة تصوير كاملة بسعر واحد: المصور والمكان مع بعض.</p>' +
       '</div>';
     } else if (pkgs.length === 1) {
       var one = pkgs[0];
@@ -181,7 +182,7 @@
         '<p class="s2-eyebrow">الباقة والسعر</p>' +
         '<p class="s2-price"><b>' + esc_(one.price) + '</b><span>جنيه</span></p>' +
         (one.name ? '<p class="s2-pack-name">' + esc_(one.name) + '</p>' : "") +
-        (one.note ? '<p class="s2-pack-note">' + esc_(one.note) + '</p>' : "") +
+        (pkgNote_(one.note) ? '<p class="s2-pack-note">' + esc_(pkgNote_(one.note)) + '</p>' : "") +
       '</div>' + featuresOf(one) + pkgFacts() + pkgPlaceLine +
       (s.packagesFoot ? '<p class="s2-addon">' + esc_(s.packagesFoot) + '</p>' : "");
     } else {
