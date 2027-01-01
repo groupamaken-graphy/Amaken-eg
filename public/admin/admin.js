@@ -3092,3 +3092,53 @@ async function loadGuestShots() {
     list.append(card);
   }
 }
+
+/* ── قايمة أقسام اللوحة ──
+   اللوحة بقت قايمة جانبية (وعلى الموبايل شريط بيتزحلق فوق)، وقسم واحد ظاهر في المرة.
+   كل الأقسام بتتحمّل زي الأول — اللي بيتغيّر هو الظاهر بس. */
+const ADMIN_SECTIONS = [
+  { id: "overview", label: "نظرة عامة" },
+  { id: "requests", label: "الطلبات" },
+  { id: "bookings", label: "الحجوزات" },
+  { id: "places", label: "الأماكن" },
+  { id: "sessions", label: "الجلسات" },
+  { id: "reminders", label: "التذكيرات" },
+  { id: "guests", label: "صور الزوار" },
+  { id: "content", label: "المحتوى" },
+  { id: "checks", label: "الفحص والنسخ" }
+];
+const ADMIN_SECTION_KEY = "amaken-admin-section";
+function adminPanels() {
+  return Array.from(document.querySelectorAll(".panel[data-sec]"));
+}
+function applyAdminSection(id) {
+  const known = ADMIN_SECTIONS.some(section => section.id === id) ? id : "overview";
+  adminPanels().forEach(panel => {
+    panel.hidden = panel.dataset.sec !== known;
+  });
+  document.querySelectorAll("#adminNav [data-sec-link]").forEach(link => {
+    const on = link.dataset.secLink === known;
+    link.classList.toggle("is-on", on);
+    if (on) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  try { localStorage.setItem(ADMIN_SECTION_KEY, known); } catch {}
+  /* الرجوع لأول القسم بعد التبديل، عشان الزائر ما يلاقيش نفسه في نص صفحة مخفية. */
+  try { window.scrollTo({ top: 0, behavior: "auto" }); } catch {}
+}
+function buildAdminNav() {
+  const nav = document.getElementById("adminNav");
+  if (!nav) return;
+  nav.innerHTML = ADMIN_SECTIONS.map(section =>
+    '<button type="button" class="admin-nav-link" data-sec-link="' + section.id + '">' + section.label + "</button>"
+  ).join("");
+  nav.addEventListener("click", event => {
+    const button = event.target.closest("[data-sec-link]");
+    if (!button) return;
+    applyAdminSection(button.dataset.secLink);
+  });
+  let saved = "overview";
+  try { saved = localStorage.getItem(ADMIN_SECTION_KEY) || "overview"; } catch {}
+  applyAdminSection(saved);
+}
+buildAdminNav();

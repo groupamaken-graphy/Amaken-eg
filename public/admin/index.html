@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f5f0">
 <title>إدارة Amaken</title>
 <link rel="stylesheet" href="/admin/admin.css?v=73">
-<script defer src="/assets/js/amaken-data.js?v=site831-20270101"></script><script defer src="/admin/admin.js?v=78"></script>
+<script defer src="/assets/js/amaken-data.js?v=site832-20270101"></script><script defer src="/admin/admin.js?v=78"></script>
 </head>
 <body>
 <main class="admin-shell">
@@ -22,6 +22,8 @@
     </form>
     <p class="message" id="loginMessage" role="alert" aria-live="polite"></p>
   </section>
+<nav class="admin-nav" id="adminNav" aria-label="أقسام اللوحة"></nav>
+
 
   <section class="dashboard hidden" id="dashboardPanel">
     <header class="dashboard-head">
@@ -38,14 +40,14 @@
 
     <p class="panel-notice" id="panelNotice" role="status" aria-live="polite" hidden></p>
 
-    <section class="panel overview-panel" aria-labelledby="overviewTitle">
+    <section class="panel overview-panel" aria-labelledby="overviewTitle" data-sec="overview">
       <div class="section-head">
         <div><p class="eyebrow">LIVE TOTALS</p><h2 id="overviewTitle">الموقع دلوقتي</h2></div>
       </div>
       <p class="overview-line" id="overviewLine">جارٍ تحميل الأرقام…</p>
     </section>
 
-    <section class="panel stats-panel" aria-labelledby="statsTitle">
+    <section class="panel stats-panel" aria-labelledby="statsTitle" data-sec="overview">
       <div class="section-head">
         <div><p class="eyebrow">NUMBERS</p><h2 id="statsTitle">الأرقام</h2></div>
         <div class="stats-range" id="statsRange">
@@ -59,7 +61,7 @@
       <div class="stats-grid" id="statsGrid"><p class="muted">جارٍ تحميل الأرقام…</p></div>
     </section>
 
-    <section class="panel report-panel" aria-labelledby="reportTitle">
+    <section class="panel report-panel" aria-labelledby="reportTitle" data-sec="overview">
       <div class="section-head">
         <div><p class="eyebrow">BOOKINGS</p><h2 id="reportTitle">حجوزات الموقع</h2></div>
         <div class="stats-range" id="reportRange">
@@ -72,7 +74,7 @@
       <div class="stats-grid" id="reportGrid"><p class="muted">جارٍ تحميل الحجوزات…</p></div>
     </section>
 
-    <section class="panel" id="siteCheckPanel" aria-labelledby="siteCheckTitle">
+    <section class="panel" id="siteCheckPanel" aria-labelledby="siteCheckTitle" data-sec="checks">
       <div class="section-head">
         <div><p class="eyebrow">AFTER DEPLOY</p><h2 id="siteCheckTitle">فحص الموقع بعد النشر</h2></div>
         <a class="small-button" href="/api/site-check" target="_blank" rel="noopener">الملف الخام</a>
@@ -82,7 +84,7 @@
       <div class="section-list" id="siteCheckHistory"></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="planTitle">
+    <section class="panel requests-panel" aria-labelledby="planTitle" data-sec="requests">
       <div class="section-head">
         <div><p class="eyebrow">PUBLISHING</p><h2 id="planTitle">خطة النشر</h2></div>
         
@@ -118,7 +120,7 @@
       <div class="section-list" id="planList"><p class="muted">جارٍ تحميل الجدول…</p></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="requestsTitle">
+    <section class="panel requests-panel" aria-labelledby="requestsTitle" data-sec="requests">
       <div class="section-head">
         <div><p class="eyebrow">SUBMISSIONS</p><h2 id="requestsTitle">طلبات المشاركة</h2></div>
         <span class="pending-badge" id="requestsBadge" hidden></span>
@@ -128,7 +130,7 @@
       <div class="requests-list" id="requestsList"><p class="muted">جارٍ تحميل الطلبات…</p></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="contribTitle">
+    <section class="panel requests-panel" aria-labelledby="contribTitle" data-sec="requests">
       <div class="section-head">
         <div><p class="eyebrow">CONTRIBUTIONS</p><h2 id="contribTitle">طلبات المساهمة</h2></div>
         <span class="pending-badge" id="contribBadge" hidden></span>
@@ -138,7 +140,7 @@
       <div class="requests-list" id="contribList"><p class="muted">جارٍ تحميل الطلبات…</p></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="hoursTitle">
+    <section class="panel requests-panel" aria-labelledby="hoursTitle" data-sec="bookings">
       <div class="section-head">
         <div><p class="eyebrow">HOURS</p><h2 id="hoursTitle">مواعيد الحجز</h2></div>
       </div>
@@ -147,7 +149,7 @@
       <div class="requests-list" id="hoursList"><p class="muted">جارٍ تحميل المواعيد…</p></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="bookingsTitle">
+    <section class="panel requests-panel" aria-labelledby="bookingsTitle" data-sec="bookings">
       <div class="section-head">
         <div><p class="eyebrow">BOOKINGS</p><h2 id="bookingsTitle">الحجوزات</h2></div>
         <span class="pending-badge" id="bookingsBadge" hidden></span>
@@ -159,7 +161,7 @@
 
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="tomorrowTitle">
+    <section class="panel requests-panel" aria-labelledby="tomorrowTitle" data-sec="bookings">
       <div class="section-head">
         <div><p class="eyebrow">بكرة</p><h2 id="tomorrowTitle">مواعيد بكرة</h2></div>
         <span class="pending-badge" id="tomorrowBadge" hidden></span>
@@ -169,7 +171,7 @@
       <div class="requests-list" id="tomorrowList"><p class="muted">جارٍ تحميل مواعيد بكرة…</p></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="closuresTitle">
+    <section class="panel requests-panel" aria-labelledby="closuresTitle" data-sec="bookings">
       <div class="section-head">
         <div><p class="eyebrow">CLOSURES</p><h2 id="closuresTitle">إغلاق يوم</h2></div>
       </div>
@@ -187,7 +189,7 @@
       <div class="places-list" id="closuresList"><p class="muted">جارٍ تحميل الإغلاقات…</p></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="liveCheckTitle">
+    <section class="panel requests-panel" aria-labelledby="liveCheckTitle" data-sec="checks">
       <div class="section-head">
         <div><p class="eyebrow">SITE CHECK</p><h2 id="liveCheckTitle">فحص الموقع</h2></div>
       </div>
@@ -197,7 +199,7 @@
       <div class="places-list" id="liveCheckList"></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="backupsTitle">
+    <section class="panel requests-panel" aria-labelledby="backupsTitle" data-sec="checks">
       <div class="section-head">
         <div><p class="eyebrow">BACKUPS</p><h2 id="backupsTitle">النسخ الاحتياطية</h2></div>
       </div>
@@ -207,7 +209,7 @@
       <div class="places-list" id="backupsList"><p class="muted">جارٍ تحميل النسخ…</p></div>
     </section>
 
-    <section class="panel requests-panel" aria-labelledby="calendarTitle">
+    <section class="panel requests-panel" aria-labelledby="calendarTitle" data-sec="bookings">
       <div class="section-head">
         <div><p class="eyebrow">CALENDAR</p><h2 id="calendarTitle">تقويم الحجوزات</h2></div>
         <span class="pending-badge" id="calendarBadge" hidden></span>
@@ -233,7 +235,7 @@
       </form>
     </section>
 
-    <section class="panel sections-panel" aria-labelledby="sectionsTitle">
+    <section class="panel sections-panel" aria-labelledby="sectionsTitle" data-sec="content">
       <div class="section-head">
         <div><p class="eyebrow">SECTIONS</p><h2 id="sectionsTitle">الأقسام</h2></div>
       </div>
@@ -249,7 +251,7 @@
       </form>
     </section>
 
-    <section class="panel nav-panel" aria-labelledby="navTitle">
+    <section class="panel nav-panel" aria-labelledby="navTitle" data-sec="content">
       <div class="section-head">
         <div><p class="eyebrow">SITE MENU</p><h2 id="navTitle">القائمة العلوية</h2></div>
       </div>
@@ -269,7 +271,7 @@
       </form>
     </section>
 
-    <section class="panel manager-panel" aria-labelledby="placesTitle">
+    <section class="panel manager-panel" aria-labelledby="placesTitle" data-sec="places">
       <div class="section-head">
         <div><p class="eyebrow">PLACE DIRECTORY</p><h2 id="placesTitle">إدارة الأماكن</h2></div>
         <button id="addPlaceButton" type="button">إضافة مكان جديد +</button>
@@ -330,7 +332,7 @@
       </form>
     </section>
 
-    <section class="panel manager-panel" aria-labelledby="sessionsTitle" id="sessionsPanel">
+    <section class="panel manager-panel" aria-labelledby="sessionsTitle" id="sessionsPanel" data-sec="sessions">
       <div class="section-head">
         <div><p class="eyebrow">SESSIONS</p><h2 id="sessionsTitle">إدارة الجلسات</h2></div>
         <button id="addSessionButton" type="button">إضافة جلسة جديدة +</button>
@@ -344,7 +346,7 @@
       <div class="places-list" id="codeSessionsList"><p class="muted">جارٍ تحميل جلسات الكود…</p></div>
     </section>
 
-    <section class="panel manager-panel" aria-labelledby="remindersTitle" id="remindersPanel">
+    <section class="panel manager-panel" aria-labelledby="remindersTitle" id="remindersPanel" data-sec="reminders">
       <div class="section-head">
         <div><p class="eyebrow">REMINDERS</p><h2 id="remindersTitle">تذكيرات المناسبات</h2></div>
       </div>
@@ -353,7 +355,7 @@
       <div class="places-list" id="remindersList"><p class="muted">جارٍ تحميل التسجيلات…</p></div>
     </section>
 
-    <section class="panel manager-panel" aria-labelledby="guestShotsTitle" id="guestShotsPanel">
+    <section class="panel manager-panel" aria-labelledby="guestShotsTitle" id="guestShotsPanel" data-sec="guests">
       <div class="section-head">
         <div><p class="eyebrow">GUEST SHOTS</p><h2 id="guestShotsTitle">صور الزوار</h2></div>
       </div>
