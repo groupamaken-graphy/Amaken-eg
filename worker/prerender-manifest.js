@@ -25,5 +25,11 @@ export const PRERENDER = {
   "bytes": 20737,
   "dir": "",
   "heading": "بلازا لوكيشن"
+ },
+ "/places/qasr-place/": {
+  "file": "/prerender/places__qasr-place.html",
+  "bytes": 21551,
+  "dir": "",
+  "heading": "سيشن فيو (القصر)"
  }
 };
