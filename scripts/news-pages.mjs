@@ -463,6 +463,7 @@ const css = `<style>
 .nw-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
 .nw-head h1{margin:0;font-size:clamp(22px,3vw,32px)}
 .nw-note{margin:0;font-size:12.5px;color:#6b6459}
+.nw-hero[hidden],.nw-chips[hidden],.nw-grid[hidden],.nw-morebtn[hidden],.nw-results[hidden]{display:none !important}
 .nw-search{position:relative;margin:0 0 12px}
 .nw-search input{width:100%;padding:12px 40px 12px 14px;border:1px solid #ddd2bd;border-radius:12px;background:#fffdf8;font:600 14px/1.4 "Cairo",sans-serif;color:#241f17}
 .nw-search input:focus{outline:none;border-color:#8a6a2f;box-shadow:0 0 0 3px rgba(138,106,47,.12)}
@@ -567,7 +568,7 @@ const searchIndex = (() => {
 })();
 const indexBody = '<main class="nw-wrap">'
   + '<div class="nw-head"><h1>أخبار أماكن التصوير</h1><p class="nw-note">كل جديد على أماكن: أماكن وجلسات ومصورين وبيانات الأماكن، بتاريخ كل خبر.</p></div>'
-  + '<div class="nw-search"><input id="nwSearch" type="search" placeholder="ابحث باسم المكان أو المنطقة…" aria-label="ابحث عن مكان" autocomplete="off"><span class="nw-sicon" aria-hidden="true">⌕</span><div class="nw-results" id="nwResults" hidden></div></div>'
+  + '<div class="nw-search"><input id="nwSearch" type="search" placeholder="ابحث باسم المكان أو المنطقة…" aria-label="ابحث عن مكان" autocomplete="off"><div class="nw-results" id="nwResults" hidden></div></div>'
   + '<div class="nw-chips" role="group" aria-label="فلترة الأخبار">' + types.map((t, i) => '<button type="button" class="nw-chip' + (i === 0 ? ' is-on' : '') + '" data-nw="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + ' (' + arNum(counts[t]) + ')</button>').join('') + '</div>'
   + '<a class="nw-hero" href="/news/' + encodeURIComponent(hero.slug) + '/">'
   + (heroImg ? '<img src="' + esc(heroImg) + '" alt="' + esc(hero.title) + '" loading="eager" fetchpriority="high">' : '')
