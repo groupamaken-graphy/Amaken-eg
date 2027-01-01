@@ -2299,3 +2299,25 @@ html[lang="en"] .footer-guide{display:none}
 .pg-style.is-on{background:#141210;border-color:#141210;color:#f7f5f0}
 .pg-line{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:#e8e0cf;opacity:.9;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .place-fact-link{color:#8a6a2f;text-decoration:underline;text-underline-offset:3px}
+
+/* ── مواءم الأماكن في /places/: تلات خطوات فوق الكروت، مرقّمة وبالترتيب ── */
+.pg-match{display:grid;gap:10px;margin:0 0 14px;padding:14px;background:#fbf7ef;border:1px solid #ece3d2;border-radius:14px}
+.pm-step{display:grid;gap:8px}
+.pm-step.is-locked{opacity:.5}
+.pm-head{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:700;color:#3b3931}
+.pm-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#141210;color:#f7f5f0;font-size:12px;font-weight:700;line-height:1;flex:0 0 auto}
+.pm-step.is-locked .pm-num{background:#c9c0ae;color:#fffdf9}
+.pm-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.pm-chips::-webkit-scrollbar{display:none}
+.pm-chip{flex:0 0 auto;min-height:44px;padding:10px 16px;border:1px solid #ded6c6;border-radius:999px;background:#fffdf9;color:#3b3931;font:600 13.5px "Cairo",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pm-chip.is-on{background:#141210;border-color:#141210;color:#f7f5f0}
+.pm-chip[disabled]{cursor:not-allowed}
+.pm-clear{min-height:44px;padding:11px 20px;border:1px solid #141210;border-radius:999px;background:#141210;color:#f7f5f0;font:600 14px "Cairo",system-ui,sans-serif;cursor:pointer}
+.pm-style-link{font-size:12.5px;color:#8a6a2f;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.pg-empty{display:grid;gap:12px;justify-items:start;padding:26px 18px;background:#fffdf9;border:1px solid #ece3d2;border-radius:14px}
+.pg-empty-line{margin:0;font-size:16px;font-weight:600;color:#292820}
+.pg-empty-area{font-size:13.5px;color:#8a6a2f;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:701px){
+ .pg-match{padding:16px 18px}
+ .pm-chips{flex-wrap:wrap;overflow:visible}
+}
