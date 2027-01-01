@@ -4432,6 +4432,10 @@ export const SEO = {
    "pr": "0.6"
   },
   {
+   "path": "/news/place-data-flamingo-location/",
+   "pr": "0.5"
+  },
+  {
    "path": "/news/place-data-rehana-place/",
    "pr": "0.5"
   },
@@ -4461,10 +4465,6 @@ export const SEO = {
   },
   {
    "path": "/news/session-desert-rose-couples/",
-   "pr": "0.5"
-  },
-  {
-   "path": "/news/session-desert-rose-family/",
    "pr": "0.5"
   },
   {
@@ -4588,10 +4588,6 @@ export const SEO = {
    "pr": "0.5"
   },
   {
-   "path": "/news/session-panorama/",
-   "pr": "0.5"
-  },
-  {
    "path": "/news/session-plaza/",
    "pr": "0.5"
   },
@@ -4609,10 +4605,6 @@ export const SEO = {
   },
   {
    "path": "/news/session-porto/",
-   "pr": "0.5"
-  },
-  {
-   "path": "/news/session-al-azhar-park/",
    "pr": "0.5"
   },
   {
