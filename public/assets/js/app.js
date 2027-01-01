@@ -455,14 +455,6 @@ const PLACE_STYLE={
  "porto-session":"river","maadi-island-place":"river","loaloa-hotel-place":"river","villa-wazir-place":"river","happiness-place":"river",
  "plaza-place":"green","qasr-place":"classic","laura-place":"indoor","mosheer-place":"indoor"
 };
-/* صفحات الأطوار المنشورة فعلًا (بيولّدها scripts/style-pages.mjs). الطابع اللي
-   مالوش صفحة ما بيتحطش له لينك — عشان مفيش لينك ميت. */
-const STYLE_PAGE_LINKS={
- river:{label:"نهري",url:"/styles/river/"},
- green:{label:"خضرة",url:"/styles/green/"},
- indoor:{label:"داخلي",url:"/styles/indoor/"},
- classic:{label:"كلاسيكي",url:"/styles/classic/"}
-};
 const placeStyleOf=place=>{const v=String((place&&place.style)||"").trim();return PLACE_STYLES.some(x=>x.id===v)?v:(PLACE_STYLE[place&&place.id]||"");};
 let activeStyle=(()=>{try{return new URLSearchParams(location.search).get("style")||"";}catch(e){return "";}})();
 /* مواءم الأماكن في /places/: تلات خطوات بالترتيب (مناسبة ← منطقة ← طابع).
@@ -478,11 +470,14 @@ try{
  if(matchStyle!==null&&matchArea===null)matchArea="";
  if(matchArea!==null&&matchOccasion===null)matchOccasion="";
 }catch(e){}
+/* اللينك بيحفظ المنطقة بس. ?occasion= و?style= من نسخ قديمة بتتقري وتتجاهل
+   بهدوء، وبتتشال من العنوان أول ما الزائر يلمس الفلتر. */
 function syncMatchUrl(){
  try{
   const url=new URL(location.href);
-  const put=(k,v)=>{if(v===null)url.searchParams.delete(k);else url.searchParams.set(k,v);};
-  put("occasion",matchOccasion);put("area",matchArea);put("style",matchStyle);
+  url.searchParams.delete("occasion");
+  url.searchParams.delete("style");
+  if(matchArea===null)url.searchParams.delete("area");else url.searchParams.set("area",matchArea);
   history.replaceState(null,"",url.toString());
  }catch(e){}
 }
@@ -1591,7 +1586,7 @@ if(placeMatch){
     const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
     /* كل حاجة عن المكان في عمود واحد (حقائق + مميزات وقواعد + سطر الشارة) عشان
        شبكة الصفحة على الديسكتوب تفضل زي ما هي: العمود ده يمين، والخريطة شمال. */
-    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+(f[0]==="طابع المكان"?'<a class="place-fact-link" href="/styles/'+escapePlaceHtml(placeStyleOf(p))+'/">'+escapePlaceHtml(f[1])+'</a>':escapePlaceHtml(f[1]))+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+faqMarkup+suggestRow+nearBtn;
+    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+faqMarkup+suggestRow+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{
@@ -3858,8 +3853,7 @@ function placeRegionOf(place){
 }
 /* صفحة كل الأماكن: عرض بصري لكل الأماكن المنشورة، من غير فلاتر ولا أقسام.
    حيطة صور: شبكة ١٢ عمود، كل صف ليه إيقاعه (عريض / مربع / طويل)، والاسم والمنطقة على الصورة. */
-/* مواءم الأماكن: كل خطوة بتفتح اللي بعدها، وأي تغيير بيصفّر اللي بعده.
-   الضغط على نفس الاختيار تاني بيلغيه. */
+/* مواءم الأماكن: خطوة المنطقة بس. الضغط على نفس المنطقة تاني بيلغي الفلتر. */
 document.addEventListener("click",event=>{
  const chip=event.target.closest&&event.target.closest("[data-pm]");
  const clear=event.target.closest&&event.target.closest("[data-pm-clear]");
@@ -3867,20 +3861,14 @@ document.addEventListener("click",event=>{
  if(!/^\/places\/?$/.test(location.pathname))return;
  event.preventDefault();
  if(clear){
-  matchOccasion=null;matchArea=null;matchStyle=null;
+  matchArea=null;
   syncMatchUrl();renderAllPlacesPage();
   return;
  }
  const kind=chip.dataset.pm,value=chip.dataset.value||"";
- if(kind==="occasion"){
-  matchOccasion=(matchOccasion===value)?null:value;
-  matchArea=null;matchStyle=null;
- }else if(kind==="area"){
-  matchArea=(matchArea===value)?null:value;
-  matchStyle=null;
- }else if(kind==="style"){
-  matchStyle=(matchStyle===value)?null:value;
- }
+ if(kind!=="area")return;
+ /* نفس المنطقة تاني = إلغاء الفلتر. */
+ matchArea=(matchArea===value)?null:value;
  syncMatchUrl();
  renderAllPlacesPage();
 });
@@ -3891,33 +3879,18 @@ function renderAllPlacesPage(){
     تتوزّع على الشبكة، لأن مواضع الكروت مثبتة بـ grid-column، فالترتيب بعد الرسم مابيبانش. */
  const heartCount=id=>{const api=window.amakenHearts;return api&&api.count?api.count("p:"+id):0;};
  const allPlaces=placeDirectory.filter(p=>isPublishedPlace(p));
- /* مواءم الأماكن: مناسبة ← منطقة ← طابع. البيانات الناقصة ما تخفيش مكان:
-    المكان اللي مالوش مناسبة بيظهر تحت أي مناسبة، واللي مالوش طابع بيظهر في
-    «كل الطوابع» بس. مفيش تصنيف مخترع هنا. */
- /* المكان اللي مالوش مناسبة مسجّلة ما يظهرش تحت مناسبة محددة — يظهر بس في
-    «كل المناسبات». ونفس القاعدة للطابع والمنطقة: مفيش ظهور تحت تصنيف مش مسجل. */
- const items=allPlaces.filter(p=>{
-  if(matchOccasion&&occasionsOf(p).indexOf(matchOccasion)<0)return false;
-  if(matchStyle&&placeStyleOf(p)!==matchStyle)return false;
-  if(matchArea&&placeAreaSlug(p)!==matchArea)return false;
-  return true;
- }).slice().sort((a,b)=>heartCount(b.id)-heartCount(a.id));
- const liveStyles=PLACE_STYLES.filter(st=>allPlaces.some(p=>placeStyleOf(p)===st.id));
- const liveOccasions=occasionList();
- const pmChip=(kind,value,label,on,locked)=>'<button type="button" class="pm-chip'+(on?" is-on":"")+'" data-pm="'+kind+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"'+(locked?' disabled aria-disabled="true"':'')+'>'+escapePlaceHtml(label)+'</button>';
- /* الخطوة المقفولة بتقول إنها مستنية اللي قبلها بدل ما تعرض اختيارات مش شغالة. */
- const pmStep=(num,title,chips,locked)=>'<div class="pm-step'+(locked?' is-locked':'')+'"><p class="pm-head"><span class="pm-num">'+num+'</span>'+title+'</p>'+(locked?'<p class="pm-hint">اختار اللي قبله الأول</p>':'<div class="pm-chips">'+chips+'</div>')+'</div>';
- const step2Locked=matchOccasion===null, step3Locked=matchArea===null;
+ /* فلتر المنطقة بس. المكان اللي مالوش منطقة مطابقة ما يظهرش تحت منطقة محددة،
+    وبيظهر في «كل المناطق». */
+ const items=allPlaces.filter(p=>!matchArea||placeAreaSlug(p)===matchArea)
+  .slice().sort((a,b)=>heartCount(b.id)-heartCount(a.id));
+ /* مواءم الأماكن: خطوة واحدة — المنطقة. المناسبة والطابع اتشالوا بقرار مسعد
+    (١ يناير) لحد ما عدد الأماكن والجلسات يكتر. */
+ const pmChip=(kind,value,label,on)=>'<button type="button" class="pm-chip'+(on?" is-on":"")+'" data-pm="'+kind+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'+escapePlaceHtml(label)+'</button>';
  const wizard='<div class="pg-match" role="group" aria-label="مواءم الأماكن">'
-  +pmStep('١','المناسبة',
-    pmChip('occasion','','كل المناسبات',matchOccasion==='',false)
-    +liveOccasions.map(o=>pmChip('occasion',o,o,matchOccasion===o,false)).join(''),false)
-  +pmStep('٢','المنطقة',
-    pmChip('area','','كل المناطق',matchArea==='',step2Locked)
-    +AREA_PAGES.map(a=>pmChip('area',a.slug,a.label,matchArea===a.slug,step2Locked)).join(''),step2Locked)
-  +pmStep('٣','الطابع',
-    pmChip('style','','كل الطوابع',matchStyle==='',step3Locked)
-    +liveStyles.map(st=>pmChip('style',st.id,st.label,matchStyle===st.id,step3Locked)).join(''),step3Locked)
+  +'<div class="pm-step"><p class="pm-head"><span class="pm-num">١</span>المنطقة</p><div class="pm-chips">'
+  +pmChip('area','','كل المناطق',matchArea==='')
+  +AREA_PAGES.map(a=>pmChip('area',a.slug,a.label,matchArea===a.slug)).join('')
+  +'</div></div>'
   +'</div>';
  if(!allPlaces.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
  if(!items.length){
@@ -3969,13 +3942,11 @@ function renderAllPlacesPage(){
    +'<span class="pg-shade"></span>'
    +'<span class="pg-meta"><span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+descLine+'</span></a>';
  };
- const filtering=matchOccasion!==null||matchArea!==null||matchStyle!==null;
- const countLine=filtering
-  ? items.length+' '+(items.length===1?'مكان':'أماكن')
-  : items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.';
- const chosenStylePage=matchStyle?(STYLE_PAGE_LINKS[matchStyle]||null):null;
+ const countLine=matchArea===null
+  ? items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.'
+  : items.length+' '+(items.length===1?'مكان':'أماكن');
  main.innerHTML='<section class="pg-wrap">'+wizard+'<div class="pg-grid">'
-  +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+countLine+'</p>'+(chosenStylePage?'<a class="pm-style-link" href="'+escapePlaceHtml(chosenStylePage.url)+'">صفحة طابع '+escapePlaceHtml(chosenStylePage.label)+'</a>':'')+'</div>'
+  +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+countLine+'</p></div>'
   +plan.map(card).join("")
   +'</div></section>'
   +'<section class="section-wrap area-links"><h2 class="filter-heading">أماكن التصوير حسب المنطقة</h2><div class="area-list">'
