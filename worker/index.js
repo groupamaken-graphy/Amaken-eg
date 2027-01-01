@@ -1444,7 +1444,6 @@ async function botFacts(request, env, ctx) {
       if (p.bestTimeOutdoor) entry.bestTimeOutdoor = p.bestTimeOutdoor;
       /* نوع المكان والسعة والمواعيد المؤكدة من جدول بيانات الأماكن. */
       if (p.type) entry.type = p.type;
-      if (p.capacity) entry.capacity = p.capacity;
       if (p.hours) entry.hours = p.hours;
       return entry;
     });

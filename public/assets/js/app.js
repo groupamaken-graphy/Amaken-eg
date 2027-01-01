@@ -879,22 +879,25 @@ const PLACE_FACTS={
  /* مواعيد المكان لكل الأماكن اللي مسعد أكّدها ٢٩ ديسمبر: ١٢ الضهر لـ ١٠ بالليل،
     ما عدا اللي عنده مواعيد خاصة (فلامنجو، ريحانة، المشير). ده للعرض بس ومش
     بيفتح حجز: الحجز لسه بس للأماكن اللي ليها مواعيد فعلية في booking_place_hours. */
- "loaloa-hotel-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"فندق على كورنيش النيل، وجواه قاعة أفراح ولوكيشن تصوير",capacity:"قاعة اللؤلؤة: ٢٥٠ ضيف"},
- "porto-session":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "maadi-island-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "villa-wazir-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "villa-location":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"لوكيشن تصوير: فيلا بحدائق"},
- "qasr-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "plaza-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "laura-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "madinaty-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320},
- "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"منتجع فندقي على ساحل البحر الأحمر",capacity:"٨٧٠ غرفة + ٣٩ سويت"},
- "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200,type:"مجمع لوكيشنات تصوير: قاعات وقباب وأروقة"},
- "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,type:"فيلا أفراح ومناسبات: مكان داخلي وجاردن",capacity:"٣٥٠ ضيف",parts:"both"},
+ "loaloa-hotel-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"فندق على كورنيش النيل، وجواه لوكيشن تصوير"},
+ "porto-session":{},
+ "maadi-island-place":{},
+ "villa-wazir-place":{},
+ "villa-location":{hours:"من ١١ الصبح لـ ٧:٣٠ بالليل",closeMin:1170,type:"لوكيشن تصوير: فيلا بحدائق"},
+ "qasr-place":{},
+ "plaza-place":{},
+ "laura-place":{},
+ "madinaty-place":{},
+ "desert-rose-place":{hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"منتجع فندقي على ساحل البحر الأحمر"},
+ "flamingo-location":{hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200,type:"مجمع لوكيشنات تصوير: قباب وأروقة وخلفيات"},
+ "rehana-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,type:"فيلا فيها مكان داخلي وجاردن",parts:"both"},
  /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس، والمواعيد ١٢ لـ ٥ في الشتا
    (كلام مسعد، ٢٤ و٢٧ ديسمبر). */
- "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,days:"الخميس والجمعة",type:"مسجد ومعلم معماري",capacity:"٣٠٠٠ مصلي، على مساحة ٨٠٠٠ م²",parts:"both"}
+ "mosheer-place":{hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,days:"الخميس والجمعة",type:"مسجد ومعلم معماري",parts:"both"}
 };
+/* القاعدة الافتراضية لمواعيد المكان (مسعد، ١ يناير ٢٠٢٧): معظم الأماكن ١٢ الضهر لـ ١٠
+   بالليل. الأماكن اللي ليها مواعيد خاصة مكتوبة في PLACE_FACTS بتغلب القاعدة دي. */
+const PLACE_HOURS_DEFAULT={openMin:720,closeMin:1320,ar:"من ١٢ الضهر لـ ١٠ بالليل",en:"12:00 pm – 10:00 pm"};
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 /* «أفضل وقت للتصوير»: قاعدة مسعد (١ يناير) — ساعتين قبل المغرب لكل الأماكن.
    المكان اللي بيقفل قبل الوقت ده (نحسبها على أطول يوم في السنة، يونيو) بنكتب له
@@ -903,9 +906,9 @@ const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 const PLACE_BEST_TIME_GENERAL={ar:"ساعتين قبل المغرب",en:"Two hours before sunset"};
 const PLACE_BEST_TIME_LATE={ar:"آخر ساعة قبل القفل",en:"The last hour before closing"};
 function placeBestTime(p){
- const close=Number((PLACE_FACTS[String(p&&p.id||"")]||{}).closeMin)||0;
+ const close=Number((PLACE_FACTS[String(p&&p.id||"")]||{}).closeMin)||PLACE_HOURS_DEFAULT.closeMin;
  const coords=p&&p.coordinates;
- if(!close||!Array.isArray(coords)||coords.length!==2||!coords.every(Number.isFinite))return PLACE_BEST_TIME_GENERAL;
+ if(!Array.isArray(coords)||coords.length!==2||!coords.every(Number.isFinite))return PLACE_BEST_TIME_GENERAL;
  try{
   const sun=sunsetUtc(new Date(new Date().getFullYear(),5,21),Number(coords[0]),Number(coords[1]));
   if(!sun)return PLACE_BEST_TIME_GENERAL;
@@ -1530,7 +1533,8 @@ if(placeMatch){
   };
   const featureList=Object.keys(FEATURE_TEXT).filter(key=>placeFeatures[key]===true||placeFeatures[key]===false)
     .map(key=>placeFeatures[key]===true?FEATURE_TEXT[key][0]:FEATURE_TEXT[key][1]);
-  const capacityLine=String(placeFeatures.capacity||"").trim();
+  /* السعة اتشالت من صفحات الأماكن (قرار مسعد ١ يناير): رقم قاعة مناسبات، مش معلومة تصوير. */
+  const capacityLine="";
   const ruleLines=Object.keys(PLACE_RULE_LABELS).filter(key=>String(placeRules[key]||"").trim()).map(key=>[PLACE_RULE_LABELS[key],String(placeRules[key]).trim()]);
   /* البلوك كله بيختفي لو مفيش ولا معلومة مؤكدة: مفيش أسطر «غير متاح» ولا بلوك فاضي.
      معلومة أو اتنين = سطر صغير. البلوك بعنوان بيظهر من ٣ معلومات، أو معلومتين + تصريح تصوير. */
@@ -1561,7 +1565,7 @@ if(placeMatch){
   /* شارة «مكان متأكد»: مفتاح في اللوحة (confirmed)، مقفول افتراضيًا لكل مكان.
      حقل verified بقى للدبوس بس ومش بيظهر للزائر. */
   const verifiedBadge=p.confirmed===true?'<span class="place-verified" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
-  const verifiedNote=p.confirmed===true?'<p class="place-verified-note">'+eb("Verified place: the address, capacity and rules were confirmed with the owner.","مكان متأكد: العنوان والسعة والقواعد اتأكدوا مع صاحب المكان.")+'</p>':"";
+  const verifiedNote=p.confirmed===true?'<p class="place-verified-note">'+eb("Verified place: the address and rules were confirmed with the owner.","مكان متأكد: العنوان والقواعد اتأكدوا مع صاحب المكان.")+'</p>':"";
   const heroBlock=v2Cover?coverV2({img:v2Cover,pos:V2[p.id].pos,name:rawPlaceName,tag:placeTypeTag(p),area:placeShortArea(p),cta:heroCta,status:verifiedBadge}):(hero?'<section class="place-detail-hero">'+heroVisual+'<div class="place-detail-shade"></div><div class="place-detail-copy"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+verifiedBadge+addressBadge+'<p>'+safePlaceArea+'</p></div></section>':'<section class="section-wrap place-plain-head"><p class="eyebrow">'+eb("AMAKEN · PHOTOGRAPHY PLACE","مكان تصوير")+'</p><h1>'+safePlaceName+'</h1>'+verifiedBadge+addressBadge+'<p>'+safePlaceArea+'</p></section>');
   /* حقائق المكان: حاجات من بياناتنا نفسها، مش كلام تسويقي. */
   const placeFactsMarkup=(()=>{
@@ -1574,7 +1578,8 @@ if(placeMatch){
     /* النوع: الوصف المؤكد من جدول بيانات الأماكن بيغلب التصنيف القصير. */
     const typeText=String(extra.type||"").trim()||kindLabel;
     if(typeText)facts.push([eb("Place type","نوع المكان"),typeText]);
-    if(extra.hours)facts.push(["مواعيد المكان",extra.hours]);
+    const hoursText=extra.hours||eb(PLACE_HOURS_DEFAULT.en,PLACE_HOURS_DEFAULT.ar);
+    if(hoursText)facts.push([eb("Opening hours","مواعيد المكان"),hoursText]);
     /* أفضل وقت للتصوير: قاعدة عامة، والاستثناء للأماكن اللي بتقفل قبل الوقت ده.
        المكان اللي فيه جزء داخلي وجزء خارجي بياخد سطرين: الداخلي أي وقت، والخارجي القاعدة. */
     if(extra.parts==="both"){
@@ -1586,7 +1591,6 @@ if(placeMatch){
       facts.push([eb("Best time to shoot","أفضل وقت للتصوير"),eb(bestTime.en,bestTime.ar)]);
     }
     if(extra.days)facts.push(["أيام التصوير",extra.days]);
-    if(extra.capacity)facts.push(["السعة",extra.capacity]);
     if(extra.bathroom)facts.push(["حمام وغرفة تجهيز",extra.bathroom]);
     if(extra.ac)facts.push(["تكييف",extra.ac]);
     if(extra.parking)facts.push(["موقف",extra.parking]);

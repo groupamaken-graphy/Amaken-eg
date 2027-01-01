@@ -124,13 +124,13 @@ export const PRERENDER = {
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 18333,
+  "bytes": 18165,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },
  "/places/rehana-place/": {
   "file": "/prerender/places__rehana-place.html",
-  "bytes": 20390,
+  "bytes": 20414,
   "dir": "",
   "heading": "فيلا ريحانة"
  },
@@ -172,7 +172,7 @@ export const PRERENDER = {
  },
  "/places/flamingo-location/": {
   "file": "/prerender/places__flamingo-location.html",
-  "bytes": 26931,
+  "bytes": 27215,
   "dir": "",
   "heading": "فلامنجو لوكيشن"
  },
@@ -196,7 +196,7 @@ export const PRERENDER = {
  },
  "/places/mosheer-place/": {
   "file": "/prerender/places__mosheer-place.html",
-  "bytes": 26591,
+  "bytes": 26597,
   "dir": "",
   "heading": "مسجد المشير"
  },
@@ -214,7 +214,7 @@ export const PRERENDER = {
  },
  "/places/villa-location/": {
   "file": "/prerender/places__villa-location.html",
-  "bytes": 20570,
+  "bytes": 20573,
   "dir": "",
   "heading": "لوكيشن الفيلا"
  },
@@ -268,7 +268,7 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 24061,
+  "bytes": 23974,
   "dir": "",
   "heading": "Desert Rose Resort"
  },
@@ -286,7 +286,7 @@ export const PRERENDER = {
  },
  "/places/happiness-place/": {
   "file": "/prerender/places__happiness-place.html",
-  "bytes": 15523,
+  "bytes": 15689,
   "dir": "",
   "heading": "هابينيس حلوان"
  },

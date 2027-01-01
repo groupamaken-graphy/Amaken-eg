@@ -54,6 +54,7 @@ const placeStyleMap = literalJS(appSrc, 'PLACE_STYLE');
    ساعتين قبل المغرب، والأماكن اللي بتقفل قبل الوقت ده ليها آخر ساعة قبل القفل.
    نفس معادلة الغروب اللي في app.js (NOAA) — النسختين لازم يفضلوا زي بعض. */
 const placeFacts = literalJS(appSrc, 'PLACE_FACTS');
+const hoursDefault = literalJS(appSrc, 'PLACE_HOURS_DEFAULT');
 function sunsetUtc(date, lat, lon) {
   const rad = Math.PI / 180;
   const startOfYear = Date.UTC(date.getFullYear(), 0, 1);
@@ -77,9 +78,9 @@ function cairoMinutes(value) {
 function bestTimeFor(place) {
   const general = 'ساعتين قبل المغرب';
   const late = 'آخر ساعة قبل القفل';
-  const close = Number((placeFacts[String(place.id)] || {}).closeMin) || 0;
+  const close = Number((placeFacts[String(place.id)] || {}).closeMin) || hoursDefault.closeMin;
   const coords = place.coordinates;
-  if (!close || !Array.isArray(coords) || coords.length !== 2) return general;
+  if (!Array.isArray(coords) || coords.length !== 2) return general;
   try {
     const sun = sunsetUtc(new Date(new Date().getFullYear(), 5, 21), Number(coords[0]), Number(coords[1]));
     if (!sun) return general;
@@ -142,8 +143,7 @@ const livePlaces = places.filter(p => hasRoute(p.url)).map(p => {
   };
   /* النوع والسعة المؤكدين من جدول بيانات الأماكن (مش تصنيف قصير ولا تخمين). */
   if (extra.type) entry.type = extra.type;
-  if (extra.capacity) entry.capacity = extra.capacity;
-  if (extra.hours) entry.hours = extra.hours;
+  entry.hours = extra.hours || hoursDefault.ar;
   /* مكان فيه جزء داخلي وجزء خارجي: سطرين بدل سطر واحد. */
   if (extra.parts === 'both') {
     entry.bestTimeIndoor = 'أي وقت';
