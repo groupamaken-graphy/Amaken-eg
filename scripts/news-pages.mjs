@@ -681,10 +681,10 @@ const rest = items.filter((_, i) => i !== heroIndex);
 /* اسم المكان بيتشال من سطر الميتا لو العنوان ذكره أصلًا، عشان ما يتكررش في نفس الكارت. */
 const titleNamesPlace = (it, p) => {
   if (!p) return false;
-  const n = String(p.name || '').replace(/\s+/g, ' ').trim();
+  const norm = v => String(v || '').replace(/\s+/g, ' ').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ڤ/g, 'ف').trim().toLowerCase();
+  const n = norm(p.name);
   if (!n) return false;
-  const t = String(it.title || '').replace(/\s+/g, ' ');
-  return t.includes(n) || t.toLowerCase().includes(n.toLowerCase());
+  return norm(it.title).includes(n);
 };
 const placeMetaOf = (it, p) => (p && !titleNamesPlace(it, p)) ? p.name : '';
 /* عنوان الكارت بيتقص عند آخر كلمة كاملة، مش في نص كلمة، وماينتهيش بحرف ربط. */
