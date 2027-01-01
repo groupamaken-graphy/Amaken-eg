@@ -82,7 +82,7 @@ export const PRERENDER = {
  },
  "/sessions/porto/": {
   "file": "/prerender/sessions__porto.html",
-  "bytes": 25080,
+  "bytes": 24893,
   "dir": "",
   "heading": "بورتو سيشن"
  },
@@ -118,7 +118,7 @@ export const PRERENDER = {
  },
  "/places/porto-session/": {
   "file": "/prerender/places__porto-session.html",
-  "bytes": 24646,
+  "bytes": 24610,
   "dir": "",
   "heading": "بورتو سيشن"
  },
