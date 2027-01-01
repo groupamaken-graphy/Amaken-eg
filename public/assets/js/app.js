@@ -3893,6 +3893,9 @@ function bandTopAreas(){
 function renderBandAreas(){
  const line=document.querySelector(".audience-band .ab-areas");
  if(!line)return;
+ /* في صفحة كل الأماكن فلتر المنطقة شغال جوه الصفحة نفسها، فبلوك لينكات المناطق
+    بيكرر نفس الأسماء كأداة تانية — بنشيله هناك وبس. */
+ if(document.querySelector(".pm-chip")){line.style.display="none";return;}
  const top=bandTopAreas();
  if(!top.length)return;
  const dot='<span class="ab-dot" aria-hidden="true">·</span>';
@@ -3954,6 +3957,7 @@ function renderAllPlacesPage(){
   +pmChip('area','','كل المناطق',matchArea==='')
   +AREA_PAGES.map(a=>pmChip('area',a.slug,a.label,matchArea===a.slug)).join('')
   +'</div></div>'
+  +'<p class="pm-book-note">الحجز على أماكن جلسة تصوير كاملة بسعر واحد: المصور والمكان مع بعض — مش حجز مكان لوحده.</p>'
   +'</div>';
  if(!allPlaces.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
  if(!items.length){

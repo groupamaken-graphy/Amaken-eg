@@ -2320,3 +2320,6 @@ html[lang="en"] .footer-guide{display:none}
  .pg-match{padding:16px 18px}
 }
 .pm-hint{margin:0;font-size:12.5px;color:#8a8377}
+
+/* سطر توضيح الحجز في صفحة كل الأماكن: الحجز جلسة تصوير كاملة (مصور + مكان). */
+.pm-book-note{margin:10px 2px 0;font-size:13px;line-height:1.8;color:#6b6459}
