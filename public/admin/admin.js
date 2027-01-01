@@ -3132,6 +3132,10 @@ function applyAdminSection(id) {
     if (on) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
+  /* محرر المكان بتاع قسم الأماكن، فلو الزائر خرج من القسم نقفله بدل ما يفضل مفتوح تحت قسم تاني. */
+  if (known !== "places") {
+    try { closeEditor(); } catch {}
+  }
   /* على الموبايل الشريط بيتزحلق، فالقسم المفتوح لازم يبان في الشريط. */
   const nav = document.getElementById("adminNav");
   const active = nav ? nav.querySelector("[data-sec-link].is-on") : null;
