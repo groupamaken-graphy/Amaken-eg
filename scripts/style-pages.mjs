@@ -124,4 +124,15 @@ for (const st of STYLES) {
   fs.writeFileSync(path.join(dir, 'index.html'), page);
   built.push({ style: st.id, places: list.length });
 }
-console.log(JSON.stringify({ built }, null, 1));
+/* نسخة للبوت: أي طابع له صفحة فعلًا، عشان /api/bot/facts ما يبعتش لينك لصفحة مش موجودة. */
+const pageRows = STYLES.filter(st => built.some(b => b.style === st.id)).map(st => ({
+  id: st.id,
+  name: st.name,
+  line: st.line,
+  url: '/styles/' + st.id + '/',
+  count: (built.find(b => b.style === st.id) || {}).places || 0
+}));
+fs.writeFileSync(path.join(root, 'worker/style-pages-data.js'),
+  '/** مولّد آليًا من scripts/style-pages.mjs — ممنوع التعديل بإيد. */\n' +
+  'export const STYLE_PAGES = ' + JSON.stringify(pageRows, null, 0) + ';\n');
+console.log(JSON.stringify({ built, pages: pageRows.length }, null, 1));

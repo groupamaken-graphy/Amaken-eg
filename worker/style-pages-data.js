@@ -1,0 +1,2 @@
+/** مولّد آليًا من scripts/style-pages.mjs — ممنوع التعديل بإيد. */
+export const STYLE_PAGES = [{"id":"river","name":"نهري","line":"أماكن على النيل أو على الماء","url":"/styles/river/","count":5},{"id":"green","name":"خضرة","line":"أماكن فيها حديقة أو مساحة خضرا","url":"/styles/green/","count":1},{"id":"indoor","name":"داخلي","line":"أماكن التصوير فيها جوه مبنى","url":"/styles/indoor/","count":2},{"id":"classic","name":"كلاسيكي","line":"أماكن بطابع كلاسيكي","url":"/styles/classic/","count":1}];

@@ -22,6 +22,16 @@ const listLiteral = (src, name) => {
 };
 const hiddenPlaces = listLiteral(appSrc, 'hiddenPlaceIds');
 const bookingSessions = listLiteral(appSrc, 'BOOKING_SESSIONS');
+/* طابع المكان: نفس القايمة الثابتة اللي الموقع بيرسم بيها الشيبس، والخريطة
+   الاحتياطية اللي بيستخدمها لو المكان في اللوحة من غير طابع. */
+const literalJS = (src, name) => {
+  /* القوايم دي مكتوبة بمفاتيح من غير علامات تنصيص، فبنتقيّمها كود مش JSON. */
+  const m = src.match(new RegExp(name + '\\s*=\\s*(\\[[\\s\\S]*?\\]|\\{[\\s\\S]*?\\})'));
+  if (!m) throw new Error('مش لاقي ' + name + ' في app.js');
+  return new Function('return ' + m[1])();
+};
+const placeStyles = literalJS(appSrc, 'PLACE_STYLES');
+const placeStyleMap = literalJS(appSrc, 'PLACE_STYLE');
 
 const placeById = new Map((DATA.placeDirectory || []).map(p => [p.id, p]));
 
@@ -49,6 +59,7 @@ const places = (DATA.placeDirectory || []).map(p => ({
   id: p.id,
   name: p.name || '',
   area: p.area || '',
+  description: String(p.description || ''),
   url: '/places/' + p.id + '/',
   published: p.published !== false && !hiddenPlaces.includes(String(p.id))
 }));
@@ -71,7 +82,9 @@ if (droppedPlaces.length) console.warn('أماكن اتشالت (مالهاش ص
 const out = '/** مولّد آليًا من scripts/facts.mjs — ممنوع التعديل بإيد. */\n' +
   'export const HIDDEN_PLACES = ' + JSON.stringify(hiddenPlaces) + ';\n' +
   'export const FACTS_PLACES = ' + JSON.stringify(livePlaces, null, 0) + ';\n' +
-  'export const FACTS_SESSIONS = ' + JSON.stringify(liveSessions, null, 0) + ';\n';
+  'export const FACTS_SESSIONS = ' + JSON.stringify(liveSessions, null, 0) + ';\n' +
+  'export const FACTS_PLACE_STYLES = ' + JSON.stringify(placeStyles, null, 0) + ';\n' +
+  'export const FACTS_PLACE_STYLE = ' + JSON.stringify(placeStyleMap, null, 0) + ';\n';
 
 fs.writeFileSync(path.join(root, 'worker/facts-data.js'), out);
 console.log('facts:', liveSessions.length, 'جلسة،', livePlaces.length, 'مكان،', liveSessions.filter(s => s.bookable).length, 'جلسة فيها حجز');

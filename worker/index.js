@@ -1,7 +1,8 @@
 import { handleSeo } from "./seo.js";
 import { handleBookingApi, releaseExpiredBookings, recordCronHeartbeat, BOOKING_CONFIG, BOOKING_MIN_LEAD_MS } from "./bookings.js";
 import { handleWhatsAppWebhook, handleWhatsAppHealth } from "./whatsapp.js";
-import { FACTS_PLACES, FACTS_SESSIONS, HIDDEN_PLACES } from "./facts-data.js";
+import { FACTS_PLACES, FACTS_SESSIONS, HIDDEN_PLACES, FACTS_PLACE_STYLES, FACTS_PLACE_STYLE } from "./facts-data.js";
+import { STYLE_PAGES } from "./style-pages-data.js";
 import { handleSiteSessionsApi, loadPublishedSessions } from "./site-sessions.js";
 import { handleReminderSignup, handleRemindersApi } from "./reminders.js";
 import { handleGuestShotsApi } from "./guest-shots.js";
@@ -1380,6 +1381,22 @@ async function botFacts(request, env, ctx) {
     }
   } catch {}
 
+  /* طابع المكان وجملة وصفه: من اللوحة زي الموقع بالظبط (نفس الأعمدة اللي
+     /api/places بيرجّعها). فشل القراءة مش بيمنع الحقائق، بس الطابع والجملة
+     بيغيبوا بدل ما يبقوا تخمين. */
+  const dbPlaceCopy = new Map();
+  try {
+    if (env.DB) {
+      const { results } = await env.DB.prepare("SELECT id, style, description FROM admin_places").all();
+      for (const row of results || []) {
+        dbPlaceCopy.set(String(row.id), {
+          style: String(row.style || "").trim(),
+          description: String(row.description || "")
+        });
+      }
+    }
+  } catch {}
+
   const placeLive = id => {
     const key = String(id || "");
     if (!key || hidden.has(key)) return false;
@@ -1389,8 +1406,46 @@ async function botFacts(request, env, ctx) {
     return true;
   };
 
+  const styleLabel = new Map(FACTS_PLACE_STYLES.map(s => [String(s.id), String(s.label)]));
+  const stylePage = new Map(STYLE_PAGES.map(s => [String(s.id), String(s.url)]));
+  /* نفس تنضيف الكلام اللي الموقع بيعمله قبل ما يعرض جملة الوصف على الكارت
+     (app.js: publicCopy) — أرقام وعناوين مفصّلة ما تظهرش في نص عام. */
+  const publicCopy = value => String(value ?? "")
+    .replace(/مدخل\s+[1١۱](?!\p{Nd})/gu, "المدخل الأول")
+    .replace(/\p{Nd}+(?:[.,]\p{Nd}+)*/gu, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^\s*[,،.:؛–-]+\s*|\s*[,،.:؛–-]+\s*$/g, "")
+    .trim();
+  const cardLine = text => {
+    const raw = publicCopy(text);
+    if (!raw) return "";
+    const first = raw.split(/[.!؟\n]/)[0].trim();
+    if (!first) return "";
+    return first.length <= 96 ? first : first.slice(0, 96).replace(/\s+\S*$/, "") + "…";
+  };
+
   const places = FACTS_PLACES.filter(p => placeLive(p.id))
-    .map(p => ({ id: p.id, name: p.name, area: p.area, url: p.url }));
+    .map(p => {
+      const copy = dbPlaceCopy.get(String(p.id)) || {};
+      const style = copy.style || String(FACTS_PLACE_STYLE[p.id] || "");
+      const label = style ? styleLabel.get(style) || "" : "";
+      const entry = { id: p.id, name: p.name, area: p.area, url: p.url };
+      if (label) {
+        entry.style = style;
+        entry.styleLabel = label;
+        if (stylePage.has(style)) entry.styleUrl = stylePage.get(style);
+      }
+      const line = cardLine(copy.description || p.description || "");
+      if (line) entry.line = line;
+      return entry;
+    });
+
+  /* صفحات الأطوار: نفس اللي الموقع نشره فعلًا (worker/style-pages-data.js)،
+     وأماكن كل طابع من الأماكن الحيّة فوق. */
+  const styles = STYLE_PAGES.map(page => {
+    const ids = places.filter(p => p.style === page.id).map(p => p.id);
+    return { id: page.id, label: page.name, line: page.line, url: page.url, count: ids.length, places: ids };
+  }).filter(item => item.count > 0);
 
   const sessions = FACTS_SESSIONS.filter(s => placeLive(s.placeId)).map(s => {
     const prices = s.packages.map(pk => Number(String(pk.price).replace(/[^0-9.]/g, ""))).filter(n => n > 0);
@@ -1438,8 +1493,9 @@ async function botFacts(request, env, ctx) {
       bookingGoesTo: "الحجز بيوصل للمصور أو فريق المكان على رقم صاحب الحجز.",
       cancel: "التأجيل أو الإلغاء بالاتفاق مع فريق المكان."
     },
-    counts: { places: places.length, sessions: sessions.length, bookable: bookableIds.length },
+    counts: { places: places.length, sessions: sessions.length, bookable: bookableIds.length, styles: styles.length },
     places,
+    styles,
     sessions,
     availability: { windowDays: 14, stale: slotsStale, bySession: slots }
   };

@@ -42,6 +42,16 @@ a{color:#8a6a2f}
     for (var i = 0; i < d.places.length; i++) {
       var p = d.places[i];
       lines.push("• " + p.name + " — " + p.area + " — " + d.site + p.url);
+      if (p.line) lines.push("   " + p.line);
+      if (p.styleLabel) lines.push("   الطابع: " + p.styleLabel + (p.styleUrl ? " — " + d.site + p.styleUrl : ""));
+    }
+    if (d.styles && d.styles.length) {
+      lines.push("");
+      lines.push("الأطوار (" + d.styles.length + "):");
+      for (var k = 0; k < d.styles.length; k++) {
+        var st = d.styles[k];
+        lines.push("• " + st.label + " — " + st.line + " — " + st.count + " أماكن — " + d.site + st.url);
+      }
     }
     lines.push("");
     lines.push("الجلسات (" + d.counts.sessions + "، منها " + d.counts.bookable + " فيها حجز):");
