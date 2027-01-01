@@ -3825,7 +3825,9 @@ document.addEventListener("click",event=>{
  const link=event.target.closest&&event.target.closest(".pg-styles [data-style]");
  if(!link)return;
  event.preventDefault();
- activeStyle=link.dataset.style||"";
+ /* نفس الطابع تاني = إلغاء الفلتر والرجوع لكل الأماكن. */
+ const picked=link.dataset.style||"";
+ activeStyle=(activeStyle===picked)?"":picked;
  try{const url=new URL(location.href);if(activeStyle)url.searchParams.set("style",activeStyle);else url.searchParams.delete("style");history.replaceState(null,"",url.toString());}catch(e){}
  renderAllPlacesPage();
 });
@@ -3843,7 +3845,8 @@ function renderAllPlacesPage(){
   if(!live.length)return "";
   /* الشيبس بيفلتر في الصفحة نفسها، ولينكها صفحة الطابع الحقيقية (تتشارك وتتزحف). */
   const chip=(id,label)=>'<a class="pg-style'+(activeStyle===id?" is-on":"")+'" href="'+(id?"/styles/"+encodeURIComponent(id)+"/":"/places/")+'" data-style="'+escapePlaceHtml(id)+'" aria-pressed="'+(activeStyle===id)+'">'+escapePlaceHtml(label)+'</a>';
-  return '<div class="pg-styles" role="group" aria-label="طابع المكان">'+chip("","كل الأطوار")+live.map(st=>chip(st.id,st.label)).join("")+'</div>';
+  /* «كل الأطوار» اتشال بأمر مسعد. الإلغاء بقى بالضغط على نفس الطابع تاني، واللينك اللي بيتبعت بيفضل شغال. */
+  return '<div class="pg-styles" role="group" aria-label="طابع المكان">'+live.map(st=>chip(st.id,st.label)).join("")+'</div>';
  })();
  if(!items.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
  const regionCount={};
