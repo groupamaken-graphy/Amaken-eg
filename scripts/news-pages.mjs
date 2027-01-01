@@ -75,6 +75,12 @@ const prices = list => list.flatMap(x => (x.packages || []).map(p => Number(Stri
 const isEnglish = t => /^[\x20-\x7E]+$/.test(String(t || '').trim());
 const shortArea = p => String((p && p.area) || '').split('،').slice(0, 2).join('،').trim();
 const sentence = (t, n = 1) => String(t || '').replace(/\s+/g, ' ').split(/(?<=[.!؟])\s+/).slice(0, n).join(' ').trim();
+const photoCount = s => {
+  const list = Array.isArray(s.photoFiles) ? s.photoFiles.length : 0;
+  if (list) return list;
+  const folder = s.imageFolder || s.id;
+  try { return fs.readdirSync(path.join(root, 'public/images/sessions', folder)).filter(f => /^\d+\.webp$/.test(f)).length; } catch { return 0; }
+};
 const coverOf = place => {
   const own = sessionsOf(place.id);
   const folders = own.map(s => s.imageFolder || s.id);
@@ -194,8 +200,9 @@ places.forEach(p => {
    العنوان = اسم الجلسة لوحده، واسم المكان في سطر الميتا — عشان الاسم الإنجليزي ميتلخبطش مع العربي. */
 sessions.forEach(s => {
   const place = places.find(p => p.id === s.placeId);
-  const min = Math.min(...prices([s]));
-  const photos = (s.photoFiles || []).length;
+  const own = prices([s]);
+  const min = own.length ? Math.min(...own) : 0;
+  const photos = photoCount(s);
   const en = isEnglish(s.name) || /Karem/i.test(s.photographer || '');
   const area = shortArea(place);
   push({
@@ -203,8 +210,8 @@ sessions.forEach(s => {
     slug: 'session-' + s.id,
     title: s.name || 'جلسة',
     excerpt: en
-      ? 'Shot by ' + (s.photographer || 'Amaken') + (place ? ' at ' + place.name : '') + (photos ? ' — ' + photos + ' photos' : '') + '.'
-      : 'تصوير ' + (s.photographer || 'فريق المكان') + (place ? ' في ' + place.name : '') + (photos ? ' — ' + photos + ' صورة' : '') + (min ? '، ومن ' + min + ' جنيه' : '') + '.',
+      ? 'Shot by ' + (s.photographer || 'Amaken') + (photos ? ' — ' + photos + ' photos' : '') + (min ? ', from ' + min + ' EGP' : '') + '.'
+      : 'تصوير ' + (s.photographer || 'فريق المكان') + (photos ? ' — ' + arNum(photos) + ' صورة' : '') + (min ? '، ومن ' + min + ' جنيه' : '') + '.',
     place: s.placeId, session: s.id,
     lang: en ? 'en' : undefined,
     body: en ? [
@@ -316,8 +323,8 @@ items.sort((a, b) => {
   if (a.date !== b.date) return a.date < b.date ? 1 : -1;
   const t = TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type);
   if (t) return t;
-  const pa = ((sessions.find(s => s.id === a.session) || {}).photoFiles || []).length;
-  const pb = ((sessions.find(s => s.id === b.session) || {}).photoFiles || []).length;
+  const pa = photoCount(sessions.find(s => s.id === a.session) || {});
+  const pb = photoCount(sessions.find(s => s.id === b.session) || {});
   return pb - pa;
 });
 items.forEach((it, i) => { it.index = i; });
@@ -340,7 +347,7 @@ const css = `<style>
 .nw-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
 .nw-head h1{margin:0;font-size:clamp(22px,3vw,32px)}
 .nw-note{margin:0;font-size:12.5px;color:#6b6459}
-.nw-chips{display:flex;gap:8px;overflow:auto;padding:2px 0 10px}
+.nw-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
 .nw-chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid #ddd2bd;background:#fffdf8;color:#6b6459;font:600 13px/1 "Cairo",sans-serif;cursor:pointer}
 .nw-chip.is-on{background:#8a6a2f;border-color:#8a6a2f;color:#fff}
 .nw-hero{display:block;position:relative;border-radius:16px;overflow:hidden;margin:6px 0 18px;text-decoration:none;color:#fff;aspect-ratio:16/9}
