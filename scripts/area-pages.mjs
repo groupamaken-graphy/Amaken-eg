@@ -144,7 +144,9 @@ const shortArea = value => {
   return (at > 12 ? cut.slice(0, at) : cut).trim();
 };
 
-const LEAFLET_HEAD = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><style>.area-map{height:260px;border-radius:14px;margin:20px 0 0;border:1px solid #e7e1d5}</style>';
+/* خريطة المنطقة بتستخدم نفس مكوّن خريطة الموقع (.places-map) ونفس الدبابيس (.map-pin)،
+   فمفيش أي ستايل جديد ولا مكتبة جديدة. */
+const LEAFLET_HEAD = '';
 const LEAFLET_SCRIPT = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>';
 
 const mapScript = list => {
@@ -152,13 +154,19 @@ const mapScript = list => {
     .filter(p => Array.isArray(p.coordinates) && p.coordinates.length === 2)
     .map(p => ({ n: p.name, lat: p.coordinates[0], lng: p.coordinates[1], h: '/places/' + encodeURIComponent(p.id) + '/' }));
   if (!points.length) return '';
-  const popup = 'm.bindPopup(\'<a href="\'+p.h+\'">\'+p.n+\'</a>\');';
-  return '<script>(function(){try{var pts=' + JSON.stringify(points) + ';'
-    + 'var map=L.map("areaMap",{scrollWheelZoom:false});'
+  /* الخريطة بتتبني أول ما تدخل الشاشة (أو تقرب منها)، مش مع تحميل الصفحة. */
+  return '<script>(function(){var pts=' + JSON.stringify(points) + ';'
+    + 'var el=document.getElementById("areaMap");if(!el)return;var made=false;'
+    + 'function build(){if(made||!window.L)return;made=true;try{'
+    + 'var map=L.map(el,{scrollWheelZoom:false});'
     + 'L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);'
-    + 'var b=[];pts.forEach(function(p){var m=L.marker([p.lat,p.lng]).addTo(map);' + popup + 'b.push([p.lat,p.lng]);});'
+    + 'var b=[];pts.forEach(function(p){var m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"map-pin",html:"<span></span>",iconSize:[40,40],iconAnchor:[20,40]}),title:p.n,alt:p.n}).addTo(map);'
+    + 'm.on("add",function(){var ic=m.getElement();if(ic){ic.setAttribute("aria-label",p.n);ic.setAttribute("title",p.n);}});'
+    + 'm.on("click",function(){location.href=p.h;});b.push([p.lat,p.lng]);});'
     + 'if(b.length>1)map.fitBounds(b,{padding:[30,30]});else map.setView(b[0],14);'
-    + '}catch(e){var el=document.getElementById("areaMap");if(el)el.style.display="none";}})();</script>';
+    + '}catch(e){el.style.display="none";}}'
+    + 'if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();build();}});},{rootMargin:"300px"});io.observe(el);}else{build();}'
+    + '})();</script>';
 };
 
 /* تلات سطور لكل منطقة: كلها من بيانات الموقع — أعداد ونوع الأماكن وأسماء المصورين.
@@ -237,7 +245,7 @@ for (const area of AREAS) {
     + '\n' + hero + '\n'
     + (heroImg ? '<main class="about-page">\n' : '')
     + '<ul class="area-lines">' + lines.map(line => '<li>' + esc(line) + '</li>').join('') + '</ul>\n'
-    + '<div id="areaMap" class="area-map" role="application" aria-label="خريطة أماكن ' + esc(area.name) + '"></div>\n'
+    + '<div id="areaMap" class="places-map" role="application" aria-label="خريطة أماكن ' + esc(area.name) + '"></div>\n'
     + '<h2 class="sr-only">الأماكن والجلسات في ' + esc(area.name) + '</h2>\n'
     + '<div class="area-grid">' + cards + '</div>\n'
     + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/areas/">كل المناطق</a><a class="ghost" href="/about/">عن المشروع</a></div>\n</main>\n'
