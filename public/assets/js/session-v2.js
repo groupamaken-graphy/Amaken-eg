@@ -42,6 +42,8 @@
 
     var folder = h.folder;
     var esc_ = h.escapePlaceHtml || esc;
+    /* لافتة «مدة الجلسة:» في ملاحظة الباقة بتتشال — خانة المدة للمدة بس. */
+    function pkgNote_(note){return String(note==null?"":note).replace(/^\s*مدة\s*الجلسة\s*[:：]\s*/,"").trim();}
     var files = (s.photoFiles && s.photoFiles.length) ? s.photoFiles.slice() : (h.availablePhotos || []).slice();
     if (!files.length) files = ["cover.webp"];
 
@@ -189,7 +191,7 @@
         return '<article class="s2-pkg' + (pk.highlight ? " is-highlight" : "") + '">' +
           '<div class="s2-pkg-top"><span class="s2-pkg-name">' + esc_(pk.name) + '</span>' +
           '<span class="s2-pkg-price"><b>' + esc_(pk.price) + '</b> جنيه</span></div>' +
-          (pk.note ? '<p class="s2-pkg-note">' + esc_(pk.note) + '</p>' : "") +
+          (pkgNote_(pk.note) ? '<p class="s2-pkg-note">' + esc_(pkgNote_(pk.note)) + '</p>' : "") +
           featuresOf(pk) +
           pkgFacts() +
         '</article>';

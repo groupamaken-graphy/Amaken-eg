@@ -302,6 +302,9 @@ const packageDurationMin=pk=>{
  if(/ساعة/.test(text))return 60;
  return null;
 };
+/* لافتة «مدة الجلسة:» في ملاحظة الباقة بتتشال من العرض: خانة المدة للمدة بس،
+   والباقي بيفضل في مميزات الباقة زي ما مسعد كتبها. */
+const pkgNoteText=note=>String(note||"").replace(/^\s*مدة\s*الجلسة\s*[:：]\s*/,"").trim();
 const minutesLabel=m=>m===60?"ساعة":(m===90?"ساعة ونص":(m===120?"ساعتين":arDigits(Math.round(m/60))+" ساعات"));
 const fullSessionFor=(entity,pk)=>{
  const wanted=packageDurationMin(pk);
@@ -323,7 +326,7 @@ const packagesSection=(entity,opts)=>{
  const payNote=opts.payNote||"";
  const lead=opts.lead?'<p class="package-lead">'+escapePlaceHtml(opts.lead)+'</p>':"";
  const bar=opts.noCta?"":opts.bar?'<div class="book-bar-wrap"><button type="button" class="book-bar book-bar-session"'+bookAttr+'>'+TILE.calendar+'<span>'+escapePlaceHtml(opts.bookLabel||"احجز")+'</span></button></div>'+bookTrustLine():'<div class="package-cta"><div class="tile-row">'+actionTile({icon:TILE.calendar,label:opts.bookLabel||"احجز موعد",primary:true,attrs:bookAttr})+'</div>'+bookTrustLine()+'</div>';
- return '<section class="section-wrap place-packages'+(opts.inline?" place-packages-inline":"")+'"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div>'+lead+'<div class="package-block"><div class="package-grid'+(opts.slider?" package-slider":"")+(opts.slider&&entity.packages.length===1?" package-slider-single":"")+'">'+entity.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pk.note?'<p class="package-note">'+escapePlaceHtml(pk.note)+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul>'+(()=>{const full=fullSessionFor(entity,pk);if(!full)return "";const mins=sessionDurationMin(full.session);return '<a class="package-see" href="/sessions/'+encodeURIComponent(full.session.id)+'/">شوف جلسة كاملة<span class="package-see-min">'+minutesLabel(mins)+'</span></a>';})()+'</article>').join("")+'</div>'+(opts.foot?'<p class="package-foot package-addon">'+escapePlaceHtml(opts.foot)+'</p>':'')+'</div>'+(payNote?'<p class="package-pay-note">'+escapePlaceHtml(payNote)+'</p>':'')+bar+'</section>';
+ return '<section class="section-wrap place-packages'+(opts.inline?" place-packages-inline":"")+'"><div class="section-heading"><div><h2>الباقات والأسعار</h2></div><span class="muted-note">زفاف وخطوبة</span></div>'+lead+'<div class="package-block"><div class="package-grid'+(opts.slider?" package-slider":"")+(opts.slider&&entity.packages.length===1?" package-slider-single":"")+'">'+entity.packages.map(pk=>'<article class="package-card'+(pk.highlight?" highlight":"")+'"><p class="package-name">'+escapePlaceHtml(pk.name)+'</p><p class="package-price"><b>'+escapePlaceHtml(pk.price)+'</b><span>جنيه</span></p>'+(pkgNoteText(pk.note)?'<p class="package-note">'+escapePlaceHtml(pkgNoteText(pk.note))+'</p>':'')+'<ul class="package-features">'+pk.features.map(f=>'<li>'+escapePlaceHtml(f)+'</li>').join("")+'</ul>'+(()=>{const full=fullSessionFor(entity,pk);if(!full)return "";const mins=sessionDurationMin(full.session);return '<a class="package-see" href="/sessions/'+encodeURIComponent(full.session.id)+'/">شوف جلسة كاملة<span class="package-see-min">'+minutesLabel(mins)+'</span></a>';})()+'</article>').join("")+'</div>'+(opts.foot?'<p class="package-foot package-addon">'+escapePlaceHtml(opts.foot)+'</p>':'')+'</div>'+(payNote?'<p class="package-pay-note">'+escapePlaceHtml(payNote)+'</p>':'')+bar+'</section>';
 };
 
 /* سطر ثقة تحت زرار الحجز: من نفس كلام شيت الحجز نفسه (مفيش دفع على الموقع، الميعاد باسمك،
@@ -886,7 +889,7 @@ const PLACE_FACTS={
  "maadi-island-place":{photo:"كورنيش النيل وأفق المدينة في الخلفية مع عمود نور كلاسيكي — كادر نهري واسع. ونجيلة ونخل جوّه الجزيرة، والضوء الطري بعد العصر أنسب.",},
  "villa-wazir-place":{photo:"طرقة على النيل مباشرة بمياه هادية ومراكب — مناسب لصور النهار والضوء الطبيعي. وجوّه إضاءة دافية بتدي صور قريبة ناعمة.",},
  "villa-location":{photo:"قوس أحمر متسلق عليه زرع في نص جاردن — كادر مميز بلون واحد قوي. الإضاءة الطبيعية من فوق، وأحسن وقت قبل الغروب.",hours:"من ١١ الصبح لـ ٧:٣٠ بالليل",closeMin:1170,type:"لوكيشن تصوير: فيلا بحدائق"},
- "qasr-place":{photo:"واجهة كلاسيكية بأعمدة وشبابيك بستائر حمرا وخشب غامق — طابع أوروبي قديم. الإضاءة الطبيعية من بره أنسب، والكادر الطولي بيبان فيه الفستان كامل.",type:"لوكيشن تصوير بطابع ملكي وكلاسيكي",duration:"ساعة ونصف – ساعتين (حسب الاتفاق)"},
+ "qasr-place":{photo:"واجهة كلاسيكية بأعمدة وشبابيك بستائر حمرا وخشب غامق — طابع أوروبي قديم. الإضاءة الطبيعية من بره أنسب، والكادر الطولي بيبان فيه الفستان كامل.",type:"لوكيشن تصوير بطابع ملكي وكلاسيكي"},
  "plaza-place":{photo:"قاعات داخلية بأقواس بيضا وحمرا وأبواب خشب — طابع داخلي دافي. الأنوار المعلقة بتدي إضاءة صناعية ناعمة، ومناسب في أي وقت في النهار.",},
  "laura-place":{photo:"حديقة جوه المكان بخضرة وكثافة شجر — مناسب للصور الخارجية بإضاءة ناعمة. الإضاءة المسائية الدافية بتدي بوكيه هادي ورا العروسين.",type:"لوكيشن تصوير أوبن إير جوه حديقة روكيت"},
  "madinaty-place":{photo:"مسجد أبيض بمأذنتين على ميدان حجر واسع — كادر نضيف والسما الزرقا خلفية قوية. أحسن وقت الصبح بدري أو قبل الغروب، والضوء المباشر بيدي ظلال حادة على الحجر.",},
@@ -1598,8 +1601,24 @@ if(placeMatch){
     /* مميزات المكان للتصوير: مكتوبة من صور المكان نفسه، مش كلام عام.
        القصر ولورا معلّقين لحد ما يتقال (agent تاني كان شغال عليهم). */
     if(extra.photo&&!PLACE_PHOTO_HOLD.has(String(p.id)))facts.push([eb("What it looks like for photos","مميزات المكان للتصوير"),eb(extra.photoEn||extra.photo,extra.photo)]);
-    /* مدة الجلسة في المكان: من كلام مسعد عن المكان نفسه (١ يناير)، مش من الباقة. */
-    if(extra.duration)facts.push(["مدة الجلسة",extra.duration]);
+    /* مدة الجلسة في المكان: من مدة الباقة نفسها اللي مسعد حاططها لنفس المكان.
+       مفيش باقة أو مدة معروفة = مفيش سطر خالص، ومش بنحط محتوى باقة مكان المدة. */
+    /* المدة من الباقة نفسها: durationMin، أو من اسمها/ملاحظتها، أو من سطر
+       «مدة الجلسة …» جوه مميزات الباقة. مفيش مدة = مفيش سطر. */
+    const pkgMinutes=pk=>{
+      const own=packageDurationMin(pk);
+      if(own)return own;
+      const feats=(pk.features||[]).join(" ");
+      if(/مدة الجلسة\s*ساعتين/.test(feats))return 120;
+      if(/مدة الجلسة\s*ساعة (ونص|ونصف)/.test(feats))return 90;
+      if(/مدة الجلسة\s*ساعة/.test(feats))return 60;
+      return null;
+    };
+    const placeDurations=[...new Set(sessions.filter(x=>x.placeId===p.id&&!x.hidden).flatMap(x=>(x.packages||[]).map(pkgMinutes)).filter(m=>m>=30))].sort((a,b)=>a-b);
+    const durationText=placeDurations.length
+      ? (placeDurations.length===1?minutesLabel(placeDurations[0]):minutesLabel(placeDurations[0])+" – "+minutesLabel(placeDurations[placeDurations.length-1]))
+      : "";
+    if(durationText)facts.push([eb("Session duration","مدة الجلسة"),durationText]);
     if(extra.days)facts.push(["أيام التصوير",extra.days]);
     if(extra.bathroom)facts.push(["حمام وغرفة تجهيز",extra.bathroom]);
     if(extra.ac)facts.push(["تكييف",extra.ac]);
@@ -3120,7 +3139,7 @@ function renderBookingPackages(){
   box.hidden=false;
   box.innerHTML=packages.map(pk=>{
     const selected=String(bookingState.preselected)===String(pk.price);
-    return '<label class="booking-package'+(selected?" selected":"")+'"><input type="radio" name="package" value="'+escapePlaceHtml(pk.price)+'"'+(selected?" checked":"")+'><span class="booking-package-name">'+escapePlaceHtml(pk.name)+'</span><span class="booking-package-price">'+escapePlaceHtml(pk.price)+' <small>'+bx("جنيه","EGP")+'</small></span>'+(pk.note?'<span class="booking-package-note">'+escapePlaceHtml(pk.note)+'</span>':'')+'</label>';
+    return '<label class="booking-package'+(selected?" selected":"")+'"><input type="radio" name="package" value="'+escapePlaceHtml(pk.price)+'"'+(selected?" checked":"")+'><span class="booking-package-name">'+escapePlaceHtml(pk.name)+'</span><span class="booking-package-price">'+escapePlaceHtml(pk.price)+' <small>'+bx("جنيه","EGP")+'</small></span>'+(pkgNoteText(pk.note)?'<span class="booking-package-note">'+escapePlaceHtml(pkgNoteText(pk.note))+'</span>':'')+'</label>';
   }).join("");
   box.querySelectorAll('input[name="package"]').forEach(radio=>{
     radio.addEventListener("change",()=>{
