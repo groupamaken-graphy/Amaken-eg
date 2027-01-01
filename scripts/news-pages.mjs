@@ -409,7 +409,9 @@ const cardOf = it => {
     + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' : '')
     + '<div class="nw-body"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '><span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
     + '<h3>' + esc(it.title) + '</h3><p>' + esc(it.excerpt) + '</p>'
-    + '<div class="nw-meta">' + (it.date ? '<span>' + esc(it.lang === 'en' ? enDate(it.date) : it.dateLabel) + '</span>' : '') + (it.date && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</div>'
+    + (it.lang === 'en'
+      ? '<div class="nw-meta">' + esc([it.date ? enDate(it.date) : '', p ? p.name : ''].filter(Boolean).join(' · ')) + '</div>'
+      : '<div class="nw-meta">' + (it.dateLabel ? '<span>' + esc(it.dateLabel) + '</span>' : '') + (it.dateLabel && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</div>')
     + '</div></a>';
 };
 const rest = items.filter((_, i) => i !== heroIndex);
@@ -451,7 +453,9 @@ for (const it of items) {
   const body = '<main class="nw-art"' + (it.lang === 'en' ? ' dir="ltr"' : '') + '>'
     + '<span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
     + '<h1>' + esc(it.title) + '</h1>'
-    + '<p class="nw-meta">' + (it.date ? '<span>' + esc(it.lang === 'en' ? enDate(it.date) : it.dateLabel) + '</span>' : '') + (it.date && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</p>'
+    + (it.lang === 'en'
+      ? '<p class="nw-meta">' + esc([it.date ? enDate(it.date) : '', p ? p.name : ''].filter(Boolean).join(' · ')) + '</p>'
+      : '<p class="nw-meta">' + (it.dateLabel ? '<span>' + esc(it.dateLabel) + '</span>' : '') + (it.dateLabel && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</p>')
     + (img ? '<div class="nw-cover"><img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="eager" fetchpriority="high"></div>' : '')
     + (it.facts && it.facts.length ? '<div class="nw-facts">' + it.facts.map(f => '<div class="nw-fact"><span class="nw-fact-l">' + esc(f.label) + '</span>' + (f.tels ? '<span class="nw-fact-v">' + f.tels.map(t => '<a href="tel:+2' + esc(t) + '" dir="ltr">' + esc(t) + '</a>').join('<span class="nw-sep"> — </span>') + '</span>' : '<span class="nw-fact-v">' + esc(f.value) + '</span>') + '</div>').join('') + '</div>' : '')
     + '<div class="nw-bodytext">' + it.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'
