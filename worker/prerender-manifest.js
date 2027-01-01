@@ -28,7 +28,7 @@ export const PRERENDER = {
  },
  "/sessions/laura/": {
   "file": "/prerender/sessions__laura.html",
-  "bytes": 32557,
+  "bytes": 32930,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -88,7 +88,7 @@ export const PRERENDER = {
  },
  "/sessions/qasr/": {
   "file": "/prerender/sessions__qasr.html",
-  "bytes": 30013,
+  "bytes": 30071,
   "dir": "",
   "heading": "سيشن فيو (القصر)"
  },
@@ -178,7 +178,7 @@ export const PRERENDER = {
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 20288,
+  "bytes": 20401,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -208,7 +208,7 @@ export const PRERENDER = {
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 20896,
+  "bytes": 20954,
   "dir": "",
   "heading": "سيشن فيو (القصر)"
  },
