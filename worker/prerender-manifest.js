@@ -136,31 +136,31 @@ export const PRERENDER = {
  },
  "/photographers/": {
   "file": "/prerender/photographers.html",
-  "bytes": 9773,
+  "bytes": 10333,
   "dir": "",
   "heading": "فريق تصوير اماكن"
  },
  "/photographers/flamingo-team/": {
   "file": "/prerender/photographers__flamingo-team.html",
-  "bytes": 3332,
+  "bytes": 3466,
   "dir": "",
   "heading": "فريق فلامنجو"
  },
  "/photographers/ibrahim-matar/": {
   "file": "/prerender/photographers__ibrahim-matar.html",
-  "bytes": 19368,
+  "bytes": 20659,
   "dir": "",
   "heading": "إبراهيم مطر"
  },
  "/photographers/mahmoud-adel/": {
   "file": "/prerender/photographers__mahmoud-adel.html",
-  "bytes": 6453,
+  "bytes": 6525,
   "dir": "",
   "heading": "محمود عادل"
  },
  "/photographers/porto-session/": {
   "file": "/prerender/photographers__porto-session.html",
-  "bytes": 3246,
+  "bytes": 3364,
   "dir": "",
   "heading": "فريق بورتو سيشن"
  },
@@ -262,7 +262,7 @@ export const PRERENDER = {
  },
  "/photographers/karem-ahmed/": {
   "file": "/prerender/photographers__karem-ahmed.html",
-  "bytes": 8629,
+  "bytes": 9415,
   "dir": "ltr",
   "heading": "Karem Ahmed"
  },
@@ -274,7 +274,7 @@ export const PRERENDER = {
  },
  "/photographers/karem-ahmed/showcase/": {
   "file": "/prerender/photographers__karem-ahmed__showcase.html",
-  "bytes": 6930,
+  "bytes": 7699,
   "dir": "ltr",
   "heading": "The Desert Rose Portfolio"
  },

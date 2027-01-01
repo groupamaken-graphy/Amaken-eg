@@ -1852,7 +1852,10 @@ function photographerBio(slug, info) {
   /* هيرو متحرك: أغلفة ٥ جلسات للمصور، بنفس حركة السلايدر الرئيسي */
   const picks=items.slice(0,5);
   head='<section class="hero hero-slider" aria-label="جلسات '+escapePlaceHtml(pg.name)+'"><div class="hs-slides">'
-   +picks.map((s,i)=>'<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'"><img class="hs-img" src="'+heroImg(s)+'"'+respAttrs(heroImg(s),100,100)+' alt="'+escapePlaceHtml(placeNameOf(s)+" | جلسة تصوير")+'" loading="eager"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(placeNameOf(s))+'</span><span class="hs-ph">جلسة تصوير</span></span></a>').join("")
+   +picks.map((s,i)=>{/* اسم المكان لو الجلسة مالهاش اسم مختلف، وإلا اسم الجلسة نفسه —
+      أربع جلسات لنفس المكان ما يطلعوش بنفس الكابشن. */
+     const capName=(()=>{const n=String(publicCopy(s.name)||"").trim();const pn=String(placeNameOf(s)||"").trim();return n&&n!==pn?n:pn;})();
+     return '<a class="hs-slide'+(i===0?" is-on":"")+'" href="'+sessionHref(s)+'"><img class="hs-img" src="'+heroImg(s)+'"'+respAttrs(heroImg(s),100,100)+' alt="'+escapePlaceHtml(capName+" | جلسة تصوير")+'" loading="eager"><span class="hs-copy"><span class="hs-place">'+V2PIN+escapePlaceHtml(capName)+'</span><span class="hs-ph">جلسة تصوير</span></span></a>';}).join("")
    +'</div><div class="hs-dots">'+picks.map((s,i)=>'<button class="hs-dot'+(i===0?" is-on":"")+'" type="button" aria-label="'+escapePlaceHtml(placeNameOf(s))+'"></button>').join("")+'</div></section>';
  }else{
   head=coverV2({img:pg.cover,pos:pg.pos,name:pg.name,eyebrow:"أماكن · مصور",area:heroStats});
