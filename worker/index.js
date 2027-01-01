@@ -251,6 +251,13 @@ async function ensureContentSchema(env) {
   if (Number(allPlacesNav?.meta?.changes || 0) > 0) {
     await env.DB.prepare("UPDATE nav_items SET position = position + 1 WHERE id <> 'nav-all-places' AND position >= 1").run();
   }
+  // لينك «كل الجلسات» جنب «كل الأماكن» (طلب مسعد، ١ يناير ٢٠٢٧).
+  const allSessionsNav = await env.DB.prepare(
+    "INSERT OR IGNORE INTO nav_items (id, label, target_type, target_id, position, visible, system) VALUES ('nav-all-sessions', 'كل الجلسات', 'url', '/sessions/', 2, 1, 1)"
+  ).run();
+  if (Number(allSessionsNav?.meta?.changes || 0) > 0) {
+    await env.DB.prepare("UPDATE nav_items SET position = position + 1 WHERE id <> 'nav-all-sessions' AND position >= 2").run();
+  }
   const navCount = await env.DB.prepare("SELECT COUNT(*) AS n FROM nav_items").first();
   if (!Number(navCount?.n)) {
     await env.DB.batch(LEGACY_NAV.map((item, index) => env.DB.prepare(
