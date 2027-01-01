@@ -19,5 +19,11 @@ export const PRERENDER = {
   "bytes": 17174,
   "dir": "",
   "heading": "هابينيس حلوان"
+ },
+ "/places/plaza-place/": {
+  "file": "/prerender/places__plaza-place.html",
+  "bytes": 20737,
+  "dir": "",
+  "heading": "بلازا لوكيشن"
  }
 };
