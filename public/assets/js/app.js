@@ -1710,8 +1710,10 @@ if(placeMatch){
     return btn?'<div class="tile-row place-actions">'+btn+'</div>':"";
   })();
   const placeIntro=placeIntroFor(p.id);
-  const placeIntroMarkup=placeIntro?'<section class="section-wrap place-intro" aria-label="عن المكان باختصار"><p class="place-description">'+escapePlaceHtml(placeIntro)+'</p></section>':"";
-  const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+(safePlaceDescription?'<p class="place-description">'+safePlaceDescription+'</p>':'')+placeActionMarkup+mapMarkup+'</section>';
+  /* الوصف بييجي فوق على طول بعد الجلسات، قبل «عن المكان» والجدول والخريطة —
+     المكان اللي ليه سطر تعريفي بيفضل زي ما هو، واللي مالوش بيتعرض وصفه الكامل فوق. */
+  const placeIntroMarkup=(placeIntro||safePlaceDescription)?'<section class="section-wrap place-intro" aria-label="عن المكان باختصار"><p class="place-description">'+(placeIntro?escapePlaceHtml(placeIntro):safePlaceDescription)+'</p></section>':"";
+  const aboutMarkup='<section class="section-wrap place-about"><h2>عن المكان</h2>'+placeFactsMarkup+((placeIntro&&safePlaceDescription)?'<p class="place-description">'+safePlaceDescription+'</p>':'')+placeActionMarkup+mapMarkup+'</section>';
   /* صفحات الديكورات: كارت واحد بصورة قوية واسم وسطر صغير، بيفتح الصفحة. مفيش تواصل ولا سعر ولا حجز. */
   /* ألبوم الديكورات: جوه صفحة المكان، بيتفتح على الشاشة الكاملة. مفيش تواصل ولا سعر ولا حجز. */
   const decorAlbum=(window.AMAKEN_DECOR_ALBUM&&window.AMAKEN_DECOR_ALBUM.place===String(p.id||""))?window.AMAKEN_DECOR_ALBUM:null;
