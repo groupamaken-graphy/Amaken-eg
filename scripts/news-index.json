@@ -8,12 +8,6 @@
    "title": "فلامنجو لوكيشن: دخول ١٠٠٠ جنيه بدل ١٥٠٠ — وديكورات تجمع أوروبي وإسلامي وكلاسيكي"
   },
   {
-   "slug": "place-data-villa-wazir-place",
-   "type": "بيانات المكان",
-   "date": "2027-01-01",
-   "title": "فيلا الوزير: قاعات جاردن فيروز وتيوليب وهايسندا ولوكيشن تصوير على النيل"
-  },
-  {
    "slug": "place-data-rehana-place",
    "type": "بيانات المكان",
    "date": "2027-01-01",
@@ -26,12 +20,6 @@
    "title": "رسوم دخول سيشن فيو (القصر) وتليفون الحجز"
   },
   {
-   "slug": "place-data-mosheer-place",
-   "type": "بيانات المكان",
-   "date": "2027-01-01",
-   "title": "مسجد المشير طنطاوي: قاعات كتب كتاب وواجهة إسلامية — ورسوم لوكيشن التصوير حوالي ٢٨٠٠ جنيه"
-  },
-  {
    "slug": "place-data-laura-place",
    "type": "بيانات المكان",
    "date": "2027-01-01",
@@ -41,7 +29,7 @@
    "slug": "numbers",
    "type": "أرقام الشهر",
    "date": "2027-01-01",
-   "title": "أرقام أماكن النهاردة: ١٤ مكان و٢٧ جلسة"
+   "title": "أرقام أماكن النهاردة: ١٤ مكان و٢٤ جلسة"
   },
   {
    "slug": "session-desert-rose-family-sunset",
@@ -66,12 +54,6 @@
    "type": "جلسات جديدة",
    "date": "2026-12-29",
    "title": "Couples on the Lagoon at Desert Rose"
-  },
-  {
-   "slug": "session-desert-rose-family",
-   "type": "جلسات جديدة",
-   "date": "2026-12-29",
-   "title": "The Family at Desert Rose"
   },
   {
    "slug": "session-villa-wazir-2",
@@ -254,12 +236,6 @@
    "title": "قاعة لورا"
   },
   {
-   "slug": "session-panorama",
-   "type": "جلسات جديدة",
-   "date": "2026-12-24",
-   "title": "قاعة بانوراما نادي السكة الحديد"
-  },
-  {
    "slug": "session-plaza",
    "type": "جلسات جديدة",
    "date": "2026-12-24",
@@ -288,12 +264,6 @@
    "type": "جلسات جديدة",
    "date": "2026-12-24",
    "title": "بورتو سيشن"
-  },
-  {
-   "slug": "session-al-azhar-park",
-   "type": "جلسات جديدة",
-   "date": "2026-12-24",
-   "title": "حديقة الأزهر"
   },
   {
    "slug": "session-loaloa-hotel",
