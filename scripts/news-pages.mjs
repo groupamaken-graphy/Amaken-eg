@@ -66,6 +66,7 @@ function firstPublish(needle) {
 const TODAY = '2027-01-01';
 const sessionsOf = id => sessions.filter(s => s.placeId === id);
 const prices = list => list.flatMap(x => (x.packages || []).map(p => Number(String(p.price || '').replace(/[^\d.]/g, '')))).filter(n => n > 0);
+const isEnglish = t => /^[\x20-\x7E]+$/.test(String(t || '').trim());
 const shortArea = p => String((p && p.area) || '').split('،').slice(0, 2).join('،').trim();
 const sentence = (t, n = 1) => String(t || '').replace(/\s+/g, ' ').split(/(?<=[.!؟])\s+/).slice(0, n).join(' ').trim();
 const coverOf = place => {
@@ -160,39 +161,58 @@ places.filter(p => prices(sessionsOf(p.id)).length).slice(0, 3).forEach(p => {
 /* ٣) أماكن جديدة: كل مكان منشور على الموقع، بتاريخ أول ظهور له في بيانات الموقع. */
 places.forEach(p => {
   const own = sessionsOf(p.id);
+  const en = isEnglish(p.name);
   push({
     type: 'أماكن جديدة',
     slug: 'place-' + p.id,
-    title: p.name + ' على أماكن',
-    excerpt: sentence(p.description, 1) || (p.name + ' في ' + shortArea(p) + '.'),
+    title: en ? p.name + ' on Amaken' : p.name + ' على أماكن',
+    excerpt: sentence(p.description, 1) || (en ? p.name + (shortArea(p) ? ', ' + shortArea(p) : '') + '.' : p.name + ' في ' + shortArea(p) + '.'),
     place: p.id, session: '',
-    body: [
+    lang: en ? 'en' : undefined,
+    body: en ? [
+      p.name + (shortArea(p) ? ', ' + shortArea(p) : '') + '.',
+      sentence(p.description, 2),
+      own.length ? (own.length === 1 ? 'One photo session from this venue is published.' : own.length + ' photo sessions from this venue are published.') : '',
+      'The venue page has the photos and the details.'
+    ].filter(Boolean) : [
       p.name + (shortArea(p) ? ' في ' + shortArea(p) : '') + '.',
       sentence(p.description, 2),
-      own.length ? (own.length === 1 ? 'فيه جلسة مصورة واحدة منشورة من المكان.' : 'فيه ' + own.length + ' جلسات مصورة منشورة من المكان.') : '',
+      own.length ? (own.length === 1 ? 'فيه جلسة مصورة واحدة منشورة من المكان.' : 'فيه ' + arNum(own.length) + ' جلسات مصورة منشورة من المكان.') : '',
       'صفحة المكان فيها الصور والتفاصيل، والحجز من الموقع.'
     ].filter(Boolean),
     date: firstPublish('"' + p.id + '"')
   });
 });
 
-/* ٤) جلسات جديدة: كل جلسة منشورة، بتاريخ أول ظهور لها في بيانات الموقع. */
+/* ٤) جلسات جديدة: كل جلسة منشورة، بتاريخ أول ظهور لها في بيانات الموقع.
+   العنوان = اسم الجلسة لوحده، واسم المكان في سطر الميتا — عشان الاسم الإنجليزي ميتلخبطش مع العربي. */
 sessions.forEach(s => {
   const place = places.find(p => p.id === s.placeId);
   const min = Math.min(...prices([s]));
   const photos = (s.photoFiles || []).length;
+  const en = isEnglish(s.name) || /Karem/i.test(s.photographer || '');
+  const area = shortArea(place);
   push({
     type: 'جلسات جديدة',
     slug: 'session-' + s.id,
-    title: (s.name || 'جلسة') + (place ? ' في ' + place.name : ''),
-    excerpt: 'جلسة مصورة على أماكن، صورها من المكان نفسه — تقدر تفتح الجلسة كاملة وتشوف كل الصور.',
+    title: s.name || 'جلسة',
+    excerpt: en
+      ? 'Shot by ' + (s.photographer || 'Amaken') + (place ? ' at ' + place.name : '') + (photos ? ' — ' + photos + ' photos' : '') + '.'
+      : 'تصوير ' + (s.photographer || 'فريق المكان') + (place ? ' في ' + place.name : '') + (photos ? ' — ' + photos + ' صورة' : '') + (min ? '، ومن ' + min + ' جنيه' : '') + '.',
     place: s.placeId, session: s.id,
-    body: [
-      'جلسة ' + (s.name || '') + ' اتضافت على أماكن، وصورها من ' + (place ? place.name : 'المكان') + '.',
-      s.photographer ? 'المصور: ' + s.photographer + '.' : '',
-      photos ? 'الجلسة فيها ' + photos + ' صورة على الموقع.' : '',
+    lang: en ? 'en' : undefined,
+    body: en ? [
+      (s.name || 'Session') + ' — shot by ' + (s.photographer || 'Amaken') + '.',
+      (place ? place.name + (area ? ', ' + area : '') + '.' : ''),
+      photos ? photos + ' photos from this session are on the site.' : '',
+      min ? 'The smallest package for this session is ' + min + ' EGP.' : '',
+      'Open the session page to see the full set.'
+    ].filter(Boolean) : [
+      (s.name || 'جلسة') + ' — تصوير ' + (s.photographer || 'فريق المكان') + '.',
+      place ? 'المكان: ' + place.name + (area ? '، ' + area : '') + '.' : '',
+      photos ? 'الجلسة فيها ' + arNum(photos) + ' صورة على الموقع.' : '',
       min ? 'أقل باقة في الجلسة ' + min + ' جنيه.' : '',
-      'تقدر تفتح الجلسة كاملة من صفحتها وتشوف كل الصور.'
+      'افتح صفحة الجلسة عشان تشوف الصور كلها.'
     ].filter(Boolean),
     date: firstPublish('id:"' + s.id + '"')
   });
@@ -271,7 +291,7 @@ Object.entries(photographers).filter(([name]) => !/فريق/.test(name) && !/Kar
 push({
   type: 'أرقام الشهر',
   slug: 'numbers',
-  title: 'أرقام أماكن النهاردة: ' + places.length + ' مكان و' + sessions.length + ' جلسة',
+  title: 'أرقام أماكن النهاردة: ' + arNum(places.length) + ' مكان و' + arNum(sessions.length) + ' جلسة',
   excerpt: 'الأرقام اللي على الموقع دلوقتي: أماكن، جلسات، ومصورين — من غير أي رقم تقديري.',
   place: '', session: '',
   body: [
