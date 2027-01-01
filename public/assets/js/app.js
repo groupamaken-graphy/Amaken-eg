@@ -890,7 +890,7 @@ const PLACE_FACTS={
  "plaza-place":{photo:"قاعات داخلية بأقواس بيضا وحمرا وأبواب خشب — طابع داخلي دافي. الأنوار المعلقة بتدي إضاءة صناعية ناعمة، ومناسب في أي وقت في النهار.",},
  "laura-place":{photo:"حديقة جوه المكان بخضرة وكثافة شجر — مناسب للصور الخارجية بإضاءة ناعمة. الإضاءة المسائية الدافية بتدي بوكيه هادي ورا العروسين.",type:"لوكيشن تصوير أوبن إير جوه حديقة روكيت"},
  "madinaty-place":{photo:"مسجد أبيض بمأذنتين على ميدان حجر واسع — كادر نضيف والسما الزرقا خلفية قوية. أحسن وقت الصبح بدري أو قبل الغروب، والضوء المباشر بيدي ظلال حادة على الحجر.",},
- "desert-rose-place":{photoEn:"Lagoon, sand and palms on the Red Sea. The best frame is at sunset, when the sky colours and the water turns into a mirror; the cabana over the water gives a calm backdrop for couple portraits.",photo:"لاجون ورمال ونخل على البحر — أحسن كادر وقت الغروب لما السما بتتلون والميه تبان مرايا. والكابينة على الميه بتدي خلفية هادية لصور العروسين.",hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"منتجع فندقي على ساحل البحر الأحمر"},
+ "desert-rose-place":{typeEn:"Beachfront resort on the Red Sea",photoEn:"Lagoon, sand and palms on the Red Sea. The best frame is at sunset, when the sky colours and the water turns into a mirror; the cabana over the water gives a calm backdrop for couple portraits.",photo:"لاجون ورمال ونخل على البحر — أحسن كادر وقت الغروب لما السما بتتلون والميه تبان مرايا. والكابينة على الميه بتدي خلفية هادية لصور العروسين.",hours:"من ١٢ الضهر لـ ١٠ بالليل",closeMin:1320,type:"منتجع فندقي على ساحل البحر الأحمر"},
  "flamingo-location":{photo:"سلّم رخام أبيض بدرابزين كلاسيكي وتحته قبة مشغولة بالدهبي — كادر ليلي قوي بالأنوار. وجوّه ممر سجاد أحمر وسقف خشب محفور بنجمة — مناسب للصور الرسمية الكلاسيكية.",hours:"من ١٢ الضهر لـ ٨ بالليل",closeMin:1200,type:"مجمع لوكيشنات تصوير: قباب وأروقة وخلفيات"},
  "rehana-place":{photo:"حيطة حجر ومدخل مقوّس عليه مدليات حجر مستديرة — كادر كلاسيكي دافي. وجوّه إضاءة خفيفة دافية للصور القريبة.",hours:"من ١٢ الضهر لـ ٥ العصر",closeMin:1020,type:"فيلا فيها مكان داخلي وجاردن",parts:"both"},
  /* مسجد المشير: جلسات إبراهيم مطر خميس وجمعة بس، والمواعيد ١٢ لـ ٥ في الشتا
@@ -901,8 +901,8 @@ const PLACE_FACTS={
 /* القاعدة الافتراضية لمواعيد المكان (مسعد، ١ يناير ٢٠٢٧): معظم الأماكن ١٢ الضهر لـ ١٠
    بالليل. الأماكن اللي ليها مواعيد خاصة مكتوبة في PLACE_FACTS بتغلب القاعدة دي. */
 const PLACE_HOURS_DEFAULT={openMin:720,closeMin:1320,ar:"من ١٢ الضهر لـ ١٠ بالليل",en:"12:00 pm – 10:00 pm"};
-/* صفحات معلّقة مؤقتًا لحد ما شغل القصر ولورا يستقر. */
-const PLACE_PHOTO_HOLD=new Set(["qasr-place","laura-place"]);
+/* مفيش صفحات معلّقة دلوقتي: القصر ولورا اتنشروا بعد ما الـagent التاني خلّص. */
+const PLACE_PHOTO_HOLD=new Set();
 const placeFactsFor=id=>PLACE_FACTS[String(id||"")]||{};
 /* «أفضل وقت للتصوير»: قاعدة مسعد (١ يناير) — ساعتين قبل المغرب لكل الأماكن.
    المكان اللي بيقفل قبل الوقت ده (نحسبها على أطول يوم في السنة، يونيو) بنكتب له
@@ -1582,7 +1582,7 @@ if(placeMatch){
     const extra=placeFactsFor(p.id);
     /* النوع: الوصف المؤكد من جدول بيانات الأماكن بيغلب التصنيف القصير. */
     const typeText=String(extra.type||"").trim()||kindLabel;
-    if(typeText)facts.push([eb("Place type","نوع المكان"),typeText]);
+    if(typeText)facts.push([eb("Place type","نوع المكان"),eb(String(extra.typeEn||"").trim()||typeText,typeText)]);
     const hoursText=extra.hours||eb(PLACE_HOURS_DEFAULT.en,PLACE_HOURS_DEFAULT.ar);
     if(hoursText)facts.push([eb("Opening hours","مواعيد المكان"),hoursText]);
     /* أفضل وقت للتصوير: قاعدة عامة، والاستثناء للأماكن اللي بتقفل قبل الوقت ده.

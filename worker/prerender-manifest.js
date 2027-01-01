@@ -178,7 +178,7 @@ export const PRERENDER = {
  },
  "/places/laura-place/": {
   "file": "/prerender/places__laura-place.html",
-  "bytes": 20401,
+  "bytes": 20503,
   "dir": "",
   "heading": "قاعة لورا"
  },
@@ -208,7 +208,7 @@ export const PRERENDER = {
  },
  "/places/qasr-place/": {
   "file": "/prerender/places__qasr-place.html",
-  "bytes": 20954,
+  "bytes": 20843,
   "dir": "",
   "heading": "سيشن فيو (القصر)"
  },
@@ -268,7 +268,7 @@ export const PRERENDER = {
  },
  "/places/desert-rose-place/": {
   "file": "/prerender/places__desert-rose-place.html",
-  "bytes": 24242,
+  "bytes": 24213,
   "dir": "",
   "heading": "Desert Rose Resort"
  },
