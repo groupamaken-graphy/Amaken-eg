@@ -13,5 +13,11 @@ export const PRERENDER = {
   "bytes": 21175,
   "dir": "",
   "heading": "فيلا ريحانة"
+ },
+ "/places/happiness-place/": {
+  "file": "/prerender/places__happiness-place.html",
+  "bytes": 17174,
+  "dir": "",
+  "heading": "هابينيس حلوان"
  }
 };

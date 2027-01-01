@@ -2453,7 +2453,8 @@ function bookingTimeLabel(value){
   const hours=Number(parts[0]),minutes=Number(parts[1]);
   // ١٢ و١ ظهرًا، ٢ ل٤ العصر، من ٥ مساءً. «٣:٣٠ ظهرًا» غلط في الكلام العادي.
   const suffix=hours<12?"صباحًا":(hours<14?"ظهرًا":(hours<17?"عصرًا":"مساءً"));
-  return arDigits(hours%12||12)+":"+arDigits(String(minutes).padStart(2,"0"))+" "+suffix;
+  const mm=String(minutes).padStart(2,"0").replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+  return arDigits(hours%12||12)+":"+mm+" "+suffix;
 }
 /* وقت الغروب: بيتحسب من إحداثيات المكان محليًا (معادلة NOAA)، مفيش خدمة مدفوعة ولا طلب سيرفر.
    بيقول للزائر آخر ضوء طبيعي في اليوم اللي اختاره، لأن التصوير بعد الغروب بيحتاج إضاءة. */
