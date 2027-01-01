@@ -172,7 +172,6 @@ const placeShotRank=id=>{
 const placeRankBadge=id=>{
   const r=placeShotRank(id);
   if(!r||r.total<3)return "";
-  if(r.pos===1)return '<span class="place-rank place-rank-top">الأكتر تصويرًا</span>';
   if(r.pos<=3)return '<span class="place-rank">#'+arDigits(r.pos)+' من '+arDigits(r.total)+'</span>';
   return "";
 };
@@ -3999,14 +3998,6 @@ function renderAllPlacesPage(){
   .slice().sort((a,b)=>rankOf(a.id)-rankOf(b.id)||heartCount(b.id)-heartCount(a.id)||String(a.name).localeCompare(String(b.name),'ar'));
  /* مواءم الأماكن: خطوة واحدة — المنطقة. المناسبة والطابع اتشالوا بقرار مسعد
     (١ يناير) لحد ما عدد الأماكن والجلسات يكتر. */
- const pmChip=(kind,value,label,on)=>'<button type="button" class="pm-chip'+(on?" is-on":"")+'" data-pm="'+kind+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'+escapePlaceHtml(label)+'</button>';
- const wizard='<div class="pg-match" role="group" aria-label="مواءم الأماكن">'
-  +'<div class="pm-step"><p class="pm-head"><span class="pm-num">١</span>المنطقة</p><div class="pm-chips">'
-  +pmChip('area','','كل المناطق',matchArea==='')
-  +AREA_PAGES.map(a=>pmChip('area',a.slug,a.label,matchArea===a.slug)).join('')
-  +'</div></div>'
-  +'<p class="pm-book-note">الحجز على أماكن جلسة تصوير كاملة بسعر واحد: المصور والمكان مع بعض — مش حجز مكان لوحده.</p>'
-  +'</div>';
  if(!allPlaces.length){main.innerHTML='<section class="section-wrap sessions-empty"><p>مفيش أماكن منشورة دلوقتي.</p></section>';return;}
  if(!items.length){
   const areaName=(AREA_PAGES.find(a=>a.slug===matchArea)||{}).label||"";
@@ -4040,10 +4031,11 @@ function renderAllPlacesPage(){
    +'<span class="pg-meta">'+(placeRankBadge(p.id)?placeRankBadge(p.id):"")+'<span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+(minPriceOfPlace(p)?'<span class="pg-from">'+priceFromLabel(minPriceOfPlace(p))+'</span>':"")+'</span></a>';
  };
  const countLine=matchArea===null
-  ? items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.'
-  : items.length+' '+(items.length===1?'مكان':'أماكن');
- main.innerHTML='<section class="pg-wrap">'+wizard+'<div class="pg-grid">'
-  +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+countLine+'</p></div>'
+  ? arDigits(items.length)+' مكان'+(regionTotal?' في '+arDigits(regionTotal)+' مناطق':'')
+  : arDigits(items.length)+' '+(items.length===1?'مكان':'أماكن');
+ main.innerHTML='<section class="pg-wrap">'
+  +'<div class="pg-head"><h1>كل الأماكن</h1><p class="pg-count">'+countLine+'</p></div>'
+  +'<div class="pg-grid">'
   +items.map(card).join("")
   +'</div></section>';
  /* الاختيار المختار لازم يبان في صفه حتى لو الصف بيتزحلق. */

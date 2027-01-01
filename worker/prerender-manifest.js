@@ -4,7 +4,7 @@
 export const PRERENDER = {
  "/places/": {
   "file": "/prerender/places.html",
-  "bytes": 14709,
+  "bytes": 13333,
   "dir": "",
   "heading": "كل الأماكن"
  }
