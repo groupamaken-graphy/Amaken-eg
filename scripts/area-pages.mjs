@@ -245,9 +245,10 @@ for (const area of AREAS) {
     + '\n' + hero + '\n'
     + (heroImg ? '<main class="about-page">\n' : '')
     + '<ul class="area-lines">' + lines.map(line => '<li>' + esc(line) + '</li>').join('') + '</ul>\n'
-    + '<div id="areaMap" class="places-map" role="application" aria-label="خريطة أماكن ' + esc(area.name) + '"></div>\n'
     + '<h2 class="sr-only">الأماكن والجلسات في ' + esc(area.name) + '</h2>\n'
     + '<div class="area-grid">' + cards + '</div>\n'
+    /* الخريطة بعد الكروت، زي ترتيبها على الرئيسية (كروت الأماكن الأول وبعدها الخريطة). */
+    + '<div id="areaMap" class="places-map" role="application" aria-label="خريطة أماكن ' + esc(area.name) + '"></div>\n'
     + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/areas/">كل المناطق</a><a class="ghost" href="/about/">عن المشروع</a></div>\n</main>\n'
     + footer + '\n' + LEAFLET_SCRIPT + mapScript(inArea) + '\n</body>\n</html>\n';
   const dir = path.join(root, 'public', 'areas', area.slug);
