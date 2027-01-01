@@ -1159,7 +1159,7 @@ function renderPlacePills(){
   if(mapBox)mapBox.hidden=false;
   if(!hits.length){
    placePills.classList.remove("search-cards");
-   setPillsHTML('<div class="search-empty"><p class="se-title">المكان ده مش عندنا لسه.</p><p>مفيش نتائج لـ«'+escapePlaceHtml(q)+'». لو المكان موجود وعايزه يظهر على أماكن، ابعتلنا بياناته ونراجعها قبل النشر.</p><a class="se-add" href="/add-place/">أضف مكان</a><button type="button" class="search-clear" data-clear-search>امسح البحث</button></div>');
+   setPillsHTML('<div class="search-empty"><p class="se-title">المكان ده مش عندنا لسه.</p><p>لو المكان موجود وعايزه يظهر على أماكن، ابعتلنا بياناته ونراجعها قبل النشر.</p><a class="se-add" href="/add-place/">أضف مكان</a><button type="button" class="search-clear" data-clear-search>امسح البحث</button></div>');
    placePills.hidden=false;
    /* خريطة كل الأماكن تحت نتيجة فاضية بتلخبط: بنخفيها لحد ما البحث يرجع نتايج. */
    const map=document.querySelector("#placesMap");

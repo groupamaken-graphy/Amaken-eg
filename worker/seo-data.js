@@ -631,7 +631,7 @@ export const SEO = {
       "name": "فيلا ريحانة",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",
+       "streetAddress": "الحرانية، سقارة، قسم الجيزة، محافظة الجيزة",
        "addressCountry": "EG"
       },
       "geo": {
@@ -3136,32 +3136,32 @@ export const SEO = {
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/cover.webp",
-       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 1"
+       "caption": "فيلا ريحانة، الحرانية | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/03.webp",
-       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 2"
+       "caption": "فيلا ريحانة، الحرانية | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/01.webp",
-       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 3"
+       "caption": "فيلا ريحانة، الحرانية | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/02.webp",
-       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 4"
+       "caption": "فيلا ريحانة، الحرانية | صورة 4"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/rehana/04.webp",
-       "caption": "فيلا ريحانة، Harraneya Sakkara | صورة 5"
+       "caption": "فيلا ريحانة، الحرانية | صورة 5"
       }
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",
+      "streetAddress": "الحرانية، سقارة، قسم الجيزة، محافظة الجيزة",
       "addressCountry": "EG"
      },
      "geo": {
@@ -4875,7 +4875,7 @@ export const SEO = {
    {
     "id": "rehana-place",
     "name": "فيلا ريحانة",
-    "area": "Harraneya Sakkara، قسم الجيزة، محافظة الجيزة",
+    "area": "الحرانية، سقارة، قسم الجيزة، محافظة الجيزة",
     "thumb": "/images/sessions/rehana/cover.webp"
    },
    {
