@@ -4045,10 +4045,7 @@ function renderAllPlacesPage(){
  main.innerHTML='<section class="pg-wrap">'+wizard+'<div class="pg-grid">'
   +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+countLine+'</p></div>'
   +items.map(card).join("")
-  +'</div></section>'
-  +'<section class="section-wrap area-links"><h2 class="filter-heading">أماكن التصوير حسب المنطقة</h2><div class="area-list">'
-  +bandTopAreas().map(a=>'<a href="/areas/'+a.slug+'/">'+a.label+'</a>').join('')
-  +'<a href="/areas/">كل المناطق</a></div></section>';
+  +'</div></section>';
  /* الاختيار المختار لازم يبان في صفه حتى لو الصف بيتزحلق. */
  main.querySelectorAll(".pm-chips").forEach(row=>{
   const on=row.querySelector(".pm-chip.is-on");
