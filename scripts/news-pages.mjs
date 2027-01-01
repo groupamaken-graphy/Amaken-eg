@@ -465,6 +465,7 @@ const shell = fs.readFileSync(path.join(root, 'public/about/index.html'), 'utf8'
 const head = shell.slice(0, shell.indexOf('<body>') + 6);
 const header = shell.slice(shell.indexOf('<header'), shell.indexOf('</header>') + 9);
 const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + 9);
+const audienceBand = shell.slice(shell.indexOf('<section class=\"audience-band\"'), shell.indexOf('</section>', shell.indexOf('<section class=\"audience-band\"')) + 10);
 const style = (shell.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
 
 const css = `<style>
@@ -535,13 +536,23 @@ const css = `<style>
 </style>`;
 
 const base = 'https://ph.groupamaken.workers.dev';
-const page = (title, description, canonical, bodyHtml, jsonld, lang) => head
-  .replace(/<html([^>]*)>/, (m, a) => '<html' + a.replace(/\slang="[^"]*"/, '') + (lang === 'en' ? ' lang="en" dir="ltr"' : '') + '>')
+const page = (title, description, canonical, bodyHtml, jsonld, lang) => {
+  const englishShell = html => [
+    ['أخبار أماكن التصوير','Photography news'],['دليل أماكن الفرح','Cairo wedding locations guide'],['انضم لفريق التصوير','Join the team'],
+    ['أماكن حسب المنطقة','Places by area'],['كل المناطق','All areas'],['الجيزة وأوسيم','Giza and Osim'],['الجيزة','Giza'],['القاهرة','Cairo'],['المعادي','Maadi'],['مدينة نصر','Nasr City'],['الغردقة','Hurghada'],
+    ['كل الأماكن','All places'],['كل الجلسات','All sessions'],['أماكن التصوير','Photography locations'],['جلسات إبراهيم مطر','Ibrahim Matar sessions'],['جلسات محمود عادل','Mahmoud Adel sessions'],['إضافة مكان','Add a place'],['فريق التصوير','Photographers'],['اقتراح تعديل','Suggest an edit'],['التنقل الرئيسي','Main navigation'],['قائمة التنقل','Navigation menu'],['روابط الموقع','Site links'],['اكتشف','Discover'],['شارك','Share'],['عن المشروع','About'],['لقطات','Shots'],['أسئلة شائعة','FAQ'],['أماكن وحكايات','Places & Stories'],['أماكن تستحق أن تُحكى.','Places worth telling stories about.'],['© أماكن','© Amaken']
+  ].reduce((out, pair) => out.replaceAll(pair[0], pair[1]), html);
+  const pageHeader = lang === 'en' ? englishShell(header) : header;
+  const pageBand = lang === 'en' ? englishShell(audienceBand) : audienceBand;
+  const pageFooter = lang === 'en' ? englishShell(footer) : footer;
+  return head
+  .replace(/<html([^>]*)>/, (m, a) => { const attrs = a.replace(/\slang="[^"]*"/, ''); return '<html' + (lang === 'en' ? attrs.replace(/\sdir="[^"]*"/g, '') + ' lang="en" dir="ltr"' : attrs) + '>'; })
   .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(title) + '</title>')
   .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
   .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + canonical + '">')
   .replace('</head>', style + css + (jsonld ? '<script type="application/ld+json">' + JSON.stringify(jsonld) + '</script>' : '') + '\n</head>')
-  + '\n' + header + '\n' + bodyHtml + '\n' + footer + '\n</body>\n</html>\n';
+  + '\n' + pageHeader + '\n' + bodyHtml + '\n' + pageBand + '\n' + pageFooter + '\n</body>\n</html>\n';
+};
 
 /* ---------- صفحة الأخبار ---------- */
 const typeClass = t => t === 'جلسات جديدة' ? 't-sessions' : t === 'مصورين' ? 't-photographers' : t === 'أرقام الشهر' ? 't-numbers' : t === 'بيانات المكان' ? 't-placedata' : t === 'أماكن جديدة' ? 't-places' : 't-booking';

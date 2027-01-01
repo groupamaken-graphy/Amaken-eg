@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const LINK = '<a href="/shots/">لقطات</a>';
-const POSITION = 4; // خامس بند (zero-based)
+const POSITION = 7; // البند الثامن (zero-based)
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

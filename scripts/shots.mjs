@@ -3,6 +3,8 @@ import fs from 'node:fs';
 
 /* تاج الإصدار بيتقرا من index.html وقت البناء — قبل كده كان مكتوب هنا بإيد وبيقدم. */
 const SITE_TAG = (fs.readFileSync('public/index.html', 'utf8').match(/site\d+-\d{8}/) || ['site'])[0];
+const shell = fs.readFileSync('public/about/index.html', 'utf8');
+const audienceBand = shell.slice(shell.indexOf('<section class=\"audience-band\"'), shell.indexOf('</section>', shell.indexOf('<section class=\"audience-band\"')) + 10);
 const raw = fs.readFileSync('public/assets/js/shots-data.js', 'utf8');
 const data = new Function('return (' + raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1) + ')')();
 
@@ -184,7 +186,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:7px 
 <body>
 <header class="site-header">
 <a class="brand" href="/"><img class="brand-img" src="/images/logo/amaken-mark.png" alt="" width="424" height="240" aria-hidden="true"><span>AMAKEN<small>أماكن وحكايات</small></span></a>
-<nav id="site-nav" aria-label="التنقل الرئيسي"><a href="/#places">أماكن التصوير</a><a href="/photographers/ibrahim-matar/">جلسات إبراهيم مطر</a><a href="/photographers/mahmoud-adel/">جلسات محمود عادل</a><a href="/about/">عن المشروع</a><a href="/shots/">لقطات</a><a href="/faq/">أسئلة شائعة</a></nav>
+<nav id="site-nav" aria-label="التنقل الرئيسي"><a href="/#places">أماكن التصوير</a><a href="/news/">أخبار أماكن التصوير</a><a href="/places/">كل الأماكن</a><a href="/sessions/">كل الجلسات</a><a href="/photographers/ibrahim-matar/">جلسات إبراهيم مطر</a><a href="/photographers/mahmoud-adel/">جلسات محمود عادل</a><a href="/about/">عن المشروع</a><a href="/shots/">لقطات</a><a href="/faq/">أسئلة شائعة</a></nav>
 <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false" aria-controls="site-nav">☰</button>
 </header>
 <main class="shots-wrap">
@@ -203,7 +205,8 @@ ${karemBlock}
 <div class="lb-actions"><a class="lb-go" href="#">شوف الجلسة</a><button class="lb-close" type="button">إغلاق</button></div>
 </div>
 </div>
-<footer><a class="brand brand-logo" href="/"><img class="brand-logo-img" src="/images/logo/amaken-logo.png" alt="AMAKEN — Photo Session" width="754" height="518"></a><p>أماكن تستحق أن تُحكى.</p><a class="footer-guide" href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="footer-legal">© أماكن</span></footer>
+${audienceBand}
+<footer><a class="brand brand-logo" href="/"><img class="brand-logo-img" src="/images/logo/amaken-logo.png" alt="AMAKEN — Photo Session" width="754" height="518"></a><p>أماكن تستحق أن تُحكى.</p><span class="footer-legal">© أماكن</span></footer>
 <script>window.__SHOTS=${lb};window.__KAREM_COUNT=${karem.shots.length};</script>
 <script src="/assets/js/shots-page.js?v=${SITE_TAG}" defer></script>
 <script>
