@@ -120,6 +120,23 @@ Object.entries(photographers).filter(([name]) => !/فريق/.test(name)).slice(0
     ]
   });
 });
+/* ٤) بيانات المكان: رسوم الدخول والتليفون والمعلومات العملية — النوع ده لسه محتاج تأكيد مسعد،
+   فمفيش أي رقم ولا تليفون في الموك أب: مكانهم نص واضح إن البيانات جاية من المصدر وبتتأكد قبل النشر. */
+places.filter(p => sessionsOf(p.id).length).slice(0, 2).forEach(p => {
+  items.push({
+    type: 'بيانات المكان',
+    slug: 'place-data-' + p.id,
+    title: 'بيانات ' + p.name + ': اللي بنتأكد منه قبل النشر',
+    excerpt: 'رسوم الدخول والتليفون والمعلومات العملية للمكان — بناخدها من المصدر وبنأكدها قبل ما تنشر.',
+    place: p.id, session: '',
+    body: [
+      'في مكان زي ' + p.name + ' فيه معلومات عملية بتفرق مع اللي بيحجز: رسوم الدخول، ورقم التواصل، وقواعد المكان.',
+      'المعلومات دي بتتجاب من المصدر الرسمي للمكان أو من صاحبه، وبتتأكد قبل ما تنشر على أماكن — مش بنكتب رقم ولا رسم من غير تأكيد.',
+      'لحد ما التأكيد يتم، الخبر بيقول إن البيانات تحت المراجعة، وبعدها بيتنشر بتاريخه.',
+      'القاعدة الحالية: مفيش أرقام تليفونات على الموقع، ومفيش رسوم على صفحات الأماكن — الخبر بتاريخه هو اللي بيوضّح المعلومة دي.'
+    ]
+  });
+});
 /* ٤) أرقام الشهر: أعداد حقيقية من الموقع. */
 items.push({
   type: 'أرقام الشهر',
@@ -166,6 +183,7 @@ const css = `<style>
 .nw-type.t-photographers{background:#2f5a74}
 .nw-type.t-numbers{background:#6b4a74}
 .nw-type.t-booking{background:#8a6a2f}
+.nw-type.t-placedata{background:#5a5445}
 .nw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:721px){.nw-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 .nw-card{display:block;background:#fffdf8;border:1px solid #e7e1d5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
@@ -199,7 +217,7 @@ const page = (title, description, canonical, bodyHtml, jsonld) => head
   + '\n' + header + '\n' + bodyHtml + '\n' + footer + '\n</body>\n</html>\n';
 
 /* ---------- صفحة الأخبار ---------- */
-const typeClass = t => t === 'جلسات جديدة' ? 't-sessions' : t === 'مصورين' ? 't-photographers' : t === 'أرقام الشهر' ? 't-numbers' : 't-booking';
+const typeClass = t => t === 'جلسات جديدة' ? 't-sessions' : t === 'مصورين' ? 't-photographers' : t === 'أرقام الشهر' ? 't-numbers' : t === 'بيانات المكان' ? 't-placedata' : 't-booking';
 const hero = items[0];
 const heroImg = imageOf(hero);
 const cardOf = it => {
