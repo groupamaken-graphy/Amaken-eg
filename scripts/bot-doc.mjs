@@ -82,6 +82,12 @@ const livePlace = p => p && p.published === true && hasPhotos(p);
 const liveSession = s => s && s.published !== false && livePlace(places.find(p => p.id === s.placeId)) && (photos[folderOf(s)] || 0) > 0;
 const live = places.filter(livePlace);
 /* بيانات الأماكن من البحث (رسوم/مواعيد/قاعات/خلفيات) — بتتولد من مولّد الأخبار. */
+/* ممنوع أي رقم تليفون في مستند البوت — بنشيله من نص البحث قبل ما يتكتب. */
+const stripPhones = t => String(t || '')
+  .replace(/\+?20\s?1[0-9](?:[\s-]?[0-9]){8}/g, '')
+  .replace(/\b01[0-9](?:[\s-]?[0-9]){8}\b/g, '')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
 const PLACE_DATA = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'place-data.json'), 'utf8')); } catch { return {}; }
 })();
@@ -156,9 +162,9 @@ push('• ممنوع توعد بحاجة مش على الموقع (حجز ميع
 for (const [id, d] of Object.entries(PLACE_DATA)) {
   push('');
   push('• ' + d.name + (d.area ? ' — ' + d.area : '') + ' — ' + SITE + '/places/' + id + '/');
-  if (d.fees) push('  رسوم الدخول: ' + d.fees + ' (بتتغير — أكد وقت الحجز).');
-  for (const f of (d.facts || [])) push('  ' + f.label + ': ' + f.value);
-  for (const line of (d.body || [])) push('  ' + line);
+  if (d.fees) push('  رسوم الدخول: ' + stripPhones(d.fees) + ' (بتتغير — أكد وقت الحجز).');
+  for (const f of (d.facts || [])) push('  ' + stripPhones(f.label) + ': ' + stripPhones(f.value));
+  for (const line of (d.body || [])) push('  ' + stripPhones(line));
   if (d.source) push('  المصدر: ' + d.source + (d.date ? ' — ' + d.date : ''));
 }
 
