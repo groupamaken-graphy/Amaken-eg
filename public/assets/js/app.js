@@ -456,7 +456,8 @@ const PLACE_STYLE={
  "plaza-place":"green","qasr-place":"classic","laura-place":"indoor","mosheer-place":"indoor"
 };
 const placeStyleOf=place=>{const v=String((place&&place.style)||"").trim();return PLACE_STYLES.some(x=>x.id===v)?v:(PLACE_STYLE[place&&place.id]||"");};
-let activeStyle=(()=>{try{return new URLSearchParams(location.search).get("style")||"";}catch(e){return "";}})();
+/* الطوابع والمناسبات اتشالوا من الفلاتر، فمفيش قيمة بتتقري من اللينك ليهم. */
+let activeStyle="";
 /* مواءم الأماكن في /places/: تلات خطوات بالترتيب (مناسبة ← منطقة ← طابع).
    null يعني الزائر لسه ما اختارش في الخطوة دي، و"" يعني اختار «كل …».
    الاختيار بيتحفظ في اللينك (?occasion=&area=&style=) وبيرجع بعد الريلود. */
@@ -698,14 +699,9 @@ function renderPlaceFilters(){
   };
   const occasionChips=available.length?available.map(occasionChip).join(""):"";
   const savedTile='<button class="tile'+(savedOnly?" active":"")+'" type="button" data-saved aria-pressed="'+(!!savedOnly)+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">المفضلة</span></span></button>';
-  /* طابع المكان: شيبس للطوايف اللي فيها أماكن فعلًا بس، عشان مفيش فلتر فاضي. */
-  const styleChip=style=>{
-   const on=activeStyle===style.id;
-   return '<button class="tile'+(on?" active":"")+'" type="button" data-style="'+escapePlaceHtml(style.id)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.pin+'<span class="tile-lbl">'+escapePlaceHtml(style.label)+'</span></span></button>';
-  };
-  const liveStyles=PLACE_STYLES.filter(style=>placeDirectory.some(p=>isPublishedPlace(p)&&placeStyleOf(p)===style.id));
-  const styleChips=liveStyles.length?'<button class="tile'+(activeStyle?"":" active")+'" type="button" data-style="" aria-pressed="'+(!activeStyle)+'"><span class="tile-ico">'+TILE.grid+'<span class="tile-lbl">كل الطوايف</span></span></button>'+liveStyles.map(styleChip).join(""):"";
-  setFiltersHTML('<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+styleChips+occasionChips+'</div>');
+  /* شيبس الطوابع والمناسبات اتشالت بقرار مسعد (١ يناير) — الصف فيه «الكل»
+     و«قريب مني» و«المفضلة» بس، والفلترة بقت على المنطقة في /places/. */
+  setFiltersHTML('<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+'</div>');
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
