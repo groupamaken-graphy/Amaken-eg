@@ -117,6 +117,12 @@ const galleryOf = place => {
   return out.slice(0, 3);
 };
 
+/* صورة الغلاف: قاعدة مسعد — أصل حاد بعرض ١٢٠٠px على الأقل، مش مكبّر، ومفيش صورة وحشة.
+   ڤيلا ريحانة كانت بتاخد cover.webp بعرض ٣٦٠px وطلعت مبكسلة على الموبايل، فبقت من صورة الجلسة الأصلية. */
+const COVER_OVERRIDES = {
+  'rehana-place': '/images/sessions/rehana/21.webp'
+};
+
 /* ---------- الأخبار من بيانات حقيقية ---------- */
 const items = [];
 const push = it => items.push(it);
@@ -447,6 +453,9 @@ items.forEach((it, i) => { it.index = i; });
 
 const imageOf = it => {
   if (it.session) { const s = sessions.find(x => x.id === it.session); const folder = s && (s.imageFolder || s.id); if (folder) for (const f of ['cover.webp', '01.webp']) { const rel = '/images/sessions/' + folder + '/' + f; if (exists(rel)) return rel; } }
+  /* مكان/جلسة الخبر: صورة الغلاف المحددة بالكود بتغلب cover.webp الصغيرة. */
+  if (it.place && COVER_OVERRIDES[it.place] && exists(COVER_OVERRIDES[it.place])) return COVER_OVERRIDES[it.place];
+  if (it.session && COVER_OVERRIDES[it.session] && exists(COVER_OVERRIDES[it.session])) return COVER_OVERRIDES[it.session];
   const p = places.find(x => x.id === it.place);
   return p ? coverOf(p) : '';
 };
