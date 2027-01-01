@@ -1538,6 +1538,9 @@ if(placeMatch){
     const district=parts.filter(x=>!/^محافظة/.test(x)).pop()||"";
     const region=district.replace(/^قسم\s+/,"");
     if(region)facts.push(["المنطقة",region]);
+    /* طابع المكان: لينك حقيقي لصفحة الطابع، وبيتحط في حقائق المكان عشان يبقى في الـHTML المسلّم. */
+    const styleId=placeStyleOf(p);
+    if(styleId){const styleHit=PLACE_STYLES.find(x=>x.id===styleId);if(styleHit)facts.push(["طابع المكان",styleHit.label]);}
     const linked=placeDirectory.length?sessions.filter(x=>x.placeId===p.id&&isLiveSession(x)&&!x.hidden):[];
     /* سطر «الحجز: متاح من الموقع» بيظهر بس للأماكن اللي ليها مواعيد فعلية على الموقع
        (جدول booking_place_hours). باقي الأماكن مبيقولش حاجة عن الحجز. */
@@ -1554,7 +1557,7 @@ if(placeMatch){
     const nearBtn=km===null?'<button type="button" class="place-near-btn" data-near-place="'+escapePlaceHtml(p.id)+'">قريب مني</button>':"";
     /* كل حاجة عن المكان في عمود واحد (حقائق + مميزات وقواعد + سطر الشارة) عشان
        شبكة الصفحة على الديسكتوب تفضل زي ما هي: العمود ده يمين، والخريطة شمال. */
-    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+escapePlaceHtml(f[1])+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+faqMarkup+suggestRow+nearBtn;
+    return '<div class="place-facts-col">'+verifiedNote+'<div class="place-facts" aria-label="حقائق المكان">'+bookingRow+facts.map(f=>'<div class="place-fact"><span class="place-fact-k">'+escapePlaceHtml(f[0])+'</span><span class="place-fact-v">'+(f[0]==="طابع المكان"?'<a class="place-fact-link" href="/styles/'+escapePlaceHtml(placeStyleOf(p))+'/">'+escapePlaceHtml(f[1])+'</a>':escapePlaceHtml(f[1]))+'</span></div>').join("")+distRow+'</div>'+placeMoreMarkup+'</div>'+faqMarkup+suggestRow+nearBtn;
   })();
   /* زرار واحد واضح في آخر الصفحة: احجز لو المكان فيه حجز، وإلا ودّيه على الجلسات، ومعاه اتجاهات على الخريطة */
   const placeActionMarkup=(()=>{

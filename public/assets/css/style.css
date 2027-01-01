@@ -2298,3 +2298,4 @@ html[lang="en"] .footer-guide{display:none}
 .pg-style{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border:1px solid #ded6c6;border-radius:999px;background:#fffdf9;color:#3b3931;font-size:13px;font-weight:600;text-decoration:none}
 .pg-style.is-on{background:#141210;border-color:#141210;color:#f7f5f0}
 .pg-line{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:#e8e0cf;opacity:.9;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.place-fact-link{color:#8a6a2f;text-decoration:underline;text-underline-offset:3px}
