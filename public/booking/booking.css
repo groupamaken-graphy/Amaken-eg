@@ -1,4 +1,5 @@
-:root{--ink:#f7f5f0;--panel:#fff;--cream:#292820;--muted:#777469;--gold:#a7834d;--line:#e7e1d6;--danger:#a4462f}
+/* --gold و--muted أغمق درجة عشان تباين النص يوصل ٤٫٥:١ (قياس axe، ١ يناير ٢٠٢٧) */
+:root{--ink:#f7f5f0;--panel:#fff;--cream:#292820;--muted:#6b6459;--gold:#8a6a2f;--line:#e7e1d6;--danger:#a4462f}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--ink);color:var(--cream);font-family:"Cairo",sans-serif;font-size:15px;line-height:1.8;min-height:100vh}
