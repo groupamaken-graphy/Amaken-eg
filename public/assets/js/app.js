@@ -3992,8 +3992,10 @@ function renderAllPlacesPage(){
  const allPlaces=placeDirectory.filter(p=>isPublishedPlace(p));
  /* فلتر المنطقة بس. المكان اللي مالوش منطقة مطابقة ما يظهرش تحت منطقة محددة،
     وبيظهر في «كل المناطق». */
+ /* الترتيب: الأكتر تصويرًا الأول (عدد الجلسات المنشورة في المكان)، وبعدها القلوب، وبعدها الاسم. */
+ const rankOf=id=>{const r=placeShotRank(id);return r?r.pos:999;};
  const items=allPlaces.filter(p=>!matchArea||placeAreaSlug(p)===matchArea)
-  .slice().sort((a,b)=>heartCount(b.id)-heartCount(a.id));
+  .slice().sort((a,b)=>rankOf(a.id)-rankOf(b.id)||heartCount(b.id)-heartCount(a.id)||String(a.name).localeCompare(String(b.name),'ar'));
  /* مواءم الأماكن: خطوة واحدة — المنطقة. المناسبة والطابع اتشالوا بقرار مسعد
     (١ يناير) لحد ما عدد الأماكن والجلسات يكتر. */
  const pmChip=(kind,value,label,on)=>'<button type="button" class="pm-chip'+(on?" is-on":"")+'" data-pm="'+kind+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'">'+escapePlaceHtml(label)+'</button>';
@@ -4021,45 +4023,27 @@ function renderAllPlacesPage(){
  items.forEach(p=>{const hit=AREA_PAGES.find(a=>a.match.test(String(p.area||''))||a.match.test(String(p.name||'')));if(hit)areaSlugs.add(hit.slug);});
  const regionTotal=areaSlugs.size;
  const thumbOf=url=>{const m=String(url||"").match(/\/images\/sessions\/(.+)$/);if(!m)return "";let rel=m[1];try{rel=decodeURIComponent(rel);}catch(e){}return "/images/thumbs/"+rel.replace(/[\/ ]/g,"_");};
- const SHELVES=[[3,4,5],[4,4,4],[6,6]];
- const TAIL={1:[12],2:[6,6],3:[4,4,4],4:[3,3,3,3],5:[3,4,5]};
- const plan=[]; let i=0, s=0;
- /* أول صف: كارت العنوان (٣ أعمدة فوق بعض) + كارت صغير تحته + صورة عريضة + صورة مربعة */
- [[1,3,3,2],[4,1,6,4],[10,1,3,4]].forEach(([col,row,cols,rows])=>{if(items[i])plan.push({place:items[i++],cols,rows,col,row});});
- while(i<items.length){
-  const shelf=SHELVES[s%SHELVES.length]; s++;
-  const left=items.length-i;
-  if(left<shelf.length){ /* آخر صف: نقفل الصفحة على خط واحد بدل ما نسيب فراغ */
-   const tail=TAIL[left]||[12];
-   tail.forEach(w=>plan.push({place:items[i++],cols:w,rows:4}));
-   break;
-  }
-  shelf.forEach(w=>plan.push({place:items[i++],cols:w,rows:4}));
- }
- const card=(entry,index)=>{
-  const p=entry.place, cols=entry.cols;
+ /* شبكة واحدة نضيفة: كل الأماكن بنفس مقاس الكارت، مفيش كارت كبير وسط الصفحة. */
+ const card=(p,index)=>{
+  const cols=4;
   const image=placeCardCover(p), thumb=thumbOf(image);
   const name=escapePlaceHtml(publicCopy(placeDisplayName(p.name)));
   const region=escapePlaceHtml([placeTypeTag(p),placeShortArea(p)].filter(Boolean).join(" · "));
   const pos=cols<=3?"center 36%":"center 42%";
-  /* سطر وصف واحد من «عن المكان»، عشان مكانين في نفس المنطقة ميبانوش زي بعض. */
-  const descRaw=String(publicCopy(p.description||"")).trim();
-  const descFirst=descRaw?descRaw.split(/[.!؟\n]/)[0].trim():"";
-  const descLine=descFirst?'<span class="pg-line">'+escapePlaceHtml(descFirst.length<=96?descFirst:(descFirst.slice(0,96).replace(/\s+\S*$/,"")+"…"))+'</span>':"";
   /* الصور الصغيرة والمتوسطة بتاخد النسخة المصغّرة، والكارت الافتتاحي بس بياخد الأصل */
-  const src=index===0?(image||thumb):(thumb||image);
-  const cls="pg-card"+(cols>=6?" pg-wide":"")+(cols<=3?" pg-tall":"")+(index===0?" pg-hero":"");
-  return '<a class="'+cls+'" href="/places/'+encodeURIComponent(p.id)+'/" style="grid-column:'+(entry.col?entry.col+' / span '+cols:'span '+cols)+';grid-row:'+(entry.row?entry.row+' / span '+entry.rows:'span '+entry.rows)+'">'
+  const src=thumb||image;
+  const cls="pg-card";
+  return '<a class="'+cls+'" href="/places/'+encodeURIComponent(p.id)+'/">'
    +'<img src="'+escapePlaceHtml(String(src).replace(/ /g,"%20"))+'" alt="'+name+'" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="object-position:'+pos+'" onerror="this.onerror=null;this.src=this.getAttribute(\'data-fallback\')||this.src" data-fallback="'+escapePlaceHtml(String(image||"").replace(/ /g,"%20"))+'">'
    +'<span class="pg-shade"></span>'
-   +'<span class="pg-meta">'+(placeRankBadge(p.id)?placeRankBadge(p.id):"")+'<span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+descLine+(minPriceOfPlace(p)?'<span class="pg-from">'+priceFromLabel(minPriceOfPlace(p))+'</span>':"")+'</span></a>';
+   +'<span class="pg-meta">'+(placeRankBadge(p.id)?placeRankBadge(p.id):"")+'<span class="pg-name">'+name+'</span>'+(region&&name.indexOf(String(region).split('،')[0].trim())>=0?'':'<span class="pg-region">'+region+'</span>')+(minPriceOfPlace(p)?'<span class="pg-from">'+priceFromLabel(minPriceOfPlace(p))+'</span>':"")+'</span></a>';
  };
  const countLine=matchArea===null
   ? items.length+' مكان'+(regionTotal?' في '+regionTotal+' مناطق':'')+'.'
   : items.length+' '+(items.length===1?'مكان':'أماكن');
  main.innerHTML='<section class="pg-wrap">'+wizard+'<div class="pg-grid">'
   +'<div class="pg-lead"><h1>كل الأماكن</h1><p class="pg-count">'+countLine+'</p></div>'
-  +plan.map(card).join("")
+  +items.map(card).join("")
   +'</div></section>'
   +'<section class="section-wrap area-links"><h2 class="filter-heading">أماكن التصوير حسب المنطقة</h2><div class="area-list">'
   +bandTopAreas().map(a=>'<a href="/areas/'+a.slug+'/">'+a.label+'</a>').join('')
