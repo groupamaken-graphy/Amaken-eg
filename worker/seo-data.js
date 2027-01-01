@@ -2,7 +2,7 @@
 // Source of truth: public/assets/js/amaken-data.js (sessions, placeDirectory) and app.js (hiddenPlaceIds).
 export const SEO = {
  "base": "https://ph.groupamaken.workers.dev",
- "built": "2026-12-31",
+ "built": "2027-01-01",
  "counts": {
   "placesLive": 14,
   "placesHidden": 6,
@@ -737,7 +737,7 @@ export const SEO = {
       "name": "قاعة لورا",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",
+       "streetAddress": "روكيت جاردن – بوابة ، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
        "addressCountry": "EG"
       },
       "geo": {
@@ -949,7 +949,7 @@ export const SEO = {
       "name": "سيشن فيو (القصر)",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "شبرا، محافظة القاهرة",
+       "streetAddress": "شارع سعد سليم، المظلات، شبرا، محافظة القاهرة",
        "addressCountry": "EG"
       },
       "geo": {
@@ -3381,27 +3381,27 @@ export const SEO = {
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/cover.webp",
-       "caption": "سيشن فيو (القصر)، شبرا | صورة 1"
+       "caption": "سيشن فيو (القصر)، شارع سعد سليم | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/01.webp",
-       "caption": "سيشن فيو (القصر)، شبرا | صورة 2"
+       "caption": "سيشن فيو (القصر)، شارع سعد سليم | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/02.webp",
-       "caption": "سيشن فيو (القصر)، شبرا | صورة 3"
+       "caption": "سيشن فيو (القصر)، شارع سعد سليم | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/qasr/03.webp",
-       "caption": "سيشن فيو (القصر)، شبرا | صورة 4"
+       "caption": "سيشن فيو (القصر)، شارع سعد سليم | صورة 4"
       }
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "شبرا، محافظة القاهرة",
+      "streetAddress": "شارع سعد سليم، المظلات، شبرا، محافظة القاهرة",
       "addressCountry": "EG"
      },
      "geo": {
@@ -3560,27 +3560,27 @@ export const SEO = {
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
-       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 1"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
-       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 2"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
-       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 3"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp",
-       "caption": "قاعة لورا، ممرات داخل الهيئة العربية | صورة 4"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 4"
       }
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",
+      "streetAddress": "روكيت جاردن – بوابة ، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
       "addressCountry": "EG"
      },
      "geo": {
@@ -4679,7 +4679,7 @@ export const SEO = {
    {
     "id": "qasr-place",
     "name": "سيشن فيو (القصر)",
-    "area": "شبرا، محافظة القاهرة",
+    "area": "شارع سعد سليم، المظلات، شبرا، محافظة القاهرة",
     "thumb": "/images/sessions/qasr/cover.480.webp"
    },
    {
@@ -4691,7 +4691,7 @@ export const SEO = {
    {
     "id": "laura-place",
     "name": "قاعة لورا",
-    "area": "ممرات داخل الهيئة العربية، شيراتون المطار، قسم النزهة، محافظة القاهرة، الماظة",
+    "area": "روكيت جاردن – بوابة ، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
     "thumb": "/images/sessions/laura/cover.480.webp"
    },
    {
