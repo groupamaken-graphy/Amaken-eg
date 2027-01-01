@@ -31,5 +31,11 @@ export const PRERENDER = {
   "bytes": 21551,
   "dir": "",
   "heading": "سيشن فيو (القصر)"
+ },
+ "/places/laura-place/": {
+  "file": "/prerender/places__laura-place.html",
+  "bytes": 20990,
+  "dir": "",
+  "heading": "قاعة لورا"
  }
 };
