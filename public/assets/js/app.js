@@ -3894,8 +3894,10 @@ function renderAllPlacesPage(){
  /* مواءم الأماكن: مناسبة ← منطقة ← طابع. البيانات الناقصة ما تخفيش مكان:
     المكان اللي مالوش مناسبة بيظهر تحت أي مناسبة، واللي مالوش طابع بيظهر في
     «كل الطوابع» بس. مفيش تصنيف مخترع هنا. */
+ /* المكان اللي مالوش مناسبة مسجّلة ما يظهرش تحت مناسبة محددة — يظهر بس في
+    «كل المناسبات». ونفس القاعدة للطابع والمنطقة: مفيش ظهور تحت تصنيف مش مسجل. */
  const items=allPlaces.filter(p=>{
-  if(matchOccasion){const occ=occasionsOf(p);if(occ.length&&occ.indexOf(matchOccasion)<0)return false;}
+  if(matchOccasion&&occasionsOf(p).indexOf(matchOccasion)<0)return false;
   if(matchStyle&&placeStyleOf(p)!==matchStyle)return false;
   if(matchArea&&placeAreaSlug(p)!==matchArea)return false;
   return true;
