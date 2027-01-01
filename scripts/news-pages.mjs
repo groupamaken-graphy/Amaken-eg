@@ -237,7 +237,7 @@ places.filter(p => PLACE_DATA[p.id]).forEach(p => {
   if (d.fees) facts.push({ label: 'رسوم الدخول', value: d.fees });
   if (d.phones.length) facts.push({ label: d.phones.length > 1 ? 'تليفونات الحجز' : 'تليفون الحجز', value: d.phones.join(' — '), tels: d.phones });
   /* السطر ده لازم يبقى جنب الرسوم نفسها: الرقم ده لحجز المكان لوحده، والباقة على أماكن شاملة المكان + المصور. */
-  const feeAt = facts.findIndex(f => /رسوم/.test(f.label));
+  const feeAt = facts.findIndex(f => /رسوم|عرض/.test(f.label));
   if (feeAt >= 0) facts.splice(feeAt + 1, 0, { label: 'الباقة على أماكن', value: 'شاملة حجز المكان + المصور' });
   push({
     type: 'بيانات المكان',
