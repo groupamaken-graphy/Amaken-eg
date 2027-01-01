@@ -1,8 +1,10 @@
-// موك أب صفحة «أخبار أماكن التصوير» على /news/ + صفحة لكل خبر.
-// كل المحتوى متولّد من بيانات الموقع نفسها (أماكن، جلسات، مصورين) — مفيش رقم أو تاريخ متألف.
+// صفحة «أخبار أماكن التصوير» على /news/ + صفحة لكل خبر.
+// كل المحتوى متولّد من بيانات الموقع نفسها (أماكن، جلسات، مصورين)، والتواريخ من أول كوميت
+// ظهر فيه العنصر في بيانات الموقع — مفيش رقم ولا تاريخ متألف.
 //   node scripts/news-pages.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const root = path.resolve(here, '..');
@@ -38,9 +40,34 @@ const NEW_SESSIONS = (new Function('return [' + newSessionIds + ']'))();
 const exists = rel => rel && fs.existsSync(path.join(root, 'public', rel));
 const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const TODAY = '١ يناير ٢٠٢٧';
+/* ---------- التواريخ الحقيقية: أول كوميت ظهر فيه العنصر في بيانات الموقع ---------- */
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const arNum = n => String(n).replace(/\d/g, d => AR_DIGITS[Number(d)]);
+const arDate = iso => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return '';
+  return arNum(Number(m[3])) + ' ' + AR_MONTHS[Number(m[2]) - 1] + ' ' + arNum(m[1]);
+};
+const dateCache = new Map();
+function firstPublish(needle) {
+  if (!needle) return '';
+  if (dateCache.has(needle)) return dateCache.get(needle);
+  let out = '';
+  try {
+    const log = execFileSync('git', ['log', '-S' + needle, '--reverse', '--format=%cs', '--', 'public/assets/js/amaken-data.js'], { cwd: root, encoding: 'utf8' })
+      .split('\n').map(s => s.trim()).filter(Boolean);
+    out = log[0] || '';
+  } catch { out = ''; }
+  dateCache.set(needle, out);
+  return out;
+}
+
+const TODAY = '2027-01-01';
 const sessionsOf = id => sessions.filter(s => s.placeId === id);
 const prices = list => list.flatMap(x => (x.packages || []).map(p => Number(String(p.price || '').replace(/[^\d.]/g, '')))).filter(n => n > 0);
+const shortArea = p => String((p && p.area) || '').split('،').slice(0, 2).join('،').trim();
+const sentence = (t, n = 1) => String(t || '').replace(/\s+/g, ' ').split(/(?<=[.!؟])\s+/).slice(0, n).join(' ').trim();
 const coverOf = place => {
   const own = sessionsOf(place.id);
   const folders = own.map(s => s.imageFolder || s.id);
@@ -65,62 +92,9 @@ const galleryOf = place => {
 
 /* ---------- الأخبار من بيانات حقيقية ---------- */
 const items = [];
-/* ١) أماكن بقت متاحة للحجز: المكان اللي فيه باقات على الموقع. */
-places.filter(p => prices(sessionsOf(p.id)).length).slice(0, 3).forEach(p => {
-  const min = Math.min(...prices(sessionsOf(p.id)));
-  const n = sessionsOf(p.id).length;
-  items.push({
-    type: 'متاح للحجز',
-    slug: 'booking-' + p.id,
-    title: p.name + ' بقى متاح للحجز على أماكن',
-    excerpt: 'تقدر تحجز جلسة تصوير في ' + p.name + ' من الموقع مباشرة، من ' + min + ' جنيه، والميعاد بيتأكد مع المصور.',
-    place: p.id, session: '',
-    body: [
-      p.name + ' من الأماكن اللي عليها حجز على أماكن: ' + n + (n === 1 ? ' جلسة مصورة' : ' جلسات مصورة') + ' في المكان ده.',
-      'أقل باقة في المكان بتبدأ من ' + min + ' جنيه، والسعر بيشمل المصور والمكان مع بعض.',
-      String(p.description || '').trim(),
-      'الحجز بيتم من صفحة المكان أو صفحة الجلسة، والطلب بيوصل للمصور أو فريق المكان.'
-    ].filter(Boolean)
-  });
-});
-/* ٢) جلسات جديدة: من قايمة «جديد» اللي على الموقع. */
-NEW_SESSIONS.slice(0, 3).forEach(id => {
-  const s = sessions.find(x => x.id === id);
-  if (!s) return;
-  const place = places.find(p => p.id === s.placeId);
-  items.push({
-    type: 'جلسات جديدة',
-    slug: 'session-' + id,
-    title: 'جلسة جديدة: ' + (s.name || '') + (place ? ' في ' + place.name : ''),
-    excerpt: 'جلسة مصورة على أماكن، صورها من المكان نفسه — تقدر تفتح الجلسة كاملة وتشوف كل الصور.',
-    place: s.placeId, session: id,
-    body: [
-      'جلسة ' + (s.name || '') + ' اتضافت على أماكن، وصورها من ' + (place ? place.name : 'المكان') + '.',
-      'المصور: ' + (s.photographer || '') + '.',
-      place ? 'المكان في ' + String(place.area || '').split('،').slice(0, 2).join('،') + '.' : '',
-      'تقدر تفتح الجلسة كاملة من صفحتها وتشوف كل الصور.'
-    ].filter(Boolean)
-  });
-});
-/* ٣) مصورين: عدد الجلسات والأماكن لكل مصور على الموقع. */
-const photographers = {};
-sessions.forEach(s => { if (s.photographer) { photographers[s.photographer] = photographers[s.photographer] || { n: 0, places: new Set() }; photographers[s.photographer].n++; photographers[s.photographer].places.add(s.placeId); } });
-Object.entries(photographers).filter(([name]) => !/فريق/.test(name)).slice(0, 2).forEach(([name, info], pIndex) => {
-  const p = places.find(x => sessionsOf(x.id).some(s => s.photographer === name));
-  items.push({
-    type: 'مصورين',
-    slug: 'photographer-' + (pIndex + 1),
-    title: 'المصور ' + name + ' على أماكن',
-    excerpt: info.n + ' جلسة مصورة في ' + info.places.size + ' مكان على الموقع، وكل جلسة بصورها.',
-    place: p ? p.id : '', session: '',
-    body: [
-      'المصور ' + name + ' عنده ' + info.n + ' جلسة منشورة على أماكن.',
-      'الجلسات مصورة في ' + info.places.size + ' مكان.',
-      'كل جلسة ليها صفحة كاملة بالصور وبيانات المكان.'
-    ]
-  });
-});
-/* ٤) بيانات المكان: رسوم الدخول وتليفون الحجز — بس للأماكن اللي بياناتها مكتوبة عندنا.
+const push = it => items.push(it);
+
+/* ١) بيانات المكان: رسوم الدخول وتليفون الحجز — بس للأماكن اللي بياناتها مكتوبة عندنا.
    المصدر المكتوب: مستند «تفاصيل الأماكن من مسعد» — رسالة مسعد في الشات، ١ يناير ٢٠٢٧.
    أي مكان مش في القايمة دي: مفيش خبر بيانات مكان، ومفيش سطر فاضي. */
 const PLACE_DATA = {
@@ -132,7 +106,7 @@ const PLACE_DATA = {
       'المعلومات دي بتنزل بتاريخها، ولو الرسوم اتغيرت الخبر الجديد بيكمّل والقديم بيفضل بتاريخه.'
     ],
     source: 'بيانات فريق أماكن',
-    date: '١ يناير ٢٠٢٧'
+    date: '2027-01-01'
   },
   'laura-place': {
     fees: '',
@@ -142,7 +116,7 @@ const PLACE_DATA = {
       'رسوم دخول القاعة لسه مش معلنة، ولما توصل هتتنشر بتاريخها.'
     ],
     source: 'بيانات فريق أماكن',
-    date: '١ يناير ٢٠٢٧'
+    date: '2027-01-01'
   }
 };
 places.filter(p => PLACE_DATA[p.id]).forEach(p => {
@@ -150,21 +124,151 @@ places.filter(p => PLACE_DATA[p.id]).forEach(p => {
   const facts = [];
   if (d.fees) facts.push({ label: 'رسوم الدخول', value: d.fees });
   if (d.phones.length) facts.push({ label: d.phones.length > 1 ? 'تليفونات الحجز' : 'تليفون الحجز', value: d.phones.join(' — '), tels: d.phones });
-  items.push({
+  push({
     type: 'بيانات المكان',
     slug: 'place-data-' + p.id,
     title: d.fees ? 'رسوم دخول ' + p.name + ' وتليفون الحجز' : 'تليفون حجز ' + p.name,
     excerpt: d.fees
       ? 'الدخول ' + d.fees + ' — شاملة العروسين والمصور والمساعد، ومعاها تليفونات الحجز.'
       : 'تليفون الحجز المباشر لـ' + p.name + ' — والرسوم لسه مش معلنة.',
-    place: p.id, session: '',
-    facts,
+    place: p.id, session: '', facts,
     body: d.body.filter(Boolean),
-    source: d.source, sourceDate: d.date
+    source: d.source, date: d.date
   });
 });
-/* ٤) أرقام الشهر: أعداد حقيقية من الموقع. */
-items.push({
+
+/* ٢) أماكن بقت متاحة للحجز: المكان اللي فيه باقات على الموقع. */
+places.filter(p => prices(sessionsOf(p.id)).length).slice(0, 3).forEach(p => {
+  const min = Math.min(...prices(sessionsOf(p.id)));
+  const n = sessionsOf(p.id).length;
+  push({
+    type: 'متاح للحجز',
+    slug: 'booking-' + p.id,
+    title: p.name + ' بقى متاح للحجز على أماكن',
+    excerpt: 'تقدر تحجز جلسة تصوير في ' + p.name + ' من الموقع مباشرة، من ' + min + ' جنيه، والميعاد بيتأكد مع المصور.',
+    place: p.id, session: '',
+    body: [
+      p.name + ' من الأماكن اللي عليها حجز على أماكن: ' + n + (n === 1 ? ' جلسة مصورة' : ' جلسات مصورة') + ' في المكان ده.',
+      'أقل باقة في المكان بتبدأ من ' + min + ' جنيه، والسعر بيشمل المصور والمكان مع بعض.',
+      sentence(p.description, 1),
+      'الحجز بيتم من صفحة المكان أو صفحة الجلسة، والطلب بيوصل للمصور أو فريق المكان.'
+    ].filter(Boolean),
+    date: firstPublish('"' + p.id + '"')
+  });
+});
+
+/* ٣) أماكن جديدة: كل مكان منشور على الموقع، بتاريخ أول ظهور له في بيانات الموقع. */
+places.forEach(p => {
+  const own = sessionsOf(p.id);
+  push({
+    type: 'أماكن جديدة',
+    slug: 'place-' + p.id,
+    title: p.name + ' على أماكن',
+    excerpt: sentence(p.description, 1) || (p.name + ' في ' + shortArea(p) + '.'),
+    place: p.id, session: '',
+    body: [
+      p.name + (shortArea(p) ? ' في ' + shortArea(p) : '') + '.',
+      sentence(p.description, 2),
+      own.length ? (own.length === 1 ? 'فيه جلسة مصورة واحدة منشورة من المكان.' : 'فيه ' + own.length + ' جلسات مصورة منشورة من المكان.') : '',
+      'صفحة المكان فيها الصور والتفاصيل، والحجز من الموقع.'
+    ].filter(Boolean),
+    date: firstPublish('"' + p.id + '"')
+  });
+});
+
+/* ٤) جلسات جديدة: كل جلسة منشورة، بتاريخ أول ظهور لها في بيانات الموقع. */
+sessions.forEach(s => {
+  const place = places.find(p => p.id === s.placeId);
+  const min = Math.min(...prices([s]));
+  const photos = (s.photoFiles || []).length;
+  push({
+    type: 'جلسات جديدة',
+    slug: 'session-' + s.id,
+    title: (s.name || 'جلسة') + (place ? ' في ' + place.name : ''),
+    excerpt: 'جلسة مصورة على أماكن، صورها من المكان نفسه — تقدر تفتح الجلسة كاملة وتشوف كل الصور.',
+    place: s.placeId, session: s.id,
+    body: [
+      'جلسة ' + (s.name || '') + ' اتضافت على أماكن، وصورها من ' + (place ? place.name : 'المكان') + '.',
+      s.photographer ? 'المصور: ' + s.photographer + '.' : '',
+      photos ? 'الجلسة فيها ' + photos + ' صورة على الموقع.' : '',
+      min ? 'أقل باقة في الجلسة ' + min + ' جنيه.' : '',
+      'تقدر تفتح الجلسة كاملة من صفحتها وتشوف كل الصور.'
+    ].filter(Boolean),
+    date: firstPublish('id:"' + s.id + '"')
+  });
+});
+
+/* ٥) مصورين: عدد الجلسات والأماكن لكل مصور على الموقع. */
+const photographers = {};
+sessions.forEach(s => {
+  const name = s.photographer;
+  if (!name) return;
+  photographers[name] = photographers[name] || { n: 0, places: new Set(), sessions: [] };
+  photographers[name].n++;
+  photographers[name].places.add(s.placeId);
+  photographers[name].sessions.push(s.id);
+});
+Object.entries(photographers).filter(([name]) => !/فريق/.test(name) && !/Karem/i.test(name)).forEach(([name, info], pIndex) => {
+  const p = places.find(x => sessionsOf(x.id).some(s => s.photographer === name));
+  push({
+    type: 'مصورين',
+    slug: 'photographer-' + (pIndex + 1),
+    title: 'المصور ' + name + ' على أماكن',
+    excerpt: info.n + ' جلسة مصورة في ' + info.places.size + ' مكان على الموقع، وكل جلسة بصورها.',
+    place: p ? p.id : '', session: '',
+    body: [
+      'المصور ' + name + ' عنده ' + info.n + ' جلسة منشورة على أماكن.',
+      'الجلسات مصورة في ' + info.places.size + ' مكان.',
+      'كل جلسة ليها صفحة كاملة بالصور وبيانات المكان.'
+    ],
+    date: firstPublish(name)
+  });
+});
+/* كريم أحمد (الغردقة) — محتواه إنجليزي بالكامل زي صفحاته وجلساته. */
+{
+  const name = Object.keys(photographers).find(n => /Karem/i.test(n));
+  if (name) {
+    const info = photographers[name];
+    const p = places.find(x => sessionsOf(x.id).some(s => s.photographer === name));
+    push({
+      type: 'مصورين',
+      slug: 'photographer-karem',
+      title: 'Karem Ahmed on Amaken',
+      excerpt: info.n + ' photo sessions across ' + info.places.size + ' venue, shot on the Red Sea coast.',
+      place: p ? p.id : '', session: '',
+      body: [
+        name + ' has ' + info.n + ' photo sessions published on Amaken.',
+        'All of them are shot in ' + (p ? p.name : 'Hurghada') + '.',
+        'Every session has its own page with the full set of photos.'
+      ],
+      date: firstPublish(name),
+      lang: 'en'
+    });
+  }
+}
+/* فرق الأماكن: الفرق اللي بتحجز جلسات باسم المكان. */
+{
+  const teams = Object.entries(photographers).filter(([name]) => /فريق/.test(name));
+  if (teams.length) {
+    const total = teams.reduce((a, [, i]) => a + i.n, 0);
+    push({
+      type: 'مصورين',
+      slug: 'photographer-teams',
+      title: 'فرق الأماكن على أماكن',
+      excerpt: teams.map(([n, i]) => n + ' (' + i.n + ')').join(' · ') + ' — ' + total + ' جلسة منشورة.',
+      place: '', session: '',
+      body: [
+        'فيه ' + teams.length + ' فرق تصوير تابعة للأماكن على الموقع: ' + teams.map(([n]) => n).join(' و') + '.',
+        'إجمالي جلساتهم على أماكن ' + total + ' جلسة.',
+        'كل فريق ليه صفحة عليها جلساته، وكل جلسة ليها صفحتها بالصور.'
+      ],
+      date: firstPublish('فريق')
+    });
+  }
+}
+
+/* ٦) أرقام الشهر: أعداد حقيقية من الموقع. */
+push({
   type: 'أرقام الشهر',
   slug: 'numbers',
   title: 'أرقام أماكن النهاردة: ' + places.length + ' مكان و' + sessions.length + ' جلسة',
@@ -175,9 +279,23 @@ items.push({
     'و' + sessions.length + ' جلسة مصورة منشورة.',
     'و' + Object.keys(photographers).length + ' مصور وفريق تصوير.',
     'كل رقم هنا محسوب من بيانات الموقع نفسه.'
-  ]
+  ],
+  date: TODAY
 });
-items.forEach((it, i) => { it.date = TODAY; it.index = i; });
+
+/* ترتيب: الأحدث الأول، وبعد كده أولوية النوع، وبعد كده عدد صور الجلسة. */
+const TYPE_ORDER = ['بيانات المكان', 'متاح للحجز', 'أماكن جديدة', 'جلسات جديدة', 'مصورين', 'أرقام الشهر'];
+items.forEach(it => { it.dateLabel = it.date ? arDate(it.date) : ''; });
+items.sort((a, b) => {
+  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+  const t = TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type);
+  if (t) return t;
+  const pa = ((sessions.find(s => s.id === a.session) || {}).photoFiles || []).length;
+  const pb = ((sessions.find(s => s.id === b.session) || {}).photoFiles || []).length;
+  return pb - pa;
+});
+items.forEach((it, i) => { it.index = i; });
+
 const imageOf = it => {
   if (it.session) { const s = sessions.find(x => x.id === it.session); const folder = s && (s.imageFolder || s.id); if (folder) for (const f of ['cover.webp', '01.webp']) { const rel = '/images/sessions/' + folder + '/' + f; if (exists(rel)) return rel; } }
   const p = places.find(x => x.id === it.place);
@@ -210,6 +328,7 @@ const css = `<style>
 .nw-type.t-numbers{background:#6b4a74}
 .nw-type.t-booking{background:#8a6a2f}
 .nw-type.t-placedata{background:#5a5445}
+.nw-type.t-places{background:#7a4a2f}
 .nw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:721px){.nw-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 .nw-card{display:block;background:#fffdf8;border:1px solid #e7e1d5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
@@ -219,6 +338,7 @@ const css = `<style>
 .nw-card p{margin:0;font-size:12px;line-height:1.6;color:#6b6459}
 .nw-meta{display:flex;gap:8px;align-items:center;margin:7px 0 0;font-size:11.5px;color:#8a8275}
 .nw-empty{padding:24px;text-align:center;color:#6b6459;font-size:14px}
+.nw-morebtn{display:block;width:100%;margin:16px 0 0;padding:13px;border:1px solid #ddd2bd;border-radius:12px;background:#fffdf8;color:#8a6a2f;font:700 14px/1 "Cairo",sans-serif;cursor:pointer}
 /* صفحة الخبر */
 .nw-art{max-width:760px;margin:0 auto;padding:22px 16px 50px}
 .nw-cover{border-radius:16px;overflow:hidden;margin:12px 0 16px}
@@ -242,7 +362,8 @@ const css = `<style>
 </style>`;
 
 const base = 'https://ph.groupamaken.workers.dev';
-const page = (title, description, canonical, bodyHtml, jsonld) => head
+const page = (title, description, canonical, bodyHtml, jsonld, lang) => head
+  .replace(/<html([^>]*)>/, (m, a) => '<html' + a.replace(/\slang="[^"]*"/, '') + (lang === 'en' ? ' lang="en" dir="ltr"' : '') + '>')
   .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(title) + '</title>')
   .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
   .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + canonical + '">')
@@ -250,39 +371,48 @@ const page = (title, description, canonical, bodyHtml, jsonld) => head
   + '\n' + header + '\n' + bodyHtml + '\n' + footer + '\n</body>\n</html>\n';
 
 /* ---------- صفحة الأخبار ---------- */
-const typeClass = t => t === 'جلسات جديدة' ? 't-sessions' : t === 'مصورين' ? 't-photographers' : t === 'أرقام الشهر' ? 't-numbers' : t === 'بيانات المكان' ? 't-placedata' : 't-booking';
-const hero = items[0];
+const typeClass = t => t === 'جلسات جديدة' ? 't-sessions' : t === 'مصورين' ? 't-photographers' : t === 'أرقام الشهر' ? 't-numbers' : t === 'بيانات المكان' ? 't-placedata' : t === 'أماكن جديدة' ? 't-places' : 't-booking';
+const VISIBLE = 12;
+const heroIndex = Math.max(0, items.findIndex(it => it.type !== 'أرقام الشهر' && imageOf(it)));
+const hero = items[heroIndex];
 const heroImg = imageOf(hero);
 const cardOf = it => {
   const img = imageOf(it);
+  const p = places.find(x => x.id === it.place);
   return '<a class="nw-card" href="/news/' + encodeURIComponent(it.slug) + '/" data-type="' + esc(it.type) + '">'
     + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' : '')
     + '<div class="nw-body"><span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
     + '<h3>' + esc(it.title) + '</h3><p>' + esc(it.excerpt) + '</p>'
-    + '<div class="nw-meta"><span>' + esc(it.date) + '</span>' + (it.place ? '<span>·</span><span>' + esc((places.find(p => p.id === it.place) || {}).name || '') + '</span>' : '') + '</div>'
+    + '<div class="nw-meta">' + (it.dateLabel ? '<span>' + esc(it.dateLabel) + '</span>' : '') + (it.dateLabel && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</div>'
     + '</div></a>';
 };
-const types = ['الكل', ...new Set(items.map(i => i.type))];
+const rest = items.filter((_, i) => i !== heroIndex);
+const types = ['الكل', ...TYPE_ORDER.filter(t => items.some(i => i.type === t))];
+const counts = Object.fromEntries(types.map(t => [t, t === 'الكل' ? items.length : items.filter(i => i.type === t).length]));
 const indexBody = '<main class="nw-wrap">'
-  + '<div class="nw-head"><h1>أخبار أماكن التصوير</h1><p class="nw-note">موك أب — المحتوى متولّد من بيانات الموقع</p></div>'
-  + '<div class="nw-chips" role="group" aria-label="فلترة الأخبار">' + types.map((t, i) => '<button type="button" class="nw-chip' + (i === 0 ? ' is-on' : '') + '" data-nw="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + '</button>').join('') + '</div>'
+  + '<div class="nw-head"><h1>أخبار أماكن التصوير</h1><p class="nw-note">كل جديد على أماكن: أماكن وجلسات ومصورين وبيانات الأماكن، بتاريخ كل خبر.</p></div>'
+  + '<div class="nw-chips" role="group" aria-label="فلترة الأخبار">' + types.map((t, i) => '<button type="button" class="nw-chip' + (i === 0 ? ' is-on' : '') + '" data-nw="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + ' (' + arNum(counts[t]) + ')</button>').join('') + '</div>'
   + '<a class="nw-hero" href="/news/' + encodeURIComponent(hero.slug) + '/">'
   + (heroImg ? '<img src="' + esc(heroImg) + '" alt="' + esc(hero.title) + '" loading="eager" fetchpriority="high">' : '')
   + '<span class="nw-hero-copy"><span class="nw-type ' + typeClass(hero.type) + '">' + esc(hero.type) + '</span><h2>' + esc(hero.title) + '</h2><p>' + esc(hero.excerpt) + '</p></span></a>'
-  + '<div class="nw-grid" id="nwGrid">' + items.slice(1).map(cardOf).join('') + '</div>'
+  + '<div class="nw-grid" id="nwGrid">' + rest.map((it, i) => cardOf(it).replace('<a class="nw-card"', i < VISIBLE ? '<a class="nw-card"' : '<a class="nw-card is-extra" hidden')).join('') + '</div>'
   + '<p class="nw-empty" id="nwEmpty" hidden>مفيش أخبار في الفلتر ده لسه.</p>'
+  + (rest.length > VISIBLE ? '<button type="button" class="nw-morebtn" id="nwMore">شوف كل الأخبار (' + arNum(rest.length) + ')</button>' : '')
   + '</main>'
-  + `<script>(function(){var chips=[].slice.call(document.querySelectorAll('.nw-chip'));var cards=[].slice.call(document.querySelectorAll('#nwGrid .nw-card'));var empty=document.getElementById('nwEmpty');chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false');});c.classList.add('is-on');c.setAttribute('aria-pressed','true');var t=c.getAttribute('data-nw');var shown=0;cards.forEach(function(k){var ok=(t==='الكل'||k.getAttribute('data-type')===t);k.hidden=!ok;if(ok)shown++;});empty.hidden=shown>0;});});})();</script>`;
+  + `<script>(function(){var chips=[].slice.call(document.querySelectorAll('.nw-chip'));var cards=[].slice.call(document.querySelectorAll('#nwGrid .nw-card'));var empty=document.getElementById('nwEmpty');var more=document.getElementById('nwMore');var open=false;
+function apply(){var t=(document.querySelector('.nw-chip.is-on')||{}).getAttribute?document.querySelector('.nw-chip.is-on').getAttribute('data-nw'):'الكل';var shown=0;cards.forEach(function(k){var ok=(t==='الكل'||k.getAttribute('data-type')===t);var capped=k.classList.contains('is-extra')&&!open&&t==='الكل';k.hidden=!ok||capped;if(ok)shown++;});empty.hidden=shown>0;if(more)more.hidden=open||t!=='الكل';}
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false');});c.classList.add('is-on');c.setAttribute('aria-pressed','true');apply();});});
+if(more)more.addEventListener('click',function(){open=true;apply();});})();</script>`;
 
 const indexJsonLd = {
   '@context': 'https://schema.org', '@type': 'CollectionPage',
   name: 'أخبار أماكن التصوير', url: base + '/news/',
-  description: 'أخبار أماكن التصوير: أماكن جديدة، جلسات جديدة، مصورين، وأرقام الشهر.',
-  hasPart: items.map(it => ({ '@type': 'Article', headline: it.title, url: base + '/news/' + encodeURIComponent(it.slug) + '/', datePublished: '2027-01-01' }))
+  description: 'أخبار أماكن التصوير: أماكن جديدة، جلسات جديدة، مصورين، بيانات الأماكن، وأرقام الموقع.',
+  hasPart: items.slice(0, 20).map(it => ({ '@type': 'Article', headline: it.title, url: base + '/news/' + encodeURIComponent(it.slug) + '/', ...(it.date ? { datePublished: it.date } : {}) }))
 };
 const dir = path.join(root, 'public', 'news');
 fs.mkdirSync(dir, { recursive: true });
-fs.writeFileSync(path.join(dir, 'index.html'), page('أخبار أماكن التصوير | Amaken', 'أخبار أماكن التصوير: أماكن بقت متاحة للحجز، جلسات جديدة، مصورين، وأرقام الموقع.', base + '/news/', indexBody, indexJsonLd));
+fs.writeFileSync(path.join(dir, 'index.html'), page('أخبار أماكن التصوير | Amaken', 'أخبار أماكن التصوير: أماكن جديدة، جلسات جديدة، مصورين، بيانات الأماكن، وأرقام الموقع — كل خبر بتاريخه.', base + '/news/', indexBody, indexJsonLd));
 
 /* ---------- صفحة كل خبر ---------- */
 for (const it of items) {
@@ -295,11 +425,11 @@ for (const it of items) {
   const body = '<main class="nw-art">'
     + '<span class="nw-type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>'
     + '<h1>' + esc(it.title) + '</h1>'
-    + '<p class="nw-meta"><span>' + esc(it.date) + '</span>' + (p ? '<span>·</span><span>' + esc(p.name) + '</span>' : '') + '</p>'
+    + '<p class="nw-meta">' + (it.dateLabel ? '<span>' + esc(it.dateLabel) + '</span>' : '') + (it.dateLabel && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</p>'
     + (img ? '<div class="nw-cover"><img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="eager" fetchpriority="high"></div>' : '')
     + (it.facts && it.facts.length ? '<div class="nw-facts">' + it.facts.map(f => '<div class="nw-fact"><span class="nw-fact-l">' + esc(f.label) + '</span>' + (f.tels ? '<span class="nw-fact-v">' + f.tels.map(t => '<a href="tel:+2' + esc(t) + '" dir="ltr">' + esc(t) + '</a>').join('<span class="nw-sep"> — </span>') + '</span>' : '<span class="nw-fact-v">' + esc(f.value) + '</span>') + '</div>').join('') + '</div>' : '')
     + '<div class="nw-bodytext">' + it.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'
-    + (it.source ? '<p class="nw-src">آخر تحديث للبيانات: ' + esc(it.sourceDate) + ' · المصدر: ' + esc(it.source) + '</p>' : '')
+    + (it.source ? '<p class="nw-src">آخر تحديث للبيانات: ' + esc(arDate(it.date)) + ' · المصدر: ' + esc(it.source) + '</p>' : '')
     + (shots.length ? '<div class="nw-shots">' + shots.map(s => '<img src="' + esc(s) + '" alt="' + esc((p && p.name) || '') + '" loading="lazy" decoding="async">').join('') + '</div>' : '')
     + '<a class="nw-cta" href="' + ctaHref + '"><b>' + ctaLabel + '</b><span>' + esc((p && p.name) || 'أماكن') + ' ←</span></a>'
     + '<section class="nw-more"><h2>أخبار تانية</h2><div class="nw-grid">' + others.map(cardOf).join('') + '</div></section>'
@@ -307,14 +437,27 @@ for (const it of items) {
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: it.title, description: it.excerpt,
-    datePublished: '2027-01-01', dateModified: '2027-01-01',
-    inLanguage: 'ar', mainEntityOfPage: base + '/news/' + encodeURIComponent(it.slug) + '/',
+    ...(it.date ? { datePublished: it.date, dateModified: it.date } : {}),
+    inLanguage: it.lang === 'en' ? 'en' : 'ar',
+    mainEntityOfPage: base + '/news/' + encodeURIComponent(it.slug) + '/',
     image: img ? [base + img] : undefined,
     publisher: { '@type': 'Organization', name: 'Amaken', url: base + '/' },
     articleSection: it.type
   };
   const d = path.join(dir, it.slug);
   fs.mkdirSync(d, { recursive: true });
-  fs.writeFileSync(path.join(d, 'index.html'), page(it.title + ' | Amaken', it.excerpt, base + '/news/' + encodeURIComponent(it.slug) + '/', body, jsonld));
+  fs.writeFileSync(path.join(d, 'index.html'), page(it.title + ' | Amaken', it.excerpt, base + '/news/' + encodeURIComponent(it.slug) + '/', body, jsonld, it.lang));
 }
-console.log(JSON.stringify({ items: items.length, types, slugs: items.map(i => i.slug) }, null, 1));
+/* أي صفحة خبر قديمة مش في القايمة الحالية بتتشال. */
+const keep = new Set(items.map(i => i.slug));
+for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  if (!keep.has(entry.name)) fs.rmSync(path.join(dir, entry.name), { recursive: true, force: true });
+}
+console.log(JSON.stringify({
+  items: items.length,
+  types,
+  counts,
+  noDate: items.filter(i => !i.date).length,
+  slugs: items.map(i => i.slug)
+}, null, 1));

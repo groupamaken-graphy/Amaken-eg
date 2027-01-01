@@ -258,6 +258,13 @@ async function ensureContentSchema(env) {
   if (Number(allSessionsNav?.meta?.changes || 0) > 0) {
     await env.DB.prepare("UPDATE nav_items SET position = position + 1 WHERE id <> 'nav-all-sessions' AND position >= 2").run();
   }
+  // لينك «الأخبار» بعد «كل الجلسات» (طلب مسعد، ١ يناير ٢٠٢٧).
+  const newsNav = await env.DB.prepare(
+    "INSERT OR IGNORE INTO nav_items (id, label, target_type, target_id, position, visible, system) VALUES ('nav-news', 'الأخبار', 'url', '/news/', 3, 1, 1)"
+  ).run();
+  if (Number(newsNav?.meta?.changes || 0) > 0) {
+    await env.DB.prepare("UPDATE nav_items SET position = position + 1 WHERE id <> 'nav-news' AND position >= 3").run();
+  }
   const navCount = await env.DB.prepare("SELECT COUNT(*) AS n FROM nav_items").first();
   if (!Number(navCount?.n)) {
     await env.DB.batch(LEGACY_NAV.map((item, index) => env.DB.prepare(
