@@ -3903,7 +3903,8 @@ function renderAllPlacesPage(){
  const liveStyles=PLACE_STYLES.filter(st=>allPlaces.some(p=>placeStyleOf(p)===st.id));
  const liveOccasions=occasionList();
  const pmChip=(kind,value,label,on,locked)=>'<button type="button" class="pm-chip'+(on?" is-on":"")+'" data-pm="'+kind+'" data-value="'+escapePlaceHtml(value)+'" aria-pressed="'+on+'"'+(locked?' disabled aria-disabled="true"':'')+'>'+escapePlaceHtml(label)+'</button>';
- const pmStep=(num,title,chips,locked)=>'<div class="pm-step'+(locked?' is-locked':'')+'"><p class="pm-head"><span class="pm-num">'+num+'</span>'+title+'</p><div class="pm-chips">'+chips+'</div></div>';
+ /* الخطوة المقفولة بتقول إنها مستنية اللي قبلها بدل ما تعرض اختيارات مش شغالة. */
+ const pmStep=(num,title,chips,locked)=>'<div class="pm-step'+(locked?' is-locked':'')+'"><p class="pm-head"><span class="pm-num">'+num+'</span>'+title+'</p>'+(locked?'<p class="pm-hint">اختار اللي قبله الأول</p>':'<div class="pm-chips">'+chips+'</div>')+'</div>';
  const step2Locked=matchOccasion===null, step3Locked=matchArea===null;
  const wizard='<div class="pg-match" role="group" aria-label="مواءم الأماكن">'
   +pmStep('١','المناسبة',
@@ -3978,6 +3979,11 @@ function renderAllPlacesPage(){
   +'<section class="section-wrap area-links"><h2 class="filter-heading">أماكن التصوير حسب المنطقة</h2><div class="area-list">'
   +bandTopAreas().map(a=>'<a href="/areas/'+a.slug+'/">'+a.label+'</a>').join('')
   +'<a href="/areas/">كل المناطق</a></div></section>';
+ /* الاختيار المختار لازم يبان في صفه حتى لو الصف بيتزحلق. */
+ main.querySelectorAll(".pm-chips").forEach(row=>{
+  const on=row.querySelector(".pm-chip.is-on");
+  if(on){try{on.scrollIntoView({block:"nearest",inline:"center"});}catch(e){}}
+ });
 }
 
 /* صفحة كل الجلسات: كل جلسة منشورة في مكان واحد، بفلترة بالمصور والمحافظة.

@@ -166,7 +166,7 @@ export const PRERENDER = {
  },
  "/places/": {
   "file": "/prerender/places.html",
-  "bytes": 18311,
+  "bytes": 16414,
   "dir": "",
   "heading": "كل الأماكن"
  },
