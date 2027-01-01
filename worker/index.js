@@ -841,6 +841,8 @@ function validatePlaceSubmission(body) {
     rooms: cleanField(body?.rooms, 800),
     offers: cleanField(body?.offers, 1200),
     notes: cleanField(body?.notes, 800),
+    allowed: cleanField(body?.allowed, 200),
+    banned: cleanField(body?.banned, 200),
     photos: cleanField(body?.photos, 500)
   };
 
@@ -851,7 +853,7 @@ function validatePlaceSubmission(body) {
   if (value.personName.length < 2) return { error: "اسم مسؤول المكان مطلوب." };
   if (!value.whatsapp) return { error: "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx." };
   if (!value.fees) return { error: "اكتب الرسوم أو السعر التقريبي للجلسة." };
-  if (!value.capacity) return { error: "اكتب عدد الأفراد أو سعة المكان." };
+  /* السعة وباقي معلومات المكان اختيارية: صاحب المكان مش ملزم يجاوبها عشان يبعت الطلب. */
 
   if (value.photos) {
     const photos = httpsUrl(value.photos);
@@ -870,7 +872,9 @@ function validatePlaceSubmission(body) {
     parking: value.parking,
     rooms: value.rooms,
     offers: value.offers,
-    notes: value.notes
+    notes: value.notes,
+    allowed: value.allowed,
+    banned: value.banned
   });
 
   return {

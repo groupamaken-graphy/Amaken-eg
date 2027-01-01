@@ -2288,3 +2288,6 @@ html[lang="en"] .footer-guide{display:none}
 .booking-box .booking-submit-row{margin-top:64px}
 /* علم أوكرانيا اللي ليفليت بيحطه جوه سطر النسبة: بيتشال، والنص بيفضل «Leaflet | © OpenStreetMap» */
 .leaflet-attribution-flag{display:none!important}
+/* مسموح/ممنوع في التصوير: خانتين اختياريتين جنب بعض في صف واحد */
+.share-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.share-rules{grid-template-columns:1fr}}

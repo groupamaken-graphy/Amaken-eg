@@ -3416,7 +3416,7 @@ if(placeAddRoute==="/add-place"){
 <div class="share-field share-field-wide"><label for="plAddress">العنوان <span>*</span></label><input id="plAddress" name="address" maxlength="300" required placeholder="الشارع والمنطقة والمحافظة"></div>
 <div class="share-field share-field-wide"><label for="plLocation">اللوكيشن على جوجل ماب <span>*</span></label><input id="plLocation" name="location" maxlength="500" dir="ltr" required placeholder="https://maps.app.goo.gl/..."><small>الصق لينك المكان من جوجل مابس، أو اكتب وصف تفصيلي للوصول.</small></div>
 <div class="share-field"><label for="plFees">الرسوم <span>*</span></label><input id="plFees" name="fees" maxlength="120" required placeholder="مثال: 1500 جنيه للجلسة"><small>لو الرسوم بتختلف حسب اليوم أو عدد الساعات، اكتبها في العروض تحت.</small></div>
-<div class="share-field"><label for="plCapacity">عدد الأفراد أو السعة <span>*</span></label><input id="plCapacity" name="capacity" maxlength="120" required placeholder="مثال: 20 فرد"></div>
+<div class="share-field"><label for="plCapacity">السعة التقريبية <small>اختياري</small></label><input id="plCapacity" name="capacity" maxlength="120" placeholder="مثال: 20 فرد"></div>
 <div class="share-field share-field-wide share-facts">
 <label class="share-facts-title">حقائق المكان <small>بتساعد الزوار يقرروا من غير ما يسألوا</small></label>
 <div class="share-chip-row" role="radiogroup" aria-label="داخلي ولا خارجي"><span class="share-chip-q">داخلي ولا خارجي؟</span>
@@ -3439,6 +3439,7 @@ if(placeAddRoute==="/add-place"){
 <label class="share-chip"><input type="radio" name="parking" value="مفيش"><span>مفيش</span></label>
 <label class="share-chip"><input type="radio" name="parking" value="مش متأكد"><span>مش متأكد</span></label>
 </div>
+<div class="share-rules"><div class="share-field"><label for="plAllowed">مسموح في التصوير <small>اختياري</small></label><input id="plAllowed" name="allowed" maxlength="200" placeholder="مثال: تصوير جوه القاعات، إضاءة صناعية"></div><div class="share-field"><label for="plBanned">ممنوع في التصوير <small>اختياري</small></label><input id="plBanned" name="banned" maxlength="200" placeholder="مثال: ممنوع الكونفيتي، ممنوع الشوز جوه"></div></div>
 </div>
 <div class="share-field"><label for="plHours">أوقات العمل والمتاح</label><input id="plHours" name="hours" maxlength="200" placeholder="مثال: كل يوم من 10ص لـ 8م، أو حسب الحجز"></div>
 <div class="share-field"><label for="plPhotos">لينك صور المكان</label><input id="plPhotos" name="photos" dir="ltr" maxlength="500" placeholder="https://drive.google.com/..."><small>فولدر درايف أو لينك صور. لو مفيش، سيبها فاضية وفريق أماكن يطلبها منك.</small></div>
@@ -3470,7 +3471,6 @@ if(placeAddRoute==="/add-place"){
     const phone=placeDigits(placeValue("#plWhatsapp"));
     if(!/^(20)?0?1[0-9]{9}$/.test(phone))return "رقم الواتساب غير صحيح. اكتبه بالشكل 01xxxxxxxxx.";
     if(!placeValue("#plFees"))return "اكتب الرسوم أو السعر التقريبي للجلسة.";
-    if(!placeValue("#plCapacity"))return "اكتب عدد الأفراد أو سعة المكان.";
     const photos=placeValue("#plPhotos");
     if(photos&&!/^https?:\/\//i.test(photos))return "لينك الصور لازم يبدأ بـ https://.";
     return "";
@@ -3492,6 +3492,8 @@ if(placeAddRoute==="/add-place"){
       location:placeValue("#plLocation"),
       fees:placeValue("#plFees"),
       capacity:placeValue("#plCapacity"),
+      allowed:placeValue("#plAllowed"),
+      banned:placeValue("#plBanned"),
       hours:placeValue("#plHours"),
       indoor:document.querySelector('input[name="indoor"]:checked')?.value||"",
       bathroom:document.querySelector('input[name="bathroom"]:checked')?.value||"",
