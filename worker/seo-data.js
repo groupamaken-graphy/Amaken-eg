@@ -737,7 +737,7 @@ export const SEO = {
       "name": "قاعة لورا",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "روكيت جاردن – بوابة ، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
+       "streetAddress": "روكيت جاردن – بوابة ٢، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
        "addressCountry": "EG"
       },
       "geo": {
@@ -1161,7 +1161,7 @@ export const SEO = {
       "name": "مدينتي",
       "address": {
        "@type": "PostalAddress",
-       "streetAddress": "مدخل ، ثان القاهرة الجديدة، محافظة القاهرة",
+       "streetAddress": "مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",
        "addressCountry": "EG"
       },
       "geo": {
@@ -3221,27 +3221,27 @@ export const SEO = {
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/cover.webp",
-       "caption": "مدينتي، مدخل  | صورة 1"
+       "caption": "مدينتي، مدخل 1 | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/01.webp",
-       "caption": "مدينتي، مدخل  | صورة 2"
+       "caption": "مدينتي، مدخل 1 | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/02.webp",
-       "caption": "مدينتي، مدخل  | صورة 3"
+       "caption": "مدينتي، مدخل 1 | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/madinaty/03.webp",
-       "caption": "مدينتي، مدخل  | صورة 4"
+       "caption": "مدينتي، مدخل 1 | صورة 4"
       }
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "مدخل ، ثان القاهرة الجديدة، محافظة القاهرة",
+      "streetAddress": "مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",
       "addressCountry": "EG"
      },
      "geo": {
@@ -3560,27 +3560,27 @@ export const SEO = {
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/cover.webp",
-       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 1"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة ٢ | صورة 1"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/01.webp",
-       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 2"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة ٢ | صورة 2"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/02.webp",
-       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 3"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة ٢ | صورة 3"
       },
       {
        "@type": "ImageObject",
        "contentUrl": "https://ph.groupamaken.workers.dev/images/sessions/laura/03.webp",
-       "caption": "قاعة لورا، روكيت جاردن – بوابة  | صورة 4"
+       "caption": "قاعة لورا، روكيت جاردن – بوابة ٢ | صورة 4"
       }
      ],
      "address": {
       "@type": "PostalAddress",
-      "streetAddress": "روكيت جاردن – بوابة ، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
+      "streetAddress": "روكيت جاردن – بوابة ٢، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
       "addressCountry": "EG"
      },
      "geo": {
@@ -4667,7 +4667,7 @@ export const SEO = {
    {
     "id": "madinaty-place",
     "name": "مدينتي",
-    "area": "مدخل ، ثان القاهرة الجديدة، محافظة القاهرة",
+    "area": "مدخل 1، ثان القاهرة الجديدة، محافظة القاهرة",
     "thumb": "/images/sessions/madinaty/cover.480.webp"
    },
    {
@@ -4691,7 +4691,7 @@ export const SEO = {
    {
     "id": "laura-place",
     "name": "قاعة لورا",
-    "area": "روكيت جاردن – بوابة ، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
+    "area": "روكيت جاردن – بوابة ٢، شارع الصاعقة، طريق شيراتون المطار، ألماظة، محافظة القاهرة",
     "thumb": "/images/sessions/laura/cover.480.webp"
    },
    {
@@ -4732,7 +4732,7 @@ export const SEO = {
     {
      "id": "al-azhar-park-place",
      "name": "حديقة الأزهر",
-     "area": "صلاح سالم، الدرب الأحمر، محافظة القاهرة"
+     "area": "10 صلاح سالم، الدرب الأحمر، محافظة القاهرة"
     },
     {
      "id": "el-makan",

@@ -48,7 +48,8 @@ const PHOTOGRAPHER_PAGES = value(appSrc, 'window.AMAKEN_DATA.PHOTOGRAPHER_PAGES=
 
 const digits = /[0-9\u0660-\u0669\u06F0-\u06F9]+(?:[.,][0-9\u0660-\u0669\u06F0-\u06F9]+)*/gu;
 const stripDigits = v => String(v ?? '').replace(digits, '').replace(/\s{2,}/g, ' ').replace(/^\s*[,،.:؛–-]+\s*|\s*[,،.:؛–-]+\s*$/g, '').trim();
-const cleanAddress = v => stripDigits(String(v || '').replace(/\s+\d{5,7}(?=[.،,]?$)/, '').replace(/[.،,]\s*$/, ''));
+/* العنوان: بنشيل بس كود بريدي ٥–٧ أرقام في الآخر. الأرقام المعنوية زي «بوابة ٢» و«مدخل 1» بتفضل. */
+const cleanAddress = v => String(v || '').replace(/\s+\d{5,7}(?=[.،,]?$)/, '').replace(/[.،,]\s*$/, '').trim();
 const displayName = raw => {
   const t = String(raw || '');
   const m = t.match(/^(.+?)\s*[\u2013\u2014-]\s*([A-Za-z].*)$/);
