@@ -1398,7 +1398,9 @@ async function initializePlaceViews() {
             verified: record.verified === true,
             confirmed: record.confirmed === true,
             faq: Array.isArray(record.faq) ? record.faq : [],
-            coordinates,
+            /* قيمة فاضية في اللوحة ما بتمسحش إحداثيات معروفة من بيانات الموقع —
+               ده اللي خلّى الخريطة تفقد ٩ دبابيس قبل كده. */
+            ...(coordinates ? { coordinates } : {}),
             sectionId: record.sectionId || null,
             published: record.published === true
           });
