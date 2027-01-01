@@ -2342,3 +2342,4 @@ body.booking-page button[type="submit"]:hover{background:#7a5c2b;border-color:#7
 .pg-from{display:inline-block;margin:6px 0 0;font:600 12.5px/1.6 "Cairo",sans-serif;color:#f0d7ae}
 .place-rank{display:inline-block;margin:0 0 6px;padding:3px 9px;border-radius:999px;background:rgba(20,18,16,.55);color:#f4ead8;font:600 11.5px/1.5 "Cairo",sans-serif;letter-spacing:.2px}
 .place-rank-top{background:#8a6a2f;color:#fffdf8}
+.card-v2 .c2-from{position:relative;margin:4px 0 0;font:600 12.5px/1.6 "Cairo",sans-serif;color:#f0d7ae}

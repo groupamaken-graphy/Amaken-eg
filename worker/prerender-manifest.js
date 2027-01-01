@@ -148,13 +148,13 @@ export const PRERENDER = {
  },
  "/photographers/ibrahim-matar/": {
   "file": "/prerender/photographers__ibrahim-matar.html",
-  "bytes": 20659,
+  "bytes": 21867,
   "dir": "",
   "heading": "إبراهيم مطر"
  },
  "/photographers/mahmoud-adel/": {
   "file": "/prerender/photographers__mahmoud-adel.html",
-  "bytes": 6525,
+  "bytes": 6648,
   "dir": "",
   "heading": "محمود عادل"
  },
@@ -226,7 +226,7 @@ export const PRERENDER = {
  },
  "/sessions/": {
   "file": "/prerender/sessions.html",
-  "bytes": 40900,
+  "bytes": 43181,
   "dir": "",
   "heading": "كل الجلسات"
  },
