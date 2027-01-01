@@ -447,7 +447,17 @@ const sectionNameFor=place=>{
  if(legacy){const name=sectionNameById(legacy.id);if(name)return name;}
  return place?.category||"";
 };
-const placeInFilter=(place,filter)=>(filter==="all"||sectionNameFor(place)===sectionNameById(filter))&&(!activeOccasion||occasionsOf(place).includes(activeOccasion));
+/* طابع المكان: قايمة مقفولة، والقيمة بتيجي من اللوحة، ولو فاضية بنستخدم التصنيف المكتوب هنا.
+   كل تصنيف هنا مبني على كلام المكان نفسه (الوصف أو النوع) — والأماكن اللي ملهاش دليل واضح
+   سايبينها من غير طابع. */
+const PLACE_STYLES=[{id:"green",label:"خضرة"},{id:"heritage",label:"أثري"},{id:"river",label:"نهري"},{id:"indoor",label:"داخلي"},{id:"classic",label:"كلاسيكي"}];
+const PLACE_STYLE={
+ "porto-session":"river","maadi-island-place":"river","loaloa-hotel-place":"river","villa-wazir-place":"river","happiness-place":"river",
+ "plaza-place":"green","qasr-place":"classic","laura-place":"indoor","mosheer-place":"indoor"
+};
+const placeStyleOf=place=>{const v=String((place&&place.style)||"").trim();return PLACE_STYLES.some(x=>x.id===v)?v:(PLACE_STYLE[place&&place.id]||"");};
+let activeStyle="";
+const placeInFilter=(place,filter)=>(filter==="all"||sectionNameFor(place)===sectionNameById(filter))&&(!activeOccasion||occasionsOf(place).includes(activeOccasion))&&(!activeStyle||placeStyleOf(place)===activeStyle);
 const sessionInFilter=(session,filter)=>(filter==="all"||sectionNameFor(getSessionPlace(session)||{category:session?.category})===sectionNameById(filter))&&(!activeOccasion||occasionsOf(getSessionPlace(session)||{}).includes(activeOccasion));
 let activePlaceFilter="all";
 let activeOccasion="";
@@ -659,7 +669,14 @@ function renderPlaceFilters(){
   };
   const occasionChips=available.length?available.map(occasionChip).join(""):"";
   const savedTile='<button class="tile'+(savedOnly?" active":"")+'" type="button" data-saved aria-pressed="'+(!!savedOnly)+'"><span class="tile-ico">'+TILE.heart+'<span class="tile-lbl">المفضلة</span></span></button>';
-  setFiltersHTML('<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+occasionChips+'</div>');
+  /* طابع المكان: شيبس للطوايف اللي فيها أماكن فعلًا بس، عشان مفيش فلتر فاضي. */
+  const styleChip=style=>{
+   const on=activeStyle===style.id;
+   return '<button class="tile'+(on?" active":"")+'" type="button" data-style="'+escapePlaceHtml(style.id)+'" aria-pressed="'+on+'"><span class="tile-ico">'+TILE.pin+'<span class="tile-lbl">'+escapePlaceHtml(style.label)+'</span></span></button>';
+  };
+  const liveStyles=PLACE_STYLES.filter(style=>placeDirectory.some(p=>isPublishedPlace(p)&&placeStyleOf(p)===style.id));
+  const styleChips=liveStyles.length?'<button class="tile'+(activeStyle?"":" active")+'" type="button" data-style="" aria-pressed="'+(!activeStyle)+'"><span class="tile-ico">'+TILE.grid+'<span class="tile-lbl">كل الطوايف</span></span></button>'+liveStyles.map(styleChip).join(""):"";
+  setFiltersHTML('<div class="tile-row filters-row">'+tile("all","الكل")+nearTile+savedTile+styleChips+occasionChips+'</div>');
 }
 function setActivePlaceFilter(value){
  activePlaceFilter=value;
@@ -687,6 +704,12 @@ placeFiltersBox?.addEventListener("click",event=>{
  const occasion=event.target.closest("[data-occasion]");
  if(occasion){
   activeOccasion=occasion.dataset.occasion||"";
+  renderPlaceFilters();renderPlacesSection();renderPlacePills();renderPlacesMap();
+  return;
+ }
+ const styleButton=event.target.closest("[data-style]");
+ if(styleButton){
+  activeStyle=styleButton.dataset.style||"";
   renderPlaceFilters();renderPlacesSection();renderPlacePills();renderPlacesMap();
   return;
  }
@@ -868,7 +891,10 @@ function placeCard(p){
  const addressStatus=p.area.includes("قيد التأكيد")?'<small class="place-address-status pending">العنوان التفصيلي قيد المراجعة</small>':'<small class="place-address-status">العنوان متاح</small>';
  const id=escapePlaceHtml(p.id),name=escapePlaceHtml(publicCopy(placeDisplayName(p.name))),kind=escapePlaceHtml(kindAr(p.kind)),area=escapePlaceHtml(publicAddress(p.area));
  const cardConfirmed=p.confirmed===true?'<span class="place-verified place-verified-card" title="'+eb("Place details confirmed with its owner","بيانات المكان اتأكدت مع صاحبه")+'">'+eb("Verified place","مكان متأكد")+'</span>':"";
- return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+cardConfirmed+'</h3>'+(area&&name.indexOf(String(area).split('،')[0].trim())>=0?'':'<p>'+area+'</p>')+distanceChip(p)+'<div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
+ /* سطر وصف واحد من «عن المكان» الموجود أصلًا، عشان مكانين في نفس المنطقة ميبانوش زي بعض. */
+ const descOne=(()=>{const raw=String(publicCopy(p.description||"")).trim();if(!raw)return "";const first=raw.split(/[.!؟\n]/)[0].trim();if(!first)return "";if(first.length<=92)return first;const cut=first.slice(0,92);const at=cut.lastIndexOf(" ");return (at>40?cut.slice(0,at):cut).trim()+"…";})();
+ const descLine=descOne?'<p class="place-card-line">'+escapePlaceHtml(descOne)+'</p>':"";
+ return '<a class="vertical-card place-profile-card" href="/places/'+id+'/"><div class="card-photo">'+(image?'<img src="'+escapePlaceHtml(image)+'"'+respAttrs(image,50,100)+fullAttr(image)+' alt="'+name+'" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="place-initial">'+name.slice(0,1)+'</span>')+'<span class="card-photo-tag">مكان تصوير</span>'+(placeHasNew(p)?'<span class="new-badge">جديد</span>':'')+'</div><div class="card-meta"><small>'+kind+'</small><h3>'+name+cardConfirmed+'</h3>'+descLine+(area&&name.indexOf(String(area).split('،')[0].trim())>=0?'':'<p>'+area+'</p>')+distanceChip(p)+'<div class="card-open"><span>اكتشف المكان والجلسات</span><span>←</span></div></div></a>';
 }
 // Home rails: one swipeable rail per category, only places that have a cover photo.
 function railPlaceCard(p){

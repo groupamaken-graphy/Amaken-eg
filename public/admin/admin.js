@@ -201,6 +201,7 @@ function openEditor(place = null) {
     document.querySelector("#placeFaqA" + i).value = faq[i - 1]?.a || "";
   }
   document.querySelector("#placeCapacity").value = features.capacity || "";
+  document.querySelector("#placeStyle").value = place && place.style ? place.style : "";
   const rules = place && place.rules && typeof place.rules === "object" ? place.rules : {};
   document.querySelector("#placeRuleAllowed").value = rules.allowed || "";
   document.querySelector("#placeRuleBanned").value = rules.banned || "";
@@ -236,6 +237,7 @@ function formPayload() {
       banned: value("placeRuleBanned"),
       conditions: value("placeRuleConditions")
     },
+    style: document.querySelector("#placeStyle").value,
     confirmed: document.querySelector("#placeConfirmed").checked,
     faq: [1, 2, 3].map(i => ({
       q: document.querySelector("#placeFaqQ" + i).value.trim(),
