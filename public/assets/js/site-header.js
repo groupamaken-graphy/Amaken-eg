@@ -114,7 +114,7 @@
     /* اللوحة بتقعد تحت خانة البحث بالظبط، وبعرضها على الديسكتوب. */
     if (form && window.innerWidth > 820) {
       var r = form.getBoundingClientRect();
-      var w = Math.min(460, Math.round(r.width));
+      var w = Math.min(420, Math.round(r.width));
       panel.style.width = w + "px";
       panel.style.left = Math.round(r.right - w) + "px";
       panel.style.right = "auto";
@@ -139,7 +139,7 @@
     } else {
       if (form && window.innerWidth > 820) {
         var fr = form.getBoundingClientRect();
-        panel.style.width = Math.min(460, Math.round(fr.width)) + "px";
+        panel.style.width = Math.min(420, Math.round(fr.width)) + "px";
       } else { panel.style.width = ""; }
       var shown = results.slice(0, 12);
       panel.innerHTML = '<div class="sh-head"><b>' + esc(countLabel(results.length)) + '</b><span>«' + esc(q) + '»</span></div>' +
