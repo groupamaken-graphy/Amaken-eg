@@ -103,7 +103,7 @@
   }
 
   var header = $("shHeader"), form = $("shForm"), input = $("shInput"),
-    clearBtn = $("shClear"), panel = $("shPanel"), menuBtn = $("shMenuBtn"), menu = $("site-nav");
+    clearBtn = $("shClear"), panel = $("shPanel"), menuBtn = $("shMenuBtn"), menu = $("shMenu");
   if (!input || !panel) return;
 
   var results = [], active = -1;
