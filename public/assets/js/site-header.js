@@ -108,7 +108,21 @@
 
   var results = [], active = -1;
 
-  function open() { panel.hidden = false; input.setAttribute("aria-expanded", "true"); }
+  function open() {
+    panel.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    /* اللوحة بتقعد تحت خانة البحث بالظبط، وبعرضها على الديسكتوب. */
+    if (form && window.innerWidth > 820) {
+      var r = form.getBoundingClientRect();
+      var w = Math.min(460, Math.round(r.width));
+      panel.style.width = w + "px";
+      panel.style.left = Math.round(r.right - w) + "px";
+      panel.style.right = "auto";
+      panel.style.transform = "none";
+    } else {
+      panel.style.width = ""; panel.style.left = ""; panel.style.right = ""; panel.style.transform = "";
+    }
+  }
   function close() { panel.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; }
 
   function render() {
@@ -116,11 +130,17 @@
     if (clearBtn) clearBtn.hidden = !q;
     if (!q) { close(); results = []; return; }
     results = search(q);
+    panel.classList.toggle("is-empty", !results.length);
     if (!results.length) {
+      panel.style.width = "min(360px,92vw)";
       panel.innerHTML = '<div class="sh-empty"><b>' + esc(T.emptyTitle) + '</b><p>' + esc(T.emptyBody) + '</p>' +
         '<div class="sh-empty-actions"><a href="/add-place/">' + esc(T.emptyCta) + '</a>' +
         '<button type="button" data-shclear>' + esc(T.emptyClear) + '</button></div></div>';
     } else {
+      if (form && window.innerWidth > 820) {
+        var fr = form.getBoundingClientRect();
+        panel.style.width = Math.min(460, Math.round(fr.width)) + "px";
+      } else { panel.style.width = ""; }
       var shown = results.slice(0, 12);
       panel.innerHTML = '<div class="sh-head"><b>' + esc(countLabel(results.length)) + '</b><span>«' + esc(q) + '»</span></div>' +
         shown.map(row).join("") +
