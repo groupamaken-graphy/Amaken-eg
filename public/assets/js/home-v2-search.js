@@ -138,12 +138,17 @@
   function resultRow(r, i) {
     var s = r.item.s, p = r.item.p;
     var title = (s.name && s.name !== p.name) ? s.name : p.name;
+    var area = shortArea(p.area);
+    /* لو اسم الجلسة هو نفسه اسم المكان، ما نكررش الاسم: السطر التاني يبقى المنطقة. */
+    var sameName = title === p.name;
+    var line2 = sameName ? area : (p.name || "");
+    var line3 = sameName ? (s.photographer || "") : [s.photographer || "", area].filter(Boolean).join(" · ");
     return '<a class="hv2-res" id="hv2Res' + i + '" role="option" aria-selected="false" href="/sessions/' + esc(enc(s.id)) + '/">' +
       '<span class="hv2-res-thumb">' + photoTag(covers(s), "صورة من جلسة في " + (p.name || ""), "72px") + '</span>' +
       '<span class="hv2-res-body">' +
       '<span class="hv2-res-title">' + esc(title) + '</span>' +
-      '<span class="hv2-res-place">' + PIN + esc(p.name || "") + '</span>' +
-      '<span class="hv2-res-sub">' + esc(s.photographer || "") + (shortArea(p.area) ? " · " + esc(shortArea(p.area)) : "") + '</span>' +
+      (line2 ? '<span class="hv2-res-place">' + PIN + esc(line2) + '</span>' : "") +
+      (line3 ? '<span class="hv2-res-sub">' + esc(line3) + '</span>' : "") +
       '</span></a>';
   }
 
