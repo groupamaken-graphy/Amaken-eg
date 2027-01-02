@@ -362,7 +362,8 @@ h1,h2,h3,p{margin:0}
 .hv2-slots-sec{width:min(1120px,90%);margin:clamp(12px,2vw,20px) auto clamp(10px,1.6vw,16px)}
 .hv2-slots-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:10px}
 .hv2-slots-head h2{font-size:clamp(17px,2.1vw,21px);font-weight:600;letter-spacing:-.1px}
-.hv2-slot{min-width:186px;padding:13px 15px;text-decoration:none;color:inherit}
+.hv2-slot{min-width:206px;padding:13px 16px;text-decoration:none;color:inherit}
+.hv2-slot-time{white-space:nowrap}
 .hv2-slot-ph{display:block;font-size:11.5px;color:var(--hv2-gold-dark);margin-top:4px}
 .hv2-slot-go{display:block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--hv2-gold-dark)}
 .hv2-slot-place svg{width:12px;height:12px;vertical-align:-1px;margin-inline-end:4px}
