@@ -241,6 +241,25 @@ const PLACE_DATA = {
     ],
     source: 'بحث على النت',
     date: '2027-01-01'
+  },
+  'maadi-island-place': {
+    title: 'جزيرة المعادي: ١٨ لوكيشن بين البحيرات والكباري الخشبية',
+    excerpt: 'مجموعة جزر صغيرة في قلب النيل متصلة بكباري خشبية: حدائق وبحيرات ومسرح و١٨ لوكيشن للتصوير في مكان واحد.',
+    fees: '',
+    phones: ['01023513110'],
+    extraFacts: [
+      { label: 'رسوم لوكيشن التصوير', value: '٢٠٠٠–٢٥٠٠ جنيه حسب الموسم' },
+      { label: 'جلسات أماكن', value: '١٠ الصبح – ١١:٣٠ بالليل، الأحد للخميس' },
+      { label: 'المرافق الإضافي', value: '٧٥ جنيه' }
+    ],
+    body: [
+      'جزيرة المعادي مجموعة جزر صغيرة متصلة بكباري خشبية في قلب النيل، وفيها ١٨ لوكيشن للتصوير بين حدائق وبحيرات وممرات.',
+      'أشهر الخلفيات: الكباري الخشبية فوق المية، والمساحات الخضراء، والقوارب النيلية، والمسرح. المكان مفتوح، فالإضاءة الطبيعية بتتغير طول اليوم.',
+      'الوصول بمترو المعادي وبعده ميكروباص قصير، وفيه جراج لو رايح بعربية.',
+      'المرافق الإضافي بيتحاسب عليه لوحده، والرسوم بتتغير حسب الموسم — السعر النهائي بيتأكد وقت الحجز.'
+    ],
+    source: 'نص مسعد',
+    date: '2027-01-02'
   }
 
 };
@@ -518,6 +537,8 @@ const css = `<style>
 .nw-cover img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
 .nw-art h1{font-size:clamp(22px,3vw,30px);margin:8px 0 10px;line-height:1.35}
 .nw-art .nw-bodytext p{font-size:15px;line-height:2;margin:0 0 12px;color:#3f3a33}
+.nw-art .nw-bodytext .nw-mapline a{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#1f6f4a;text-decoration:none;border-bottom:1px solid rgba(31,111,74,.35);padding-bottom:2px}
+.nw-art .nw-bodytext .nw-mapline a:hover{color:#155337}
 .nw-art .nw-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .nw-art .nw-shots img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
 .nw-facts{margin:14px 0 16px;border:1px solid #e7e1d5;border-radius:14px;background:#fffdf8;overflow:hidden}
@@ -629,7 +650,12 @@ for (const it of items) {
       : '<p class="nw-meta">' + (it.dateLabel ? '<span>' + esc(it.dateLabel) + '</span>' : '') + (it.dateLabel && p ? '<span>·</span>' : '') + (p ? '<span>' + esc(p.name) + '</span>' : '') + '</p>')
     + (img ? '<div class="nw-cover"><img src="' + esc(img) + '" alt="' + esc(it.title) + '" loading="eager" fetchpriority="high"></div>' : '')
     + (it.facts && it.facts.length ? '<div class="nw-facts">' + it.facts.map(f => '<div class="nw-fact"><span class="nw-fact-l">' + esc(f.label) + '</span>' + (f.tels ? '<span class="nw-fact-v">' + f.tels.map(t => '<a href="tel:+2' + esc(t) + '" dir="ltr">' + esc(t) + '</a>').join('<span class="nw-sep"> — </span>') + '</span>' : '<span class="nw-fact-v">' + esc(f.value) + '</span>') + '</div>').join('') + '</div>' : '')
-    + '<div class="nw-bodytext">' + it.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'
+    + '<div class="nw-bodytext">' + it.body.map(t => {
+      /* سطر «الموقع على الخريطة» بيتحوّل لرابط يفتح في تاب جديد — بس لو اللينك جوجل ماب. */
+      const mm = String(t || '').match(/^الموقع على الخريطة:\s*(https:\/\/www\.google\.com\/maps\/\S+)$/);
+      if (mm) return '<p class="nw-mapline"><a href="' + esc(mm[1]) + '" target="_blank" rel="noopener">الموقع على الخريطة ↗</a></p>';
+      return '<p>' + esc(t) + '</p>';
+    }).join('') + '</div>'
     + (it.source ? '<p class="nw-src">آخر تحديث للبيانات: ' + esc(arDate(it.date)) + ' · المصدر: ' + esc(it.source) + '</p>' : '')
     + (shots.length ? '<div class="nw-shots">' + shots.map(s => '<img src="' + esc(s) + '" alt="' + esc((p && p.name) || '') + '" loading="lazy" decoding="async">').join('') + '</div>' : '')
     + '<a class="nw-cta" href="' + ctaHref + '"><b>' + ctaLabel + '</b><span>' + esc((p && p.name) || 'أماكن') + ' ←</span></a>'
