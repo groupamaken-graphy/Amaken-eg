@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f7f5f0">
+<title>نسخة تجريبية للرئيسية | أماكن</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/home-v2-search.css?v=hv2-1">
+</head>
+<body>
+
+<header class="hv2-bar" id="hv2Bar">
+  <div class="hv2-bar-in">
+    <a class="hv2-brand" href="/" aria-label="أماكن — الرئيسية">
+      <img src="/images/logo/amaken-mark.png" alt="" width="424" height="240">
+      <span><b>AMAKEN</b><small>أماكن وحكايات</small></span>
+    </a>
+
+    <form class="hv2-search" id="hv2SearchForm" role="search" autocomplete="off">
+      <span class="hv2-search-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+      </span>
+      <input id="hv2SearchInput" type="search" name="q" placeholder="ابحث باسم المكان أو المنطقة أو المحافظة"
+             aria-label="ابحث في أماكن" role="combobox" aria-expanded="false" aria-controls="hv2Panel"
+             aria-autocomplete="list" autocomplete="off" enterkeyhint="search">
+      <button class="hv2-search-clear" id="hv2SearchClear" type="button" aria-label="امسح البحث" hidden>&times;</button>
+      <button class="hv2-search-go" type="submit" aria-label="ابحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+    </form>
+
+    <button class="hv2-menu-btn" id="hv2MenuBtn" type="button" aria-label="قائمة الموقع" aria-expanded="false" aria-controls="hv2Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </div>
+
+  <nav class="hv2-menu" id="hv2Menu" aria-label="التنقل الرئيسي" hidden>
+    <a href="/places/">كل الأماكن</a>
+    <a href="/sessions/">كل الجلسات</a>
+    <a href="/photographers/">فريق التصوير</a>
+    <a href="/shots/">لقطات</a>
+    <a href="/news/">أخبار الأماكن</a>
+    <a href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a>
+    <a href="/faq/">أسئلة شائعة</a>
+    <a href="/about/">عن المشروع</a>
+    <hr>
+    <a href="/add-place/">إضافة مكان</a>
+    <a href="/share/?join=1">انضم لفريق التصوير</a>
+    <a href="/suggest/">اقتراح تعديل</a>
+  </nav>
+
+  <div class="hv2-panel" id="hv2Panel" role="listbox" aria-label="نتايج البحث" hidden></div>
+</header>
+
+<main>
+  <section class="hv2-lead wrap">
+    <div class="hv2-lead-in">
+      <div class="hv2-lead-main">
+        <p class="hv2-kicker">أماكن وحكايات</p>
+        <h1>كل أماكن التصوير في مصر، بصور جلسات حقيقية</h1>
+      </div>
+      <div class="hv2-lead-side">
+        <p>ابحث باسم المكان أو المنطقة أو المحافظة، شوف صور المصورين اللي بيصوّروا هناك، واحجز ميعادك من الموقع.</p>
+        <div class="hv2-chips" id="hv2Chips" aria-label="بحث سريع">
+      <button class="hv2-chip" type="button" data-q="فرح">فرح</button>
+      <button class="hv2-chip" type="button" data-q="خطوبة">خطوبة</button>
+      <button class="hv2-chip" type="button" data-q="قاعة">قاعات</button>
+      <button class="hv2-chip" type="button" data-q="حديقة">حدائق</button>
+      <button class="hv2-chip" type="button" data-q="الغردقة">الغردقة</button>
+      <button class="hv2-chip" type="button" data-q="القاهرة">القاهرة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hv2-band" aria-label="لقطات من جلسات حقيقية">
+    <div class="hv2-band-track" id="hv2Band"></div>
+  </section>
+
+  <section class="hv2-sec wrap" aria-labelledby="hv2PlacesTitle">
+    <div class="hv2-head">
+      <div>
+        <h2 id="hv2PlacesTitle">أماكن التصوير</h2>
+        <p>كل مكان معروض بصور جلسات اتصوّرت هناك فعلًا.</p>
+      </div>
+      <a class="hv2-head-link" href="/places/">كل الأماكن &larr;</a>
+    </div>
+    <div class="hv2-places" id="hv2Places"></div>
+  </section>
+
+  <section class="hv2-sec wrap" aria-labelledby="hv2SlotsTitle">
+    <div class="hv2-head">
+      <div>
+        <h2 id="hv2SlotsTitle">أقرب مواعيد فاضية</h2>
+        <p>مواعيد حقيقية من المصورين، والحجز من الموقع.</p>
+      </div>
+    </div>
+    <div class="hv2-slots-track" id="hv2Slots"><p class="hv2-note">بنجيب أقرب المواعيد…</p></div>
+  </section>
+
+  <section class="hv2-sec wrap" aria-labelledby="hv2SessionsTitle">
+    <div class="hv2-head">
+      <div>
+        <h2 id="hv2SessionsTitle">جلسات المصورين</h2>
+        <p>جلسات كاملة، بالمكان والمصور.</p>
+      </div>
+      <a class="hv2-head-link" href="/sessions/">كل الجلسات &larr;</a>
+    </div>
+    <div class="hv2-rail" id="hv2Sessions"></div>
+  </section>
+
+  <section class="hv2-stats wrap" id="hv2Stats" aria-label="أرقام الموقع"></section>
+
+  <section class="hv2-sec wrap" aria-labelledby="hv2AreasTitle">
+    <div class="hv2-head">
+      <div><h2 id="hv2AreasTitle">أماكن حسب المنطقة</h2></div>
+    </div>
+    <p class="hv2-areas">
+      <a href="/areas/cairo/">القاهرة</a><span aria-hidden="true">·</span>
+      <a href="/areas/giza/">الجيزة</a><span aria-hidden="true">·</span>
+      <a href="/areas/maadi/">المعادي</a><span aria-hidden="true">·</span>
+      <a href="/areas/nasr-city/">مدينة نصر</a><span aria-hidden="true">·</span>
+      <a href="/areas/helwan/">حلوان</a><span aria-hidden="true">·</span>
+      <a href="/areas/hurghada/">الغردقة</a><span aria-hidden="true">·</span>
+      <a href="/areas/">كل المناطق</a>
+    </p>
+  </section>
+
+  <section class="hv2-cta" aria-labelledby="hv2CtaTitle">
+    <div class="hv2-cta-in">
+      <div>
+        <h2 id="hv2CtaTitle">مكانك مش على أماكن؟</h2>
+        <p>ابعتلنا بيانات المكان وصوره، ونراجعها قبل النشر.</p>
+      </div>
+      <a class="hv2-btn" href="/add-place/">أضف مكان
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="hv2-foot">
+  <div class="hv2-foot-in">
+    <div class="hv2-foot-brand">
+      <img src="/images/logo/amaken-logo.png" alt="AMAKEN — أماكن" width="754" height="518">
+      <p>أماكن تستحق أن تُحكى.</p>
+    </div>
+    <nav class="hv2-foot-links" aria-label="روابط الفوتر">
+      <a href="/places/">كل الأماكن</a>
+      <a href="/sessions/">كل الجلسات</a>
+      <a href="/photographers/">فريق التصوير</a>
+      <a href="/shots/">لقطات</a>
+      <a href="/about/">عن المشروع</a>
+      <a href="/suggest/">اقتراح تعديل</a>
+    </nav>
+    <span class="hv2-legal">© أماكن — نسخة تجريبية للرئيسية</span>
+  </div>
+</footer>
+
+<script defer src="/assets/js/amaken-data.js?v=hv2-1"></script>
+<script defer src="/assets/js/amaken-search.js?v=hv2-1"></script>
+<script defer src="/assets/js/home-v2-search.js?v=hv2-1"></script>
+</body>
+</html>
