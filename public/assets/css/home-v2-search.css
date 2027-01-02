@@ -89,6 +89,7 @@ h1,h2,h3,p{margin:0}
   background:var(--hv2-gold);color:#fff;display:grid;place-items:center;cursor:pointer;
 }
 .hv2-search-go svg{width:16px;height:16px}
+.hv2-go-mag{display:none}
 
 .hv2-menu-btn{
   flex:0 0 auto;width:42px;height:42px;border:1px solid var(--hv2-line);border-radius:50%;
@@ -322,6 +323,11 @@ h1,h2,h3,p{margin:0}
   .hv2-search{
     order:3;flex:1 0 100%;max-width:none;margin:0;height:44px;
   }
+  /* على الموبايل: أيقونة واحدة بس بتعمل البحث (الزرار الذهبي)، من غير تكرار */
+  .hv2-search-ico{display:none}
+  .hv2-go-arrow{display:none}
+  .hv2-go-mag{display:block}
+  .hv2-search-clear{width:26px;height:26px;font-size:15px}
   .hv2-menu{inset-inline:3%;width:auto}
   .hv2-panel{padding:8px 3vw 12px;max-height:calc(100dvh - 120px)}
   .hv2-lead h1{max-width:none}
