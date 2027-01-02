@@ -124,7 +124,7 @@ export const PRERENDER = {
  },
  "/places/loaloa-hotel-place/": {
   "file": "/prerender/places__loaloa-hotel-place.html",
-  "bytes": 18749,
+  "bytes": 13067,
   "dir": "",
   "heading": "فندق اللؤلؤة"
  },

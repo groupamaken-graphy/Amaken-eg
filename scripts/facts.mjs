@@ -78,6 +78,9 @@ function cairoMinutes(value) {
 function bestTimeFor(place) {
   const general = 'ساعتين قبل المغرب';
   const late = 'آخر ساعة قبل القفل';
+  /* وقت متأكد من صور المكان نفسه (PLACE_FACTS.bestTime) بيغلب القاعدة العامة. */
+  const own = (placeFacts[String(place.id)] || {}).bestTime;
+  if (own && own.ar) return own.ar;
   const close = Number((placeFacts[String(place.id)] || {}).closeMin) || hoursDefault.closeMin;
   const coords = place.coordinates;
   if (!Array.isArray(coords) || coords.length !== 2) return general;
