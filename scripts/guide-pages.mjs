@@ -117,6 +117,7 @@ const shell = fs.readFileSync(path.join(root, 'public/about/index.html'), 'utf8'
 const head = shell.slice(0, shell.indexOf('<body>') + 6);
 const header = shell.slice(shell.indexOf('<header'), shell.indexOf('</header>') + 9);
 const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + 9);
+const audienceBand = shell.slice(shell.indexOf('<section class=\"audience-band\"'), shell.indexOf('</section>', shell.indexOf('<section class=\"audience-band\"')) + 10);
 const style = (shell.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
 
 const extraStyle = `<style>
@@ -227,6 +228,7 @@ for (const guide of GUIDES) {
     + '<div class="gp-list">' + cards + '</div>\n'
     + '<div class="about-links"><a href="/places/">كل الأماكن</a><a class="ghost" href="/areas/">كل المناطق</a><a class="ghost" href="/about/">عن المشروع</a></div>\n'
     + '</main>\n'
+    + audienceBand + '\n'
     + footer + '\n</body>\n</html>\n';
   const dir = path.join(root, 'public', 'guides', guide.slug);
   fs.mkdirSync(dir, { recursive: true });

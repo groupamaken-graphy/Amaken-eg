@@ -66,6 +66,8 @@ const cleanAddress=value=>String(value||"").replace(/\s+\d{5,7}(?=[.،,]?$)/,"")
 const publicCopy=value=>String(value??"").replace(/مدخل\s+[1١۱](?!\p{Nd})/gu,"المدخل الأول").replace(/\p{Nd}+(?:[.,]\p{Nd}+)*/gu,"").replace(/\s{2,}/g," ").replace(/^\s*[,،.:؛–-]+\s*|\s*[,،.:؛–-]+\s*$/g,"").trim();
 const publicAddress=value=>publicCopy(cleanAddress(value));
 const normalizeSearchText=value=>window.AMAKEN_SEARCH.normalize(value);
+/* المدينة والمحافظة بتاعت المكان: بتدخل مع الاسم والعنوان والمنطقة في البحث. */
+const placeGeoValues=id=>window.AMAKEN_SEARCH.geoValues?window.AMAKEN_SEARCH.geoValues(id):[];
 const matchesSearch=(query,values)=>window.AMAKEN_SEARCH.matchesSearch(query,values);
 const hasVerifiedCoordinates=record=>Array.isArray(record.coordinates)&&record.coordinates.length===2&&record.coordinates.every(Number.isFinite)&&!/(قيد التأكيد|قيد المراجعة|غير مؤكد)/.test(String(record.area||""));
 const hasLocalGallery=s=>s.id!=="mosheer"||Boolean(s.photoFiles?.length);
@@ -1044,13 +1046,13 @@ function annotateDistances(){
 function renderPlaceDirectory(){
  if(!placeGrid)return;
  const q=searchInput?.value||"";
- const visiblePlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ const visiblePlaces=placeDirectory.filter(p=>isPublishedPlace(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,...placeGeoValues(p.id),sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  const visibleSessions=q?sessions.filter(s=>{
   if(!hasLocalGallery(s))return false;
   const linkedPlace=placeDirectory.find(p=>p.id===s.placeId);
   const isPublic=linkedPlace?isPublishedPlace(linkedPlace):s.published===true;
   const parent=isPublic?linkedPlace:null;
-  return isPublic&&sessionInFilter(s,activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...(placeSearchAliases[parent?.id]||[])]);
+  return isPublic&&sessionInFilter(s,activePlaceFilter)&&matchesSearch(q,[s.name,s.area,s.category,s.kind,s.id,parent?.name,parent?.area,...placeGeoValues(parent?.id),...(placeSearchAliases[parent?.id]||[])]);
  }):[];
  if(nearMe)visiblePlaces.sort((a,b)=>{
   const da=placeDistance(a),db=placeDistance(b);
@@ -1064,13 +1066,13 @@ function renderPlaceDirectory(){
 let placesMap=null,placesMarkers=null;
 function visiblePlacesForChooser(){
  const q=searchInput?.value||"";
- return placeDirectory.filter(p=>isPublishedPlace(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ return placeDirectory.filter(p=>isPublishedPlace(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,...placeGeoValues(p.id),sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
 }
 /* كل اللي ممكن العميل يكتبه ويلاقي الجلسة: اسم الجلسة، المكان، المنطقة، المصور، النوع، وأي اسم متسجل */
 function sessionSearchValues(s){
  const place=getSessionPlace(s)||{};
  return [s.name,place.name,s.area,place.area,s.photographer,sessionPhotographer(s),
-  ...(placeSearchAliases[place.id]||[]),...(placeSearchAliases[s.id]||[])];
+  ...placeGeoValues(place.id),...(placeSearchAliases[place.id]||[]),...(placeSearchAliases[s.id]||[])];
 }
 /* الترتيب: اللي اسمه بيبدأ بالحرف الأول، وبعده اللي اسمه فيه الحرف، وبعده المصور، وبعده المنطقة.
    عشان أول حرف ما يرجّعش نفس الكروت بترتيب عشوائي. */
@@ -1082,6 +1084,7 @@ function sessionSearchScore(s,q){
   [normalizeSearchText(s.name),normalizeSearchText(place.name)],
   [normalizeSearchText(sessionPhotographer(s))],
   [normalizeSearchText(s.area),normalizeSearchText(place.area)],
+  [normalizeSearchText(placeGeoValues(place.id).join(" "))],
   [normalizeSearchText((placeSearchAliases[place.id]||[]).join(" ")),normalizeSearchText((placeSearchAliases[s.id]||[]).join(" "))]
  ];
  let score=0;
@@ -1131,8 +1134,9 @@ function setSearchStatus(query,count){
  if(!q){box.hidden=true;box.innerHTML="";return;}
  /* صفر نتائج: الرسالة بتتكتب مرة واحدة بس في بلوك «مفيش نتائج» تحت، فالسطر ده بيختفي. */
  if(!count){box.hidden=true;box.innerHTML="";return;}
- const word=count===1?"نتيجة واحدة":count===2?"نتيجتين":count>=3&&count<=10?count+" نتائج":count+" نتيجة";
- box.innerHTML='<span>'+escapePlaceHtml(word)+' لـ«'+escapePlaceHtml(q)+'»</span><button type="button" class="search-clear" data-clear-search>امسح البحث</button>';
+ const en=document.documentElement.lang==="en";
+ const word=en?(count===1?"1 result":count+" results"):count===1?"نتيجة واحدة":count===2?"نتيجتين":count>=3&&count<=10?count+" نتائج":count+" نتيجة";
+ box.innerHTML='<span>'+escapePlaceHtml(word)+(en?' for "':' لـ«')+escapePlaceHtml(q)+(en?'"':'»')+'</span><button type="button" class="search-clear" data-clear-search>'+(en?"Clear search":"امسح البحث")+'</button>';
  box.hidden=false;
 }
 document.addEventListener("click",event=>{
@@ -1159,7 +1163,9 @@ function renderPlacePills(){
   if(mapBox)mapBox.hidden=false;
   if(!hits.length){
    placePills.classList.remove("search-cards");
-   setPillsHTML('<div class="search-empty"><p class="se-title">المكان ده مش عندنا لسه.</p><p>لو المكان موجود وعايزه يظهر على أماكن، ابعتلنا بياناته ونراجعها قبل النشر.</p><a class="se-add" href="/add-place/">أضف مكان</a><button type="button" class="search-clear" data-clear-search>امسح البحث</button></div>');
+   setPillsHTML(document.documentElement.lang==="en"
+    ?'<div class="search-empty"><p class="se-title">We do not have this place yet.</p><p>If the place exists and you want it on Amaken, send us its details and we will review them before publishing.</p><a class="se-add" href="/add-place/">Add a place</a><button type="button" class="search-clear" data-clear-search>Clear search</button></div>'
+    :'<div class="search-empty"><p class="se-title">المكان ده مش عندنا لسه.</p><p>لو المكان موجود وعايزه يظهر على أماكن، ابعتلنا بياناته ونراجعها قبل النشر.</p><a class="se-add" href="/add-place/">أضف مكان</a><button type="button" class="search-clear" data-clear-search>امسح البحث</button></div>');
    placePills.hidden=false;
    /* خريطة كل الأماكن تحت نتيجة فاضية بتلخبط: بنخفيها لحد ما البحث يرجع نتايج. */
    const map=document.querySelector("#placesMap");
@@ -1182,7 +1188,7 @@ function renderPlacePills(){
        بدل ما الكارت يطلع بمربع مكسور. */
     const fallback=img(s);
     /* نفس كارت النتائج الغني للكل: اسم المكان/الجلسة والمصور ظاهرين، مش صورة لوحدها. */
-    return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+cardBase+'.270.jpg" srcset="'+cardBase+'.270.jpg 270w, '+cardBase+'.jpg 540w" sizes="(max-width:720px) 128px, 148px" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.srcset=\'\';this.src=\''+escapePlaceHtml(fallback)+'\';this.onerror=function(){this.remove();}"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+SC_PIN+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
+    return '<a class="search-card search-card-live" href="/sessions/'+encodeURIComponent(s.id)+'/" aria-label="'+escapePlaceHtml(place+' — '+who)+'"><img src="'+escapePlaceHtml(fallback)+'" alt="'+escapePlaceHtml(place+' — '+who)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.srcset=\'\';this.src=\''+escapePlaceHtml(fallback)+'\';this.onerror=function(){this.remove();}"><span class="sc-veil"></span><span class="sc-copy"><span class="sc-line">'+SC_PIN+'<b class="sc-name">'+escapePlaceHtml(place)+'</b></span><i class="sc-by">'+escapePlaceHtml(who)+'</i></span></a>';
    }).join(""));
    return;
   }
@@ -1299,7 +1305,7 @@ function renderPlacesMap(){
  }
  placesMarkers.clearLayers();
  const q=searchInput?.value||"";
- const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
+ const visible=placeDirectory.filter(p=>isPublishedPlace(p)&&hasVerifiedCoordinates(p)&&placeInFilter(p,activePlaceFilter)&&matchesSearch(q,[p.name,p.area,p.category,p.kind,p.id,...placeGeoValues(p.id),sessions.find(s=>s.placeId===p.id)?.name,...(placeSearchAliases[p.id]||[])]));
  const pinList=[];
  visible.forEach(p=>{
     const pinName=publicCopy(placeDisplayName(p.name));
