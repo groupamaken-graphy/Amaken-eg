@@ -182,9 +182,12 @@ h1,h2,h3,p{margin:0}
 .hv2-band{padding:6px 0 4px}
 .hv2-band-track{
   display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
-  padding:0 max(4vw,calc((100vw - 1240px)/2)) 6px;
+  padding:0 0 6px;
   scrollbar-width:none;
 }
+/* الهامش على الكارت نفسه مش على الشريط: في RTL المتصفح بيبلع بادينج الشريط لما يعمل snap. */
+.hv2-band-card:first-child{margin-inline-start:max(4vw,calc((100vw - 1240px)/2))}
+.hv2-band-card:last-child{margin-inline-end:4vw}
 .hv2-band-track::-webkit-scrollbar{display:none}
 .hv2-band-card{
   position:relative;flex:0 0 auto;scroll-snap-align:start;
@@ -324,7 +327,10 @@ h1,h2,h3,p{margin:0}
   .hv2-lead h1{max-width:none}
   .hv2-lead-in{flex-direction:column;align-items:stretch;gap:14px}
   .hv2-lead-side{flex:1 1 auto;max-width:none}
-  .hv2-band-track{padding-inline:4vw}
+  .hv2-band-card:first-child{margin-inline-start:4vw}
+  .hv2-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .hv2-chips::-webkit-scrollbar{display:none}
+  .hv2-chip{flex:0 0 auto}
   .hv2-band-card{width:clamp(170px,58vw,230px);height:clamp(210px,32vh,290px)}
   .hv2-head{flex-direction:column;align-items:flex-start;gap:6px}
   .hv2-cta-in{flex-direction:column;align-items:flex-start}
