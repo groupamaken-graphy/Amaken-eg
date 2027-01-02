@@ -407,13 +407,22 @@
             var dp = dateParts(slot.date);
             var ph = String(s.photographer || "").trim();
             if (ph && ph.indexOf("المصور") !== 0) ph = "المصور " + ph;
+            var placeName = p.name || s.name || "";
+            /* خلفية الكارت: صورة من جلسة المكان نفسه، بتظليل عشان النص يفضل واضح. */
             return '<a class="hv2-slot" href="/sessions/' + esc(enc(slot.id)) + '/#s2Book">' +
-              '<span class="hv2-slot-day">' + esc(dp.day) + '</span>' +
-              '<b class="hv2-slot-date">' + esc(dp.date) + '</b>' +
-              '<span class="hv2-slot-time">' + slot.times.map(clockLabel).map(esc).join(" · ") + '</span>' +
-              '<span class="hv2-slot-place">' + PIN + esc(p.name || s.name || "") + '</span>' +
-              (ph ? '<span class="hv2-slot-ph">' + esc(ph) + '</span>' : "") +
-              '<span class="hv2-slot-go">احجز الميعاد &larr;</span></a>';
+              '<span class="hv2-slot-bg" aria-hidden="true">' + photoTag(covers(s), "صورة من جلسة في " + placeName, "230px") + '</span>' +
+              '<span class="hv2-slot-in">' +
+                '<span class="hv2-slot-top">' +
+                  '<span class="hv2-slot-day">' + esc(dp.day) + '</span>' +
+                  '<b class="hv2-slot-date">' + esc(dp.date) + '</b>' +
+                '</span>' +
+                '<span class="hv2-slot-bot">' +
+                  '<span class="hv2-slot-time">' + slot.times.map(clockLabel).map(esc).join(" · ") + '</span>' +
+                  '<span class="hv2-slot-place">' + PIN + esc(placeName) + '</span>' +
+                  (ph ? '<span class="hv2-slot-ph">' + esc(ph) + '</span>' : "") +
+                  '<span class="hv2-slot-go">احجز الميعاد &larr;</span>' +
+                '</span>' +
+              '</span></a>';
           }).join("");
           track.innerHTML = html || '<p class="hv2-note">مفيش مواعيد فاضية معلنة دلوقتي. شوف كل الجلسات.</p>';
         });
