@@ -61,23 +61,16 @@
 
 <main>
   <section class="hv2-lead wrap">
-    <div class="hv2-lead-in">
-      <div class="hv2-lead-main">
-        <p class="hv2-kicker">أماكن وحكايات</p>
-        <h1>كل أماكن التصوير في مصر، بصور جلسات حقيقية</h1>
-      </div>
-      <div class="hv2-lead-side">
-        <p>ابحث باسم المكان أو المنطقة أو المحافظة، شوف صور المصورين اللي بيصوّروا هناك، واحجز ميعادك من الموقع.</p>
-        <div class="hv2-chips" id="hv2Chips" aria-label="بحث سريع">
-      <button class="hv2-chip" type="button" data-q="فرح">فرح</button>
-      <button class="hv2-chip" type="button" data-q="خطوبة">خطوبة</button>
-      <button class="hv2-chip" type="button" data-q="قاعة">قاعات</button>
-      <button class="hv2-chip" type="button" data-q="حديقة">حدائق</button>
-      <button class="hv2-chip" type="button" data-q="الغردقة">الغردقة</button>
-      <button class="hv2-chip" type="button" data-q="القاهرة">القاهرة</button>
-        </div>
-      </div>
+    <p class="hv2-kicker">أماكن وحكايات</p>
+    <h1>كل أماكن التصوير في مصر، بصور جلسات حقيقية</h1>
+  </section>
+
+  <section class="hv2-slots-sec" aria-labelledby="hv2SlotsTitle">
+    <div class="hv2-slots-head">
+      <h2 id="hv2SlotsTitle">أقرب مواعيد فاضية</h2>
+      <a class="hv2-head-link" href="/sessions/">كل الجلسات &larr;</a>
     </div>
+    <div class="hv2-slots-track" id="hv2Slots"><p class="hv2-note">بنجيب أقرب المواعيد…</p></div>
   </section>
 
   <section class="hv2-band" aria-label="لقطات من جلسات حقيقية">
@@ -95,15 +88,6 @@
     <div class="hv2-places" id="hv2Places"></div>
   </section>
 
-  <section class="hv2-sec wrap" aria-labelledby="hv2SlotsTitle">
-    <div class="hv2-head">
-      <div>
-        <h2 id="hv2SlotsTitle">أقرب مواعيد فاضية</h2>
-        <p>مواعيد حقيقية من المصورين، والحجز من الموقع.</p>
-      </div>
-    </div>
-    <div class="hv2-slots-track" id="hv2Slots"><p class="hv2-note">بنجيب أقرب المواعيد…</p></div>
-  </section>
 
   <section class="hv2-sec wrap" aria-labelledby="hv2SessionsTitle">
     <div class="hv2-head">
@@ -116,7 +100,18 @@
     <div class="hv2-rail" id="hv2Sessions"></div>
   </section>
 
-  <section class="hv2-stats wrap" id="hv2Stats" aria-label="أرقام الموقع"></section>
+
+  <section class="hv2-news" aria-label="أخبار أماكن التصوير">
+    <a class="home-discovery__card" href="/news/place-data-maadi-island-place/">
+      <div class="home-discovery__media"><img src="/images/sessions/maadi-island/04.480.webp" srcset="/images/sessions/maadi-island/04.480.webp 480w, /images/sessions/maadi-island/04.960.webp 960w" sizes="(max-width: 720px) 118px, 210px" alt="عروسان في جلسة تصوير خارجية على جزيرة المعادي" loading="lazy" decoding="async" style="--home-discovery-image-position:50% 52%"></div>
+      <div class="home-discovery__copy">
+        <span class="home-discovery__eyebrow">أخبار الأماكن</span>
+        <h2 class="home-discovery__title">أحدث أخبار أماكن التصوير</h2>
+        <p class="home-discovery__description">اعرف كل ما هو جديد عن أماكن التصوير</p>
+        <span class="home-discovery__cta">شوف أخبار الأماكن <span aria-hidden="true">←</span></span>
+      </div>
+    </a>
+  </section>
 
   <section class="hv2-sec wrap" aria-labelledby="hv2AreasTitle">
     <div class="hv2-head">
@@ -160,7 +155,7 @@
       <a href="/about/">عن المشروع</a>
       <a href="/suggest/">اقتراح تعديل</a>
     </nav>
-    <span class="hv2-legal">© أماكن — نسخة تجريبية للرئيسية</span>
+    <span class="hv2-legal">© أماكن</span>
   </div>
 </footer>
 

@@ -355,3 +355,38 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* ─────────── الرئيسية الرسمية: شريط المواعيد مكان الفقرة ─────────── */
+.hv2-lead{padding:clamp(22px,3.4vw,40px) 0 clamp(4px,1vw,10px)}
+.hv2-lead h1{max-width:26ch}
+.hv2-slots-sec{width:min(1120px,90%);margin:clamp(12px,2vw,20px) auto clamp(10px,1.6vw,16px)}
+.hv2-slots-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:10px}
+.hv2-slots-head h2{font-size:clamp(17px,2.1vw,21px);font-weight:600;letter-spacing:-.1px}
+.hv2-slot{min-width:186px;padding:13px 15px;text-decoration:none;color:inherit}
+.hv2-slot-ph{display:block;font-size:11.5px;color:var(--hv2-gold-dark);margin-top:4px}
+.hv2-slot-go{display:block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--hv2-gold-dark)}
+.hv2-slot-place svg{width:12px;height:12px;vertical-align:-1px;margin-inline-end:4px}
+
+/* كارت أخبار الأماكن — نفس شكل كارت الرئيسية الحالية */
+.hv2-news{width:min(1120px,90%);margin:clamp(22px,3.4vw,34px) auto}
+.home-discovery{width:100%;margin:0}
+.home-discovery__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.home-discovery__card{direction:rtl;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:232px;overflow:hidden;border:1px solid #e6e0d3;border-radius:20px;background:#fffdf9;color:#292820;text-decoration:none;box-shadow:0 1px 2px rgba(41,40,32,.05),0 10px 30px rgba(41,40,32,.07);transition:transform .18s ease,box-shadow .18s ease}
+.home-discovery__card:hover,.home-discovery__card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(41,40,32,.12);outline:none}
+.home-discovery__media{grid-column:1;grid-row:1;min-width:0;min-height:100%;overflow:hidden;background:#e8dfce}
+.home-discovery__media img{display:block;width:100%;height:100%;min-height:232px;object-fit:cover;object-position:var(--home-discovery-image-position,center)}
+.home-discovery__copy{grid-column:2;grid-row:1;min-width:0;padding:22px 22px 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.home-discovery__eyebrow{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;background:#f2eadb;color:#8a6a2f;font-size:11px;font-weight:700;line-height:1.3}
+.home-discovery__title{margin:10px 0 0;font-size:clamp(19px,2vw,25px);line-height:1.35;color:#23211c}
+.home-discovery__description{margin:7px 0 0;font-size:13px;line-height:1.75;color:#6b6250}
+.home-discovery__cta{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 0 2px;border-bottom:1px solid #d9d2c3;color:#292820;font-size:13px;font-weight:700;line-height:1.5}
+.home-discovery__cta span{font-size:15px}
+@media(max-width:720px){
+ .hv2-news{width:90%;margin:18px auto 24px}
+ .home-discovery__card{grid-template-columns:minmax(108px,32%) minmax(0,1fr);min-height:210px;border-radius:16px}
+ .home-discovery__media img{min-height:210px}
+ .home-discovery__copy{padding:13px 14px}
+ .home-discovery__title{margin-top:7px;font-size:19px;line-height:1.35}
+ .home-discovery__description{margin-top:5px;font-size:12.5px;line-height:1.7}
+ .home-discovery__cta{margin-top:9px;font-size:12.5px}
+}

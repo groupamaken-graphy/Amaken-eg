@@ -79,12 +79,33 @@
 .area-lines li{position:relative;padding-inline-start:17px;margin:0 0 5px;font-size:15px;line-height:1.95;color:#3f3a33}
 .area-lines li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:5px;height:5px;border-radius:50%;background:#A7834D}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/css/header-v2.css?v=hd1"></head>
 <body>
-<header class="site-header">
+<header class="site-header sh" id="shHeader">
 <a class="brand" href="/"><img class="brand-img" src="/images/logo/amaken-mark.png" alt="" width="424" height="240" aria-hidden="true"><span>AMAKEN<small>أماكن وحكايات</small></span></a>
-<nav id="site-nav" aria-label="التنقل الرئيسي"><a href="/#places">أماكن التصوير</a><a href="/news/">أخبار أماكن التصوير</a><a href="/places/">كل الأماكن</a><a href="/sessions/">كل الجلسات</a><a href="/photographers/ibrahim-matar/">جلسات إبراهيم مطر</a><a href="/photographers/mahmoud-adel/">جلسات محمود عادل</a><a href="/about/">عن المشروع</a><a href="/shots/">لقطات</a><a href="/faq/">أسئلة شائعة</a></nav>
-<button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false" aria-controls="site-nav">☰</button>
+<form class="sh-search" id="shForm" role="search" autocomplete="off">
+<input id="shInput" type="search" name="q" placeholder="ابحث باسم المكان أو المنطقة أو المحافظة" aria-label="ابحث في أماكن" role="combobox" aria-expanded="false" aria-controls="shPanel" aria-autocomplete="list" autocomplete="off" enterkeyhint="search">
+<button class="sh-clear" id="shClear" type="button" aria-label="امسح البحث" hidden>&times;</button>
+<button class="sh-go" type="submit" aria-label="ابحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button>
+</form>
+<button class="menu-toggle sh-menu-btn" id="shMenuBtn" type="button" aria-label="قائمة التنقل" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<div class="sh-panel" id="shPanel" role="listbox" aria-label="نتايج البحث" hidden></div>
+<nav id="site-nav" class="sh-menu" aria-label="التنقل الرئيسي" hidden>
+<a href="/places/">كل الأماكن</a>
+<a href="/sessions/">كل الجلسات</a>
+<a href="/photographers/">فريق التصوير</a>
+<a href="/photographers/ibrahim-matar/">جلسات إبراهيم مطر</a>
+<a href="/photographers/mahmoud-adel/">جلسات محمود عادل</a>
+<a href="/news/">أخبار الأماكن</a>
+<a href="/shots/">لقطات</a>
+<a href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a>
+<a href="/faq/">أسئلة شائعة</a>
+<a href="/about/">عن المشروع</a>
+<hr>
+<a href="/add-place/">إضافة مكان</a>
+<a href="/share/?join=1">انضم لفريق التصوير</a>
+<a href="/suggest/">اقتراح تعديل</a>
+</nav>
 </header>
 <main class="about-page">
 <h1>أماكن تصوير بطابع خضرة</h1>
@@ -95,5 +116,6 @@
 </main>
 <section class="audience-band" aria-label="روابط الموقع"><div class="ab-inner"><div class="ab-areas"><h3 class="ab-kicker">أماكن حسب المنطقة</h3><p class="ab-line"><a href="/areas/maadi/">المعادي</a><span class="ab-dot" aria-hidden="true">·</span><a href="/areas/nasr-city/">مدينة نصر</a><span class="ab-dot" aria-hidden="true">·</span><a href="/areas/giza/">الجيزة</a><span class="ab-dot" aria-hidden="true">·</span><a href="/areas/">كل المناطق</a></p></div><div class="ab-cols"><h3 class="ab-head">اكتشف</h3><h3 class="ab-head">شارك</h3><a href="/places/">كل الأماكن</a><a href="/add-place/">إضافة مكان</a><a href="/photographers/">فريق التصوير</a><a href="/share/?join=1">انضم لفريق التصوير</a><a href="/news/">أخبار أماكن التصوير</a><a href="/suggest/">اقتراح تعديل</a><a href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a><span class="ab-cell-empty" aria-hidden="true"></span></div></div></section>
 <footer><a class="brand brand-logo" href="/"><img class="brand-logo-img" src="/images/logo/amaken-logo.png" alt="AMAKEN — Photo Session" width="754" height="518"></a><p>أماكن تستحق أن تُحكى.</p><span class="footer-legal">© أماكن</span></footer>
+<script defer src="/assets/js/site-header.js?v=hd1"></script>
 </body>
 </html>

@@ -10,11 +10,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/booking/booking.css?v=site898-20270101">
 <script defer src="/booking/booking.js?v=site898-20270101"></script>
-</head>
+<link rel="stylesheet" href="/assets/css/header-v2.css?v=hd1"></head>
 <body class="booking-page">
-<header class="top">
-  <a class="brand" href="/">AMAKEN <span>أماكن</span></a>
-  <a class="home" href="/">الموقع</a>
+<header class="site-header sh" id="shHeader">
+<a class="brand" href="/"><img class="brand-img" src="/images/logo/amaken-mark.png" alt="" width="424" height="240" aria-hidden="true"><span>AMAKEN<small>أماكن وحكايات</small></span></a>
+<form class="sh-search" id="shForm" role="search" autocomplete="off">
+<input id="shInput" type="search" name="q" placeholder="ابحث باسم المكان أو المنطقة أو المحافظة" aria-label="ابحث في أماكن" role="combobox" aria-expanded="false" aria-controls="shPanel" aria-autocomplete="list" autocomplete="off" enterkeyhint="search">
+<button class="sh-clear" id="shClear" type="button" aria-label="امسح البحث" hidden>&times;</button>
+<button class="sh-go" type="submit" aria-label="ابحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button>
+</form>
+<button class="menu-toggle sh-menu-btn" id="shMenuBtn" type="button" aria-label="قائمة التنقل" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<div class="sh-panel" id="shPanel" role="listbox" aria-label="نتايج البحث" hidden></div>
+<nav id="site-nav" class="sh-menu" aria-label="التنقل الرئيسي" hidden>
+<a href="/places/">كل الأماكن</a>
+<a href="/sessions/">كل الجلسات</a>
+<a href="/photographers/">فريق التصوير</a>
+<a href="/photographers/ibrahim-matar/">جلسات إبراهيم مطر</a>
+<a href="/photographers/mahmoud-adel/">جلسات محمود عادل</a>
+<a href="/news/">أخبار الأماكن</a>
+<a href="/shots/">لقطات</a>
+<a href="/guides/wedding-places-cairo/">دليل أماكن الفرح</a>
+<a href="/faq/">أسئلة شائعة</a>
+<a href="/about/">عن المشروع</a>
+<hr>
+<a href="/add-place/">إضافة مكان</a>
+<a href="/share/?join=1">انضم لفريق التصوير</a>
+<a href="/suggest/">اقتراح تعديل</a>
+</nav>
 </header>
 
 <main class="shell">
@@ -56,5 +78,8 @@
 
   <p class="foot">محتاج تغيّر الميعاد بدل ما تلغي؟ كلّم المصور على واتساب من صفحته على الموقع.</p>
 </main>
+<script defer src="/assets/js/amaken-data.js?v=site900-20270102"></script>
+<script defer src="/assets/js/amaken-search.js?v=site900-20270102"></script>
+<script defer src="/assets/js/site-header.js?v=hd1"></script>
 </body>
 </html>

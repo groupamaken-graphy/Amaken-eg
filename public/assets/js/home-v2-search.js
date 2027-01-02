@@ -405,11 +405,15 @@
             var s = sessionById[slot.id] || {};
             var p = placeById[s.placeId] || {};
             var dp = dateParts(slot.date);
-            return '<a class="hv2-slot" href="/sessions/' + esc(enc(slot.id)) + '/">' +
+            var ph = String(s.photographer || "").trim();
+            if (ph && ph.indexOf("المصور") !== 0) ph = "المصور " + ph;
+            return '<a class="hv2-slot" href="/sessions/' + esc(enc(slot.id)) + '/#s2Book">' +
               '<span class="hv2-slot-day">' + esc(dp.day) + '</span>' +
               '<b class="hv2-slot-date">' + esc(dp.date) + '</b>' +
               '<span class="hv2-slot-time">' + slot.times.map(clockLabel).map(esc).join(" · ") + '</span>' +
-              '<span class="hv2-slot-place">' + esc(p.name || s.name || "") + '</span></a>';
+              '<span class="hv2-slot-place">' + PIN + esc(p.name || s.name || "") + '</span>' +
+              (ph ? '<span class="hv2-slot-ph">' + esc(ph) + '</span>' : "") +
+              '<span class="hv2-slot-go">احجز الميعاد &larr;</span></a>';
           }).join("");
           track.innerHTML = html || '<p class="hv2-note">مفيش مواعيد فاضية معلنة دلوقتي. شوف كل الجلسات.</p>';
         });
@@ -421,7 +425,6 @@
     renderBand();
     renderPlaces();
     renderSessions();
-    renderStats();
     renderSlots();
   }
 
