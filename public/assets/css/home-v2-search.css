@@ -157,7 +157,7 @@ h1,h2,h3,p{margin:0}
 .hv2-lead{padding:clamp(26px,4vw,46px) 0 clamp(16px,2.4vw,26px)}
 .hv2-lead-in{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(20px,4vw,54px)}
 .hv2-lead-main{flex:1 1 auto;min-width:0}
-.hv2-lead-side{flex:0 1 400px;max-width:430px}
+.hv2-lead-side{flex:0 1 470px;max-width:480px}
 .hv2-lead-side p{margin-top:0}
 .hv2-kicker{
   display:inline-flex;align-items:center;gap:8px;
@@ -183,8 +183,9 @@ h1,h2,h3,p{margin:0}
 .hv2-band-track{
   display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:0 max(4vw,calc((100vw - 1240px)/2)) 6px;
-  scrollbar-width:thin;scrollbar-color:#c9ac7d #eae4d8;
+  scrollbar-width:none;
 }
+.hv2-band-track::-webkit-scrollbar{display:none}
 .hv2-band-card{
   position:relative;flex:0 0 auto;scroll-snap-align:start;
   width:clamp(190px,24vw,268px);height:clamp(230px,30vh,320px);
