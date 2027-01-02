@@ -301,7 +301,18 @@
   function renderSessions() {
     var rail = $("#hv2Sessions");
     if (!rail) return;
-    rail.innerHTML = sessions.slice(0, 16).map(function (s) {
+    /* مكان مختلف في كل كارت الأول، والجلسات اللي فيها حجز قبل غيرها، وبعدين نكمّل بالباقي. */
+    var ordered = sessions.slice().sort(function (a, b) {
+      return ((b.packages || []).length > 0 ? 1 : 0) - ((a.packages || []).length > 0 ? 1 : 0);
+    });
+    var picks = [], seen = {};
+    ordered.forEach(function (s) {
+      if (seen[s.placeId]) return;
+      seen[s.placeId] = 1;
+      picks.push(s);
+    });
+    ordered.forEach(function (s) { if (picks.length < 16 && picks.indexOf(s) < 0) picks.push(s); });
+    rail.innerHTML = picks.slice(0, 16).map(function (s) {
       var p = placeById[s.placeId] || {};
       var title = (s.name && s.name !== p.name) ? s.name : p.name;
       return '<a class="hv2-session" href="/sessions/' + esc(enc(s.id)) + '/">' +
@@ -373,10 +384,18 @@
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (day) {
               var free = ((day && day.slots) || []).filter(function (x) { return x && x.available && x.time; }).map(function (x) { return x.time; });
-              return { id: i.id, date: i.date, times: (free.length ? free : [i.time]).sort().slice(0, 2) };
+              return { id: i.id, date: i.date, free: (free.length ? free : [i.time]).sort() };
             })
             .catch(function () { return { id: i.id, date: i.date, times: [i.time] }; });
         })).then(function (list) {
+          /* ميعاد مختلف في كل كارت لو فيه بديل، عشان الشريط ما يبقاش نسخة مكررة. */
+          var usedTime = {};
+          list.forEach(function (slot) {
+            var pick = slot.free.filter(function (t) { return !usedTime[t]; })[0] || slot.free[0];
+            usedTime[pick] = 1;
+            slot.times = [pick];
+          });
+          list.sort(function (a, b) { return (a.date + " " + a.times[0]).localeCompare(b.date + " " + b.times[0]); });
           var html = list.map(function (slot) {
             var s = sessionById[slot.id] || {};
             var p = placeById[s.placeId] || {};
